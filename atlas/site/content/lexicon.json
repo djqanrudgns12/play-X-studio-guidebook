@@ -1,0 +1,722 @@
+[
+  {
+    "term": "URP",
+    "ko": "범용 렌더 파이프라인",
+    "meaning": "Unity에서 모바일과 학교 PC의 성능 균형을 맞춰 빛과 화면을 그리는 기본 렌더링 방식입니다.",
+    "id": "unity",
+    "aka": [
+      "Universal Render Pipeline",
+      "유알피",
+      "유니티 렌더링 파이프라인",
+      "유니티 조명과 그림자가 예제와 다르게 보여요"
+    ],
+    "ref": [
+      "Unity · Universal Render Pipeline",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/universal-render-pipeline.html"
+    ]
+  },
+  {
+    "term": "PBR",
+    "ko": "물리 기반 렌더링",
+    "meaning": "금속성과 거칠기 같은 물리 속성으로 표면이 빛에 반응하는 모양을 일관되게 계산합니다.",
+    "id": "mesh",
+    "aka": [
+      "Physically Based Rendering",
+      "피비알",
+      "금속성 거칠기 재질",
+      "블렌더에서 만든 모델 색과 광택이 게임에서 달라요"
+    ],
+    "ref": [
+      "Khronos · glTF 2.0 PBR 재질 규격",
+      "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#metallic-roughness-material"
+    ]
+  },
+  {
+    "term": "glTF",
+    "ko": "3D 장면 교환 규격",
+    "meaning": "3D 모델의 형상, 재질, 뼈대와 동작을 제작 도구에서 게임 엔진으로 옮기는 표준 규격입니다.",
+    "id": "glb",
+    "aka": [
+      "GL Transmission Format",
+      "지엘티에프",
+      "3D 표준 교환 형식",
+      "블렌더에서 만든 3D 모델을 웹이나 엔진으로 옮기는 법"
+    ],
+    "ref": [
+      "Khronos · glTF 개요",
+      "https://www.khronos.org/gltf/"
+    ]
+  },
+  {
+    "term": "GLB",
+    "ko": "단일 파일 3D 형식",
+    "meaning": "glTF의 3D 형상과 텍스처, 애니메이션을 바이너리 파일 하나로 묶어 웹과 엔진에 전달합니다.",
+    "id": "glb",
+    "aka": [
+      "Binary glTF",
+      "지엘비",
+      ".glb 파일",
+      "3D 파일을 다른 폴더로 옮겼더니 텍스처와 색이 빠져요"
+    ],
+    "ref": [
+      "Khronos · glTF 2.0 GLB 형식 규격",
+      "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#glb-file-format-specification"
+    ]
+  },
+  {
+    "term": "Node",
+    "ko": "노드",
+    "meaning": "Godot에서 그림, 충돌, 소리 같은 한 가지 역할을 맡아 부모·자식 트리를 이루는 기본 부품입니다.",
+    "id": "godot",
+    "aka": [
+      "노드",
+      "Godot 노드",
+      "씬 트리",
+      "고도에서 캐릭터 몸체와 충돌 영역을 어떻게 묶나요"
+    ],
+    "ref": [
+      "Godot · 노드와 씬",
+      "https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html"
+    ]
+  },
+  {
+    "term": "Scene",
+    "ko": "씬",
+    "meaning": "캐릭터나 스테이지처럼 관련된 구성 요소를 하나로 묶어 저장하고 재사용하는 화면 단위입니다.",
+    "id": "godot",
+    "aka": [
+      "씬",
+      "장면 단위",
+      "스테이지 전환",
+      "시작 화면에서 게임 화면과 결과 화면으로 나누는 법"
+    ],
+    "ref": [
+      "Godot · 노드와 씬",
+      "https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html"
+    ]
+  },
+  {
+    "term": "Component",
+    "ko": "컴포넌트",
+    "meaning": "게임 오브젝트에 위치, 충돌, 물리, 스크립트 같은 개별 기능을 조립하듯 붙이는 부품입니다.",
+    "id": "unity",
+    "aka": [
+      "컴포넌트",
+      "기능 부품",
+      "Unity 컴포넌트",
+      "캐릭터 물체에 중력과 충돌 기능을 따로 붙이는 법"
+    ],
+    "ref": [
+      "Unity · 컴포넌트 개요",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/Components.html"
+    ]
+  },
+  {
+    "term": "Prefab",
+    "ko": "프리팹",
+    "meaning": "반복 배치할 물체의 원본 틀입니다. 원본을 고치면 장면에 놓인 복사본에도 변경이 반영됩니다.",
+    "id": "unity",
+    "aka": [
+      "프리팹",
+      "원본 템플릿",
+      "오브젝트 복제",
+      "같은 발판이나 적을 여러 개 두고 한 번에 수정하고 싶어요"
+    ],
+    "ref": [
+      "Unity · 프리팹",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/Prefabs.html"
+    ]
+  },
+  {
+    "term": "Sprite",
+    "ko": "스프라이트",
+    "meaning": "2D 게임 화면에 배치해 움직이거나 표정을 바꾸는 독립 그림 조각입니다.",
+    "id": "sprites",
+    "aka": [
+      "스프라이트",
+      "스프라이트 시트",
+      "2D 캐릭터 프레임",
+      "캐릭터 걷기 그림을 바꿀 때 발이 떨리고 미끄러져요"
+    ],
+    "ref": [
+      "Godot · 2D 스프라이트 애니메이션",
+      "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html"
+    ]
+  },
+  {
+    "term": "Skinning",
+    "ko": "스키닝",
+    "meaning": "캐릭터의 뼈대가 움직일 때 각 관절이 표면의 어느 부분을 얼마나 당길지 가중치를 연결합니다.",
+    "id": "rig",
+    "aka": [
+      "스키닝",
+      "웨이트 페인트",
+      "본 웨이트",
+      "팔을 들어 올리면 어깨 면이 찢어지거나 몸을 뚫어요"
+    ],
+    "ref": [
+      "Blender · 아마추어 스키닝",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/skinning/index.html"
+    ]
+  },
+  {
+    "term": "Rigging",
+    "ko": "리깅",
+    "meaning": "캐릭터 내부에 관절과 뼈대 계층을 심어 걷기, 점프 같은 동작을 조작할 수 있게 만드는 작업입니다.",
+    "id": "rig",
+    "aka": [
+      "리깅",
+      "뼈대 심기",
+      "아마추어 본",
+      "만든 3D 캐릭터가 통나무처럼 굳어 관절이 안 움직여요"
+    ],
+    "ref": [
+      "Blender · 아마추어와 리깅",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/index.html"
+    ]
+  },
+  {
+    "term": "UV",
+    "ko": "UV 좌표 매핑",
+    "meaning": "입체 모델의 겉면을 평면 전개도로 펼쳐 이미지의 어느 부분을 붙일지 정하는 좌표입니다.",
+    "id": "uv",
+    "aka": [
+      "UV 매핑",
+      "유브이",
+      "전개도 좌표",
+      "3D 모델에 입힌 그림이 한쪽만 늘어나고 뒤집혀요"
+    ],
+    "ref": [
+      "Blender · UV 매핑",
+      "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html"
+    ]
+  },
+  {
+    "term": "Texture",
+    "ko": "텍스처",
+    "meaning": "모델의 색, 무늬, 거칠기, 요철 정보를 담아 3D 표면에 입히는 2D 이미지 자원입니다.",
+    "id": "uv",
+    "aka": [
+      "텍스처",
+      "재질 이미지",
+      "텍스처 맵",
+      "모델 파일은 작은데 브라우저 메모리와 로딩이 무거워요"
+    ],
+    "ref": [
+      "Three.js · Texture 문서",
+      "https://threejs.org/docs/pages/Texture.html"
+    ]
+  },
+  {
+    "term": "Mesh",
+    "ko": "메시",
+    "meaning": "꼭짓점과 삼각형 면으로 만든 3D 형상에 재질을 입힌 물체입니다. 생성 서비스 Meshy와 다릅니다.",
+    "id": "mesh",
+    "aka": [
+      "메시",
+      "메쉬",
+      "지오메트리",
+      "3D 메시 개념과 Meshy 생성 서비스가 어떻게 다른가요"
+    ],
+    "ref": [
+      "Three.js · Mesh 문서",
+      "https://threejs.org/docs/pages/Mesh.html"
+    ]
+  },
+  {
+    "term": "Shader",
+    "ko": "셰이더",
+    "meaning": "GPU에서 꼭짓점 위치와 픽셀 색을 병렬 계산해 물결, 윤곽선, 빛 효과를 만드는 프로그램입니다.",
+    "id": "shader",
+    "aka": [
+      "셰이더",
+      "쉐이더",
+      "GLSL WGSL",
+      "물결이나 반짝이는 표면 효과를 가볍게 넣고 싶어요"
+    ],
+    "ref": [
+      "Three.js · ShaderMaterial 문서",
+      "https://threejs.org/docs/pages/ShaderMaterial.html"
+    ]
+  },
+  {
+    "term": "AABB",
+    "ko": "축 정렬 충돌 상자",
+    "meaning": "화면 축에 나란한 사각형이나 직육면체로 겹침을 빠르게 검사합니다. 회전하지 않는 판정에 씁니다.",
+    "id": "arcade",
+    "aka": [
+      "Axis-Aligned Bounding Box",
+      "에이에이비비",
+      "사각형 충돌 판정",
+      "상자 그림을 돌렸는데 충돌 범위가 같이 안 돌아가요"
+    ],
+    "ref": [
+      "MDN · 3D 충돌 검출과 AABB",
+      "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection"
+    ]
+  },
+  {
+    "term": "Rigid Body",
+    "ko": "강체",
+    "meaning": "모양이 변형되지 않고 질량, 중력, 마찰, 반발력에 따라 이동과 회전을 계산하는 물리 물체입니다.",
+    "id": "body",
+    "aka": [
+      "강체",
+      "Rigidbody",
+      "리지드바디",
+      "상자를 쌓았는데 중력과 무게에 따라 쓰러지지 않아요"
+    ],
+    "ref": [
+      "Matter.js · 2D 강체 물리",
+      "https://brm.io/matter-js/"
+    ]
+  },
+  {
+    "term": "Collider",
+    "ko": "충돌체",
+    "meaning": "물체가 다른 대상과 닿았는지 판정하는 보이지 않는 경계 모양입니다. 겉그림보다 단순하게 둡니다.",
+    "id": "body",
+    "aka": [
+      "충돌체",
+      "콜라이더",
+      "히트박스",
+      "캐릭터가 장애물에 안 닿았는데 자꾸 부딪히고 죽어요"
+    ],
+    "ref": [
+      "MDN · 2D 충돌 감지",
+      "https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection"
+    ]
+  },
+  {
+    "term": "Trigger",
+    "ko": "트리거",
+    "meaning": "물체를 튕겨 내지 않고 특정 영역에 들어오거나 나간 순간만 신호로 알려 주는 감지 구역입니다.",
+    "id": "collision",
+    "aka": [
+      "트리거",
+      "센서 영역",
+      "Is Trigger",
+      "열차가 승강장 구역에 들어왔는지만 통과하며 감지하고 싶어요"
+    ],
+    "ref": [
+      "Unity · 트리거 충돌체 상호작용",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/collider-interactions-ontrigger.html"
+    ]
+  },
+  {
+    "term": "Raycast",
+    "ko": "레이캐스트",
+    "meaning": "한 점에서 보이지 않는 광선을 쏘아 벽, 바닥, 적 가운데 무엇이 먼저 닿는지 즉시 검사합니다.",
+    "id": "collision",
+    "aka": [
+      "레이캐스트",
+      "광선 판정",
+      "시선 검사",
+      "적이 벽 너머의 주인공을 못 보게 시야를 막고 싶어요"
+    ],
+    "ref": [
+      "Godot · 레이캐스팅",
+      "https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html"
+    ]
+  },
+  {
+    "term": "Tunneling",
+    "ko": "터널링",
+    "meaning": "빠르게 움직이는 물체가 한 계산 단계 사이에 얇은 벽을 건너뛰어 충돌 없이 통과하는 현상입니다.",
+    "id": "matter",
+    "aka": [
+      "터널링",
+      "벽 뚫기 오류",
+      "연속 충돌 검출",
+      "빠른 공이나 총알이 얇은 벽을 뚫고 지나가요"
+    ],
+    "ref": [
+      "Box2D · 물리 시뮬레이션과 연속 충돌",
+      "https://box2d.org/documentation/md_simulation.html"
+    ]
+  },
+  {
+    "term": "Seed",
+    "ko": "난수 시드",
+    "meaning": "무작위 맵이나 문제를 만드는 출발값입니다. 같은 시드를 넣으면 동일한 배치를 다시 재현합니다.",
+    "id": "seed",
+    "aka": [
+      "시드",
+      "랜덤 시드",
+      "절차적 생성",
+      "무작위 맵에서 생긴 버그를 똑같은 판으로 다시 재현하고 싶어요"
+    ],
+    "ref": [
+      "Godot · 난수 생성과 시드",
+      "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html"
+    ]
+  },
+  {
+    "term": "Delta Time",
+    "ko": "델타 타임",
+    "meaning": "직전 프레임부터 현재 프레임까지 흐른 시간입니다. 이동량에 곱해 기기별 속도 차이를 줄입니다.",
+    "id": "step",
+    "aka": [
+      "델타 타임",
+      "dt",
+      "프레임 경과 시간",
+      "교실 컴퓨터와 태블릿에서 캐릭터 이동 속도가 달라요"
+    ],
+    "ref": [
+      "Godot · Idle과 Physics 처리",
+      "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+    ]
+  },
+  {
+    "term": "Fixed Timestep",
+    "ko": "고정 시간 간격",
+    "meaning": "화면 주사율과 분리해 일정한 시간 단위로 물리를 계산함으로써 기기마다 같은 충돌 결과를 지킵니다.",
+    "id": "step",
+    "aka": [
+      "고정 시간 간격",
+      "FixedUpdate",
+      "_physics_process",
+      "고주사율 모니터에서 점프 높이와 물리 움직임이 달라져요"
+    ],
+    "ref": [
+      "Glenn Fiedler · Fix Your Timestep",
+      "https://gafferongames.com/post/fix_your_timestep/"
+    ]
+  },
+  {
+    "term": "Coyote Time",
+    "ko": "코요테 타임",
+    "meaning": "캐릭터가 발판 끝을 막 벗어난 직후 아주 짧은 시간 동안 점프 입력을 허용해 조작감을 돕습니다.",
+    "id": "jump",
+    "aka": [
+      "코요테 타임",
+      "점프 유예 시간",
+      "입력 버퍼",
+      "발판 끝에서 눌렀는데 점프가 자꾸 씹혀요"
+    ],
+    "ref": [
+      "Godot Recipes · 코요테 타임",
+      "https://kidscancode.org/godot_recipes/4.x/2d/coyote_time/"
+    ]
+  },
+  {
+    "term": "FSM",
+    "ko": "유한 상태 머신",
+    "meaning": "대기, 달리기, 점프처럼 한 번에 하나만 가질 상태와 전환 조건을 나눠 규칙 꼬임을 막습니다.",
+    "id": "state",
+    "aka": [
+      "Finite State Machine",
+      "상태 머신",
+      "유한 상태 기계",
+      "공중에서 점프가 두 번 되고 캐릭터 동작이 꼬여요"
+    ],
+    "ref": [
+      "Game Programming Patterns · State",
+      "https://gameprogrammingpatterns.com/state.html"
+    ]
+  },
+  {
+    "term": "Y-Sort",
+    "ko": "Y 정렬",
+    "meaning": "2D 화면에서 발밑의 세로 좌표를 기준으로 그리는 순서를 바꿔 나무 앞뒤로 가려지게 합니다.",
+    "id": "depth",
+    "aka": [
+      "Y 정렬",
+      "가림 순서",
+      "2.5D 깊이 정렬",
+      "캐릭터가 나무 뒤로 갔는데 앞으로 튀어나와 보여요"
+    ],
+    "ref": [
+      "Godot · 아이소메트릭과 정렬 예제",
+      "https://github.com/godotengine/godot-demo-projects/blob/master/2d/isometric/README.md"
+    ]
+  },
+  {
+    "term": "LOD",
+    "ko": "거리별 세부 수준",
+    "meaning": "카메라에서 멀어진 3D 모델을 면 수가 적은 모델로 바꿔 GPU 부담을 줄이는 최적화 기법입니다.",
+    "id": "drawcall",
+    "aka": [
+      "Level of Detail",
+      "엘오디",
+      "메시 단계 단순화",
+      "멀리 있는 배경 모델 때문에 3D 화면이 버벅거려요"
+    ],
+    "ref": [
+      "Three.js · LOD 문서",
+      "https://threejs.org/docs/pages/LOD.html"
+    ]
+  },
+  {
+    "term": "Draw Call",
+    "ko": "드로 콜",
+    "meaning": "CPU가 GPU에 물체 하나를 그리라고 보내는 명령 횟수입니다. 횟수가 늘면 화면이 느려집니다.",
+    "id": "drawcall",
+    "aka": [
+      "드로 콜",
+      "드로우콜",
+      "그리기 호출 횟수",
+      "소품을 많이 배치했더니 학생 태블릿에서 프레임이 떨어져요"
+    ],
+    "ref": [
+      "Unity · 드로 콜 배칭",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/DrawCallBatching.html"
+    ]
+  },
+  {
+    "term": "Instancing",
+    "ko": "인스턴싱",
+    "meaning": "같은 모양의 나무나 블록 수백 개를 위치와 크기만 달리해 한 번의 드로 콜로 그려 성능을 높입니다.",
+    "id": "drawcall",
+    "aka": [
+      "인스턴싱",
+      "GPU 인스턴싱",
+      "InstancedMesh",
+      "똑같은 나무 수백 그루를 안 끊기게 한 번에 그리는 법"
+    ],
+    "ref": [
+      "Three.js · InstancedMesh",
+      "https://threejs.org/docs/pages/InstancedMesh.html"
+    ]
+  },
+  {
+    "term": "DOM",
+    "ko": "문서 객체 모델",
+    "meaning": "브라우저가 HTML 버튼, 글자, 입력창을 트리 구조로 다루며 키보드와 접근성을 지원하는 체계입니다.",
+    "id": "webui",
+    "aka": [
+      "Document Object Model",
+      "돔",
+      "HTML 요소 트리",
+      "게임 캔버스 안 버튼이 키보드 탭으로 선택이 안 돼요"
+    ],
+    "ref": [
+      "MDN · Document Object Model",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+    ]
+  },
+  {
+    "term": "HUD",
+    "ko": "화면 위 상태 표시",
+    "meaning": "게임 화면 위에 겹쳐 점수, 체력, 남은 시간을 항상 보여 주는 안내 UI 층입니다.",
+    "id": "webui",
+    "aka": [
+      "Head-Up Display",
+      "허드",
+      "점수판 오버레이",
+      "점수판과 설정 창이 게임 화면 클릭과 터치를 가로막아요"
+    ],
+    "ref": [
+      "MDN · Canvas API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
+    ]
+  },
+  {
+    "term": "API",
+    "ko": "요청·응답 인터페이스",
+    "meaning": "게임 화면과 서버가 점수 제출이나 조회 같은 데이터를 주고받도록 정한 주소와 형식의 약속입니다.",
+    "id": "serverapi",
+    "aka": [
+      "Application Programming Interface",
+      "에이피아이",
+      "서버 엔드포인트",
+      "게임 점수를 서버에 보내고 학급 순위표를 받아 오는 법"
+    ],
+    "ref": [
+      "MDN · HTTP 개요",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+    ]
+  },
+  {
+    "term": "SQL",
+    "ko": "관계형 데이터 질의어",
+    "meaning": "학급, 학생, 점수처럼 표로 나눈 데이터를 조건별로 조회하고 합산·정렬하는 데이터베이스 언어입니다.",
+    "id": "supabase",
+    "aka": [
+      "Structured Query Language",
+      "에스큐엘",
+      "PostgreSQL 쿼리",
+      "반별 평균 점수와 학생 활동 기록을 조건별로 집계하고 싶어요"
+    ],
+    "ref": [
+      "Supabase · PostgreSQL 데이터베이스 개요",
+      "https://supabase.com/docs/guides/database/overview"
+    ]
+  },
+  {
+    "term": "RLS",
+    "ko": "행 수준 보안",
+    "meaning": "데이터베이스 표의 각 행을 누가 읽고 고칠 수 있는지 서버 측 정책으로 제한하는 보안 규칙입니다.",
+    "id": "baas",
+    "aka": [
+      "Row Level Security",
+      "알엘에스",
+      "행 보안 정책",
+      "로그인했는데 다른 학생의 점수와 기록까지 그대로 보여요"
+    ],
+    "ref": [
+      "Supabase · 행 수준 보안",
+      "https://supabase.com/docs/guides/database/postgres/row-level-security"
+    ]
+  },
+  {
+    "term": "BaaS",
+    "ko": "백엔드 기능 서비스",
+    "meaning": "로그인, 데이터베이스, 파일 저장 같은 서버 기능을 직접 짜지 않고 규칙만 설정해 빌려 씁니다.",
+    "id": "baas",
+    "aka": [
+      "Backend as a Service",
+      "바스",
+      "인증 저장소 서비스",
+      "서버를 직접 안 만들고 다른 기기에서 수업 기록을 열고 싶어요"
+    ],
+    "ref": [
+      "Cloudflare · BaaS란",
+      "https://www.cloudflare.com/learning/serverless/glossary/backend-as-a-service-baas/"
+    ]
+  },
+  {
+    "term": "FaaS",
+    "ko": "서버리스 함수 실행",
+    "meaning": "점수 검증이나 파일 처리 같은 요청이 들어올 때만 등록한 함수 코드를 실행하고 끝냅니다.",
+    "id": "faas",
+    "aka": [
+      "Function as a Service",
+      "파스 함수",
+      "서버리스 함수",
+      "수업 시간에만 잠깐 점수 검증과 AI 중계 코드를 돌리고 싶어요"
+    ],
+    "ref": [
+      "Cloudflare · 서버리스란",
+      "https://www.cloudflare.com/learning/serverless/what-is-serverless/"
+    ]
+  },
+  {
+    "term": "PaaS",
+    "ko": "관리형 앱 배포 환경",
+    "meaning": "운영체제와 실행 환경 관리를 서비스에 맡기고 컨테이너나 웹 서버 코드만 올려 운영합니다.",
+    "id": "paas",
+    "aka": [
+      "Platform as a Service",
+      "파스 플랫폼",
+      "관리형 컨테이너 배포",
+      "무료 서버가 한동안 안 쓰면 잠들고 수업 첫 접속이 느려요"
+    ],
+    "ref": [
+      "Cloudflare · PaaS란",
+      "https://www.cloudflare.com/learning/serverless/glossary/platform-as-a-service-paas/"
+    ]
+  },
+  {
+    "term": "IaaS",
+    "ko": "가상 서버 인프라",
+    "meaning": "가상 컴퓨터와 네트워크를 빌려 운영체제 보안 업데이트와 전용 게임 서버까지 직접 관리합니다.",
+    "id": "iaas",
+    "aka": [
+      "Infrastructure as a Service",
+      "이아스",
+      "가상 머신 서버",
+      "전용 멀티플레이 서버를 직접 설치해 24시간 운영하고 싶어요"
+    ],
+    "ref": [
+      "Microsoft Azure · IaaS란",
+      "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-iaas"
+    ]
+  },
+  {
+    "term": "WebSocket",
+    "ko": "웹소켓",
+    "meaning": "브라우저와 게임 서버 사이에 양방향 통로를 열어 두고 여러 기기의 차례와 위치를 실시간 전달합니다.",
+    "id": "sync",
+    "aka": [
+      "웹소켓",
+      "실시간 양방향 통신",
+      "멀티플레이 방 연결",
+      "같은 방 친구 화면에 내 이동과 선택이 바로 안 보여요"
+    ],
+    "ref": [
+      "MDN · WebSocket API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+    ]
+  },
+  {
+    "term": "WebView",
+    "ko": "운영체제 내장 웹뷰",
+    "meaning": "설치형 앱 창 안에서 운영체제가 기본 제공하는 브라우저 엔진으로 웹 게임 화면을 표시합니다.",
+    "id": "tauri",
+    "aka": [
+      "웹뷰",
+      "WebView2",
+      "WebKit",
+      "인터넷이 끊긴 학교 PC에서 설치 파일이 안 열려요"
+    ],
+    "ref": [
+      "Tauri · 운영체제별 WebView 판",
+      "https://v2.tauri.app/reference/webview-versions/"
+    ]
+  },
+  {
+    "term": "WebGL",
+    "ko": "브라우저 GPU 그래픽",
+    "meaning": "별도 플러그인 없이 웹 브라우저가 기기의 GPU로 2D·3D 장면을 직접 그리는 그래픽 인터페이스입니다.",
+    "id": "webgl",
+    "aka": [
+      "WebGL 2",
+      "웹지엘",
+      "브라우저 3D 그래픽",
+      "학교 컴퓨터에서 3D 게임 화면이 검게 나오거나 안 떠요"
+    ],
+    "ref": [
+      "MDN · WebGL API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+    ]
+  },
+  {
+    "term": "WebGPU",
+    "ko": "차세대 웹 GPU API",
+    "meaning": "브라우저에서 최신 GPU의 그래픽 출력과 대규모 병렬 연산을 직접 제어하는 차세대 표준입니다.",
+    "id": "webgpu",
+    "aka": [
+      "웹지피유",
+      "GPU 어댑터",
+      "웹 GPU 연산",
+      "구형 태블릿이나 브라우저에서 최신 3D 그래픽이 지원 안 돼요"
+    ],
+    "ref": [
+      "MDN · WebGPU API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
+    ]
+  },
+  {
+    "term": "WebAssembly",
+    "ko": "웹어셈블리(WASM)",
+    "meaning": "Rust나 C++로 만든 물리 엔진과 게임 엔진을 브라우저 안에서 빠르게 실행하는 바이너리 형식입니다.",
+    "id": "rapier",
+    "aka": [
+      "WASM",
+      "와즘",
+      "application/wasm",
+      "엔진 웹 빌드가 브라우저에서 바이너리 로딩 오류로 안 열려요"
+    ],
+    "ref": [
+      "MDN · WebAssembly 개념",
+      "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts"
+    ]
+  },
+  {
+    "term": "COOP / COEP",
+    "ko": "교차 출처 격리 헤더",
+    "meaning": "멀티스레드 웹 게임 실행에 필요한 보안 응답 헤더입니다. 호스팅 설정이 빠지면 구동이 막힙니다.",
+    "id": "deploy",
+    "aka": [
+      "Cross-Origin Isolation",
+      "SharedArrayBuffer",
+      "COOP COEP 헤더",
+      "고도 웹 게임을 배포했는데 스레드 격리 오류로 안 열려요"
+    ],
+    "ref": [
+      "Godot · 웹 내보내기와 격리 헤더",
+      "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html"
+    ]
+  }
+]

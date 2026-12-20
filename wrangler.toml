@@ -1,0 +1,4 @@
+# School-X · Play-X Studio 분과 가이드북의 정적 파일만 게시합니다.
+name = "play-x-studio"
+pages_build_output_dir = "./pages-v2"
+compatibility_date = "2026-12-01"

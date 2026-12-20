@@ -1,0 +1,137 @@
+import {compactCoast} from './coast.mjs'
+import fs from 'node:fs'
+import path from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {execFileSync,spawnSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
+import {build,transformSync} from 'esbuild'
+import {assemble} from '../content/library.mjs'
+process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'))
+const release=process.argv.includes('--public'),root=release?'../pages-v2':'../Play-X-Guide'
+const askEndpoint=!release||process.argv.includes('--with-ask')
+const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p))
+const out=p=>root+'/'+p,write=(p,s)=>fs.writeFileSync(out(p),s),copy=(p,f)=>fs.copyFileSync(p,out(f))
+const filenames=['entries','styles','fonts','engines','images','models','scripts','licenses']
+for(const folder of release?filenames:[...filenames,'offline'])fs.mkdirSync(out(folder),{recursive:true})
+const preview=process.argv.includes('--draft')&&!release
+const include=(p,def)=>preview&&!fs.existsSync(p)?def:read(p)
+const data=assemble(),icons={},art={},widths={},chapters=[],entries={},refs={}
+const target='es2020',compiler={charset:'utf8',target,minify:true,legalComments:'inline'}
+const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/plates','app','v2/reading-state','v2/ask'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
+const extra=json('site/content/fieldnotes.json'),terms=JSON.parse(include('site/content/v2/terms.json',read('site/content/lexicon.json')))
+const practice=JSON.parse(include('site/content/v2/practice.json','{}'))
+const conceptJs=include('site/ui/v2/concepts.js','window.PX_CONCEPTS={html(){return ""}}')
+if(!preview&&(terms.length<110||new Set(terms.map(t=>t.term)).size!==terms.length||terms.some(t=>!t.group||!t.example||!t.contrast)||Object.keys(practice).length<21))throw Error('용어 또는 실무 원고를 확인합니다.')
+
+const ids=new Set(data.items.map(o=>o.id))
+const refsOK=([label,url])=>label&&url.startsWith('https://')
+for(const t of terms)if(!ids.has(t.id)||!refsOK(t.ref))throw Error('용어 연결 오류 '+t.term)
+for(const [k,f] of Object.entries(extra))if(!ids.has(k)||!f.refs.every(refsOK))throw Error('원고 참조 오류 '+k)
+for(const o of data.items){
+ const {id,name,cat,sub,slug,lead,signals,alias,en,demo,archived}=o
+ if(practice[id]){
+  o.practice=practice[id]
+  if(!refsOK(o.practice.ref))throw Error('실무 근거 '+id)
+  if(!o.refs.some(r=>r[1]===o.practice.ref[1]))o.refs.push(o.practice.ref)
+ }
+ if(extra[id]){
+  o.caseStudy=extra[id]
+  o.refs=[...new Map([...o.refs,...extra[id].refs].map(r=>[r[1],r])).values()]
+ }
+ if(!preview&&!o.archived&&!(o.practice?.prompt||o.prompt||o.project?.prompt))throw Error('요청 예시 누락 '+id)
+ refs[id]=o.refs
+ entries[id]=o
+ write('entries/'+id+'.js','PX_PAGES.'+id+'='+JSON.stringify(o)+';')
+ const topics=[...(o.essay||[]).map(s=>s[0]),o.caseStudy?.title].filter(Boolean)
+ chapters.push({id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay})
+}
+data.items=chapters
+data.terms=terms
+// Ubuntu 24.04의 ImageMagick 6은 convert를 제공합니다.
+const imageCommand=process.platform==='linux'&&spawnSync('magick',['-version']).error?.code==='ENOENT'?'convert':'magick'
+const image=(key,file,max=1500,quality=88,variants=[])=>{
+ const dest='images/'+key+'.webp'
+ const make=(size,name)=>execFileSync(imageCommand,[file,'-resize',size+'x>','-strip','-quality',String(quality),out(name)])
+ make(max,dest)
+ art[key]=dest
+ if(variants.length){
+  widths[key]=[...variants.map(w=>{const d='images/'+key+'-'+w+'.webp';make(w,d);return d+' '+w+'w'}),dest+' '+max+'w'].join(', ')
+ }
+}
+for(const f of fs.readdirSync('assets').filter(f=>/\.(webp|png)$/.test(f))){
+ const key=f.split('.')[0];if(['wide','orbit','keys','pad','shapes'].includes(key))continue
+ if(f.endsWith('.webp')){art[key]='images/'+f;copy('assets/'+f,art[key])}
+ else if(['server','cradle'].includes(key))image(key,'assets/'+f,580,87,[300])
+ else image(key,'assets/'+f,1300,88,[600])
+}
+for(const key of ['station','arrival','platform'])image(key,'edition2/assets/'+key+'.png',1560,90,[480,900])
+if(!release){
+ for(const key of ['2d','3d'])image('godot'+key,'assets/manuals/godot-'+key+'.webp',1440,91,[720])
+ for(const f of fs.readdirSync('edition2/assets/ref').filter(f=>f.endsWith('.webp'))){
+  const key=f.split('.')[0];art[key]='images/'+f;copy('edition2/assets/ref/'+f,art[key])
+ }
+}else{
+ image('engine','assets/shapes.png',560,88)
+}
+for(const model of ['station','coast']){
+ const src=(model==='station'?'edition2/':'')+'assets/'+model+'.glb'
+ const binary=model==='coast'?compactCoast(fs.readFileSync(src)):fs.readFileSync(src)
+ if(binary.length>1000000)throw Error('모형 예산 초과 '+binary.length)
+ write('models/'+model+'.glb',binary)
+ if(!release)write('offline/'+model+'.js','PX_MODELS.'+model+"='"+binary.toString('base64')+"';")
+}
+for(const f of fs.readdirSync('../docs/evidence/licenses'))copy('../docs/evidence/licenses/'+f,'licenses/'+f)
+art.billboard='images/billboard.webp'
+copy('site/media/posters/billboard.webp',art.billboard)
+for(const name of ['pixi','excalibur','konva','rapier','babylon']){
+ const pkg={babylon:'@babylonjs/core',pixi:'pixi.js',rapier:'@dimforge/rapier3d-compat'}[name]||name
+ art[name]='images/'+name+'.webp'
+ copy('site/media/posters/'+name+'.webp',art[name])
+ copy('node_modules/'+pkg+'/'+(name==='excalibur'?'LICENSE.md':name==='babylon'?'license.md':'LICENSE'),'licenses/'+name+'.txt')
+}
+const licenses=fs.readdirSync(out('licenses')).map(n=>[n,'licenses/'+n])
+const iconNames=new Set([...data.cats.map(c=>c.icon),'flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
+for(const name of iconNames){
+ const f='node_modules/lucide/dist/esm/icons/'+name+'.mjs'
+ const list=(await import(path.resolve(f))).default
+ icons[name]=list.map(([tag,props])=>'<'+tag+' '+Object.entries(props).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>').join('')
+}
+for(const mod of ['matter','planck','drawing','space','arcade','pixi','excalibur','konva','rapier','babylon','billboard']){
+ const contents=mod==='space'?'import "./site/media/station.mjs";import "./site/media/shore.mjs"':'import "./site/media/'+mod+'.mjs"'
+ const result=await build({stdin:{contents,resolveDir:process.cwd()},...compiler,bundle:true,write:false,platform:'browser',format:'iife'})
+ write('engines/'+mod+'.js',result.outputFiles[0].contents)
+}
+copy('node_modules/phaser/dist/phaser-arcade-physics.min.js','engines/phaser.js')
+const optics=read('site/ui/optics.js')
+write('scripts/optics.js',transformSync(optics,compiler).code)
+write('scripts/refs.js','window.PX_REFS='+JSON.stringify(refs)+';window.PX_LICENSES='+JSON.stringify(licenses))
+write('scripts/concepts.js',transformSync(conceptJs,compiler).code)
+write('scripts/reader.js',transformSync(ui+';adapt();render()',{...compiler,minifyIdentifiers:false}).code)
+const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,entries,ui,optics,conceptJs,include('site/ui/v2/concepts.css',''),read('site/ui/v2/book.css')])).digest('hex').slice(0,12)
+const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
+write('scripts/catalog.js','Object.assign(window,'+JSON.stringify(index)+')')
+execFileSync('uv',['run','--with','fonttools[woff]','--with','brotli','python','site/build/fonts.py',path.resolve(root)],{stdio:'inherit'})
+const font=[400,500,600,700].map(w=>'@font-face{font-family:Freesentation;src:url(../fonts/'+w+'.woff2?v='+version+') format("woff2");font-weight:'+w+';font-display:swap}').join('')
+const styles=font+['style','edition','reading'].map(f=>read('site/ui/'+f+'.css')).join('\n')+'\n'+read('site/ui/optics.css')+'\n'+read('site/ui/v2/book.css')+'\n'+include('site/ui/v2/concepts.css','')
+write('styles/guide.css',transformSync(styles,{loader:'css',minify:true,charset:'utf8'}).code)
+const tags=['catalog','reader'].map(k=>'<script src="scripts/'+k+'.js?v='+version+'" defer></script>').join('')
+const html=read('site/ui/index.html').replace('<style>/*STYLE*/</style>','<meta name="description" content="School-X 교사를 위한 게임 제작 가이드북. 장르와 엔진, 시각 제작, 웹과 서버 도구를 실제 장면과 비교합니다."><link rel="stylesheet" href="styles/guide.css?v='+version+'">'+tags).replace('<!--BUNDLE-->','')
+write('index.html',html)
+write('404.html',read('site/ui/not-found.html').replace('{{HOME}}',release?'/':'index.html'))
+copy('site/build/headers.txt','_headers')
+write('robots.txt','User-agent: *\nDisallow: /\n')
+console.log(JSON.stringify({root,version,articles:chapters.length,refs:new Set(Object.values(refs).flat().map(r=>r[1])).size,terms:terms.length,studies:Object.keys(extra).length,practice:Object.keys(practice).length,rankings:data.choices.length,icons:iconNames.size}))
+
+if(!release){
+ const ledger=['# 사이트 원고와 근거 대장','','2026.12.21 · [가이드북](../../Play-X-Guide/index.html) · 링크별 근거의 범위는 각 글과 조사 보고서에 기록합니다.','']
+ for(const [group,a,b] of data.groups)for(const c of data.cats.slice(a,b)){
+  ledger.push('## '+group+' / '+c.name,'')
+  for(const [slug,sub] of c.subs){
+   ledger.push('### '+sub,'')
+   for(const o of Object.values(entries).filter(o=>o.cat===c.id&&o.slug===slug))ledger.push('- ['+o.name+'](../../Play-X-Guide/index.html#read/'+o.id+') · '+o.lead+'  ','  '+o.refs.map(([label,u])=>'['+label+']('+u+')').join(' · '))
+   ledger.push('')
+  }
+ }
+ ledger.push('## 용어의 원문','',...terms.map(t=>'- ['+t.term+' · '+t.ko+']('+t.ref[1]+') · '+t.meaning),'','## 지원 종료 기록','',...entries.legacy.refs.map(([label,url])=>'- ['+label+']('+url+')'))
+ fs.writeFileSync('../docs/v2/catalog.md',ledger.join('\n')+'\n')
+}

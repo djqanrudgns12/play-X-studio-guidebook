@@ -1,0 +1,645 @@
+/* Play-X Studio V2 · 게임 기법 6종 원리 체험 (.principle 전용 범위) */
+.principle {
+ container-type: inline-size;
+ container-name: principle;
+ margin: 24px 0 0;
+ padding: 0;
+ border-radius: 18px;
+ border: 1px solid #d7e3f1;
+ background: linear-gradient(178deg, #fafdff 0%, #f1f7fd 58%, #edf5fb 100%);
+ box-shadow: 0 6px 22px rgba(16, 44, 84, 0.055), inset 0 1px 0 #ffffff;
+ color: #152238;
+ box-sizing: border-box;
+ max-width: 100%;
+ overflow-wrap: anywhere;
+ word-break: keep-all;
+}
+
+.principle *,
+.principle *::before,
+.principle *::after {
+ box-sizing: border-box;
+}
+
+.principle .pxc-inner {
+ padding: 20px;
+ display: flex;
+ flex-direction: column;
+ gap: 14px;
+}
+
+/* ── 상단 제목 및 비교 탭 ── */
+.principle .pxc-head {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: flex-start;
+ justify-content: space-between;
+ gap: 10px 14px;
+}
+
+.principle .pxc-title {
+ display: flex;
+ align-items: center;
+ gap: 11px;
+ min-width: 0;
+ flex: 1 1 220px;
+}
+
+.principle .pxc-badge {
+ flex: none;
+ width: 38px;
+ height: 38px;
+ border-radius: 11px;
+ display: grid;
+ place-items: center;
+ background: linear-gradient(135deg, #2794f2 0%, #0d63d4 62%, #0a8279 100%);
+ color: #ffffff;
+ box-shadow: 0 4px 10px rgba(13, 99, 212, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.principle .pxc-badge svg {
+ width: 20px;
+ height: 20px;
+ display: block;
+}
+
+.principle .pxc-title-text {
+ display: flex;
+ flex-direction: column;
+ gap: 2px;
+ min-width: 0;
+}
+
+.principle .pxc-title-text strong {
+ font-size: 18px;
+ font-weight: 700;
+ line-height: 1.28;
+ letter-spacing: -0.024em;
+ color: #152238;
+}
+
+.principle .pxc-title-text span {
+ font-size: 13.5px;
+ font-weight: 500;
+ line-height: 1.38;
+ color: #475b75;
+}
+
+.principle .pxc-tabs {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 6px;
+ max-width: 100%;
+}
+
+/* ── 버튼 공통 ── */
+.principle button {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: 6px;
+ min-height: 39px;
+ padding: 7px 13px;
+ border: 1px solid #cfdceb;
+ border-radius: 10px;
+ background: #ffffff;
+ color: #243852;
+ font: inherit;
+ font-size: 14.5px;
+ font-weight: 600;
+ line-height: 1.25;
+ letter-spacing: -0.012em;
+ text-align: center;
+ white-space: normal;
+ cursor: pointer;
+ box-shadow: 0 1px 2px rgba(17, 42, 76, 0.04);
+ transition: background-color 0.1s ease, border-color 0.1s ease, color 0.1s ease, box-shadow 0.1s ease, transform 0.1s ease;
+}
+
+.principle button svg {
+ width: 15px;
+ height: 15px;
+ flex: none;
+}
+
+.principle button:hover:not(:disabled) {
+ border-color: #82b0ec;
+ background: #f3f8ff;
+ color: #0c56be;
+}
+
+.principle button:active:not(:disabled) {
+ transform: translateY(1px);
+}
+
+.principle button:focus-visible {
+ outline: 3px solid #1d78f0;
+ outline-offset: 2px;
+}
+
+.principle button:disabled {
+ opacity: 0.52;
+ cursor: not-allowed;
+}
+
+.principle .pxc-tabs button[aria-pressed="true"],
+.principle button[data-kind="primary"] {
+ border-color: #105ec9;
+ background: linear-gradient(180deg, #1f74ec 0%, #1260cc 100%);
+ color: #ffffff;
+ box-shadow: 0 2px 8px rgba(18, 96, 204, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.principle .pxc-tabs button[aria-pressed="true"]:hover,
+.principle button[data-kind="primary"]:hover:not(:disabled) {
+ border-color: #0b4fa9;
+ background: linear-gradient(180deg, #1769de 0%, #0d53b8 100%);
+ color: #ffffff;
+}
+
+.principle button[data-kind="teal"] {
+ border-color: #096f66;
+ background: linear-gradient(180deg, #0e887d 0%, #0a7167 100%);
+ color: #ffffff;
+ box-shadow: 0 2px 8px rgba(10, 113, 103, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.principle button[data-kind="teal"]:hover:not(:disabled) {
+ border-color: #075c54;
+ background: linear-gradient(180deg, #0b7a70 0%, #076158 100%);
+ color: #ffffff;
+}
+
+.principle button[data-kind="chip"][aria-pressed="true"] {
+ border-color: #0b7a70;
+ background: #e5f6f4;
+ color: #085952;
+ box-shadow: inset 0 0 0 1px rgba(11, 122, 112, 0.14);
+}
+
+.principle .pxc-actions button[aria-pressed="true"]:not([data-kind]) {
+ border-color: #1666d8;
+ background: #e6f1ff;
+ color: #0c4ea8;
+ box-shadow: inset 0 0 0 1px rgba(22, 102, 216, 0.15);
+}
+
+.principle .pxc-actions button[aria-pressed="true"]:not([data-kind]):hover {
+ border-color: #1055b8;
+ background: #dbeaff;
+ color: #094192;
+}
+
+/* ── 조작 툴바 & 슬라이더 ── */
+.principle .pxc-toolbar {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 8px 12px;
+ padding: 10px 12px;
+ border-radius: 13px;
+ border: 1px solid #dde7f3;
+ background: rgba(255, 255, 255, 0.84);
+}
+
+.principle .pxc-actions {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 6px;
+ min-width: 0;
+}
+
+.principle .pxc-hint {
+ font-size: 13px;
+ font-weight: 500;
+ color: #475b75;
+ line-height: 1.4;
+}
+
+.principle .pxc-sliders {
+ display: grid;
+ grid-template-columns: repeat(2, minmax(0, 1fr));
+ gap: 10px 16px;
+ padding: 11px 14px;
+ border-radius: 13px;
+ border: 1px solid #dde7f3;
+ background: #ffffff;
+}
+
+.principle .pxc-slider {
+ display: flex;
+ flex-direction: column;
+ gap: 5px;
+ min-width: 0;
+}
+
+.principle .pxc-slider-top {
+ display: flex;
+ align-items: baseline;
+ justify-content: space-between;
+ gap: 8px;
+ font-size: 13.5px;
+ font-weight: 600;
+ color: #243852;
+}
+
+.principle .pxc-slider-top output {
+ font-size: 13.5px;
+ font-weight: 700;
+ color: #0c56be;
+ font-variant-numeric: tabular-nums;
+}
+
+.principle input[type="range"] {
+ width: 100%;
+ height: 28px;
+ margin: 0;
+ accent-color: #1260cc;
+ cursor: pointer;
+ touch-action: pan-y;
+}
+
+.principle input[type="range"]:focus-visible {
+ outline: 3px solid #1d78f0;
+ outline-offset: 2px;
+ border-radius: 6px;
+}
+
+.principle input[type="range"]:disabled {
+ opacity: 0.45;
+ cursor: not-allowed;
+}
+
+/* ── 무대 그리드 및 패널 ── */
+.principle .pxc-stage {
+ display: grid;
+ grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+ gap: 12px;
+ align-items: stretch;
+}
+
+.principle .pxc-stage.pxc-stage-even {
+ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.principle .pxc-panel {
+ min-width: 0;
+ display: flex;
+ flex-direction: column;
+ background: #ffffff;
+ border: 1px solid #dce6f2;
+ border-radius: 14px;
+ padding: 12px 12px 11px;
+ box-shadow: 0 2px 8px rgba(17, 42, 76, 0.045), inset 0 1px 0 #ffffff;
+}
+
+.principle .pxc-panel-head {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 6px 8px;
+ flex-wrap: wrap;
+ margin-bottom: 9px;
+ padding: 0 2px;
+}
+
+.principle .pxc-panel-label {
+ font-size: 13.5px;
+ font-weight: 700;
+ color: #1c2f4a;
+ letter-spacing: -0.014em;
+}
+
+.principle .pxc-tag {
+ font-size: 12px;
+ font-weight: 700;
+ line-height: 1.3;
+ padding: 3px 9px;
+ border-radius: 999px;
+ background: #e8f2ff;
+ color: #0d4ea8;
+ font-variant-numeric: tabular-nums;
+ white-space: nowrap;
+ max-width: 100%;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+
+.principle .pxc-tag[data-tone="teal"] {
+ background: #e3f5f3;
+ color: #085a53;
+}
+
+.principle .pxc-tag[data-tone="warm"] {
+ background: #fff0e4;
+ color: #a13f0f;
+}
+
+.principle .pxc-tag[data-tone="slate"] {
+ background: #edf2f8;
+ color: #364b66;
+}
+
+.principle .pxc-svg {
+ display: block;
+ width: 100%;
+ height: auto;
+ max-width: 100%;
+ border-radius: 11px;
+ overflow: hidden;
+ background: #f6fafe;
+ border: 1px solid #e4edf7;
+}
+
+.principle .pxc-svg-dark {
+ background: #102542;
+ border-color: #1f4169;
+}
+
+.principle .pxc-svg text {
+ font-family: Freesentation, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+ font-variant-numeric: tabular-nums;
+ user-select: none;
+}
+
+/* ── SVG 내부 인터랙티브 요소 (A* 타일, 스프라이트 셀) ── */
+.principle .pxc-cell-btn,
+.principle .pxc-frame-btn {
+ cursor: pointer;
+ outline: none;
+}
+
+.principle .pxc-cell-btn:hover .pxc-tile-top,
+.principle .pxc-frame-btn:hover .pxc-cell-frame {
+ stroke: #1260cc;
+ stroke-width: 2;
+}
+
+.principle .pxc-cell-btn:focus-visible .pxc-focus-outline,
+.principle .pxc-frame-btn:focus-visible .pxc-focus-outline {
+ stroke: #1260cc;
+ stroke-width: 3;
+ stroke-opacity: 1;
+}
+
+/* ── 시드 일치 상태 바 ── */
+.principle .pxc-banner {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ flex-wrap: wrap;
+ gap: 6px 10px;
+ padding: 9px 13px;
+ border-radius: 11px;
+ border: 1px solid #cde3dc;
+ background: #eaf7f5;
+ color: #085952;
+ font-size: 13.5px;
+ font-weight: 600;
+ line-height: 1.4;
+}
+
+.principle .pxc-banner[data-tone="warm"] {
+ border-color: #f0ccb5;
+ background: #fff4ec;
+ color: #9c3d0e;
+}
+
+.principle .pxc-banner[data-tone="blue"] {
+ border-color: #c8def7;
+ background: #edf5ff;
+ color: #0e4da3;
+}
+
+.principle .pxc-banner strong {
+ font-weight: 700;
+}
+
+/* ── 하단 핵심 지표 카드 (<dl>) ── */
+.principle .pxc-metrics {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ gap: 9px;
+ margin: 0;
+ padding: 0;
+}
+
+.principle .pxc-card {
+ min-width: 0;
+ background: #ffffff;
+ border: 1px solid #dde7f3;
+ border-radius: 12px;
+ padding: 10px 12px;
+ display: flex;
+ flex-direction: column;
+ gap: 3px;
+ box-shadow: 0 1px 3px rgba(17, 42, 76, 0.035);
+}
+
+.principle .pxc-card dt {
+ font-size: 12.5px;
+ font-weight: 600;
+ color: #4a5e78;
+ line-height: 1.35;
+}
+
+.principle .pxc-card dd {
+ margin: 0;
+ font-size: 15.5px;
+ font-weight: 700;
+ color: #152238;
+ line-height: 1.35;
+ font-variant-numeric: tabular-nums;
+}
+
+.principle .pxc-card .pxc-sub {
+ font-size: 12.5px;
+ font-weight: 500;
+ color: #475b75;
+ line-height: 1.4;
+}
+
+.principle .pxc-card[data-tone="accent"] dd:not(.pxc-sub) {
+ color: #0c56be;
+}
+
+.principle .pxc-card[data-tone="teal"] dd:not(.pxc-sub) {
+ color: #086b62;
+}
+
+.principle .pxc-card[data-tone="warm"] dd:not(.pxc-sub) {
+ color: #a6400f;
+}
+
+/* ── 상태 관찰 문단 & 캡션 ── */
+.principle .pxc-note {
+ margin: 0;
+ padding: 11px 14px;
+ border-radius: 12px;
+ border-left: 3.5px solid #1260cc;
+ background: #ffffff;
+ box-shadow: inset 0 0 0 1px #e0e9f4;
+ font-size: calc(var(--prose, 17px) - 1px);
+ line-height: 1.62;
+ color: #22354f;
+}
+
+.principle .pxc-note[data-tone="warm"] {
+ border-left-color: #c4541b;
+}
+
+.principle .pxc-note[data-tone="teal"] {
+ border-left-color: #0b7d72;
+}
+
+.principle figcaption {
+ display: block;
+ margin: 0;
+ padding: 0 2px;
+ font-size: 13px;
+ font-weight: 500;
+ line-height: 1.5;
+ color: #4c5f78;
+}
+
+/* ── 컨테이너 너비 기반 반응형 (870px ~ 248px 폭 대응) ── */
+@container principle (max-width: 640px) {
+ .principle .pxc-inner {
+  padding: 15px;
+  gap: 12px;
+ }
+
+ .principle .pxc-stage,
+ .principle .pxc-stage.pxc-stage-even {
+  grid-template-columns: minmax(0, 1fr);
+ }
+
+ .principle .pxc-metrics {
+  grid-template-columns: minmax(0, 1fr);
+ }
+
+ .principle .pxc-sliders {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+ }
+}
+
+@container principle (max-width: 400px) {
+ .principle .pxc-inner {
+  padding: 11px;
+  gap: 10px;
+ }
+
+ .principle .pxc-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+ }
+
+ .principle .pxc-badge svg {
+  width: 17px;
+  height: 17px;
+ }
+
+ .principle .pxc-title-text strong {
+  font-size: 16px;
+ }
+
+ .principle .pxc-title-text span {
+  font-size: 12.5px;
+ }
+
+ .principle .pxc-tabs,
+ .principle .pxc-actions {
+  gap: 5px;
+  width: 100%;
+ }
+
+ .principle button {
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 6px 9px;
+  font-size: 13.5px;
+  border-radius: 9px;
+ }
+
+ .principle .pxc-toolbar {
+  padding: 8px 9px;
+  gap: 7px;
+ }
+
+ .principle .pxc-panel {
+  padding: 9px 9px 8px;
+  border-radius: 12px;
+ }
+
+ .principle .pxc-panel-label {
+  font-size: 12.5px;
+ }
+
+ .principle .pxc-tag {
+  font-size: 11.5px;
+  padding: 2px 7px;
+ }
+
+ .principle .pxc-card {
+  padding: 9px 10px;
+ }
+
+ .principle .pxc-card dd {
+  font-size: 14.5px;
+ }
+
+ .principle .pxc-note {
+  padding: 9px 11px;
+  font-size: 14.5px;
+  line-height: 1.56;
+ }
+
+ .principle figcaption {
+  font-size: 12px;
+ }
+}
+
+@container principle (max-width: 280px) {
+ .principle .pxc-inner {
+  padding: 9px;
+ }
+
+ .principle .pxc-title {
+  gap: 8px;
+ }
+
+ .principle button {
+  font-size: 12.5px;
+  padding: 6px 7px;
+ }
+
+ .principle .pxc-banner {
+  padding: 7px 9px;
+  font-size: 12.5px;
+ }
+}
+
+/* 뷰포트 폴백 */
+@media (max-width: 600px) {
+ .principle {
+  border-radius: 15px;
+ }
+}
+
+@media (max-width: 360px) {
+ .principle {
+  border-radius: 13px;
+ }
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .principle *,
+ .principle button {
+  transition: none !important;
+ }
+}

@@ -1,0 +1,2637 @@
+[
+  {
+    "term": "URP",
+    "ko": "범용 렌더 파이프라인",
+    "meaning": "Unity에서 모바일과 학교 PC의 성능 균형을 맞춰 빛과 그림자를 그리는 기본 렌더링 방식입니다. 같은 3D 모델이라도 어떤 파이프라인을 고르느냐에 따라 재질이 정상 표시되거나 분홍색 오류로 깨집니다.",
+    "id": "unity",
+    "aka": [
+      "Universal Render Pipeline",
+      "유알피",
+      "유니티 렌더링 파이프라인",
+      "유니티 조명과 그림자가 예제와 다르게 보여요"
+    ],
+    "ref": [
+      "Unity · Universal Render Pipeline",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/universal-render-pipeline.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "URP로 만든 교실 3D 프로젝트에서 창문 햇빛과 책상 그림자가 보급형 노트북에서도 끊김 없이 표시됩니다.",
+    "contrast": "고사양 PC용 HDRP나 구형 Built-in 재질을 URP 프로젝트에 그대로 넣으면 셰이더가 맞지 않아 물체가 자홍색으로 변합니다."
+  },
+  {
+    "term": "PBR",
+    "ko": "물리 기반 렌더링",
+    "meaning": "금속성, 거칠기, 기본 색 같은 물리 수치로 표면이 빛을 반사하는 방식을 계산하는 재질 규칙입니다. 이 규칙을 맞추면 Blender에서 만든 모델을 게임 엔진으로 옮겨도 질감이 크게 틀어지지 않습니다.",
+    "id": "mesh",
+    "aka": [
+      "Physically Based Rendering",
+      "피비알",
+      "금속성 거칠기 재질",
+      "블렌더에서 만든 모델 색과 광택이 게임에서 달라요"
+    ],
+    "ref": [
+      "Khronos · glTF 2.0 PBR 재질 규격",
+      "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#metallic-roughness-material"
+    ],
+    "group": "그래픽·3D",
+    "example": "같은 파란색 상자라도 거칠기를 낮추면 플라스틱처럼 번들거리고, 금속성을 높이면 스테인리스처럼 주변 빛을 비춥니다.",
+    "contrast": "빛 계산을 뺀 단색(Unlit) 재질과 달리 PBR 표면은 조명이나 환경 맵이 없으면 모델이 까맣게 묻혀 보입니다."
+  },
+  {
+    "term": "glTF",
+    "ko": "3D 장면 교환 규격",
+    "meaning": "3D 모델의 모양, 재질, 뼈대와 동작을 제작 도구에서 웹이나 게임 엔진으로 옮기는 개방형 표준 형식입니다. 전용 편집기 파일 대신 이 규격으로 내보내야 여러 도구에서 같은 모델을 열 수 있습니다.",
+    "id": "glb",
+    "aka": [
+      "GL Transmission Format",
+      "지엘티에프",
+      "3D 표준 교환 형식",
+      "블렌더에서 만든 3D 모델을 웹이나 엔진으로 옮기는 법"
+    ],
+    "ref": [
+      "Khronos · glTF 개요",
+      "https://www.khronos.org/gltf/"
+    ],
+    "group": "그래픽·3D",
+    "example": "Blender에서 만든 열차 모델을 glTF 규격으로 내보내면 Three.js 웹 뷰어와 Godot 편집기에서 같은 형태와 색으로 열립니다.",
+    "contrast": "Blender 원본 파일(.blend)은 편집 기록을 담는 작업용 형식이어서 웹 브라우저나 Unity가 그대로 읽지 못합니다."
+  },
+  {
+    "term": "GLB",
+    "ko": "단일 파일 3D 형식",
+    "meaning": "glTF 모델의 형상, 텍스처 이미지, 애니메이션을 바이너리 파일 하나로 묶어 저장하는 형식입니다. 파일 하나만 복사하면 되므로 웹에 올리거나 다른 컴퓨터로 옮길 때 그림이 빠질 위험이 줄어듭니다.",
+    "id": "glb",
+    "aka": [
+      "Binary glTF",
+      "지엘비",
+      ".glb 파일",
+      "3D 파일을 다른 폴더로 옮겼더니 텍스처와 색이 빠져요"
+    ],
+    "ref": [
+      "Khronos · glTF 2.0 GLB 형식 규격",
+      "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#glb-file-format-specification"
+    ],
+    "group": "그래픽·3D",
+    "example": "등대 섬의 바위와 텍스처가 담긴 coast.glb 파일 하나만 웹 폴더에 올리면 3D 뷰어에 색과 무늬가 함께 뜹니다.",
+    "contrast": "텍스트로 분리된 .gltf 파일은 옆에 있던 .bin과 PNG 폴더를 빼고 옮기면 모델이 하얗게 뜨거나 열리지 않습니다."
+  },
+  {
+    "term": "Node",
+    "ko": "노드",
+    "meaning": "Godot에서 그림 표시, 충돌 감지, 소리 재생 같은 한 가지 역할을 맡아 부모와 자식 트리로 조립하는 기본 부품입니다. 부모 노드를 옮기면 그 아래 붙은 자식 노드도 함께 따라 움직입니다.",
+    "id": "godot",
+    "aka": [
+      "노드",
+      "Godot 노드",
+      "씬 트리",
+      "고도에서 캐릭터 몸체와 충돌 영역을 어떻게 묶나요"
+    ],
+    "ref": [
+      "Godot · 노드와 씬",
+      "https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html"
+    ],
+    "group": "게임 규칙",
+    "example": "플레이어 이동 노드 아래에 스프라이트 노드와 충돌체 노드를 자식으로 붙이면 캐릭터가 걸을 때 그림과 판정 상자가 같이 이동합니다.",
+    "contrast": "빈 물체 하나에 기능을 여러 개 붙이는 Unity의 컴포넌트 방식과 달리, Godot은 기능마다 별도 노드를 계층으로 쌓습니다."
+  },
+  {
+    "term": "Scene",
+    "ko": "씬",
+    "meaning": "시작 화면, 스테이지, 캐릭터 한 명처럼 관련된 물체와 규칙을 하나로 묶어 저장하는 단위입니다. 화면을 씬으로 나누어 두면 새 판을 시작하거나 같은 적을 여러 번 불러올 때 구조가 깔끔해집니다.",
+    "id": "godot",
+    "aka": [
+      "씬",
+      "장면 단위",
+      "스테이지 전환",
+      "시작 화면에서 게임 화면과 결과 화면으로 나누는 법"
+    ],
+    "ref": [
+      "Godot · 노드와 씬",
+      "https://docs.godotengine.org/en/stable/getting_started/step_by_step/nodes_and_scenes.html"
+    ],
+    "group": "게임 규칙",
+    "example": "제목 화면 씬에서 시작 버튼을 누르면 교실 퀴즈 스테이지 씬으로 전환되고, 제한 시간이 끝나면 결과표 씬으로 넘어갑니다.",
+    "contrast": "모든 화면과 팝업을 한 씬에 겹쳐 숨김 처리만 하면 이전 판의 타이머나 충돌체가 남아 오류가 생기기 쉽습니다."
+  },
+  {
+    "term": "Component",
+    "ko": "컴포넌트",
+    "meaning": "게임 오브젝트에 위치, 그림, 중력, 충돌, 스크립트 같은 개별 기능을 조립하듯 붙이고 떼는 부품입니다. 필요한 기능만 조합하면 같은 물체 틀로 벽, 움직이는 발판, 아이템을 빠르게 나눌 수 있습니다.",
+    "id": "unity",
+    "aka": [
+      "컴포넌트",
+      "기능 부품",
+      "Unity 컴포넌트",
+      "캐릭터 물체에 중력과 충돌 기능을 따로 붙이는 법"
+    ],
+    "ref": [
+      "Unity · 컴포넌트 개요",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/Components.html"
+    ],
+    "group": "게임 규칙",
+    "example": "빈 상자 오브젝트에 Box Collider와 Rigidbody 컴포넌트를 붙이면 바닥에 떨어져 쌓이는 물리 상자가 됩니다.",
+    "contrast": "모든 동작을 긴 스크립트 한 파일에 몰아넣으면 발판 하나만 수정해도 다른 물체의 동작까지 함께 꼬입니다."
+  },
+  {
+    "term": "Prefab",
+    "ko": "프리팹",
+    "meaning": "스테이지에 여러 번 배치할 적, 발판, 코인의 원본 설계도입니다. 원본 프리팹의 속도나 색을 한 번만 고치면 이미 배치해 둔 수십 개의 복사본에도 변경이 일괄 반영됩니다.",
+    "id": "unity",
+    "aka": [
+      "프리팹",
+      "원본 템플릿",
+      "오브젝트 복제",
+      "같은 발판이나 적을 여러 개 두고 한 번에 수정하고 싶어요"
+    ],
+    "ref": [
+      "Unity · 프리팹",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/Prefabs.html"
+    ],
+    "group": "게임 규칙",
+    "example": "코인 프리팹의 획득 효과음을 바꾸면 맵 3곳에 흩어져 놓인 코인 40개가 모두 새 효과음으로 바뀝니다.",
+    "contrast": "씬 안에서 일반 복사(Ctrl+D)만 반복하면 나중에 충돌 크기를 수정할 때 물체 40개를 일일이 열어야 합니다."
+  },
+  {
+    "term": "Sprite",
+    "ko": "스프라이트",
+    "meaning": "2D 게임 화면에 배치해 이동시키거나 표정과 자세를 바꾸는 독립된 그림 조각입니다. 배경과 따로 움직여야 하는 캐릭터, 버튼, 동전을 스프라이트로 다루면 충돌 판정과 위치 계산이 쉬워집니다.",
+    "id": "sprites",
+    "aka": [
+      "스프라이트",
+      "스프라이트 시트",
+      "2D 캐릭터 프레임",
+      "캐릭터 걷기 그림을 바꿀 때 발이 떨리고 미끄러져요"
+    ],
+    "ref": [
+      "Godot · 2D 스프라이트 애니메이션",
+      "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html"
+    ],
+    "group": "애니메이션",
+    "example": "학생 캐릭터의 서 있기, 걷기, 점프 그림을 각각 스프라이트로 교체하면 키보드 입력에 맞춰 자세가 바뀝니다.",
+    "contrast": "스프라이트마다 발밑 기준점(피벗)과 여백 크기를 통일하지 않으면 자세가 바뀔 때 캐릭터가 공중으로 들썩입니다."
+  },
+  {
+    "term": "Skinning",
+    "ko": "스키닝",
+    "meaning": "캐릭터 안의 뼈대가 회전할 때 겉면 메시의 각 꼭짓점이 어느 뼈를 얼마나 따라갈지 가중치를 연결하는 작업입니다. 스키닝이 매끄러워야 팔이나 무릎을 굽힐 때 옷과 피부가 자연스럽게 접힙니다.",
+    "id": "rig",
+    "aka": [
+      "스키닝",
+      "웨이트 페인트",
+      "본 웨이트",
+      "팔을 들어 올리면 어깨 면이 찢어지거나 몸을 뚫어요"
+    ],
+    "ref": [
+      "Blender · 아마추어 스키닝",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/skinning/index.html"
+    ],
+    "group": "애니메이션",
+    "example": "손을 흔들 때 손목 주변 꼭짓점에 팔뼈와 손뼈의 가중치를 나눠 주면 소매가 꺾이지 않고 부드럽게 휘어집니다.",
+    "contrast": "뼈대만 심는 리깅(Rigging)과 달리 스키닝은 뼈와 겉면을 묶는 단계이며, 가중치가 옆 다리에 잘못 묻으면 걸을 때 치마가 늘어집니다."
+  },
+  {
+    "term": "Rigging",
+    "ko": "리깅",
+    "meaning": "정지된 캐릭터 모델 안에 관절과 뼈대 계층을 심어 움직일 수 있는 구조로 만드는 작업입니다. 리깅을 마쳐야 걷기, 손 들기, 고개 끄덕이기 같은 동작을 관절 회전만으로 만들 수 있습니다.",
+    "id": "rig",
+    "aka": [
+      "리깅",
+      "뼈대 심기",
+      "아마추어 본",
+      "만든 3D 캐릭터가 통나무처럼 굳어 관절이 안 움직여요"
+    ],
+    "ref": [
+      "Blender · 아마추어와 리깅",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/index.html"
+    ],
+    "group": "애니메이션",
+    "example": "로봇 캐릭터의 어깨, 팔꿈치, 손목에 뼈를 계층으로 연결하면 어깨를 들 때 팔 전체가 함께 올라갑니다.",
+    "contrast": "모양만 만든 3D 모델링과 별개 단계여서, AI로 3D 모델을 생성해도 리깅이 빠져 있으면 통째로 기울이기만 할 뿐 관절이 굽혀지지 않습니다."
+  },
+  {
+    "term": "UV",
+    "ko": "UV 좌표 매핑",
+    "meaning": "입체 3D 모델의 겉면을 종이 전개도처럼 평면으로 펼쳐 2D 이미지의 어느 조각을 붙일지 정하는 가로(U)·세로(V) 좌표입니다. UV 전개도가 고르게 펼쳐져야 글자나 무늬가 늘어나지 않습니다.",
+    "id": "uv",
+    "aka": [
+      "UV 매핑",
+      "유브이",
+      "전개도 좌표",
+      "3D 모델에 입힌 그림이 한쪽만 늘어나고 뒤집혀요",
+      "UV Texture Coordinates"
+    ],
+    "ref": [
+      "Blender · UV 매핑",
+      "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "주사위 3D 상자의 여섯 면을 십자 전개도로 펼친 뒤 각 칸에 눈금 1부터 6까지의 이미지를 정확히 맞춥니다.",
+    "contrast": "공간의 X·Y·Z 위치 좌표와 달리 UV는 표면 그림 위치만 정하며, 전개도를 겹쳐 두면 한쪽 벽에 칠한 낙서가 반대쪽 벽에도 복제됩니다."
+  },
+  {
+    "term": "Texture",
+    "ko": "텍스처",
+    "meaning": "3D 모델의 겉면에 입혀 색, 나무결, 거칠기, 요철 정보를 전달하는 2D 이미지 파일입니다. 모델의 면 수를 늘리지 않고도 텍스처만으로 칠판 글씨나 벽돌 무늬를 선명하게 표현할 수 있습니다.",
+    "id": "uv",
+    "aka": [
+      "텍스처",
+      "재질 이미지",
+      "텍스처 맵",
+      "모델 파일은 작은데 브라우저 메모리와 로딩이 무거워요"
+    ],
+    "ref": [
+      "Three.js · Texture 문서",
+      "https://threejs.org/docs/pages/Texture.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "단순한 직육면체 책상에 나뭇결 PNG 텍스처 한 장을 입히면 실제 나무 책상처럼 보입니다.",
+    "contrast": "모델 형상(메시)과 별개 자원이며, 4K 해상도 텍스처를 그대로 여러 장 쓰면 파일 크기는 압축되어도 학생 태블릿의 GPU 메모리가 금세 바닥납니다."
+  },
+  {
+    "term": "Mesh",
+    "ko": "메시",
+    "meaning": "점(꼭짓점), 선, 삼각형 면으로 엮어 만든 3D 물체의 입체 껍데기입니다. 게임 화면에 보이는 3D 캐릭터와 건물은 모두 이 메시 위에 재질을 입혀 그려집니다.",
+    "id": "mesh",
+    "aka": [
+      "메시",
+      "메쉬",
+      "지오메트리",
+      "3D 메시 개념과 Meshy 생성 서비스가 어떻게 다른가요"
+    ],
+    "ref": [
+      "Three.js · Mesh 문서",
+      "https://threejs.org/docs/pages/Mesh.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "3D 뷰어에서 와이어프레임 보기를 켜면 둥근 등대 지붕이 실제로는 수십 개의 삼각형 메시로 이어져 있음이 보입니다.",
+    "contrast": "AI로 3D 모델을 만들어 주는 웹 서비스 Meshy와 발음이 같지만, 메시는 모든 3D 도구가 공통으로 다루는 입체 구조 개념입니다."
+  },
+  {
+    "term": "Shader",
+    "ko": "셰이더",
+    "meaning": "그래픽 카드(GPU)가 화면의 꼭짓점 위치와 픽셀 색을 동시에 계산하도록 작성하는 작은 프로그램입니다. CPU 반복문 대신 셰이더를 쓰면 물결, 외곽선, 그림자 효과를 부드럽게 처리할 수 있습니다.",
+    "id": "shader",
+    "aka": [
+      "셰이더",
+      "쉐이더",
+      "GLSL WGSL",
+      "물결이나 반짝이는 표면 효과를 가볍게 넣고 싶어요"
+    ],
+    "ref": [
+      "Three.js · ShaderMaterial 문서",
+      "https://threejs.org/docs/pages/ShaderMaterial.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "연못 평면에 시간 값을 넣은 셰이더를 적용하면 그림 파일을 여러 장 바꾸지 않아도 잔물결이 계속 일렁입니다.",
+    "contrast": "미리 그려 둔 텍스처 이미지와 달리 셰이더는 매 프레임 수학 식으로 색을 계산하므로, 문법 오류가 나면 해당 물체 전체가 검게 사라지거나 안 그려집니다."
+  },
+  {
+    "term": "AABB",
+    "ko": "축 정렬 충돌 상자",
+    "meaning": "화면의 가로·세로 축에 나란히 맞춘 직사각형이나 직육면체로 두 물체가 겹쳤는지 빠르게 판정하는 방식입니다. 계산이 아주 단순해 2D 발판 게임의 기본 충돌 검사로 널리 쓰입니다.",
+    "id": "arcade",
+    "aka": [
+      "Axis-Aligned Bounding Box",
+      "에이에이비비",
+      "사각형 충돌 판정",
+      "상자 그림을 돌렸는데 충돌 범위가 같이 안 돌아가요"
+    ],
+    "ref": [
+      "MDN · 3D 충돌 검출과 AABB",
+      "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_collision_detection"
+    ],
+    "group": "게임 규칙",
+    "example": "네모난 캐릭터 상자와 발판 상자의 좌우·상하 좌표만 비교해 발이 발판 위에 닿았는지 즉시 판별합니다.",
+    "contrast": "경사진 대각선 막대나 회전하는 시소처럼 기울어진 물체에 AABB를 쓰면, 그림은 비어 있는 모서리 허공에서도 충돌이 발생합니다."
+  },
+  {
+    "term": "Rigid Body",
+    "ko": "강체",
+    "meaning": "부딪혀도 모양이 찌그러지지 않고 질량, 중력, 마찰, 반발력에 따라 이동과 회전을 계산하는 물리 물체입니다. 강체 속성을 켜야 상자가 중력으로 떨어지고 옆 상자를 밀어 쓰러뜨립니다.",
+    "id": "body",
+    "aka": [
+      "강체",
+      "Rigidbody",
+      "리지드바디",
+      "상자를 쌓았는데 중력과 무게에 따라 쓰러지지 않아요"
+    ],
+    "ref": [
+      "Matter.js · 2D 강체 물리",
+      "https://brm.io/matter-js/"
+    ],
+    "group": "게임 규칙",
+    "example": "도미노 블록을 강체로 설정하고 첫 블록을 밀면 무게와 회전 관성에 따라 뒤 블록들이 차례로 넘어집니다.",
+    "contrast": "충돌체(Collider)만 있고 강체가 없으면 벽처럼 제자리에 고정될 뿐 떨어지거나 굴러가지 않으며, 강체의 좌표를 코드로 직접 순간이동시키면 물리 계산이 튀어 오릅니다."
+  },
+  {
+    "term": "Collider",
+    "ko": "충돌체",
+    "meaning": "물체가 다른 대상과 닿았는지 판정하기 위해 씌워 두는 보이지 않는 경계 도형입니다. 복잡한 캐릭터 그림을 그대로 검사하지 않고 단순한 사각형이나 캡슐 충돌체로 감싸야 빠르고 공정한 판정이 나옵니다.",
+    "id": "body",
+    "aka": [
+      "충돌체",
+      "콜라이더",
+      "히트박스",
+      "캐릭터가 장애물에 안 닿았는데 자꾸 부딪히고 죽어요"
+    ],
+    "ref": [
+      "MDN · 2D 충돌 감지",
+      "https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection"
+    ],
+    "group": "게임 규칙",
+    "example": "고양이 캐릭터 그림의 뾰족한 귀와 꼬리를 빼고 몸통 크기보다 살짝 작은 둥근 사각형 충돌체를 씌웁니다.",
+    "contrast": "화면에 보이는 그림(스프라이트·메시)과 충돌체는 별개여서, 투명 여백이 넓은 그림 크기에 맞춰 충돌체를 자동 생성하면 장애물에 닿기 전 허공에서 패배합니다."
+  },
+  {
+    "term": "Trigger",
+    "ko": "트리거",
+    "meaning": "물체를 물리적으로 막거나 튕겨 내지 않고, 특정 구역에 들어오거나 나간 순간만 신호로 알려 주는 감지 영역입니다. 결승선 통과, 승강장 진입, 코인 획득처럼 통과가 필요한 판정에 씁니다.",
+    "id": "collision",
+    "aka": [
+      "트리거",
+      "센서 영역",
+      "Is Trigger",
+      "열차가 승강장 구역에 들어왔는지만 통과하며 감지하고 싶어요"
+    ],
+    "ref": [
+      "Unity · 트리거 충돌체 상호작용",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/collider-interactions-ontrigger.html"
+    ],
+    "group": "게임 규칙",
+    "example": "열차 승강장에 트리거 구역을 두면 열차가 벽에 막히지 않고 그대로 지나가며 진입과 이탈 신호만 발생시킵니다.",
+    "contrast": "일반 단단한 충돌체와 달리 통과를 허용하지만, 진입 신호만으로는 열차가 멈췄는지 알 수 없어 정지 상태 검사를 따로 붙여야 합니다."
+  },
+  {
+    "term": "Raycast",
+    "ko": "레이캐스트",
+    "meaning": "한 지점에서 지정한 방향으로 보이지 않는 직선 광선을 쏘아 벽, 바닥, 적 가운데 무엇이 가장 먼저 맞는지 즉시 계산하는 기법입니다. 발밑 바닥 확인, 클릭한 3D 물체 선택, 적의 시야 판정에 씁니다.",
+    "id": "collision",
+    "aka": [
+      "레이캐스트",
+      "광선 판정",
+      "시선 검사",
+      "적이 벽 너머의 주인공을 못 보게 시야를 막고 싶어요"
+    ],
+    "ref": [
+      "Godot · 레이캐스팅",
+      "https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html"
+    ],
+    "group": "게임 규칙",
+    "example": "경비 로봇의 눈에서 플레이어 방향으로 레이캐스트를 쏘아 중간에 교실 벽이 먼저 맞으면 들키지 않은 것으로 처리합니다.",
+    "contrast": "실제로 날아가는 투사체 물체와 달리 레이캐스트는 0초 만에 직선 교차만 검사하므로, 피할 수 있는 탄환이 아니라 즉발 시선·거리 측정에 씁니다."
+  },
+  {
+    "term": "Tunneling",
+    "ko": "터널링",
+    "meaning": "공이나 화살처럼 매우 빠르게 움직이는 물체가 한 프레임 사이에 얇은 벽의 앞쪽에서 뒤쪽으로 건너뛰어 충돌 없이 뚫고 지나가는 오류입니다. 속도가 빠르거나 벽이 얇을수록 자주 일어납니다.",
+    "id": "matter",
+    "aka": [
+      "터널링",
+      "벽 뚫기 오류",
+      "연속 충돌 검출",
+      "빠른 공이나 총알이 얇은 벽을 뚫고 지나가요"
+    ],
+    "ref": [
+      "Box2D · 물리 시뮬레이션과 연속 충돌",
+      "https://box2d.org/documentation/md_simulation.html"
+    ],
+    "group": "게임 규칙",
+    "example": "벽돌 깨기 게임에서 공 속도가 빨라지자 두께 4px짜리 패들을 맞지 않고 그대로 통과해 바닥으로 떨어집니다.",
+    "contrast": "충돌체가 빠진 단순 설정 실수가 아니라 이산 시간 간격의 한계이므로, 벽 두께를 늘리거나 연속 충돌 검출(CCD)을 켜야 해결됩니다."
+  },
+  {
+    "term": "Seed",
+    "ko": "난수 시드",
+    "meaning": "무작위 숫자 수열을 만들어 내는 출발값입니다. 시드를 고정하면 무작위로 만든 미로나 문제 순서라도 다른 기기와 다음 실행에서 똑같은 배치를 재현할 수 있습니다.",
+    "id": "seed",
+    "aka": [
+      "시드",
+      "랜덤 시드",
+      "절차적 생성",
+      "무작위 맵에서 생긴 버그를 똑같은 판으로 다시 재현하고 싶어요"
+    ],
+    "ref": [
+      "Godot · 난수 생성과 시드",
+      "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html"
+    ],
+    "group": "게임 규칙",
+    "example": "학급 활동에서 시드 번호 2026을 입력하면 30명 학생의 태블릿에 모두 똑같은 무작위 보물 지도가 생성됩니다.",
+    "contrast": "JavaScript의 기본 Math.random()은 시드를 지정할 수 없어, 버그가 난 무작위 판을 교사가 똑같이 다시 열어 검증하기 어렵습니다."
+  },
+  {
+    "term": "Delta Time",
+    "ko": "델타 타임",
+    "meaning": "직전 화면을 그린 순간부터 이번 화면을 그리기까지 흐른 시간(초)입니다. 이동 거리에 델타 타임을 곱해야 60Hz 노트북과 120Hz 태블릿에서 캐릭터가 같은 속도로 달립니다.",
+    "id": "step",
+    "aka": [
+      "델타 타임",
+      "dt",
+      "프레임 경과 시간",
+      "교실 컴퓨터와 태블릿에서 캐릭터 이동 속도가 달라요"
+    ],
+    "ref": [
+      "Godot · Idle과 Physics 처리",
+      "https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html"
+    ],
+    "group": "게임 규칙",
+    "example": "매 프레임 x에 5를 더하는 대신 초속 300px에 델타 타임을 곱하면 어떤 주사율 모니터에서도 1초에 300px만 이동합니다.",
+    "contrast": "브라우저 탭을 잠시 다른 곳으로 옮겼다가 돌아오면 델타 타임이 몇 초 단위로 커져 캐릭터가 벽 밖으로 튀어 나가므로 상한값(예: 0.05초)을 제한해야 합니다."
+  },
+  {
+    "term": "Fixed Timestep",
+    "ko": "고정 시간 간격",
+    "meaning": "화면 출력 주기와 물리 계산을 분리해 1/60초 같은 일정한 시간 단위로만 물리 규칙을 갱신하는 방식입니다. 기기 성능이 달라도 점프 높이와 충돌 결과가 흔들리지 않게 지켜 줍니다.",
+    "id": "step",
+    "aka": [
+      "고정 시간 간격",
+      "FixedUpdate",
+      "_physics_process",
+      "고주사율 모니터에서 점프 높이와 물리 움직임이 달라져요"
+    ],
+    "ref": [
+      "Glenn Fiedler · Fix Your Timestep",
+      "https://gafferongames.com/post/fix_your_timestep/"
+    ],
+    "group": "게임 규칙",
+    "example": "144Hz 모니터에서도 물리 계산은 고정 60Hz 간격으로만 실행해, 모든 학생이 같은 타이밍으로 발판에 착지하도록 맞춥니다.",
+    "contrast": "가변적인 Delta Time만으로 중력과 점프를 누적 계산하면 프레임이 살짝 떨어질 때 점프 최고 높이가 달라져 건널 수 없던 틈이 생깁니다."
+  },
+  {
+    "term": "Coyote Time",
+    "ko": "코요테 타임",
+    "meaning": "캐릭터가 발판 끝을 막 벗어나 공중에 뜬 직후 0.1초 안팎의 짧은 시간 동안 점프 입력을 허용해 주는 조작 보정입니다. 이 유예가 있으면 끝자락 점프가 씹히는 억울함이 크게 줄어듭니다.",
+    "id": "jump",
+    "aka": [
+      "코요테 타임",
+      "점프 유예 시간",
+      "입력 버퍼",
+      "발판 끝에서 눌렀는데 점프가 자꾸 씹혀요"
+    ],
+    "ref": [
+      "Godot Recipes · 코요테 타임",
+      "https://kidscancode.org/godot_recipes/4.x/2d/coyote_time/"
+    ],
+    "group": "게임 규칙",
+    "example": "절벽 끝에서 0.08초 늦게 스페이스바를 눌러도 캐릭터가 떨어지지 않고 정상적으로 점프해 다음 발판으로 건넙니다.",
+    "contrast": "착지 직전 미리 누른 점프를 기억하는 입력 버퍼(Input Buffer)와 짝을 이루며, 유예 시간을 0.3초 넘게 잡으면 허공을 밟고 뛰는 어색한 버그처럼 보입니다."
+  },
+  {
+    "term": "FSM",
+    "ko": "유한 상태 머신",
+    "meaning": "캐릭터나 게임이 대기, 이동, 점프, 피격처럼 한 번에 하나만 가질 수 있는 상태와 전환 조건을 명확히 나누는 설계입니다. 상태를 나누면 공중에서 점프가 중복되거나 피격 중 이동하는 규칙 꼬임을 막을 수 있습니다.",
+    "id": "state",
+    "aka": [
+      "Finite State Machine",
+      "상태 머신",
+      "유한 상태 기계",
+      "공중에서 점프가 두 번 되고 캐릭터 동작이 꼬여요"
+    ],
+    "ref": [
+      "Game Programming Patterns · State",
+      "https://gameprogrammingpatterns.com/state.html"
+    ],
+    "group": "게임 규칙",
+    "example": "퀴즈 게임을 준비, 문제 출제, 채점, 결과 네 상태로 나누면 채점 상태에서는 학생의 중복 답안 클릭을 자연스럽게 차단합니다.",
+    "contrast": "isJumping, isHurt, isPaused 같은 참·거짓 변수를 여럿 늘어놓으면 두 변수가 동시에 참이 되는 예외 조합이 기하급수적으로 늘어나 버그가 터집니다."
+  },
+  {
+    "term": "Y-Sort",
+    "ko": "Y 정렬",
+    "meaning": "2D 탑다운이나 쿼터뷰 화면에서 물체의 발밑 세로(Y) 좌표에 따라 그리는 순서를 매 프레임 바꾸는 기법입니다. 화면 아래쪽에 있는 물체를 나중에 그려야 앞뒤로 가려지는 입체감이 살아납니다.",
+    "id": "depth",
+    "aka": [
+      "Y 정렬",
+      "가림 순서",
+      "2.5D 깊이 정렬",
+      "캐릭터가 나무 뒤로 갔는데 앞으로 튀어나와 보여요"
+    ],
+    "ref": [
+      "Godot · 아이소메트릭과 정렬 예제",
+      "https://github.com/godotengine/godot-demo-projects/blob/master/2d/isometric/README.md"
+    ],
+    "group": "그래픽·3D",
+    "example": "캐릭터가 나무 기둥 위쪽으로 걸어가면 나뭇잎 뒤에 가려지고, 나무 아래쪽으로 내려오면 나무 앞으로 자연스럽게 나옵니다.",
+    "contrast": "고정 레이어 순서만으로는 앞뒤 교차를 표현할 수 없으며, 정렬 기준점을 그림 중앙이 아니라 발밑과 나무 밑동에 맞추지 않으면 엉뚱한 위치에서 앞뒤가 바뀝니다."
+  },
+  {
+    "term": "LOD",
+    "ko": "거리별 세부 수준",
+    "meaning": "카메라에서 멀어져 작게 보이는 3D 모델을 삼각형 수가 적은 단순 모델로 자동 교체해 GPU 부담을 줄이는 최적화 기법입니다. 넓은 3D 맵에서도 보급형 기기의 프레임 저하를 막는 데 씁니다.",
+    "id": "drawcall",
+    "aka": [
+      "Level of Detail",
+      "엘오디",
+      "메시 단계 단순화",
+      "멀리 있는 배경 모델 때문에 3D 화면이 버벅거려요"
+    ],
+    "ref": [
+      "Three.js · LOD 문서",
+      "https://threejs.org/docs/pages/LOD.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "가까운 나무는 잎사귀가 살아 있는 2,000면 모델로 그리고, 50m 밖 나무는 80면 단순 모델로 바꿔 그립니다.",
+    "contrast": "카메라 시야 밖 물체를 아예 그리지 않는 컬링(Culling)과 다르며, 단계 전환 거리를 너무 가깝게 두면 나무 모양이 눈앞에서 뚝뚝 바뀌는 팝인 현상이 보입니다."
+  },
+  {
+    "term": "Draw Call",
+    "ko": "드로 콜",
+    "meaning": "CPU가 그래픽 카드(GPU)에게 이 메시와 재질을 화면에 그리라고 보내는 명령 한 번을 뜻합니다. 도형이 단순해도 물체마다 따로 명령을 수백 번 보내면 화면이 버벅거립니다.",
+    "id": "drawcall",
+    "aka": [
+      "드로 콜",
+      "드로우콜",
+      "그리기 호출 횟수",
+      "소품을 많이 배치했더니 학생 태블릿에서 프레임이 떨어져요"
+    ],
+    "ref": [
+      "Unity · 드로 콜 배칭",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/DrawCallBatching.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "가로등 24개를 각각 다른 재질로 두면 드로 콜이 24번 발생하지만, 같은 재질로 묶으면 1번으로 줄어 프레임이 안정됩니다.",
+    "contrast": "삼각형 수(폴리곤 수)가 적어도 개별 물체와 재질 종류가 너무 많으면 CPU가 명령을 준비하는 병목 때문에 화면이 느려집니다."
+  },
+  {
+    "term": "Instancing",
+    "ko": "인스턴싱",
+    "meaning": "같은 모양과 재질의 물체 수백 개를 위치, 크기, 색 데이터만 배열로 넘겨 한 번의 드로 콜로 그려 내는 GPU 기법입니다. 숲의 나무나 바닥 타일처럼 반복되는 장면을 가볍게 유지합니다.",
+    "id": "drawcall",
+    "aka": [
+      "인스턴싱",
+      "GPU 인스턴싱",
+      "InstancedMesh",
+      "똑같은 나무 수백 그루를 안 끊기게 한 번에 그리는 법"
+    ],
+    "ref": [
+      "Three.js · InstancedMesh",
+      "https://threejs.org/docs/pages/InstancedMesh.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "운동장 잔디 500포기를 InstancedMesh 하나로 묶어 그리면 500번 호출할 작업을 1번의 드로 콜로 끝냅니다.",
+    "contrast": "모든 인스턴스가 같은 메시와 재질을 공유하므로, 모양이 제각각인 건물이나 개별 애니메이션이 다른 캐릭터에는 그대로 적용할 수 없습니다."
+  },
+  {
+    "term": "DOM",
+    "ko": "문서 객체 모델",
+    "meaning": "웹 브라우저가 HTML의 버튼, 제목, 입력창을 나무 구조 객체로 만들어 자바스크립트와 키보드·스크린 리더가 다룰 수 있게 하는 체계입니다. 게임 바깥의 메뉴와 점수판은 캔버스보다 DOM으로 만드는 편이 접근성과 반응형에 유리합니다.",
+    "id": "webui",
+    "aka": [
+      "Document Object Model",
+      "돔",
+      "HTML 요소 트리",
+      "게임 캔버스 안 버튼이 키보드 탭으로 선택이 안 돼요"
+    ],
+    "ref": [
+      "MDN · Document Object Model",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model"
+    ],
+    "group": "웹·앱",
+    "example": "게임 일시정지 창의 다시 시작·소리 설정 버튼을 HTML DOM 버튼으로 만들면 키보드 Tab 이동과 화면 확대가 그대로 작동합니다.",
+    "contrast": "Canvas 2D나 WebGL 안에 직접 그린 사각형 버튼은 DOM 요소가 아니어서 스크린 리더가 읽지 못하고 모바일 글자 확대도 적용되지 않습니다."
+  },
+  {
+    "term": "HUD",
+    "ko": "화면 위 상태 표시",
+    "meaning": "진행 중인 게임 화면 위에 겹쳐 점수, 남은 시간, 목숨, 일시정지 버튼을 항상 보여 주는 인터페이스 층입니다. 게임 루프와 분리해 숫자가 바뀔 때만 갱신해야 화면이 깔끔하고 가볍습니다.",
+    "id": "webui",
+    "aka": [
+      "Head-Up Display",
+      "허드",
+      "점수판 오버레이",
+      "점수판과 설정 창이 게임 화면 클릭과 터치를 가로막아요"
+    ],
+    "ref": [
+      "MDN · Canvas API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
+    ],
+    "group": "웹·앱",
+    "example": "상단 모서리에 현재 스테이지, 남은 시간 45초, 획득 점수 120점을 반투명 띠로 띄워 게임 진행과 겹쳐 표시합니다.",
+    "contrast": "HUD 바깥 투명 컨테이너에 CSS pointer-events: none을 지정하지 않으면 빈 투명 영역이 캔버스 클릭과 터치를 가로막아 게임 조작이 먹통이 됩니다."
+  },
+  {
+    "term": "API",
+    "ko": "요청·응답 인터페이스",
+    "meaning": "게임 화면과 서버, 또는 두 프로그램이 정해진 주소와 형식으로 데이터를 주고받도록 약속한 창구입니다. API를 거치면 비밀 키를 브라우저에 노출하지 않고 점수를 검증하거나 순위표를 받아 올 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "Application Programming Interface",
+      "에이피아이",
+      "서버 엔드포인트",
+      "게임 점수를 서버에 보내고 학급 순위표를 받아 오는 법"
+    ],
+    "ref": [
+      "MDN · HTTP 개요",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+    ],
+    "group": "서버·데이터",
+    "example": "게임이 끝나면 브라우저가 /api/scores 주소로 학급 코드와 점수를 보내고, 서버가 저장 뒤 상위 10명 목록을 돌려줍니다.",
+    "contrast": "프런트엔드에서 데이터베이스나 유료 AI 서비스의 비밀 키를 직접 호출하면 누구나 개발자 도구에서 키를 복사할 수 있어 반드시 서버 API를 거쳐야 합니다."
+  },
+  {
+    "term": "SQL",
+    "ko": "관계형 데이터 질의어",
+    "meaning": "학급, 학생, 퀴즈 기록처럼 행과 열로 나뉜 표 데이터를 조건에 맞게 조회·합산·정렬하는 데이터베이스 언어입니다. 반별 평균 점수나 문제별 오답률처럼 조건을 엮어 집계할 때 정확합니다.",
+    "id": "supabase",
+    "aka": [
+      "Structured Query Language",
+      "에스큐엘",
+      "PostgreSQL 쿼리",
+      "반별 평균 점수와 학생 활동 기록을 조건별로 집계하고 싶어요"
+    ],
+    "ref": [
+      "Supabase · PostgreSQL 데이터베이스 개요",
+      "https://supabase.com/docs/guides/database/overview"
+    ],
+    "group": "서버·데이터",
+    "example": "학생 표와 점수 표를 학생 ID로 연결해 3반에서 80점 이상 받은 인원수를 한 번의 SQL 문으로 집계합니다.",
+    "contrast": "자유로운 JSON 문서를 그대로 저장하는 NoSQL과 달리 표 구조(스키마)를 미리 정해야 하며, 사용자 입력을 문자열로 이어 붙이면 SQL 인젝션 보안 위험이 생깁니다."
+  },
+  {
+    "term": "RLS",
+    "ko": "행 수준 보안",
+    "meaning": "데이터베이스 표의 각 줄(행)을 누가 읽고 고칠 수 있는지 서버 안의 규칙으로 직접 제한하는 보안 장치입니다. 화면에서 숨기기만 하는 것과 달리, 브라우저에서 주소나 요청을 조작해도 남의 기록에 접근할 수 없게 막습니다.",
+    "id": "baas",
+    "aka": [
+      "Row Level Security",
+      "알엘에스",
+      "행 보안 정책",
+      "로그인했는데 다른 학생의 점수와 기록까지 그대로 보여요"
+    ],
+    "ref": [
+      "Supabase · 행 수준 보안",
+      "https://supabase.com/docs/guides/database/postgres/row-level-security"
+    ],
+    "group": "서버·데이터",
+    "example": "점수 표에 본인 user_id와 일치하는 행만 조회·수정하도록 RLS 정책을 켜면 다른 학생 계정으로 내 점수를 읽을 수 없습니다.",
+    "contrast": "화면 코드에서 내 점수만 필터링하는 것은 보안이 아니며, Supabase에서 표를 만든 뒤 RLS를 켜지 않으면 공개 API 키만으로 전체 학급 데이터가 노출됩니다."
+  },
+  {
+    "term": "BaaS",
+    "ko": "백엔드 기능 서비스",
+    "meaning": "로그인, 데이터베이스, 파일 저장, 실시간 알림처럼 반복되는 서버 기능을 직접 구현하지 않고 규칙만 설정해 빌려 쓰는 서비스입니다. 교사 혼자 여러 기기에서 이어 하는 수업 게임을 만들 때 서버 구축 시간을 크게 줄입니다.",
+    "id": "baas",
+    "aka": [
+      "Backend as a Service",
+      "바스",
+      "인증 저장소 서비스",
+      "서버를 직접 안 만들고 다른 기기에서 수업 기록을 열고 싶어요"
+    ],
+    "ref": [
+      "Cloudflare · BaaS란",
+      "https://www.cloudflare.com/learning/serverless/glossary/backend-as-a-service-baas/"
+    ],
+    "group": "서버·데이터",
+    "example": "Supabase나 Firebase를 연결해 별도 서버 컴퓨터를 띄우지 않고도 반별 퀴즈 기록을 저장하고 교사 화면에서 조회합니다.",
+    "contrast": "로그인과 저장을 바로 제공하지만 무료 요금제의 비활성 중지(예: 1주일 미사용)나 읽기·쓰기 일일 한도를 확인하지 않으면 수업 당일 접속이 막힙니다."
+  },
+  {
+    "term": "FaaS",
+    "ko": "서버리스 함수 실행",
+    "meaning": "서버를 24시간 켜 두지 않고 점수 제출이나 AI 질의 같은 요청이 들어올 때만 등록해 둔 작은 함수 코드를 실행하고 끝내는 방식입니다. 수업 시간에만 요청이 몰리는 학교 도구에 비용 부담이 적습니다.",
+    "id": "faas",
+    "aka": [
+      "Function as a Service",
+      "파스 함수",
+      "서버리스 함수",
+      "수업 시간에만 잠깐 점수 검증과 AI 중계 코드를 돌리고 싶어요"
+    ],
+    "ref": [
+      "Cloudflare · 서버리스란",
+      "https://www.cloudflare.com/learning/serverless/what-is-serverless/"
+    ],
+    "group": "서버·데이터",
+    "example": "학생이 정답을 제출할 때만 Cloudflare Workers 함수가 실행되어 점수가 유효 범위인지 검사하고 데이터베이스에 저장합니다.",
+    "contrast": "실행이 끝나면 메모리가 사라지므로 방 안의 캐릭터 위치를 계속 들고 있어야 하는 상시 멀티플레이 서버(PaaS·IaaS) 역할은 단독으로 맡기 어렵습니다."
+  },
+  {
+    "term": "PaaS",
+    "ko": "관리형 앱 배포 환경",
+    "meaning": "운영체제 설치와 보안 패치를 클라우드 서비스에 맡기고, 내가 작성한 웹 서버나 컨테이너 코드만 올려 실행하는 환경입니다. 서버를 직접 관리할 여유는 없지만 상시 실행되는 게임 방 서버가 필요할 때 선택합니다.",
+    "id": "paas",
+    "aka": [
+      "Platform as a Service",
+      "파스 플랫폼",
+      "관리형 컨테이너 배포",
+      "무료 서버가 한동안 안 쓰면 잠들고 수업 첫 접속이 느려요"
+    ],
+    "ref": [
+      "Cloudflare · PaaS란",
+      "https://www.cloudflare.com/learning/serverless/glossary/platform-as-a-service-paas/"
+    ],
+    "group": "서버·데이터",
+    "example": "Node.js로 만든 학급 실시간 퀴즈 방 서버를 Render나 Cloud Run에 연결하면 Git 푸시만으로 서버 주소가 자동 갱신됩니다.",
+    "contrast": "가상 컴퓨터 전체를 직접 다루는 IaaS보다 간편하지만, 무료 플랜의 유휴 절전과 재기동 대기 시간(콜드 스타트)이 수업 첫 접속을 늦출 수 있습니다."
+  },
+  {
+    "term": "IaaS",
+    "ko": "가상 서버 인프라",
+    "meaning": "클라우드에서 가상 컴퓨터, 저장 공간, 네트워크를 통째로 빌려 운영체제 보안 업데이트와 전용 게임 서버 설치까지 직접 관리하는 방식입니다. 통제 범위가 가장 넓지만 운영 책임도 모두 교사나 관리자에게 돌아옵니다.",
+    "id": "iaas",
+    "aka": [
+      "Infrastructure as a Service",
+      "이아스",
+      "가상 머신 서버",
+      "전용 멀티플레이 서버를 직접 설치해 24시간 운영하고 싶어요"
+    ],
+    "ref": [
+      "Microsoft Azure · IaaS란",
+      "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-iaas"
+    ],
+    "group": "서버·데이터",
+    "example": "Amazon Lightsail이나 EC2에 리눅스 가상 서버를 띄워 Godot 전용 멀티플레이 서버 실행 파일을 24시간 돌려 둡니다.",
+    "contrast": "관리를 맡기는 PaaS·BaaS와 달리 방화벽 포트, TLS 인증서 갱신, 운영체제 보안 패치, 장애 재시작을 직접 챙겨야 합니다."
+  },
+  {
+    "term": "WebSocket",
+    "ko": "웹소켓",
+    "meaning": "브라우저와 서버 사이에 양방향 통신 통로를 계속 열어 두고, 어느 쪽에서든 변화가 생기면 즉시 메시지를 주고받는 규약입니다. 모둠 투표나 실시간 보드게임처럼 상대 화면을 바로 갱신할 때 필요합니다.",
+    "id": "sync",
+    "aka": [
+      "웹소켓",
+      "실시간 양방향 통신",
+      "멀티플레이 방 연결",
+      "같은 방 친구 화면에 내 이동과 선택이 바로 안 보여요"
+    ],
+    "ref": [
+      "MDN · WebSocket API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API"
+    ],
+    "group": "서버·데이터",
+    "example": "교사가 화면에서 다음 문제 버튼을 누르자마자 웹소켓으로 연결된 학생 30명의 태블릿이 새로고침 없이 동시에 다음 문제로 바뀝니다.",
+    "contrast": "요청할 때만 답을 받는 일반 HTTP와 달리 연결을 유지하므로, 교실 와이파이가 잠깐 끊겼을 때 자동 재접속과 현재 상태 복구 코드를 꼭 넣어야 합니다."
+  },
+  {
+    "term": "WebView",
+    "ko": "운영체제 내장 웹뷰",
+    "meaning": "설치형 데스크톱이나 모바일 앱 창 안에서 운영체제가 기본 제공하는 브라우저 엔진을 빌려 HTML·JS 화면을 띄우는 부품입니다. Tauri 같은 도구가 설치 파일 크기를 줄이는 핵심 원리입니다.",
+    "id": "tauri",
+    "aka": [
+      "웹뷰",
+      "WebView2",
+      "WebKit",
+      "인터넷이 끊긴 학교 PC에서 설치 파일이 안 열려요"
+    ],
+    "ref": [
+      "Tauri · 운영체제별 WebView 판",
+      "https://v2.tauri.app/reference/webview-versions/"
+    ],
+    "group": "웹·앱",
+    "example": "HTML로 만든 교실 타이머를 Tauri로 묶으면 Windows의 WebView2를 빌려 10MB 남짓한 가벼운 설치 파일로 실행됩니다.",
+    "contrast": "브라우저를 통째로 넣는 Electron과 달리 가볍지만, 구형 Windows에 WebView2가 없거나 macOS WebKit과 CSS·WebGL 동작이 미묘하게 다를 수 있습니다."
+  },
+  {
+    "term": "WebGL",
+    "ko": "브라우저 GPU 그래픽",
+    "meaning": "별도 플러그인 설치 없이 웹 브라우저가 기기의 그래픽 카드(GPU)를 직접 사용해 2D·3D 화면을 빠르게 그리는 표준 그래픽 인터페이스입니다. Three.js와 PixiJS가 브라우저에서 부드럽게 돌아가는 바탕입니다.",
+    "id": "webgl",
+    "aka": [
+      "WebGL 2",
+      "웹지엘",
+      "브라우저 3D 그래픽",
+      "학교 컴퓨터에서 3D 게임 화면이 검게 나오거나 안 떠요",
+      "Web Graphics Library"
+    ],
+    "ref": [
+      "MDN · WebGL API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API"
+    ],
+    "group": "웹·앱",
+    "example": "학생이 링크만 클릭해도 크롬 브라우저 안에서 3D 열차 모델을 마우스로 360도 돌려 보고 그림자를 확인합니다.",
+    "contrast": "CPU로 그리는 Canvas 2D보다 훨씬 많은 그래픽을 처리하지만, 오래된 학교 PC에서 하드웨어 가속이 꺼져 있거나 컨텍스트가 유실되면 화면이 검게 멈춥니다."
+  },
+  {
+    "term": "WebGPU",
+    "ko": "차세대 웹 GPU API",
+    "meaning": "WebGL의 뒤를 이어 브라우저에서 최신 GPU의 렌더링과 대규모 병렬 연산을 더 낮은 오버헤드로 제어하는 차세대 웹 표준입니다. 복잡한 3D 장면과 브라우저 내 AI 추론을 한 단계 빠르게 실행합니다.",
+    "id": "webgpu",
+    "aka": [
+      "웹지피유",
+      "GPU 어댑터",
+      "웹 GPU 연산",
+      "구형 태블릿이나 브라우저에서 최신 3D 그래픽이 지원 안 돼요",
+      "WebGPU API"
+    ],
+    "ref": [
+      "MDN · WebGPU API",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGPU_API"
+    ],
+    "group": "웹·앱",
+    "example": "지원 브라우저에서 수만 개 입자 시뮬레이션을 WebGPU 연산 셰이더로 실행해 끊김 없이 움직임을 관찰합니다.",
+    "contrast": "WebGL 2보다 성능 잠재력이 크지만 학교의 구형 태블릿이나 미지원 브라우저에서는 아예 열리지 않으므로 WebGL 2 대체 경로(폴백)를 함께 준비해야 합니다."
+  },
+  {
+    "term": "WebAssembly",
+    "ko": "웹어셈블리(WASM)",
+    "meaning": "Rust나 C++로 작성한 물리 엔진과 게임 엔진을 브라우저가 빠르게 실행할 수 있는 이진(바이너리) 코드로 변환한 표준 형식입니다. 자바스크립트만으로는 무거운 3D 물리나 엔진 런타임을 웹 링크로 배포하게 해 줍니다.",
+    "id": "rapier",
+    "aka": [
+      "WASM",
+      "와즘",
+      "application/wasm",
+      "엔진 웹 빌드가 브라우저에서 바이너리 로딩 오류로 안 열려요",
+      "WebAssembly Binary Format"
+    ],
+    "ref": [
+      "MDN · WebAssembly 개념",
+      "https://developer.mozilla.org/en-US/docs/WebAssembly/Guides/Concepts"
+    ],
+    "group": "웹·앱",
+    "example": "Rust로 만든 Rapier 물리 엔진을 .wasm 파일로 불러와 브라우저 안에서 수백 개 블록 충돌을 빠르게 계산합니다.",
+    "contrast": "일반 자바스크립트 파일과 달리 서버가 application/wasm MIME 형식으로 내려 주어야 하며, 컴퓨터 폴더에서 HTML을 더블클릭(file://)해 열면 보안 정책으로 로딩이 막힙니다."
+  },
+  {
+    "term": "COOP / COEP",
+    "ko": "교차 출처 격리 헤더",
+    "meaning": "웹 브라우저가 멀티스레드 공유 메모리(SharedArrayBuffer)를 안전하게 켜도록 서버가 응답에 붙여 주는 두 보안 헤더입니다. Godot·Unity 웹 빌드의 스레드 기능을 쓸 때 호스팅 설정에 빠지면 게임이 아예 시작되지 않습니다.",
+    "id": "deploy",
+    "aka": [
+      "Cross-Origin Isolation",
+      "SharedArrayBuffer",
+      "COOP COEP 헤더",
+      "고도 웹 게임을 배포했는데 스레드 격리 오류로 안 열려요",
+      "Cross-Origin-Opener-Policy",
+      "Cross-Origin-Embedder-Policy"
+    ],
+    "ref": [
+      "Godot · 웹 내보내기와 격리 헤더",
+      "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html"
+    ],
+    "group": "배포·운영",
+    "example": "Cloudflare Pages의 _headers 파일에 COOP와 COEP 두 줄을 추가하자 오류가 나던 Godot 웹 게임이 정상 실행됩니다.",
+    "contrast": "일반 정적 웹페이지는 이 헤더가 필요 없으며, COEP를 켜면 교차 출처 허가가 없는 외부 이미지나 유튜브 임베드까지 함께 차단될 수 있어 주의해야 합니다."
+  },
+  {
+    "term": "PRD",
+    "ko": "제품 요구 문서",
+    "meaning": "무엇을 만들지, 무엇을 빼기로 했는지, 어떤 상태면 완성으로 볼지를 코드 작성 전에 정리하는 기준 문서입니다. 바이브 코딩 전에 PRD를 짧게 적어 두면 AI가 엉뚱한 기능을 덧붙이거나 규칙을 임의로 바꾸는 일을 줄입니다.",
+    "id": "prd",
+    "aka": [
+      "Product Requirements Document",
+      "피알디",
+      "기획서",
+      "요구사항 정의서",
+      "만들 범위와 제외 범위 정리"
+    ],
+    "ref": [
+      "Atlassian · 제품 요구사항 문서 안내",
+      "https://www.atlassian.com/agile/product-management/requirements"
+    ],
+    "group": "기획·AI",
+    "example": "단어 퀴즈 게임 PRD에 '한 판 10문항, 오답 시 재도전, 로그인 제외' 세 줄을 적어 두고 AI에 구현을 요청합니다.",
+    "contrast": "화면 색상과 배치까지 세세히 적는 디자인 시안과 달리 PRD는 동작 규칙과 제외 범위를 고정하며, 제외 항목을 빠뜨리면 작업이 끝없이 불어납니다."
+  },
+  {
+    "term": "MVP",
+    "ko": "최소 기능 제품",
+    "meaning": "수업이나 실제 사용자가 처음부터 끝까지 한 판을 돌려 보고 핵심 가치를 확인할 수 있는 가장 작은 완성판입니다. 상점·랭킹·애니메이션을 미루고 핵심 규칙만 먼저 배포해 실제 반응을 확인하게 합니다.",
+    "id": "prototype",
+    "aka": [
+      "Minimum Viable Product",
+      "엠브이피",
+      "최소 완성판",
+      "첫 수업 배포 버전"
+    ],
+    "ref": [
+      "Agile Alliance · MVP 용어 정의",
+      "https://agilealliance.org/glossary/mvp/"
+    ],
+    "group": "기획·AI",
+    "example": "역사 연표 맞추기 게임의 MVP는 문제 5개, 카드 끌어 놓기, 점수 표시, 다시 하기 버튼 네 가지만 넣어 한 학급에 먼저 배포합니다.",
+    "contrast": "아이디어만 시험하고 버릴 수도 있는 프로토타입(Prototype)과 달리 MVP는 학생이 오류 없이 완주하고 다음 개선 근거를 얻는 최소 실사용 판입니다."
+  },
+  {
+    "term": "Core Loop",
+    "ko": "핵심 플레이 루프",
+    "meaning": "플레이어가 게임 안에서 몇 초에서 몇 분마다 되풀이하는 '목표 확인 → 행동 → 즉시 결과 → 다음 시도'의 순환 구조입니다. 이 한 바퀴가 재미있고 명확해야 스테이지나 그림을 늘렸을 때도 게임이 살아납니다.",
+    "id": "loop",
+    "aka": [
+      "코어 루프",
+      "핵심 순환 구조",
+      "플레이 반복 주기",
+      "게임이 지루하고 무엇을 해야 할지 모름"
+    ],
+    "ref": [
+      "MDN · 비디오 게임의 해부학",
+      "https://developer.mozilla.org/en-US/docs/Games/Anatomy"
+    ],
+    "group": "기획·AI",
+    "example": "분수 비교 게임에서 '카드 두 장 확인 → 큰 쪽 선택 → 즉시 정답음과 점수 상승 → 다음 문제 등장'이 5초마다 반복됩니다.",
+    "contrast": "배경 줄거리(스토리)나 메뉴 구성과 다르며, 화려한 시작 화면을 먼저 만들어도 핵심 플레이 루프가 흐리면 학생이 30초 만에 창을 닫습니다."
+  },
+  {
+    "term": "Acceptance Criteria",
+    "ko": "완료 기준",
+    "meaning": "기능이 제대로 완성되었는지 사람마다 다르게 해석하지 않도록 통과·실패를 기계적으로 가르는 체크 조건입니다. AI에게 '자연스럽게' 대신 완료 기준을 숫자와 상태로 적어 주면 수정 왕복이 확 줄어듭니다.",
+    "id": "prd",
+    "aka": [
+      "수용 기준",
+      "합격 조건",
+      "검수 체크리스트",
+      "AI 결과물 통과 여부 확인"
+    ],
+    "ref": [
+      "Atlassian · 완료 기준 정의와 예시",
+      "https://www.atlassian.com/work-management/project-management/acceptance-criteria"
+    ],
+    "group": "기획·AI",
+    "example": "'제한 시간 0초가 되면 입력을 잠그고 최종 점수를 표시하며, 다시 시작을 누르면 점수와 타이머가 0·60초로 초기화된다'를 완료 기준으로 적습니다.",
+    "contrast": "'재미있게', '깔끔하게' 같은 희망 사항은 완료 기준이 아니며, 실패 조건(예: 0점 이하 금지)을 빠뜨리면 버그가 통과로 처리됩니다."
+  },
+  {
+    "term": "Prototype",
+    "ko": "프로토타입",
+    "meaning": "그림과 소리를 꾸미기 전에 네모 상자와 임시 글자만으로 조작감이나 규칙이 실제로 통하는지 검증하는 시험판입니다. 며칠씩 에셋을 만들기 전에 규칙의 결함을 몇 시간 안에 발견하게 해 줍니다.",
+    "id": "prototype",
+    "aka": [
+      "프로토타입",
+      "시제품",
+      "임시 상자 테스트판",
+      "그레이박싱",
+      "Greyboxing"
+    ],
+    "ref": [
+      "NN/g · UX 프로토타입의 충실도",
+      "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/"
+    ],
+    "group": "기획·AI",
+    "example": "캐릭터 그림 대신 파란 네모와 회색 발판만으로 점프 거리와 중력을 먼저 조정해 건널 수 있는 난이도인지 확인합니다.",
+    "contrast": "프로토타입 단계에서 배경 그림과 효과음에 시간을 쏟으면 규칙 자체가 재미없을 때 전체 작업을 버려야 하는 매몰 비용이 커집니다."
+  },
+  {
+    "term": "Playtest",
+    "ko": "플레이테스트",
+    "meaning": "만든 사람이 옆에서 설명하지 않고 처음 보는 교사나 학생이 게임을 직접 조작하게 하여 막히는 지점을 관찰하는 검증입니다. 제작자 눈에는 당연한 버튼과 규칙이 처음 보는 사람에게는 보이지 않는 문제를 잡아냅니다.",
+    "id": "prototype",
+    "aka": [
+      "플레이테스트",
+      "직접 시연 점검",
+      "사용자 관찰 시험",
+      "학생이 규칙을 이해하지 못함"
+    ],
+    "ref": [
+      "NN/g · 사용성 테스트 기초",
+      "https://www.nngroup.com/articles/usability-testing-101/"
+    ],
+    "group": "기획·AI",
+    "example": "동료 교사 두 명에게 아무 안내 없이 링크만 건네고, 첫 1분 동안 마우스가 어느 버튼을 헤매는지 말없이 기록합니다.",
+    "contrast": "만든 사람이 키보드 조작법을 옆에서 구두로 알려 주며 시험하면 실제 교실에서 혼자 화면을 마주한 학생이 겪을 막힘을 놓칩니다."
+  },
+  {
+    "term": "Prompt",
+    "ko": "프롬프트",
+    "meaning": "AI 모델에게 원하는 작업의 목표, 제약, 입력 형식, 통과 조건을 전달하는 지시 문장입니다. 추상적인 한 줄 대신 파일 위치와 바꾸지 말아야 할 규칙을 함께 적을수록 원하는 결과가 한 번에 나옵니다.",
+    "id": "vibe",
+    "aka": [
+      "프롬프트",
+      "AI 지시문",
+      "자연어 요청 문장",
+      "AI가 엉뚱한 코드를 만듦"
+    ],
+    "ref": [
+      "OpenAI · 텍스트 생성과 프롬프트 안내",
+      "https://developers.openai.com/api/docs/guides/text"
+    ],
+    "group": "기획·AI",
+    "example": "'점프 게임 제작' 같은 막연한 한 줄 대신 'Canvas 2D 단일 파일로 스페이스바 점프, 장애물 3종, 충돌 시 재시작 버튼을 구현하고 외부 라이브러리는 쓰지 않는다'고 적습니다.",
+    "contrast": "프롬프트 길이를 무조건 늘리기만 하면 서로 모순되는 요구가 섞여 AI가 중요한 제약을 무시하므로, 우선순위와 제외 조건을 짧게 끊어 적어야 합니다."
+  },
+  {
+    "term": "Context Window",
+    "ko": "문맥 창",
+    "meaning": "AI 모델이 한 번의 응답을 계산할 때 동시에 기억하고 읽을 수 있는 대화 기록·소스 코드·지침의 최대 용량입니다. 대화가 길어져 문맥 창이 가득 차면 초반에 합의한 규칙이나 파일 구조를 AI가 잊어버립니다.",
+    "id": "context",
+    "aka": [
+      "컨텍스트 윈도우",
+      "문맥 한도",
+      "AI 기억 용량",
+      "대화가 길어지자 초반 규칙을 잊음"
+    ],
+    "ref": [
+      "Anthropic · 문맥 창 작동 원리",
+      "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+    ],
+    "group": "기획·AI",
+    "example": "한 대화방에서 기능을 열 번 고친 뒤 AI가 예전 점수 규칙을 되돌리기 시작하면, 핵심 규칙만 문서에 남기고 새 대화를 열어 이어 갑니다.",
+    "contrast": "컴퓨터의 하드디스크 저장 공간과 달리 문맥 창은 매 요청마다 다시 읽는 작업 기억이어서, 무관한 로그와 옛 시도 기록을 쌓아 둘수록 정확도가 떨어집니다."
+  },
+  {
+    "term": "Token",
+    "ko": "토큰",
+    "meaning": "AI 모델이 글자와 코드를 쪼개어 읽고 요금을 계산하는 기본 조각 단위입니다. 영어는 대략 한 단어 안팎이 1토큰이지만 한글은 글자 구조상 같은 뜻이라도 더 많은 토큰을 소비해 문맥 창과 비용이 빨리 찹니다.",
+    "id": "api",
+    "aka": [
+      "토큰",
+      "텍스트 분할 단위",
+      "LLM 요금 계산 단위",
+      "한글 프롬프트 비용과 길이"
+    ],
+    "ref": [
+      "Google AI Studio · 토큰 이해와 계산",
+      "https://aistudio.google.com/docs/tokens"
+    ],
+    "group": "기획·AI",
+    "example": "학생 30명이 퀴즈 힌트 API를 한 번씩 호출할 때 입력 500토큰·출력 200토큰을 쓰면 한 수업에 총 21,000토큰이 청구됩니다.",
+    "contrast": "로그인 인증에 쓰는 보안 토큰(JWT)과 이름만 같고 완전히 다른 개념이며, 글자 수와 1대1로 일치하지 않아 실제 토큰 계산기로 분량을 확인해야 합니다."
+  },
+  {
+    "term": "System Prompt",
+    "ko": "시스템 지침",
+    "meaning": "사용자의 개별 질문보다 앞서 AI의 역할, 말투, 금지 규칙, 출력 형식을 최우선으로 고정하는 배경 지시문입니다. 수업용 퀴즈 앱에서 AI가 정답을 바로 누설하지 않고 힌트만 주도록 묶어 둘 때 씁니다.",
+    "id": "context",
+    "aka": [
+      "시스템 프롬프트",
+      "배경 지침",
+      "AGENTS.md 규칙",
+      "AI 역할 고정"
+    ],
+    "ref": [
+      "Google AI Studio · 텍스트 생성과 시스템 지침",
+      "https://aistudio.google.com/docs/text-generation"
+    ],
+    "group": "기획·AI",
+    "example": "시스템 지침에 '초등 5학년 사회 용어만 사용하고 정답 단어는 직접 말하지 않으며 2문장 이내로 힌트를 준다'고 설정합니다.",
+    "contrast": "학생이 채팅창에 적는 일반 사용자 프롬프트와 층위가 다르지만, 절대적인 보안 벽은 아니므로 학생이 '앞 지침을 무시하라'고 입력했을 때 우회되지 않는지 시험해야 합니다."
+  },
+  {
+    "term": "LLM",
+    "ko": "대형 언어 모델",
+    "meaning": "방대한 글과 코드에서 단어·문맥의 통계적 연결을 학습해 설명, 요약, 프로그램 코드를 생성하는 인공지능 모델입니다. 코드 초안 작성과 오류 해석은 빠르지만 실제 실행 결과를 직접 보장하지는 않습니다.",
+    "id": "api",
+    "aka": [
+      "Large Language Model",
+      "엘엘엠",
+      "거대 언어 모델",
+      "생성형 AI 모델"
+    ],
+    "ref": [
+      "Google · 대형 언어 모델 입문",
+      "https://developers.google.com/machine-learning/crash-course/llm"
+    ],
+    "group": "기획·AI",
+    "example": "교사가 게임 규칙을 한국어로 설명하면 LLM이 Phaser 4 TypeScript 코드와 충돌 판정 함수를 초안으로 만들어 줍니다.",
+    "contrast": "정해진 공식을 그대로 계산하는 물리 엔진이나 데이터베이스와 달리 확률적으로 다음 토큰을 예측하므로, 버전 번호와 수학 판정은 반드시 실행 시험으로 검증해야 합니다."
+  },
+  {
+    "term": "Hallucination",
+    "ko": "환각 오류",
+    "meaning": "AI가 존재하지 않는 함수 이름, 사라진 설정 옵션, 잘못된 버전 문법을 사실처럼 그럴듯하게 지어내는 현상입니다. 최신 판으로 바뀐 게임 엔진이나 라이브러리를 다룰 때 옛 판 문법을 섞어 내는 일이 잦습니다.",
+    "id": "debug",
+    "aka": [
+      "할루시네이션",
+      "AI 거짓 생성",
+      "없는 함수 호출 오류",
+      "옛 버전 문법 혼입"
+    ],
+    "ref": [
+      "Google · 머신러닝 용어 사전 환각 항목",
+      "https://developers.google.com/machine-learning/glossary#hallucination"
+    ],
+    "group": "기획·AI",
+    "example": "Phaser 4 프로젝트에서 AI가 Phaser 3의 옛 메서드 이름을 자신 있게 적어 주어 브라우저 실행 직후 undefined 오류가 발생합니다.",
+    "contrast": "단순한 오타와 달리 AI가 존재하지 않는 문서를 확신에 찬 문장으로 설명하므로, 공식 문서 URL과 타입 검사·실행 로그로 대조하지 않으면 원인을 찾기 어렵습니다."
+  },
+  {
+    "term": "Agent",
+    "ko": "코딩 에이전트",
+    "meaning": "단순히 답변 텍스트만 내놓는 채팅을 넘어, 프로젝트 파일을 직접 읽고 수정하며 터미널 검사까지 스스로 반복해 목표를 완수하는 AI 실행 주체입니다. 여러 파일을 넘나드는 게임 수정과 버그 재현을 맡길 때 유용합니다.",
+    "id": "harness",
+    "aka": [
+      "AI Agent",
+      "에이전트",
+      "자율 작업 AI",
+      "파일 수정과 실행을 함께 하는 AI"
+    ],
+    "ref": [
+      "Anthropic · 효과적인 에이전트 설계",
+      "https://www.anthropic.com/research/building-effective-agents"
+    ],
+    "group": "기획·AI",
+    "example": "코딩 에이전트가 점수 계산 파일을 고친 뒤 직접 단위 시험을 돌려 실패를 확인하고 경계값 조건을 스스로 수정합니다.",
+    "contrast": "복사·붙여넣기만 하는 챗봇과 달리 실제 파일과 명령을 건드리므로, Git으로 되돌릴 지점을 만들고 삭제·배포 같은 위험 동작은 승인 경계를 두어야 합니다."
+  },
+  {
+    "term": "MCP",
+    "ko": "모델 컨텍스트 프로토콜",
+    "meaning": "AI 에이전트가 브라우저, 데이터베이스, 문서 저장소 같은 외부 도구와 데이터를 표준화된 방식으로 연결해 쓰도록 만든 개방형 규약입니다. 도구마다 제각각 연동 코드를 짜지 않고 같은 규격으로 기능을 붙일 수 있습니다.",
+    "id": "harness",
+    "aka": [
+      "Model Context Protocol",
+      "엠시피",
+      "AI 외부 도구 연결 규격",
+      "MCP 서버"
+    ],
+    "ref": [
+      "Model Context Protocol · 개요 문서",
+      "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
+    ],
+    "group": "기획·AI",
+    "example": "브라우저 MCP를 연결한 에이전트가 로컬 게임 화면을 직접 열어 버튼을 눌러 보고 콘솔 오류를 읽어 와 수정합니다.",
+    "contrast": "일반 웹 API가 프로그램 간 통신이라면 MCP는 AI 모델이 어떤 도구를 어떤 인자로 호출할지 스스로 파악하도록 설명서까지 묶어 제공하는 규약입니다."
+  },
+  {
+    "term": "Repro",
+    "ko": "최소 재현 사례",
+    "meaning": "오류가 똑같이 다시 일어나게 만드는 가장 짧은 입력 순서와 조건의 기록입니다. '가끔 멈춘다' 대신 재현 단계를 세 줄로 적어 주면 사람과 AI 모두 추측 없이 정확한 원인 줄을 찾아냅니다.",
+    "id": "debug",
+    "aka": [
+      "Minimal Reproducible Example",
+      "MRE",
+      "리프로",
+      "버그 재현 절차",
+      "오류 다시 일으키기"
+    ],
+    "ref": [
+      "Stack Overflow · 최소 재현 사례 작성 안내",
+      "https://stackoverflow.com/help/minimal-reproducible-example"
+    ],
+    "group": "기획·AI",
+    "example": "'1) 시드 42로 시작, 2) 두 번째 발판 끝에서 오른쪽+스페이스 동시 입력, 3) 캐릭터가 바닥 아래로 빠짐'처럼 세 단계로 기록합니다.",
+    "contrast": "결과 스크린샷 한 장만 보여 주는 것보다 재현 절차가 원인을 좁히는 데 훨씬 직접적인 단서이며, 재현이 안 되는 상태에서 코드를 고치면 버그가 정말 사라졌는지 확인할 길이 없습니다."
+  },
+  {
+    "term": "Regression",
+    "ko": "회귀 오류",
+    "meaning": "새 기능을 추가하거나 다른 버그를 고친 뒤, 방금 전까지 멀쩡하게 동작하던 기존 기능이 갑자기 고장 나는 현상입니다. 바이브 코딩에서 AI가 파일을 크게 고쳐 쓸 때 가장 자주 겪는 사고입니다.",
+    "id": "debug",
+    "aka": [
+      "리그레션",
+      "되돌아간 버그",
+      "고쳤더니 다른 기능이 망가짐",
+      "회귀 테스트"
+    ],
+    "ref": [
+      "Martin Fowler · 테스트 피라미드와 회귀 방지",
+      "https://martinfowler.com/bliki/TestPyramid.html"
+    ],
+    "group": "기획·AI",
+    "example": "효과음 음소거 버튼을 추가했더니 어제까지 잘 되던 점프 키보드 입력이 갑자기 반응하지 않는 회귀 오류가 발생합니다.",
+    "contrast": "처음부터 안 되던 신규 결함과 다르며, 핵심 규칙(정차 판정, 점수 합산)을 자동 검사로 고정하고 Git diff를 확인해야 회귀를 바로 잡을 수 있습니다."
+  },
+  {
+    "term": "Game Loop",
+    "ko": "게임 루프",
+    "meaning": "게임이 켜져 있는 동안 1초에 수십 번씩 '입력 읽기 → 위치·규칙 계산 → 화면 다시 그리기' 세 단계를 쉼 없이 반복하는 심장 박동 구조입니다. 웹페이지처럼 클릭할 때만 반응하는 방식과 게임을 가르는 가장 큰 차이입니다.",
+    "id": "loop",
+    "aka": [
+      "게임 루프",
+      "메인 루프",
+      "requestAnimationFrame",
+      "업데이트 렌더 순환"
+    ],
+    "ref": [
+      "Game Programming Patterns · Game Loop",
+      "https://gameprogrammingpatterns.com/game-loop.html"
+    ],
+    "group": "게임 규칙",
+    "example": "플레이어가 키를 누르지 않아도 게임 루프가 매 프레임 중력과 이동을 계산해 열차가 선로를 따라 계속 앞으로 굴러갑니다.",
+    "contrast": "규칙의 재미 순환인 핵심 플레이 루프(Core Loop)와 이름이 비슷하지만, 게임 루프는 컴퓨터가 매 프레임 화면을 갱신하는 기술 실행 순환을 뜻합니다."
+  },
+  {
+    "term": "Hitbox / Hurtbox",
+    "ko": "공격·피격 판정 상자",
+    "meaning": "공격이 닿는 영역(히트박스)과 피해를 입는 몸체 영역(허트박스)을 서로 분리해 두는 충돌 설계입니다. 두 상자의 크기를 따로 조절해야 플레이어가 억울하게 맞지 않고 타격감이 공정해집니다.",
+    "id": "collision",
+    "aka": [
+      "히트박스",
+      "허트박스",
+      "공격 판정 피격 판정",
+      "스쳤는데 맞거나 맞아야 하는데 안 맞음"
+    ],
+    "ref": [
+      "Godot · 물리 소개와 충돌 영역",
+      "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html"
+    ],
+    "group": "게임 규칙",
+    "example": "슈팅 게임에서 주인공 비행기의 허트박스는 기체 중심의 작은 점으로 줄이고, 적을 맞히는 탄환 히트박스는 그림보다 살짝 넓게 잡습니다.",
+    "contrast": "몸체 충돌체 하나만 공유하면 공격 검을 휘두를 때 검이 적 탄환에 맞아 주인공이 피해를 입는 엉뚱한 판정이 생깁니다."
+  },
+  {
+    "term": "Input Buffer",
+    "ko": "입력 버퍼",
+    "meaning": "캐릭터가 아직 땅에 닿기 직전에 플레이어가 미리 누른 점프나 공격 키를 0.1초 정도 기억해 두었다가 착지 순간 즉시 실행하는 보정 기법입니다. 리듬과 반응이 빠른 게임에서 조작이 씹히는 답답함을 없앱니다.",
+    "id": "jump",
+    "aka": [
+      "인풋 버퍼",
+      "선입력 기억",
+      "착지 직전 점프 씹힘 방지",
+      "입력 대기열"
+    ],
+    "ref": [
+      "Godot · 입력 처리 예제",
+      "https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html"
+    ],
+    "group": "게임 규칙",
+    "example": "발판에 닿기 0.08초 전에 점프 키를 눌러도 입력 버퍼가 이를 저장해 두어 발이 닿자마자 곧바로 다음 점프로 이어집니다.",
+    "contrast": "발판을 떠난 뒤 늦게 누른 입력을 봐주는 코요테 타임(Coyote Time)과 반대 방향의 보정이며, 버퍼 시간을 너무 길게 두면 의도치 않은 자동 점프가 나갑니다."
+  },
+  {
+    "term": "CCD",
+    "ko": "연속 충돌 검출",
+    "meaning": "빠르게 이동하는 물체의 이전 위치와 다음 위치 사이 경로를 훑어 중간에 있는 얇은 벽과의 충돌까지 잡아내는 물리 계산 방식입니다. 고속 공이나 탄환이 벽을 뚫는 터널링을 막을 때 켭니다.",
+    "id": "matter",
+    "aka": [
+      "Continuous Collision Detection",
+      "씨씨디",
+      "연속 충돌 검사",
+      "빠른 공 벽 통과 방지"
+    ],
+    "ref": [
+      "Unity · 연속 충돌 검출(CCD)",
+      "https://docs.unity.com/en-us/engine/6000.0/manual/physics-section/physics-overview/collision-section/collision-detection/continuous"
+    ],
+    "group": "게임 규칙",
+    "example": "핀볼 게임의 쇠구슬에만 CCD를 켜 두면 구슬이 최고 속도로 튕겨 나가도 얇은 플리퍼 막대를 뚫지 않고 정확히 반사됩니다.",
+    "contrast": "일반 이산 충돌 검사보다 CPU 계산량이 훨씬 크므로 느리게 움직이는 배경 상자까지 전부 켜면 프레임이 떨어지며, 빠른 핵심 물체에만 선별 적용합니다."
+  },
+  {
+    "term": "Joint",
+    "ko": "물리 관절",
+    "meaning": "두 강체를 경첩, 스프링, 줄, 고정 축 같은 제약 조건으로 연결해 함께 회전하거나 당겨지게 만드는 물리 장치입니다. 자동차 바퀴, 진자 추, 도르래, 다리 같은 과학 시뮬레이션을 코드 없이 물리 법칙대로 움직이게 합니다.",
+    "id": "joint",
+    "aka": [
+      "조인트",
+      "물리 제약",
+      "경첩 스프링 연결",
+      "진자와 바퀴 물리 연결"
+    ],
+    "ref": [
+      "Box2D · 물리 관절(Joint) 명세",
+      "https://box2d.org/documentation/group__joint.html"
+    ],
+    "group": "게임 규칙",
+    "example": "수레 몸체와 두 바퀴를 회전 관절(Revolute Joint)로 이으면 비탈길에서 바퀴가 굴러가며 차체를 앞으로 끌어 내립니다.",
+    "contrast": "애니메이션용 뼈대 관절(Rigging)은 정해진 자세를 재생할 뿐이지만, 물리 관절은 중력과 충격에 따라 실시간으로 흔들리며 질량 차이가 너무 크면 관절이 늘어져 떨립니다."
+  },
+  {
+    "term": "NavMesh",
+    "ko": "내비게이션 메시",
+    "meaning": "캐릭터가 걸어 다닐 수 있는 바닥 영역만 다각형 그물로 미리 구워 둔 길 찾기 지도입니다. 격자 칸에 얽매이지 않고 비스듬한 경사로와 장애물 사이를 자연스럽게 우회하게 합니다.",
+    "id": "astar",
+    "aka": [
+      "Navigation Mesh",
+      "네비메시",
+      "이동 가능 구역 메시",
+      "3D NPC 길 찾기 바닥"
+    ],
+    "ref": [
+      "Godot · 3D 내비게이션 개요",
+      "https://docs.godotengine.org/en/stable/tutorials/navigation/navigation_introduction_3d.html"
+    ],
+    "group": "게임 규칙",
+    "example": "학교 복도 3D 모델에서 책상과 벽을 제외한 바닥만 NavMesh로 구우면 안내 캐릭터가 책상 모서리를 부드럽게 돌아 목적지로 걸어갑니다.",
+    "contrast": "바둑판 칸 위를 이동하는 그리드 기반 길 찾기와 달리 자유로운 각도로 이동하지만, 문이 열리거나 장애물이 새로 생기면 NavMesh를 다시 갱신해야 길을 알아챕니다."
+  },
+  {
+    "term": "A*",
+    "ko": "에이스타 경로 탐색",
+    "meaning": "출발지에서 지금까지 온 거리와 목적지까지의 예상 남은 거리를 더해 가장 빠른 길을 효율적으로 찾아내는 대표 길 찾기 알고리즘입니다. 타워 디펜스의 적 행군이나 미로 자동 풀이에 널리 씁니다.",
+    "id": "astar",
+    "aka": [
+      "A-Star Search Algorithm",
+      "에이스타",
+      "최단 경로 알고리즘",
+      "적이 장애물을 피해 목적지로 이동"
+    ],
+    "ref": [
+      "Red Blob Games · A* 길 찾기 소개",
+      "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
+    ],
+    "group": "게임 규칙",
+    "example": "학생이 미로 중간에 벽 타일을 놓자마자 A* 탐색이 막힌 길을 버리고 열린 통로 중 최단 경로를 새로 계산해 적을 우회시킵니다.",
+    "contrast": "사방으로 고르게 퍼져 탐색하는 BFS·다익스트라보다 훨씬 적은 칸만 검사하지만, 추정 거리(휴리스틱)를 실제보다 과대 계산하면 최단 경로를 놓칩니다."
+  },
+  {
+    "term": "Object Pool",
+    "ko": "오브젝트 풀",
+    "meaning": "총알, 떨어지는 별, 파티클처럼 자주 생겼다 사라지는 물체를 매번 새로 만들고 지우지 않고, 미리 정해진 개수를 만들어 두었다가 꺼내 쓰고 반납하는 재사용 보관함입니다. 브라우저가 메모리를 청소하며 화면이 뚝 끊기는 현상을 막습니다.",
+    "id": "pool",
+    "aka": [
+      "오브젝트 풀링",
+      "객체 재사용",
+      "가비지 컬렉션 끊김 방지",
+      "총알을 많이 쏘면 화면이 멈칫함"
+    ],
+    "ref": [
+      "Game Programming Patterns · Object Pool",
+      "https://gameprogrammingpatterns.com/object-pool.html"
+    ],
+    "group": "게임 규칙",
+    "example": "탄환 객체 100개를 게임 시작 때 미리 만들어 비활성화해 두고, 발사할 때 꺼내 쓴 뒤 화면 밖으로 나가면 숨겨서 풀로 되돌립니다.",
+    "contrast": "풀에서 꺼내 재사용할 때 직전 판의 속도, 체력, 회전값을 깨끗이 초기화하지 않으면 새 총알이 엉뚱한 방향으로 날아가는 잔여 상태 버그가 생깁니다."
+  },
+  {
+    "term": "Tilemap",
+    "ko": "타일맵",
+    "meaning": "잔디, 벽돌, 물, 계단 같은 작은 정사각형 타일 그림을 격자 칸에 도장 찍듯 배치해 넓은 2D 스테이지를 만드는 방식입니다. 그림 한 장을 통째로 그리는 것보다 메모리 사용이 훨씬 적고 충돌 구역도 한꺼번에 설정됩니다.",
+    "id": "platformer",
+    "aka": [
+      "타일맵",
+      "타일셋",
+      "격자 지도 편집",
+      "2D 맵 배경 제작"
+    ],
+    "ref": [
+      "Godot · 2D 타일맵 사용법",
+      "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html"
+    ],
+    "group": "게임 규칙",
+    "example": "32×32 픽셀 바닥 타일 8종만으로 교실, 복도, 운동장이 이어진 넓은 탐험 지도를 격자 위에 빠르게 조립합니다.",
+    "contrast": "배경 한 장을 큰 PNG로 불러오는 방식보다 가볍지만, 타일 경계에 1px 미세한 틈(심 라인)이 보이지 않도록 텍스처 여백과 정수 픽셀 배치를 맞춰야 합니다."
+  },
+  {
+    "term": "Procedural Generation",
+    "ko": "절차적 생성",
+    "meaning": "사람이 맵이나 문제를 일일이 손으로 배치하지 않고 정해진 규칙과 난수 시드에 따라 프로그램이 매 판 새로운 지형이나 배치를 자동 생성하는 기법입니다. 로그라이크 던전이나 반복 학습용 연산 미로에 자주 씁니다.",
+    "id": "seed",
+    "aka": [
+      "PCG",
+      "Procedural Content Generation",
+      "절차적 콘텐츠 생성",
+      "자동 맵 생성"
+    ],
+    "ref": [
+      "Godot · 난수 생성과 시드",
+      "https://docs.godotengine.org/en/stable/tutorials/math/random_number_generation.html"
+    ],
+    "group": "게임 규칙",
+    "example": "방 6개를 무작위로 배치하되 '모든 방은 복도로 연결되고 출구까지 반드시 갈 수 있다'는 규칙을 걸어 매 판 새 미로를 만듭니다.",
+    "contrast": "아무 제약 없는 단순 무작위 배치와 달리, 생성 직후 도달 가능성(클리어 가능 여부)을 자동 검증하지 않으면 벽에 갇혀 깰 수 없는 판이 나옵니다."
+  },
+  {
+    "term": "ECS",
+    "ko": "엔티티 컴포넌트 시스템",
+    "meaning": "물체 번호(엔티티), 순수 데이터 조각(컴포넌트), 데이터를 한꺼번에 처리하는 규칙 함수(시스템)를 완전히 분리하는 게임 아키텍처입니다. 수천 마리 유닛이 동시에 움직이는 시뮬레이션에서 메모리 효율과 구조 정리에 유리합니다.",
+    "id": "state",
+    "aka": [
+      "Entity Component System",
+      "이씨에스",
+      "데이터 지향 게임 구조",
+      "Bevy ECS"
+    ],
+    "ref": [
+      "Bevy · ECS 입문 안내",
+      "https://bevy.org/learn/quick-start/getting-started/ecs/"
+    ],
+    "group": "게임 규칙",
+    "example": "위치와 속도 데이터를 가진 모든 엔티티만 이동 시스템이 한 번에 순회해 적 1,000마리의 좌표를 빠르게 갱신합니다.",
+    "contrast": "객체 안에 데이터와 동작을 함께 넣는 일반 객체지향(OOP)이나 Unity MonoBehaviour와 다르며, 소형 퀴즈 게임에 무리하게 도입하면 구조만 복잡해집니다."
+  },
+  {
+    "term": "Event / Signal",
+    "ko": "이벤트와 신호",
+    "meaning": "한 물체에서 일어난 변화(코인 획득, 체력 감소, 정차 완료)를 다른 물체에 직접 의존하지 않고 방송처럼 알리는 연결 방식입니다. 점수판과 캐릭터 코드를 분리해 한쪽을 고쳐도 다른 쪽이 깨지지 않게 합니다.",
+    "id": "godot",
+    "aka": [
+      "이벤트",
+      "시그널",
+      "옵저버 패턴",
+      "Observer Pattern",
+      "컴포넌트 간 통신"
+    ],
+    "ref": [
+      "Godot · 시그널 사용법",
+      "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html"
+    ],
+    "group": "게임 규칙",
+    "example": "플레이어가 동전에 닿으면 'coin_collected' 신호만 보내고, 점수판 UI와 효과음 재생기가 각자 이 신호를 받아 자기 할 일을 처리합니다.",
+    "contrast": "씬을 떠날 때 등록해 둔 이벤트 리스너를 해제하지 않으면 새 판을 시작할 때마다 점수가 2배, 3배로 중복 올라가는 누수 버그가 발생합니다."
+  },
+  {
+    "term": "Polygon",
+    "ko": "폴리곤(다각형 면)",
+    "meaning": "3D 모델의 표면을 이루는 최소 단위인 삼각형·사각형 평면 조각입니다. 폴리곤 수가 많을수록 곡선이 매끄러워지지만, 지나치게 많으면 학생용 크롬북이나 태블릿에서 3D 화면이 무거워집니다.",
+    "id": "mesh",
+    "aka": [
+      "폴리곤",
+      "트라이앵글",
+      "삼각형 면 수",
+      "Low Poly",
+      "3D 모델 면 수 최적화"
+    ],
+    "ref": [
+      "Blender · 메시 구조(꼭짓점·변·면)",
+      "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "웹 3D 교구 모델의 폴리곤을 12만 면에서 8천 면으로 줄이면 겉모양은 거의 같으면서도 브라우저 로딩과 회전이 부드러워집니다.",
+    "contrast": "AI 3D 생성 도구가 뽑은 고밀도 모델은 작은 소품 하나에 수십만 폴리곤이 들어가기 쉬워, 게임에 바로 넣지 말고 면 수 정리(리토폴로지·데시메이트)를 거쳐야 합니다."
+  },
+  {
+    "term": "Normal Map",
+    "ko": "노멀 맵",
+    "meaning": "모델의 실제 면을 울퉁불퉁하게 늘리지 않고, 각 픽셀이 빛을 어느 방향으로 튕겨낼지 파랑·보라빛 이미지로 속여 입체 요철을 표현하는 텍스처입니다. 벽돌 틈이나 천 주름을 가벼운 성능으로 살릴 때 씁니다.",
+    "id": "uv",
+    "aka": [
+      "노멀 맵",
+      "법선 맵",
+      "입체 요철 텍스처",
+      "보라색 텍스처 파일"
+    ],
+    "ref": [
+      "Godot · Standard Material 3D와 노멀 맵",
+      "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "평평한 직육면체 벽면에 벽돌 노멀 맵을 씌우면 조명을 움직일 때 벽돌 줄눈마다 실제 홈이 패인 것처럼 그림자가 생깁니다.",
+    "contrast": "실제 정점 위치를 밀어 올리는 변위 맵(Displacement Map)과 달리 빛 방향만 바꾸므로, 모델의 바깥 윤곽선을 옆에서 보면 여전히 매끈한 직선으로 보입니다."
+  },
+  {
+    "term": "Alpha Channel",
+    "ko": "알파 채널(투명도)",
+    "meaning": "이미지의 빨강·초록·파랑(RGB) 색 정보에 더해 각 픽셀이 얼마나 투명한지를 0부터 1까지 저장하는 네 번째 채널입니다. 캐릭터나 나무 주위의 네모난 흰 배경을 지워 게임 화면 위에 자연스럽게 얹으려면 알파 채널이 필수입니다.",
+    "id": "imageai",
+    "aka": [
+      "알파 채널",
+      "투명 배경",
+      "RGBA",
+      "PNG 투명도",
+      "캐릭터 뒤에 흰 네모가 따라다님"
+    ],
+    "ref": [
+      "MDN · 알파(Alpha) 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Alpha"
+    ],
+    "group": "그래픽·3D",
+    "example": "생성 AI가 만든 캐릭터 PNG에서 배경 픽셀의 알파 값을 0으로 비우면 교실 배경 위에 캐릭터 윤곽만 깔끔하게 겹쳐집니다.",
+    "contrast": "JPG 형식은 알파 채널을 지원하지 않아 투명 배경으로 저장해도 흰색이나 검은색 사각형으로 채워지며, 반투명 겹침이 많으면 렌더링 부담(오버드로)이 커집니다."
+  },
+  {
+    "term": "Raster",
+    "ko": "래스터 이미지",
+    "meaning": "화면을 작은 사각형 점(픽셀) 격자로 나누어 각 칸의 색을 저장하는 그림 방식입니다. 사진이나 손그림, 픽셀 아트 표현에 적합하지만 원래 크기보다 크게 확대하면 경계가 뭉개지거나 계단처럼 깨집니다.",
+    "id": "raster",
+    "aka": [
+      "래스터",
+      "비트맵",
+      "Bitmap",
+      "PNG JPG WebP",
+      "이미지를 키우면 흐려짐"
+    ],
+    "ref": [
+      "MDN · 래스터 이미지 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Raster_image"
+    ],
+    "group": "그래픽·3D",
+    "example": "64×64 픽셀 아이콘을 전자칠판 전체 크기로 늘리면 픽셀 경계가 흐릿해지거나 거친 사각형 블록이 드러납니다.",
+    "contrast": "수학 선과 곡선으로 그려 확대해도 선명한 벡터(SVG)와 대비되며, 픽셀 아트처럼 도트를 의도적으로 또렷하게 보여 주려면 보간을 끄는 설정(image-rendering: pixelated)이 필요합니다."
+  },
+  {
+    "term": "Global Illumination",
+    "ko": "전역 조명",
+    "meaning": "태양이나 전등에서 직접 닿는 빛뿐 아니라 벽과 바닥에 한 번 튕겨 나온 간접 반사광까지 함께 계산하는 조명 기법입니다. 전역 조명이 켜져야 그늘진 실내와 고가도로 밑이 새까만 덩어리가 아니라 자연스러운 밝기로 읽힙니다.",
+    "id": "unreal",
+    "aka": [
+      "GI",
+      "Lumen",
+      "전역 조명",
+      "간접광 반사",
+      "그림자 안쪽이 너무 어두움"
+    ],
+    "ref": [
+      "Unreal Engine · Lumen 전역 조명과 반사",
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-global-illumination-and-reflections-in-unreal-engine"
+    ],
+    "group": "그래픽·3D",
+    "example": "Unreal City Sample 고가도로 장면에서 Lumen 전역 조명을 켜면 아스팔트와 차체에 주변 반사광이 스며들어 어두운 아래쪽 윤곽이 살아납니다.",
+    "contrast": "실시간 전역 조명(Lumen)은 고사양 GPU를 요구하므로 학교 보급형 PC나 웹 게임에서는 빛을 미리 구워 텍스처로 저장하는 라이트맵(Baked GI)으로 대체합니다."
+  },
+  {
+    "term": "Orthographic",
+    "ko": "직교 투영",
+    "meaning": "카메라에서 멀리 있든 가까이 있든 물체의 크기를 똑같은 비율로 유지해 평행선이 끝까지 나란하게 보이도록 그리는 카메라 방식입니다. 2D 플랫포머, 전략 지도, 건축 도면처럼 거리와 칸 크기를 정확히 재야 할 때 씁니다.",
+    "id": "projection",
+    "aka": [
+      "직교 카메라",
+      "평행 투영",
+      "정사영",
+      "Orthographic Camera",
+      "원근감 없는 시점"
+    ],
+    "ref": [
+      "Three.js · OrthographicCamera 문서",
+      "https://threejs.org/docs/pages/OrthographicCamera.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "등대 섬을 직교 투영으로 바꾸면 앞쪽 부두와 뒤쪽 등대의 지붕 선이 멀어져도 줄어들지 않고 나란히 정렬됩니다.",
+    "contrast": "가까운 물체가 크게 보이는 원근 투영(Perspective)과 대비되며, 직교 카메라에서는 카메라를 앞뒤로 움직여도 물체가 커지지 않고 zoom이나 화면 범위(frustum)를 바꿔야 확대됩니다."
+  },
+  {
+    "term": "Perspective",
+    "ko": "원근 투영",
+    "meaning": "사람의 눈과 사진기처럼 카메라에서 멀어질수록 물체가 작아지고 평행선이 소실점으로 모이게 그리는 3D 카메라 방식입니다. 공간의 깊이와 속도감을 전달하는 1인칭·3인칭 3D 게임의 기본 시점입니다.",
+    "id": "projection",
+    "aka": [
+      "원근 카메라",
+      "투시 투영",
+      "Perspective Camera",
+      "소실점 시점"
+    ],
+    "ref": [
+      "Three.js · PerspectiveCamera 문서",
+      "https://threejs.org/docs/pages/PerspectiveCamera.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "열차 승강장을 원근 투영으로 보면 가까운 선로 폭은 넓고 멀리 뻗은 선로는 점차 좁아져 거리감이 또렷이 느껴집니다.",
+    "contrast": "직교 투영(Orthographic)과 달리 화면 끝으로 갈수록 물체가 왜곡되므로, 정확한 격자 판독이나 도면 비교용 도구에는 오히려 거리 판단을 헷갈리게 할 수 있습니다."
+  },
+  {
+    "term": "FOV",
+    "ko": "카메라 시야각",
+    "meaning": "원근 카메라가 한 화면에 좌우·상하로 얼마나 넓은 각도를 담아낼지 정하는 도(°) 단위 값입니다. 시야각이 넓으면 주변이 많이 보이지만 가장자리가 어안렌즈처럼 휘고, 좁으면 망원경처럼 평평하게 당겨 보입니다.",
+    "id": "projection",
+    "aka": [
+      "Field of View",
+      "에프오브이",
+      "화각",
+      "3D 화면이 어지럽고 가장자리가 늘어남"
+    ],
+    "ref": [
+      "Three.js · PerspectiveCamera FOV 속성",
+      "https://threejs.org/docs/pages/PerspectiveCamera.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "1인칭 교실 탐험에서 수직 FOV를 95도에서 60도로 낮추자 책상 모서리가 늘어나 보이던 왜곡과 학생의 3D 멀미가 줄어듭니다.",
+    "contrast": "카메라를 물리적으로 뒤로 빼는 이동(Dolly)과 달리 FOV만 키우면 원근 왜곡이 심해지므로, 3D 멀미를 줄이려면 FOV는 50~70도 안팎으로 안정적으로 둡니다."
+  },
+  {
+    "term": "Isometric",
+    "ko": "아이소메트릭 시점",
+    "meaning": "가로·세로·높이 세 축을 비스듬히 내려다보는 각도로 배치해 2D 그림만으로도 입체 공간과 건물 높이를 함께 읽게 만드는 투영 구도입니다. 농장 경영, 마을 짓기, 턴제 전술 지도에 널리 쓰입니다.",
+    "id": "iso",
+    "aka": [
+      "등각 투영",
+      "쿼터뷰",
+      "Quarter View",
+      "마름모 타일 지도"
+    ],
+    "ref": [
+      "Godot · 2D 아이소메트릭 공식 데모",
+      "https://github.com/godotengine/godot-demo-projects/tree/master/2d/isometric"
+    ],
+    "group": "그래픽·3D",
+    "example": "가로와 세로 비율이 2 대 1인 마름모 바닥 타일 위에 건물을 올려 교실 건물 앞면과 지붕을 동시에 보여 줍니다.",
+    "contrast": "진짜 3D 공간이 아니라 2D 마름모 좌표 변환으로 구현하는 경우가 많아, 마우스 클릭 좌표를 격자 칸으로 바꾸는 수식과 Y 정렬(Y-Sort)을 빠뜨리면 클릭이 빗나갑니다."
+  },
+  {
+    "term": "Parallax",
+    "ko": "패럴랙스 시차",
+    "meaning": "카메라가 이동할 때 먼 산과 구름은 천천히, 가까운 나무와 풀숲은 빠르게 스크롤해 평면 2D 배경에 공간 깊이를 만드는 기법입니다. 별도 3D 엔진 없이도 횡스크롤 게임 화면이 단조롭지 않게 살아납니다.",
+    "id": "parallax",
+    "aka": [
+      "패럴랙스 스크롤링",
+      "시차 배경",
+      "Parallax Scrolling",
+      "2D 배경 원근감"
+    ],
+    "ref": [
+      "Godot · 2D 패럴랙스 안내",
+      "https://docs.godotengine.org/en/stable/tutorials/2d/2d_parallax.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "주인공이 오른쪽으로 달릴 때 하늘 층은 0.2배, 건물 층은 0.5배, 발판 층은 1.0배 속도로 움직여 입체 거리감을 만듭니다.",
+    "contrast": "배경 장식 효과이므로 전경 장애물과 속도가 다른 배경 층의 명도 대비를 낮추지 않으면 학생이 밟을 수 있는 발판과 배경을 헷갈립니다."
+  },
+  {
+    "term": "Billboard",
+    "ko": "빌보드",
+    "meaning": "3D 공간에 놓인 2D 그림판이 카메라가 어느 각도로 돌아가든 항상 정면을 바라보도록 자동 회전시키는 기법입니다. 머리 위 이름표, 먼 나무, 반짝이는 불꽃처럼 3D 모델로 만들면 무거운 요소에 가볍게 씁니다.",
+    "id": "billboard",
+    "aka": [
+      "빌보드 스프라이트",
+      "항상 카메라를 보는 2D 그림",
+      "3D 이름표",
+      "Three.js Sprite"
+    ],
+    "ref": [
+      "Three.js · Sprite(빌보드) 문서",
+      "https://threejs.org/docs/pages/Sprite.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "3D 교실 지도를 어느 방향으로 돌려도 학생 아바타 머리 위 말풍선과 나무 그림이 납작하게 옆면으로 보이지 않고 항상 정면으로 읽힙니다.",
+    "contrast": "완전한 3D 메시와 달리 옆면이나 뒷면 모양이 없으므로, 카메라가 바로 위에서 수직으로 내려다보는 시점에서는 그림이 바닥에 누운 것처럼 부자연스러워집니다."
+  },
+  {
+    "term": "Z-Buffer",
+    "ko": "깊이 버퍼",
+    "meaning": "3D 화면의 픽셀마다 카메라로부터 얼마나 떨어져 있는지 깊이(Z) 값을 기록해 가까운 물체가 먼 물체를 자동으로 가리도록 판정하는 메모리입니다. 이 버퍼 덕분에 3D 물체를 그리는 순서와 상관없이 앞뒤가 맞게 겹칩니다.",
+    "id": "depth",
+    "aka": [
+      "Depth Buffer",
+      "제트 버퍼",
+      "깊이 검사",
+      "Z-Fighting",
+      "두 면이 겹쳐 지글거림"
+    ],
+    "ref": [
+      "MDN · WebGL depthFunc 깊이 버퍼 문서",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/depthFunc"
+    ],
+    "group": "그래픽·3D",
+    "example": "벽 뒤에 서 있는 캐릭터의 깊이 값이 벽보다 커서 GPU가 가려진 캐릭터 픽셀을 자동으로 버리고 벽만 화면에 남깁니다.",
+    "contrast": "포스터와 벽면처럼 두 3D 면을 완전히 같은 좌표에 겹쳐 두면 깊이 값 정밀도가 싸워 화면이 지글지글 깜빡이는 Z-파이팅(Z-Fighting)이 생기며, 반투명 물체는 뒤에서 앞으로 정렬해 그려야 합니다."
+  },
+  {
+    "term": "Anti-Aliasing",
+    "ko": "계단 현상 완화",
+    "meaning": "대각선이나 곡선 모서리가 픽셀 격자 때문에 톱니처럼 계단 모양으로 깨져 보이는 현상을 주변 색과 부드럽게 섞어 줄이는 처리입니다. 3D 건축선이나 얇은 도형 경계를 깔끔하게 읽히도록 돕습니다.",
+    "id": "pixel",
+    "aka": [
+      "AA",
+      "Multisample Anti-Aliasing",
+      "안티앨리어싱",
+      "계단 현상 제거",
+      "도형 테두리 계단 깨짐"
+    ],
+    "ref": [
+      "Godot · 3D 안티앨리어싱 안내",
+      "https://docs.godotengine.org/en/stable/tutorials/3d/3d_antialiasing.html"
+    ],
+    "group": "그래픽·3D",
+    "example": "3D 열차 지붕의 대각선 모서리에 MSAA를 켜면 거친 톱니 선이 매끄러운 직선으로 정리됩니다.",
+    "contrast": "픽셀 아트 게임에서 안티앨리어싱이나 선형 필터링을 켜 두면 의도한 도트 윤곽이 뿌옇게 번지므로, 픽셀 아트에는 오히려 꺼야 선명합니다."
+  },
+  {
+    "term": "DPR",
+    "ko": "기기 픽셀 비율",
+    "meaning": "CSS에서 정한 논리 1px을 실제 화면의 물리 픽셀 몇 개로 그리는지 나타내는 배율(예: 일반 모니터 1, 맥북·스마트폰 2~3)입니다. Canvas 크기를 DPR에 맞춰 조정하지 않으면 고해상도 태블릿에서 게임 글자와 선이 흐릿하게 번집니다.",
+    "id": "canvas",
+    "aka": [
+      "Device Pixel Ratio",
+      "디피알",
+      "레티나 해상도 흐림",
+      "캔버스 글자가 뿌옇게 보임"
+    ],
+    "ref": [
+      "MDN · Window.devicePixelRatio 문서",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio"
+    ],
+    "group": "그래픽·3D",
+    "example": "DPR이 2인 아이패드에서 캔버스 내부 해상도에 2를 곱하고 컨텍스트를 2배 확대해 그리면 점수 글자와 격자선이 또렷해집니다.",
+    "contrast": "DPR이 3인 스마트폰에서 3D 캔버스 픽셀 수를 그대로 9배(3×3) 늘리면 GPU가 과부하되므로 보통 Math.min(devicePixelRatio, 2)로 상한을 둡니다."
+  },
+  {
+    "term": "Sprite Sheet",
+    "ko": "스프라이트 시트",
+    "meaning": "캐릭터의 걷기·점프·표정 프레임 수십 장을 각각 따로 저장하지 않고 큰 이미지 파일 한 장에 격자로 모아 둔 그림 모음입니다. 파일을 한 번만 내려받아 잘라 그리므로 로딩 횟수와 드로 콜이 크게 줄어듭니다.",
+    "id": "sprites",
+    "aka": [
+      "스프라이트 시트",
+      "텍스처 아틀라스",
+      "Texture Atlas",
+      "2D 동작 모음 그림"
+    ],
+    "ref": [
+      "Godot · 2D 스프라이트 시트 애니메이션",
+      "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html"
+    ],
+    "group": "애니메이션",
+    "example": "걷기 8프레임과 점프 4프레임을 가로 8칸·세로 2칸 PNG 한 장에 담아 두고 좌표만 바꿔 연속 재생합니다.",
+    "contrast": "칸 사이의 여백(패딩) 없이 바짝 붙여 배치하면 화면 확대·축소 시 옆 프레임의 테두리 색이 번져 나오는 블리딩 오류가 생깁니다."
+  },
+  {
+    "term": "Keyframe",
+    "ko": "키프레임",
+    "meaning": "애니메이션에서 시작 자세, 가장 높이 뛴 순간, 착지 자세처럼 핵심 시점의 위치·회전·크기 값을 찍어 두는 기준점입니다. 사람이 모든 프레임을 일일이 그리지 않고 키프레임만 지정하면 중간 움직임은 컴퓨터가 채웁니다.",
+    "id": "easing",
+    "aka": [
+      "키프레임",
+      "핵심 프레임",
+      "타임라인 기준점",
+      "동작 시작 끝 지정"
+    ],
+    "ref": [
+      "Blender · 키프레임 개요",
+      "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html"
+    ],
+    "group": "애니메이션",
+    "example": "0초에 문 각도 0도, 0.5초에 90도 두 개의 키프레임만 찍어 두면 열차 문이 0.5초 동안 부드럽게 열립니다.",
+    "contrast": "모든 장면을 한 장씩 손으로 그리는 프레임 바이 프레임(셀) 애니메이션과 다르며, 키프레임 간격이 너무 촘촘하면 동작을 고칠 때 수정할 점이 불어납니다."
+  },
+  {
+    "term": "Tween",
+    "ko": "트윈 보간",
+    "meaning": "시작 값에서 목표 값까지 정해진 시간 동안 위치·크기·투명도를 코드로 자동 변화시키는 짧은 애니메이션 명령입니다. 점수 팝업이 떠오르거나 카드가 뒤집히는 연출을 별도 타임라인 도구 없이 한두 줄로 만듭니다.",
+    "id": "easing",
+    "aka": [
+      "In-Betweening",
+      "트윈",
+      "트위닝",
+      "부드러운 값 이동"
+    ],
+    "ref": [
+      "Godot · Tween 클래스 문서",
+      "https://docs.godotengine.org/en/stable/classes/class_tween.html"
+    ],
+    "group": "애니메이션",
+    "example": "정답 카드를 누르면 0.25초 동안 카드 크기를 1배에서 1.15배로 키웠다가 다시 1배로 되돌리는 트윈을 실행합니다.",
+    "contrast": "물리 엔진의 힘과 충돌을 무시하고 좌표를 강제로 옮기므로, 발판이나 캐릭터가 벽을 뚫고 지나가지 않아야 하는 이동에는 트윈 대신 물리 속도를 씁니다."
+  },
+  {
+    "term": "Easing",
+    "ko": "이징 가감속",
+    "meaning": "움직임이 처음부터 끝까지 기계처럼 똑같은 속도로 가지 않고, 서서히 출발하거나 도착 직전에 부드럽게 감속하도록 속도 곡선을 조절하는 규칙입니다. 같은 0.3초 이동이라도 이징 곡선 하나로 버튼과 팝업의 손맛이 크게 달라집니다.",
+    "id": "easing",
+    "aka": [
+      "이징",
+      "가감속 곡선",
+      "Ease-Out",
+      "Cubic Bezier",
+      "움직임이 뻣뻣하고 딱딱함"
+    ],
+    "ref": [
+      "MDN · CSS 이징 함수",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function"
+    ],
+    "group": "애니메이션",
+    "example": "결과 창이 나타날 때 빠르게 들어와 끝에서 천천히 멈추는 Ease-Out 곡선을 적용하면 화면이 정돈되어 보입니다.",
+    "contrast": "등속(Linear) 이동은 시계 초침이나 컨베이어 벨트에 맞고, 화면에 등장하는 UI에 Ease-In(느리게 출발)을 쓰면 반응이 굼뜬 것처럼 느껴집니다."
+  },
+  {
+    "term": "FPS",
+    "ko": "초당 프레임 수",
+    "meaning": "1초 동안 화면을 몇 번 새로 그려내는지 나타내는 빈도 단위입니다. 60 FPS는 한 장면을 16.6밀리초 안에 계산해 그린다는 뜻이며, 이 수치가 30 아래로 떨어지면 눈으로 뚝뚝 끊기는 버벅임이 느껴집니다.",
+    "id": "step",
+    "aka": [
+      "Frames Per Second",
+      "에프피에스",
+      "프레임레이트",
+      "Frame Rate",
+      "화면이 끊기고 버벅거림"
+    ],
+    "ref": [
+      "MDN · FPS 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/FPS"
+    ],
+    "group": "애니메이션",
+    "example": "효과 파티클 수를 2,000개에서 200개로 줄이자 학생 크롬북의 화면 출력이 24 FPS에서 안정적인 60 FPS로 회복됩니다.",
+    "contrast": "1인칭 슈팅 게임 장르 약어(First-Person Shooter)와 영문 철자가 같으므로 문맥에서 성능 지표인지 장르인지 구분해야 하며, 평균 FPS가 높아도 간헐적 프레임 드롭(1% 최저치)이 크면 체감상 끊깁니다."
+  },
+  {
+    "term": "Interpolation",
+    "ko": "보간",
+    "meaning": "알고 있는 두 값(예: 이전 위치와 다음 위치) 사이의 중간값을 비율에 따라 수학적으로 채워 넣는 계산입니다. 카메라가 주인공을 부드럽게 따라가거나 네트워크로 받은 상대 캐릭터의 뚝뚝 끊기는 이동을 매끄럽게 이을 때 씁니다.",
+    "id": "easing",
+    "aka": [
+      "Lerp",
+      "Linear Interpolation",
+      "선형 보간",
+      "Slerp",
+      "중간값 채우기"
+    ],
+    "ref": [
+      "Godot · 보간(Interpolation) 안내",
+      "https://docs.godotengine.org/en/stable/tutorials/math/interpolation.html"
+    ],
+    "group": "애니메이션",
+    "example": "카메라 좌표를 매 프레임 플레이어 위치 쪽으로 보간해 따라가게 하면 급정거할 때 화면이 홱 튀지 않고 부드럽게 멈춥니다.",
+    "contrast": "각도 회전에 단순 직선 보간(Lerp)을 쓰면 350도에서 10도로 갈 때 20도 대신 340도를 거꾸로 한 바퀴 빙 도는 오류가 나므로 각도 전용 보간(Slerp·lerp_angle)을 써야 합니다."
+  },
+  {
+    "term": "Particle System",
+    "ko": "파티클 시스템",
+    "meaning": "불꽃, 눈송이, 먼지, 정답 폭죽처럼 수십~수백 개의 작은 조각을 한 지점에서 뿜어내고 수명·중력·크기 변화를 규칙대로 계산해 자동 소멸시키는 시각 효과 장치입니다. 매번 그림을 그리지 않고도 타격감과 성취 피드백을 풍성하게 만듭니다.",
+    "id": "particles",
+    "aka": [
+      "파티클",
+      "입자 효과",
+      "폭죽 먼지 연출",
+      "Particle Emitter"
+    ],
+    "ref": [
+      "Godot · 2D 파티클 시스템",
+      "https://docs.godotengine.org/en/stable/tutorials/2d/particle_systems_2d.html"
+    ],
+    "group": "애니메이션",
+    "example": "캐릭터가 발판에 착지하는 순간 발밑에서 0.3초 동안 작은 회색 먼지 입자 12개가 양옆으로 퍼졌다가 사라집니다.",
+    "contrast": "수명이 끝난 파티클을 메모리에서 비우지 않거나 화면 전체를 덮는 반투명 큰 입자를 수백 개 겹치면 모바일 기기에서 급격한 발열과 프레임 저하가 일어납니다."
+  },
+  {
+    "term": "Blend Tree",
+    "ko": "애니메이션 혼합 트리",
+    "meaning": "서 있기, 걷기, 달리기 같은 여러 동작 클립을 이동 속도나 방향 값에 따라 자연스럽게 섞어 전환하는 제어 그래프입니다. 동작이 바뀔 때 자세가 순간적으로 뚝 끊기는 어색함을 줄여 줍니다.",
+    "id": "stateanim",
+    "aka": [
+      "블렌드 트리",
+      "애니메이션 트리",
+      "Animation Tree",
+      "동작 전환 그래프"
+    ],
+    "ref": [
+      "Godot · AnimationTree와 동작 혼합",
+      "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html"
+    ],
+    "group": "애니메이션",
+    "example": "이동 속도가 0에서 1로 올라갈 때 블렌드 트리가 대기 자세와 달리기 동작을 비율대로 섞어 발걸음이 매끄럽게 이어집니다.",
+    "contrast": "조건 분기(if 문)만으로 애니메이션을 즉시 덮어쓰면 달리기 끝자세에서 갑자기 정지 자세로 0초 만에 튀는 팝핑 현상이 나타납니다."
+  },
+  {
+    "term": "IK",
+    "ko": "역기구학",
+    "meaning": "어깨·팔꿈치 각도를 일일이 정하는 대신, 손이나 발이 닿아야 할 최종 목표 위치만 지정하면 컴퓨터가 중간 관절 각도를 거꾸로 계산해 주는 기법입니다. 계단 높이에 발을 정확히 디디거나 문고리를 잡을 때 씁니다.",
+    "id": "rig",
+    "aka": [
+      "Inverse Kinematics",
+      "아이케이",
+      "역운동학",
+      "계단에 발 맞추기"
+    ],
+    "ref": [
+      "Blender · 역기구학(IK) 개요",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html"
+    ],
+    "group": "애니메이션",
+    "example": "경사진 언덕 위에 캐릭터가 설 때 양발 목표점을 바닥에 붙이면 IK가 무릎과 발목 각도를 자동 굽혀 공중에 뜨지 않게 맞춥니다.",
+    "contrast": "위쪽 관절부터 차례로 각도를 돌리는 순기구학(FK, Forward Kinematics)과 반대 방식이며, 관절 회전 한계를 걸어 두지 않으면 팔꿈치가 바깥쪽으로 꺾이는 기괴한 자세가 나옵니다."
+  },
+  {
+    "term": "Reduced Motion",
+    "ko": "동작 줄이기 설정",
+    "meaning": "어지럼증이나 집중 방해를 겪는 사용자가 운영체제에서 켜 둔 '동작 줄이기' 환경 설정을 웹과 앱이 감지해 과도한 흔들림·자동 스크롤·확대 전환을 줄이는 접근성 규칙입니다. 학습용 게임에서는 필수 조작을 막지 않으면서 장식성 흔들림만 덜어냅니다.",
+    "id": "motionpref",
+    "aka": [
+      "prefers-reduced-motion",
+      "동작 줄이기",
+      "화면 흔들림 끄기",
+      "접근성 모션 제어"
+    ],
+    "ref": [
+      "MDN · prefers-reduced-motion 미디어 쿼리",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion"
+    ],
+    "group": "애니메이션",
+    "example": "prefers-reduced-motion이 켜진 기기에서는 화면 흔들림과 회전 전환을 끄고, 부드러운 투명도 전환으로만 정답 알림을 표시합니다.",
+    "contrast": "모든 움직임을 정지시키는 뜻이 아니므로, 사용자가 직접 재생 버튼을 누른 열차 정차 시연이나 게임 조작까지 멈춰 버리면 학습 자체가 불가능해집니다."
+  },
+  {
+    "term": "Canvas 2D",
+    "ko": "2D 캔버스",
+    "meaning": "HTML의 canvas 요소 영역 안에 자바스크립트로 사각형, 원, 선, 이미지를 픽셀 단위로 직접 그려 넣는 브라우저 기본 그래픽 API입니다. 별도 라이브러리나 설치 없이 가벼운 2D 게임과 원리 시연을 시작할 때 가장 단순합니다.",
+    "id": "canvas",
+    "aka": [
+      "HTML Canvas 2D Context",
+      "캔버스 2D",
+      "브라우저 2D 그리기",
+      "HTML5 Canvas"
+    ],
+    "ref": [
+      "MDN · CanvasRenderingContext2D 문서",
+      "https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D"
+    ],
+    "group": "웹·앱",
+    "example": "HTML 파일 하나에 canvas 요소를 두고 매 프레임 배경을 지운 뒤 공과 막대를 다시 그려 60 FPS 벽돌 깨기를 실행합니다.",
+    "contrast": "그려진 도형은 DOM 요소로 남지 않아 클릭된 도형이 무엇인지 직접 좌표로 계산해야 하며, 수천 개 스프라이트를 돌릴 때는 GPU 가속을 쓰는 WebGL(PixiJS·Phaser)보다 느립니다."
+  },
+  {
+    "term": "SVG",
+    "ko": "확장 가능 벡터 그래픽",
+    "meaning": "점의 색 대신 선, 원, 곡선의 수학 좌표를 XML 텍스트로 기록하는 웹 표준 벡터 이미지 형식입니다. 전자칠판이나 고해상도 모니터로 아무리 확대해도 글자와 도형 선이 전혀 깨지지 않고 파일 크기도 작습니다.",
+    "id": "svg",
+    "aka": [
+      "Scalable Vector Graphics",
+      "에스브이지",
+      "벡터 아이콘",
+      "확대해도 안 깨지는 그림"
+    ],
+    "ref": [
+      "MDN · SVG 기술 안내",
+      "https://developer.mozilla.org/en-US/docs/Web/SVG"
+    ],
+    "group": "웹·앱",
+    "example": "게임 안의 하트 아이콘, 지도 화살표, 도형 버튼을 SVG로 넣으면 휴대폰부터 86인치 전자칠판까지 테두리가 한결같이 선명합니다.",
+    "contrast": "사진이나 복잡한 붓질 그림에는 적합하지 않으며, 수천 개 SVG 도형을 매 프레임 움직이면 브라우저 DOM 재계산 부담 때문에 Canvas 2D나 WebGL보다 훨씬 느려집니다."
+  },
+  {
+    "term": "SPA",
+    "ko": "단일 페이지 앱",
+    "meaning": "처음에 HTML 페이지 하나만 불러온 뒤, 메뉴를 누를 때마다 서버에서 새 페이지를 다시 받지 않고 자바스크립트가 화면 내용만 즉시 갈아 끼우는 웹 앱 구조입니다. 게임 화면 전환과 상태 유지가 끊김 없이 이어집니다.",
+    "id": "react",
+    "aka": [
+      "Single-Page Application",
+      "에스피에이",
+      "단일 페이지 애플리케이션",
+      "새로고침 없는 화면 전환"
+    ],
+    "ref": [
+      "MDN · SPA 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/SPA"
+    ],
+    "group": "웹·앱",
+    "example": "React로 만든 퀴즈 앱에서 문제 설정·게임 실행·결과 분석 화면을 오가도 배경 음악이 끊기지 않고 상태가 그대로 유지됩니다.",
+    "contrast": "정적 호스팅에 올릴 때 하위 경로(/quiz/3)에서 새로고침하면 서버가 해당 파일을 못 찾아 404 오류가 나므로 리다이렉트 규칙이나 해시 주소를 설정해야 합니다."
+  },
+  {
+    "term": "SSR",
+    "ko": "서버 사이드 렌더링",
+    "meaning": "사용자가 주소에 접속할 때마다 서버가 데이터를 조회해 완성된 HTML을 그 자리에서 만들어 브라우저로 보내 주는 방식입니다. 로그인 사용자마다 다른 최신 학급 대시보드나 검색 노출이 중요한 페이지에 씁니다.",
+    "id": "nextjs",
+    "aka": [
+      "Server-Side Rendering",
+      "에스에스알",
+      "서버 렌더링",
+      "실시간 HTML 생성"
+    ],
+    "ref": [
+      "Next.js · 서버와 클라이언트 컴포넌트",
+      "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+    ],
+    "group": "웹·앱",
+    "example": "교사가 학급 통계 주소를 열면 서버가 최신 제출 점수를 읽어 표가 이미 채워진 HTML을 즉시 내려 줍니다.",
+    "contrast": "정적 파일만 올리는 정적 호스팅에서는 동작하지 않고 실행 서버가 필요하므로, 로그인이나 실시간 서버 조립이 필요 없는 단판 웹 게임에 도입하면 관리 부담만 늘어납니다."
+  },
+  {
+    "term": "SSG",
+    "ko": "정적 사이트 생성",
+    "meaning": "사용자가 접속할 때마다 서버가 페이지를 만들지 않고, 배포 전 빌드 단계에서 모든 HTML 파일을 미리 완성해 두는 방식입니다. 실행 서버 없이 무료 정적 호스팅에 올릴 수 있어 빠르고 장애 위험이 낮습니다.",
+    "id": "astro",
+    "aka": [
+      "Static Site Generation",
+      "에스에스에스지",
+      "정적 페이지 미리 생성",
+      "빌드 시점 HTML 생성"
+    ],
+    "ref": [
+      "MDN · SSG 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/SSG"
+    ],
+    "group": "웹·앱",
+    "example": "Astro로 교과 가이드북 120개 페이지를 빌드 시점에 HTML로 모두 뽑아 두면 100명이 동시에 접속해도 서버 지연 없이 즉시 열립니다.",
+    "contrast": "실시간 서버 렌더링(SSR)과 달리 내용을 고친 뒤 다시 빌드·배포해야 반영되므로, 매초 바뀌는 실시간 점수판은 페이지 안의 작은 클라이언트 API 호출로 분리합니다."
+  },
+  {
+    "term": "Hydration",
+    "ko": "하이드레이션",
+    "meaning": "서버가 먼저 그려 보낸 정적 HTML 뼈대 위에 브라우저의 자바스크립트가 붙어 버튼 클릭과 상태 변화가 살아 움직이게 연결하는 과정입니다. 이 과정이 끝나기 전에는 버튼이 보여도 눌리지 않을 수 있습니다.",
+    "id": "nextjs",
+    "aka": [
+      "하이드레이션",
+      "수화",
+      "HTML에 이벤트 연결",
+      "하이드레이션 불일치 오류"
+    ],
+    "ref": [
+      "React · hydrateRoot 문서",
+      "https://react.dev/reference/react-dom/client/hydrateRoot"
+    ],
+    "group": "웹·앱",
+    "example": "Next.js 페이지가 화면에 먼저 뜬 직후 React가 점수 버튼에 클릭 핸들러를 붙여 상호작용이 가능해집니다.",
+    "contrast": "서버가 그린 내용과 브라우저가 처음 계산한 내용(예: Date.now()나 Math.random() 난수)이 다르면 'Hydration mismatch' 오류가 나며 화면이 깜빡이거나 깨집니다."
+  },
+  {
+    "term": "Bundler",
+    "ko": "번들러",
+    "meaning": "개발 중 여러 파일로 나누어 작성한 TypeScript, CSS, 이미지, 외부 패키지를 브라우저가 빠르고 안정적으로 읽을 수 있는 배포용 파일 묶음으로 합치고 압축해 주는 빌드 도구입니다. Vite가 대표적인 현대 번들러 환경입니다.",
+    "id": "vite",
+    "aka": [
+      "번들러",
+      "모듈 묶음 도구",
+      "빌드 도구",
+      "Vite Rolldown esbuild"
+    ],
+    "ref": [
+      "Vite · 왜 번들러가 필요한가",
+      "https://vite.dev/guide/why.html"
+    ],
+    "group": "웹·앱",
+    "example": "소스 폴더의 40개 TypeScript 파일과 Phaser 패키지를 Vite로 빌드해 dist 폴더의 압축된 파일 몇 개로 배포합니다.",
+    "contrast": "단일 HTML 한 파일로 끝나는 아주 작은 수업 도구는 번들러 없이 표준 ES 모듈만 써도 되지만, npm 패키지나 TypeScript를 쓰기 시작하면 번들러가 필수입니다."
+  },
+  {
+    "term": "HMR",
+    "ko": "즉시 모듈 교체",
+    "meaning": "개발 중 코드를 저장할 때 웹페이지 전체를 새로고침하지 않고 바뀐 파일 조각만 실행 중인 브라우저에 갈아 끼우는 기능입니다. 게임 메뉴나 CSS 색상을 고칠 때 현재 화면 상태를 유지한 채 바로 결과를 확인합니다.",
+    "id": "vite",
+    "aka": [
+      "Hot Module Replacement",
+      "에이치엠알",
+      "핫 리로드",
+      "저장 즉시 반영"
+    ],
+    "ref": [
+      "Vite · 기능과 HMR 안내",
+      "https://vite.dev/guide/features.html"
+    ],
+    "group": "웹·앱",
+    "example": "Vite 개발 서버를 띄워 두고 점수판 글자 크기를 바꾸어 저장하면 0.1초 만에 화면만 갱신되고 열려 있던 대화창이 닫히지 않습니다.",
+    "contrast": "게임 루프(requestAnimationFrame)나 WebSocket 정리 코드를 빠뜨리면 HMR이 모듈을 교체할 때마다 이전 루프가 겹쳐 남아 게임 속도가 2배로 빨라집니다."
+  },
+  {
+    "term": "Responsive Design",
+    "ko": "반응형 설계",
+    "meaning": "교실 PC의 넓은 모니터, 10인치 태블릿, 세로 스마트폰처럼 화면 폭과 방향이 바뀌어도 글자가 잘리거나 가로 스크롤이 생기지 않도록 배치를 자동 조정하는 웹 설계 방식입니다. 학교 현장처럼 학생 기기가 제각각일 때 필수입니다.",
+    "id": "responsive",
+    "aka": [
+      "반응형 웹",
+      "모바일 대응",
+      "Media Query",
+      "좁은 화면 가로 넘침 방지"
+    ],
+    "ref": [
+      "MDN · 반응형 디자인 핵심 안내",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+    ],
+    "group": "웹·앱",
+    "example": "넓은 모니터에서는 게임 화면과 문제 목록을 좌우 두 단으로 두고, 640px 이하 스마트폰에서는 위아래 한 단으로 자동 쌓아 보여 줍니다.",
+    "contrast": "PC 해상도(예: 1280px)를 고정 숫자로 박아 두면 태블릿이나 세로 화면에서 버튼이 오른쪽 바깥으로 밀려나 누를 수 없게 됩니다."
+  },
+  {
+    "term": "ARIA",
+    "ko": "웹 접근성 속성",
+    "meaning": "HTML 기본 태그만으로 전달되지 않는 버튼의 열림 상태, 알림 메시지, 탐색 구역의 역할을 스크린 리더와 보조기기에 알려 주는 표준 속성 모음입니다. 시력이 약하거나 키보드만 쓰는 사용자도 게임 메뉴와 안내를 정확히 파악하게 돕습니다.",
+    "id": "webui",
+    "aka": [
+      "Accessible Rich Internet Applications",
+      "아리아",
+      "WAI-ARIA",
+      "스크린 리더 접근성"
+    ],
+    "ref": [
+      "MDN · ARIA 접근성 개요",
+      "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA"
+    ],
+    "group": "웹·앱",
+    "example": "점수 변경 안내 영역에 role='status'를 붙여 두면 화면을 보지 않고도 '정답입니다. 현재 30점'이 음성으로 바로 낭독됩니다.",
+    "contrast": "div 요소에 role='button'을 억지로 붙이는 것보다 원래부터 키보드와 초점이 내장된 button, details 같은 표준 HTML 요소를 먼저 쓰는 것이 첫 번째 원칙입니다."
+  },
+  {
+    "term": "PWA",
+    "ko": "프로그레시브 웹 앱",
+    "meaning": "웹 주소로 열리지만 홈 화면에 앱 아이콘으로 설치할 수 있고, 필요한 파일을 기기에 저장해 와이파이가 잠시 끊겨도 실행되는 웹 애플리케이션 규격입니다. 앱스토어 심사 없이 학교 태블릿에 수업 앱을 보급할 때 유용합니다.",
+    "id": "pwa",
+    "aka": [
+      "Progressive Web App",
+      "피더블유에이",
+      "설치형 웹 앱",
+      "오프라인 웹 게임"
+    ],
+    "ref": [
+      "MDN · 프로그레시브 웹 앱 안내",
+      "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps"
+    ],
+    "group": "웹·앱",
+    "example": "학생 태블릿 브라우저에서 '홈 화면에 추가'를 누르면 주소창 없는 전체 화면 앱으로 열리고 오프라인에서도 단어 카드가 작동합니다.",
+    "contrast": "네이티브 설치 파일(Tauri·Flutter)과 달리 운영체제 파일 시스템 자유 접근이나 iOS의 푸시·저장 용량 정책에서 브라우저 제약을 받으며 HTTPS 주소가 필수입니다."
+  },
+  {
+    "term": "AudioContext",
+    "ko": "웹 오디오 컨텍스트",
+    "meaning": "브라우저에서 효과음과 배경음을 합성·재생·음량 조절하는 Web Audio API의 중심 실행 장치입니다. 모바일과 최신 브라우저의 자동 재생 차단 정책 때문에 반드시 사용자의 첫 클릭이나 터치 이후에 잠금을 풀어야 소리가 납니다.",
+    "id": "audio",
+    "aka": [
+      "Web Audio API",
+      "오디오 컨텍스트",
+      "모바일 자동 재생 차단",
+      "게임 시작 시 소리가 안 남"
+    ],
+    "ref": [
+      "MDN · Web Audio API 모범 사례",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices"
+    ],
+    "group": "웹·앱",
+    "example": "학생이 '게임 시작' 버튼을 누르는 클릭 이벤트 안에서 audioCtx.resume()을 호출하자 아이패드에서도 점프 효과음이 정상 출력됩니다.",
+    "contrast": "페이지가 열리자마자 배경음을 자동 재생하려 하면 브라우저가 AudioContext를 suspended 상태로 막아 버리므로, 시작 버튼과 음소거 토글을 함께 설계해야 합니다."
+  },
+  {
+    "term": "Service Worker",
+    "ko": "서비스 워커",
+    "meaning": "웹페이지 뒤편에서 독립적으로 동작하며 네트워크 요청을 가로채 오프라인 캐시에서 파일을 대신 꺼내 주는 브라우저 스크립트입니다. PWA가 인터넷 없이도 열리게 만드는 핵심 엔진입니다.",
+    "id": "pwa",
+    "aka": [
+      "서비스 워커",
+      "오프라인 프록시 스크립트",
+      "PWA 캐시 갱신",
+      "배포했는데 학생 태블릿에 옛날 화면이 계속 뜸"
+    ],
+    "ref": [
+      "MDN · Service Worker API 문서",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API"
+    ],
+    "group": "웹·앱",
+    "example": "현장 체험 학습 중 데이터가 끊긴 야외에서도 서비스 워커가 미리 저장해 둔 생태 도감 HTML과 그림을 즉시 화면에 띄워 줍니다.",
+    "contrast": "캐시 버전 갱신 전략을 잘못 잡으면 교사가 버그를 고쳐 새 판을 배포해도 학생 기기에는 며칠째 예전 게임이 그대로 남는 문제가 생깁니다."
+  },
+  {
+    "term": "Type Safety",
+    "ko": "타입 안전성",
+    "meaning": "문자열이 들어갈 자리에 숫자를 넣거나 없는 속성 이름을 적는 실수를 프로그램을 실행하기 전 편집기와 컴파일 단계에서 미리 잡아내는 성질입니다. AI가 생성한 코드의 오타나 구버전 API 혼입을 초기에 걸러 줍니다.",
+    "id": "typescript",
+    "aka": [
+      "정적 타입 검사",
+      "Static Typing",
+      "타입 안정성",
+      "TypeScript tsc 검사"
+    ],
+    "ref": [
+      "TypeScript · 초심자용 타입 안내",
+      "https://www.typescriptlang.org/docs/handbook/typescript-from-scratch.html"
+    ],
+    "group": "웹·앱",
+    "example": "점수 객체의 score 철자를 scroe로 잘못 적자 브라우저를 열기도 전에 TypeScript 컴파일러가 빨간 밑줄로 정확한 줄을 알려 줍니다.",
+    "contrast": "Vite는 개발 속도를 위해 TypeScript 문법만 벗겨 낼 뿐 타입 검사를 하지 않으므로, 배포 전 반드시 tsc --noEmit 명령을 따로 실행해야 타입 안전성이 보장됩니다."
+  },
+  {
+    "term": "JSON",
+    "ko": "제이슨 데이터 형식",
+    "meaning": "이름과 값의 쌍, 목록 배열을 사람이 읽기 쉬운 텍스트로 정리해 게임 문제은행, 설정, 서버 응답을 주고받는 표준 데이터 형식입니다. 코드를 건드리지 않고 JSON 파일만 고쳐 퀴즈 문항이나 용어를 쉽게 바꿀 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "JavaScript Object Notation",
+      "제이슨",
+      ".json 파일",
+      "문제은행 데이터 형식"
+    ],
+    "ref": [
+      "MDN · JSON 작업 안내",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON"
+    ],
+    "group": "서버·데이터",
+    "example": "단어 퀴즈 50문항을 questions.json 파일로 분리해 두면 다음 단원 수업 때 코드 수정 없이 JSON 문항만 교체해 재사용합니다.",
+    "contrast": "일반 자바스크립트 객체와 비슷하지만 마지막 항목 뒤 쉼표(trailing comma), 주석, 작은따옴표를 허용하지 않아 한 글자만 틀려도 전체 파일 파싱이 실패합니다."
+  },
+  {
+    "term": "REST",
+    "ko": "레스트 API 방식",
+    "meaning": "웹 주소(URL)로 다룰 대상을 가리키고 GET(조회)·POST(생성)·PUT(수정)·DELETE(삭제) 같은 HTTP 동작으로 요청을 정리하는 가장 보편적인 서버 API 설계 규약입니다. 구조가 예측 가능해 프런트엔드와 서버가 매끄럽게 연결됩니다.",
+    "id": "serverapi",
+    "aka": [
+      "Representational State Transfer",
+      "RESTful API",
+      "레스트 API",
+      "HTTP 요청 규칙"
+    ],
+    "ref": [
+      "MDN · REST 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/REST"
+    ],
+    "group": "서버·데이터",
+    "example": "GET /api/classes/3/scores로 3반 점수를 조회하고, POST /api/classes/3/scores로 새 학생 점수를 제출합니다.",
+    "contrast": "요청할 때만 응답을 돌려주는 단방향 구조이므로, 1초에 10번씩 캐릭터 위치를 주고받는 실시간 대전에는 REST 반복 호출 대신 WebSocket을 써야 합니다."
+  },
+  {
+    "term": "CORS",
+    "ko": "교차 출처 자원 공유",
+    "meaning": "한 웹 주소(예: 학교 게임 사이트)에서 다른 도메인의 서버 API로 데이터를 요청할 때, 서버가 허용한 출처만 응답을 읽도록 통제하는 브라우저 보안 규칙입니다. 로컬 시험에서는 잘 되던 API가 배포 직후 막히는 대표 원인입니다.",
+    "id": "serverapi",
+    "aka": [
+      "Cross-Origin Resource Sharing",
+      "코르스",
+      "교차 출처 차단 오류",
+      "Access-Control-Allow-Origin"
+    ],
+    "ref": [
+      "MDN · CORS 안내",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+    ],
+    "group": "서버·데이터",
+    "example": "게임이 올라간 Cloudflare Pages 도메인을 백엔드 서버의 허용 목록(CORS 헤더)에 등록하자 차단되던 점수 제출 요청이 정상 통과합니다.",
+    "contrast": "브라우저 코드에서 헤더를 붙여 해결하는 문제가 아니라 요청을 받는 서버 쪽에서 허용 출처를 응답해야 풀리며, 인증 쿠키를 쓰면서 허용 출처를 전체(*)로 열어 두면 보안 오류가 납니다."
+  },
+  {
+    "term": "JWT",
+    "ko": "제이슨 웹 토큰",
+    "meaning": "사용자 번호, 역할, 만료 시각을 JSON으로 담고 서버 비밀 키로 서명해 위조할 수 없게 만든 문자열 인증 증표입니다. 로그인 뒤 브라우저가 매 API 요청에 JWT를 함께 보내면 서버가 매번 DB를 뒤지지 않고도 본인을 확인합니다.",
+    "id": "baas",
+    "aka": [
+      "JSON Web Token",
+      "제이더블유티",
+      "인증 토큰",
+      "로그인 서명 증표"
+    ],
+    "ref": [
+      "IETF · RFC 7519 JWT 표준 명세",
+      "https://datatracker.ietf.org/doc/html/rfc7519"
+    ],
+    "group": "서버·데이터",
+    "example": "Supabase 로그인 후 발급된 JWT에 담긴 사용자 ID를 데이터베이스 RLS 정책이 읽어 본인 학급 기록만 내려 줍니다.",
+    "contrast": "서명은 위조를 막아 주지만 본문(페이로드) 자체는 암호화가 아니라 누구나 디코딩해 읽을 수 있는 Base64 인코딩이므로, 비밀번호나 민감한 학생 개인정보를 절대 JWT 안에 넣지 않습니다."
+  },
+  {
+    "term": "OAuth",
+    "ko": "외부 계정 인증 위임",
+    "meaning": "교사가 직접 비밀번호 저장소와 가입 절차를 만들지 않고, 구글이나 학교 계정 같은 기존 인증 제공자에게 본인 확인을 맡겨 안전하게 로그인을 연결하는 표준 규약입니다. 비밀번호 유출 책임을 크게 덜어 줍니다.",
+    "id": "baas",
+    "aka": [
+      "Open Authorization",
+      "OAuth 2.0",
+      "오어스",
+      "구글 로그인 연동",
+      "소셜 로그인"
+    ],
+    "ref": [
+      "OAuth · OAuth 2.0 공식 개요",
+      "https://oauth.net/2/"
+    ],
+    "group": "서버·데이터",
+    "example": "교사용 문제 관리 화면에 Google OAuth를 연결해 별도 회원가입 없이 기존 학교 구글 계정으로만 접속하도록 제한합니다.",
+    "contrast": "테스트 주소(localhost)와 실제 배포 주소의 리다이렉트 URI를 인증 콘솔에 정확히 등록하지 않으면 로그인 직후 redirect_uri_mismatch 오류로 돌아오지 못합니다."
+  },
+  {
+    "term": "localStorage",
+    "ko": "브라우저 로컬 저장소",
+    "meaning": "서버나 로그인 없이 현재 사용 중인 브라우저 안에 간단한 문자열(약 5MB 이내)을 키와 값으로 저장해 창을 닫았다 열어도 기록을 남기는 웹 기능입니다. 한 기기에서 개인 연습 기록이나 설정을 이어 할 때 가장 가볍습니다.",
+    "id": "local",
+    "aka": [
+      "로컬 스토리지",
+      "기기 내 저장",
+      "브라우저 저장소",
+      "서버 없이 점수 저장"
+    ],
+    "ref": [
+      "MDN · Window.localStorage 문서",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+    ],
+    "group": "서버·데이터",
+    "example": "학생이 태블릿에서 푼 단어장 진행도와 음소거 설정을 localStorage에 저장해 다음 날 같은 브라우저를 열면 이어서 풉니다.",
+    "contrast": "다른 컴퓨터나 옆 학생 태블릿과는 기록이 전혀 공유되지 않으며, 학교 공용 PC의 시크릿 모드나 브라우저 캐시 초기화 정책이 켜져 있으면 수업이 끝나자마자 사라집니다."
+  },
+  {
+    "term": "IndexedDB",
+    "ko": "브라우저 내장 데이터베이스",
+    "meaning": "localStorage보다 훨씬 큰 용량의 구조화된 데이터, 그림, 소리 파일을 브라우저 내부에 비동기로 저장하고 조건 검색까지 지원하는 클라이언트 데이터베이스입니다. 오프라인 학습 앱이나 대용량 문제집 캐시에 적합합니다.",
+    "id": "local",
+    "aka": [
+      "인덱스드디비",
+      "브라우저 대용량 저장",
+      "오프라인 로컬 DB",
+      "IDB"
+    ],
+    "ref": [
+      "MDN · IndexedDB API 문서",
+      "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"
+    ],
+    "group": "서버·데이터",
+    "example": "생태 탐방 웹 앱이 오프라인에서 찍은 관찰 사진 20장과 설명을 IndexedDB에 임시 보관했다가 교실 와이파이에 연결되면 서버로 올립니다.",
+    "contrast": "간단한 문자열만 동기적으로 넣는 localStorage와 달리 이미지·바이너리까지 담을 수 있지만 API가 복잡하고, 마찬가지로 다른 기기 간 동기화는 별도 서버가 필요합니다."
+  },
+  {
+    "term": "Authoritative Server",
+    "ko": "권위 게임 서버",
+    "meaning": "플레이어 기기가 보낸 이동·점수 결과를 그대로 믿지 않고, 중앙 서버가 입력만 받아 충돌·체력·승패를 직접 판정해 모든 참가자에게 최종 상태를 내려 주는 멀티플레이 구조입니다. 점수 조작과 화면 불일치를 막습니다.",
+    "id": "nakama",
+    "aka": [
+      "권위 서버",
+      "서버 권위 판정",
+      "Server-Authoritative",
+      "멀티플레이 점수 조작 방지"
+    ],
+    "ref": [
+      "Heroic Labs · Nakama 권위 멀티플레이 개념",
+      "https://heroiclabs.com/docs/nakama/concepts/multiplayer/authoritative/"
+    ],
+    "group": "서버·데이터",
+    "example": "학생 브라우저가 '점수 9999점'을 보내도 권위 서버는 제출된 정답 선택지만 직접 채점해 실제 점수 80점만 순위표에 반영합니다.",
+    "contrast": "학생 기기끼리 결과를 믿고 공유하는 클라이언트 권위(P2P) 방식보다 공정하지만, 서버가 게임 규칙을 직접 실행해야 하므로 서버 코드와 운영 비용이 늘어납니다."
+  },
+  {
+    "term": "Latency",
+    "ko": "통신 지연 시간",
+    "meaning": "학생 기기에서 버튼을 눌러 서버로 요청을 보낸 뒤 응답이 다시 화면에 돌아오기까지 걸리는 시간(밀리초, ms)입니다. 지연 시간이 커지면 실시간 공동 플레이에서 내 캐릭터가 뒤늦게 반응하거나 남의 위치가 순간이동해 보입니다.",
+    "id": "sync",
+    "aka": [
+      "Ping",
+      "RTT",
+      "Round-Trip Time",
+      "레이턴시",
+      "핑 지연",
+      "네트워크 반응이 한 박자 늦음"
+    ],
+    "ref": [
+      "MDN · 네트워크 지연 시간 이해하기",
+      "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Understanding_latency"
+    ],
+    "group": "서버·데이터",
+    "example": "서버를 미국 서부 대신 서울 리전으로 옮기자 학급 실시간 퀴즈의 왕복 지연 시간이 180ms에서 20ms 수준으로 줄어듭니다.",
+    "contrast": "인터넷 회선 속도(대역폭, Mbps)가 빨라도 서버가 물리적으로 멀거나 학교 와이파이 혼잡이 심하면 지연 시간(ms)이 커져 실시간 게임이 답답해집니다."
+  },
+  {
+    "term": "Idempotency",
+    "ko": "멱등성(중복 방지)",
+    "meaning": "같은 요청을 네트워크 지연 때문에 두 번, 세 번 다시 보내더라도 결과가 처음 한 번 처리한 것과 똑같이 유지되는 성질입니다. 학생이 느린 와이파이에서 제출 버튼을 연타해도 점수가 두 번 합산되지 않게 막아 줍니다.",
+    "id": "hono",
+    "aka": [
+      "Idempotent",
+      "멱등성",
+      "중복 제출 방지",
+      "버튼 연타 시 점수 2배 저장 오류"
+    ],
+    "ref": [
+      "MDN · 멱등(Idempotent) 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+    ],
+    "group": "서버·데이터",
+    "example": "매 판마다 고유 번호(round_id)를 붙여 점수를 제출하고 서버가 이미 기록된 번호는 무시하도록 짜면 제출을 세 번 눌러도 1건만 저장됩니다.",
+    "contrast": "프런트엔드에서 버튼만 비활성화(disabled)하는 것으로는 페이지 새로고침이나 재전송 패킷을 막지 못하므로 반드시 서버 데이터베이스 고유 키로 멱등성을 지켜야 합니다."
+  },
+  {
+    "term": "Rate Limit",
+    "ko": "요청 횟수 제한",
+    "meaning": "특정 시간(예: 1분) 안에 한 사용자나 IP가 서버·AI API를 호출할 수 있는 최대 횟수를 제한하는 보호 장치입니다. 학생 한 명이 무한 반복 버튼이나 오류 루프를 일으켜 수업 전체의 API 한도와 요금을 소진하는 사고를 막습니다.",
+    "id": "api",
+    "aka": [
+      "레이트 리밋",
+      "호출 속도 제한",
+      "HTTP 429",
+      "Too Many Requests",
+      "수업 중 AI 응답이 갑자기 차단됨"
+    ],
+    "ref": [
+      "MDN · HTTP 429 Too Many Requests 문서",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
+    ],
+    "group": "서버·데이터",
+    "example": "학생당 AI 힌트 요청을 1분에 5회로 제한해 두면 버튼을 연타해도 6번째 요청은 429 안내를 돌려주어 전체 API 예산을 지킵니다.",
+    "contrast": "학교 교실은 30대 태블릿이 같은 외부 공인 IP를 공유하는 경우가 많아, IP 기준 제한을 너무 빡빡하게 걸면 한 반 전체가 동시에 접속할 때 정상 학생까지 차단됩니다."
+  },
+  {
+    "term": "Git",
+    "ko": "분산 버전 관리",
+    "meaning": "코드와 문서가 바뀐 시점마다 스냅샷(커밋)을 남겨 두고, AI 수정이 망가졌을 때 어제 잘 되던 상태로 정확히 되돌릴 수 있게 해 주는 이력 관리 도구입니다. 바이브 코딩에서 가장 먼저 익혀야 할 안전벨트입니다.",
+    "id": "git",
+    "aka": [
+      "깃",
+      "버전 관리",
+      "Commit",
+      "커밋 되돌리기",
+      "AI가 고친 뒤 예전으로 복구"
+    ],
+    "ref": [
+      "Git · Pro Git: Git이란 무엇인가",
+      "https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F"
+    ],
+    "group": "배포·운영",
+    "example": "점프 물리 수정 전에 커밋을 한 번 남겨 두면, AI가 코드를 꼬아 놓아도 git diff로 바뀐 줄을 확인하고 몇 초 만에 원상 복구합니다.",
+    "contrast": "폴더를 '게임_최종_진짜최종'처럼 복사해 쌓는 방식과 달리 변경된 줄만 기록하며, 온라인 저장소 사이트인 GitHub와 별개로 내 컴퓨터에서 혼자서도 완전히 작동합니다."
+  },
+  {
+    "term": "Branch",
+    "ko": "작업 가지(브랜치)",
+    "meaning": "지금 잘 돌아가는 기본 코드 줄기(main)를 건드리지 않고, 새 기능 실험이나 리팩터를 따로 진행할 수 있게 떼어 낸 독립된 작업 갈래입니다. 실험이 실패해도 브랜치만 버리면 본래 수업용 게임은 안전하게 남습니다.",
+    "id": "git",
+    "aka": [
+      "브랜치",
+      "작업 갈래",
+      "Git Branch",
+      "원본 안 망치고 새 기능 시험"
+    ],
+    "ref": [
+      "Git · Pro Git: 브랜치 개념 요약",
+      "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell"
+    ],
+    "group": "배포·운영",
+    "example": "내일 수업에 쓸 main 브랜치는 그대로 두고, 'add-sound-effect' 브랜치를 따로 만들어 효과음 기능을 안전하게 시험합니다.",
+    "contrast": "브랜치를 여러 개 만들어 놓고 병합(Merge) 없이 오래 방치하면 같은 파일을 양쪽에서 고쳐 코드 충돌(Conflict)이 커지므로 작은 기능 단위로 짧게 합칩니다."
+  },
+  {
+    "term": "Static Hosting",
+    "ko": "정적 호스팅",
+    "meaning": "서버 프로그램 실행 없이 이미 만들어진 HTML, CSS, 자바스크립트, 이미지, GLB 파일만 그대로 내려 주는 웹 배포 방식입니다. 단판 웹 게임이나 가이드북은 정적 호스팅만으로 무료에 가깝게 안정 운영할 수 있습니다.",
+    "id": "deploy",
+    "aka": [
+      "정적 웹사이트 배포",
+      "정적 파일 호스팅",
+      "Cloudflare Pages",
+      "링크로 게임 공유"
+    ],
+    "ref": [
+      "Cloudflare · Cloudflare Pages 개요",
+      "https://developers.cloudflare.com/pages/"
+    ],
+    "group": "배포·운영",
+    "example": "빌드된 dist 폴더를 Cloudflare Pages에 올리면 서버 관리나 절전 지연 없이 학생들에게 공유할 https:// 주소가 즉시 생깁니다.",
+    "contrast": "비밀 API 키를 숨기거나 데이터베이스에 안전하게 점수를 쓰는 서버 코드(FaaS·BaaS)는 실행할 수 없으므로, 비밀 키가 담긴 파일을 정적 폴더에 넣으면 전 세계에 공개됩니다."
+  },
+  {
+    "term": "CDN",
+    "ko": "콘텐츠 전송 망",
+    "meaning": "게임의 이미지, 3D 파일, 스크립트를 전 세계 여러 지역 거점 서버에 복사해 두었다가 학생과 가장 가까운 위치에서 빠르게 내려 주는 네트워크입니다. 한 반 30명이 동시에 링크를 열어도 로딩이 몰려 멈추지 않게 돕습니다.",
+    "id": "deploy",
+    "aka": [
+      "Content Delivery Network",
+      "씨디엔",
+      "전송 가속 망",
+      "가까운 서버에서 파일 전송"
+    ],
+    "ref": [
+      "MDN · CDN 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/CDN"
+    ],
+    "group": "배포·운영",
+    "example": "Cloudflare Pages에 올린 웹 게임의 GLB 모델과 그림 파일이 해외 본 서버가 아니라 서울 인근 거점(CDN)에서 학생 태블릿으로 빠르게 전송됩니다.",
+    "contrast": "CDN이 오래된 파일을 복사해 들고 있으면 새 버전을 배포한 직후에도 잠시 옛 파일이 보일 수 있어 파일 이름에 버전 해시를 붙이는 캐시 무효화가 함께 쓰입니다."
+  },
+  {
+    "term": "HTTPS / TLS",
+    "ko": "암호화 웹 통신",
+    "meaning": "브라우저와 서버 사이에 오가는 데이터를 TLS 암호화로 감싸 중간에서 훔쳐보거나 내용을 바꾸지 못하게 지키는 웹 보안 규약입니다. 마이크, 카메라, PWA 설치, 서비스 워커 같은 현대 웹 기능은 HTTPS 주소에서만 작동합니다.",
+    "id": "deploy",
+    "aka": [
+      "Hypertext Transfer Protocol Secure",
+      "Transport Layer Security",
+      "에이치티티피에스",
+      "SSL 인증서",
+      "자물쇠 보안 주소"
+    ],
+    "ref": [
+      "MDN · HTTPS 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/HTTPS"
+    ],
+    "group": "배포·운영",
+    "example": "게임을 https:// 주소로 배포하자 '주의 요함' 경고가 사라지고 학생 태블릿에서 홈 화면 설치와 음성 녹음 권한이 정상 열립니다.",
+    "contrast": "암호화되지 않은 http:// 사이트는 학교 보안 필터에서 차단되거나 최신 브라우저 API가 꺼지며, HTTPS 페이지 안에서 http:// 이미지를 불러오면 혼합 콘텐츠(Mixed Content)로 차단됩니다."
+  },
+  {
+    "term": "DNS",
+    "ko": "도메인 주소 변환",
+    "meaning": "사람이 외우기 쉬운 도메인 이름(예: playx.school.kr)을 컴퓨터가 실제 찾아갈 수 있는 서버 IP 주소로 바꿔 주는 인터넷 전화번호부입니다. 직접 구매한 도메인을 정적 호스팅이나 서버에 연결할 때 DNS 레코드를 설정합니다.",
+    "id": "deploy",
+    "aka": [
+      "Domain Name System",
+      "디엔에스",
+      "도메인 연결",
+      "CNAME A 레코드"
+    ],
+    "ref": [
+      "MDN · DNS 용어 정의",
+      "https://developer.mozilla.org/en-US/docs/Glossary/DNS"
+    ],
+    "group": "배포·운영",
+    "example": "도메인 관리 화면에서 CNAME 레코드를 Cloudflare Pages 주소로 연결하면 짧은 연구회 주소로 게임에 접속할 수 있습니다.",
+    "contrast": "DNS 기록을 고쳐도 전 세계 캐시(TTL)가 갱신되기까지 몇 분에서 길게는 몇 시간이 걸릴 수 있으며, 학교 방화벽 DNS가 신규 무료 도메인(.pages.dev 등)을 차단하는 경우도 미리 확인해야 합니다."
+  },
+  {
+    "term": "Cache",
+    "ko": "캐시 임시 저장",
+    "meaning": "한 번 내려받은 이미지, 글꼴, 스크립트 파일을 브라우저나 CDN에 잠시 저장해 두고 다음 방문 때 다시 받지 않고 즉시 꺼내 쓰는 속도 최적화 장치입니다. 로딩은 빨라지지만 수정본이 바로 안 보일 때 원인이 되기도 합니다.",
+    "id": "deploy",
+    "aka": [
+      "캐시",
+      "브라우저 캐시",
+      "Cache-Control",
+      "수정한 게임이 새로고침해도 안 바뀜"
+    ],
+    "ref": [
+      "MDN · HTTP 캐싱 안내",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching"
+    ],
+    "group": "배포·운영",
+    "example": "index.html은 매번 최신 여부를 확인하게 두고, 이름에 해시가 붙은 scripts/reader.js?v=a1b2는 길게 캐시해 속도와 최신성을 함께 잡습니다.",
+    "contrast": "파일 이름을 그대로 둔 채 내용만 덮어쓰면 학생 브라우저가 옛 캐시를 계속 보여 주므로, 빌드 시 파일명이나 쿼리 버전을 바꾸는 캐시 버스팅(Cache Busting)이 필요합니다."
+  },
+  {
+    "term": "Cold Start",
+    "ko": "콜드 스타트(첫 기동 지연)",
+    "meaning": "오랫동안 요청이 없어 잠들어 있던 무료 서버나 서버리스 함수가 첫 접속을 받을 때 컨테이너를 새로 깨우느라 몇 초에서 1분 가까이 응답이 늦어지는 현상입니다. 수업 시작 종이 치고 30명이 동시에 들어갈 때 멈춘 것처럼 보이게 만듭니다.",
+    "id": "render",
+    "aka": [
+      "콜드 스타트",
+      "서버 절전 깨우기 지연",
+      "첫 접속이 1분 걸림",
+      "유휴 중지 재기동"
+    ],
+    "ref": [
+      "Render · 무료 플랜 유휴 중지와 재기동 안내",
+      "https://render.com/docs/free"
+    ],
+    "group": "배포·운영",
+    "example": "Render 무료 서버가 15분 동안 미사용으로 잠든 상태에서 수업 첫 학생이 접속하자 화면이 약 50초간 대기한 뒤 열립니다.",
+    "contrast": "네트워크 속도 저하와 달리 첫 요청 한 번만 길게 막히는 구조적 제약이므로, 수업 5분 전에 교사가 먼저 한 번 열어 깨워 두거나 절전 없는 정적·엣지 구성을 선택합니다."
+  },
+  {
+    "term": "Environment Variable",
+    "ko": "환경 변수",
+    "meaning": "API 비밀 키, 데이터베이스 주소, 운영·개발 구분 값처럼 소스 코드 안에 직접 적으면 안 되는 설정을 실행 환경 바깥에서 주입하는 이름표 값입니다. 코드를 공개 저장소에 올려도 비밀 키가 함께 새어 나가지 않게 분리합니다.",
+    "id": "api",
+    "aka": [
+      "환경 변수",
+      ".env",
+      "API 키 분리",
+      "시크릿 설정",
+      "Env Var"
+    ],
+    "ref": [
+      "Vite · 환경 변수와 모드 안내",
+      "https://vite.dev/guide/env-and-mode.html"
+    ],
+    "group": "배포·운영",
+    "example": "AI API 키를 코드 대신 호스팅 대시보드의 환경 변수에 등록하고 서버 함수가 실행 시점에 그 값을 읽어 호출합니다.",
+    "contrast": "Vite의 VITE_ 접두어가 붙은 환경 변수는 빌드할 때 브라우저 자바스크립트 파일 안에 그대로 박히므로, 비밀 키에는 절대 클라이언트 접두어를 쓰지 않습니다."
+  },
+  {
+    "term": "CI / CD",
+    "ko": "자동 검사·배포 파이프라인",
+    "meaning": "코드를 저장소에 올릴 때마다 자동으로 타입 검사·단위 시험을 돌리고(CI), 통과한 판만 실제 웹 주소로 자동 배포(CD)하는 연결 공정입니다. 사람이 수동으로 파일을 복사하다 빠뜨리거나 깨진 판을 올리는 실수를 막아 줍니다.",
+    "id": "git",
+    "aka": [
+      "Continuous Integration",
+      "Continuous Delivery",
+      "Continuous Deployment",
+      "씨아이씨디",
+      "자동 빌드 배포",
+      "GitHub Actions"
+    ],
+    "ref": [
+      "GitHub · GitHub Actions 이해하기",
+      "https://docs.github.com/en/actions/get-started/understand-github-actions"
+    ],
+    "group": "배포·운영",
+    "example": "GitHub에 푸시하면 자동 워크플로가 TypeScript 검사와 빌드를 통과했을 때만 Cloudflare Pages의 실제 수업 사이트를 갱신합니다.",
+    "contrast": "자동 배포(CD)만 연결하고 검사 단계(CI)를 빼 두면 오타가 들어간 깨진 코드까지 몇 초 만에 수업 사이트에 그대로 덮어씌워집니다."
+  },
+  {
+    "term": "Container",
+    "ko": "컨테이너 실행 상자",
+    "meaning": "서버 코드뿐 아니라 그 코드가 돌아가는 데 필요한 언어 버전과 시스템 라이브러리까지 한 상자(이미지)에 묶어 어느 컴퓨터와 클라우드에서나 똑같이 실행되게 만드는 포장 기술입니다. '내 컴퓨터에서는 되는데 서버에서 안 된다'는 문제를 줄입니다.",
+    "id": "cloudrun",
+    "aka": [
+      "컨테이너",
+      "Docker",
+      "도커 이미지",
+      "Dockerfile",
+      "실행 환경 포장"
+    ],
+    "ref": [
+      "Docker · 컨테이너란 무엇인가",
+      "https://docs.docker.com/learn/content/what-is-a-container/"
+    ],
+    "group": "배포·운영",
+    "example": "Python FastAPI 채점 서버를 Dockerfile로 컨테이너 이미지화해 Cloud Run과 Render 어디든 같은 환경으로 배포합니다.",
+    "contrast": "운영체제 전체를 가상화하는 가상 머신(VM)보다 가볍지만, 컨테이너 안의 임시 파일은 서버가 재시작되면 사라지므로 학생 데이터는 반드시 외부 DB나 객체 저장소에 저장해야 합니다."
+  },
+  {
+    "term": "Object Storage",
+    "ko": "객체 파일 저장소",
+    "meaning": "3D 모델(GLB), 고해상도 그림, 음성, 영상처럼 용량이 큰 정적 파일을 데이터베이스 표가 아니라 파일 단위(객체)로 보관하고 웹 주소로 내려 주는 클라우드 저장소입니다. 호스팅의 파일 크기 제한을 우회하고 전송 비용을 낮춥니다.",
+    "id": "r2",
+    "aka": [
+      "오브젝트 스토리지",
+      "파일 저장소",
+      "Cloudflare R2",
+      "Amazon S3",
+      "대용량 에셋 저장"
+    ],
+    "ref": [
+      "Cloudflare · R2 객체 저장소 개요",
+      "https://developers.cloudflare.com/r2/"
+    ],
+    "group": "배포·운영",
+    "example": "정적 호스팅 한도(25MB)를 넘는 40MB짜리 3D 교구 모델과 음성 파일을 Cloudflare R2에 올리고 게임에서 주소로 불러옵니다.",
+    "contrast": "행과 열을 검색·집계하는 관계형 데이터베이스(SQL)와 역할이 다르며, 대용량 이미지나 오디오를 DB 안에 직접 집어넣으면 백업과 조회가 급격히 느려집니다."
+  },
+  {
+    "term": "SaaS",
+    "ko": "완성형 소프트웨어 서비스",
+    "meaning": "프로그램을 설치하거나 서버를 구축할 필요 없이 웹 브라우저로 바로 접속해 쓰는 완성된 클라우드 서비스입니다. 이미 필요한 기능을 갖춘 SaaS가 있다면 교사가 게임을 처음부터 직접 개발하기 전에 먼저 비교해 볼 기준선입니다.",
+    "id": "saas",
+    "aka": [
+      "Software as a Service",
+      "사스",
+      "완성형 웹 서비스",
+      "설치 없는 구독 소프트웨어"
+    ],
+    "ref": [
+      "Cloudflare · SaaS란 무엇인가",
+      "https://www.cloudflare.com/learning/cloud/what-is-saas/"
+    ],
+    "group": "배포·운영",
+    "example": "단순 객관식 퀴즈나 설문은 직접 백엔드를 구축하는 대신 기존 퀴즈 SaaS를 쓰고, 교과 특유의 조작 규칙이 필요할 때만 직접 제작합니다.",
+    "contrast": "개발 부품만 빌려 쓰는 BaaS·PaaS·IaaS와 달리 최종 화면까지 완성되어 있어 관리가 가장 편하지만, 서비스 요금 변경이나 기능 제약 밖의 맞춤 규칙은 넣기 어렵습니다."
+  },
+  {
+    "term": "MIME Type",
+    "ko": "파일 형식 응답 표식",
+    "meaning": "웹 서버가 파일을 내려 보낼 때 이 파일이 HTML인지, 자바스크립트인지, WebAssembly(.wasm)인지 브라우저에 알려 주는 표준 형식 표식(Content-Type)입니다. 이 표식이 잘못 붙으면 파일이 정상 업로드돼도 브라우저가 보안상 실행을 거부합니다.",
+    "id": "deploy",
+    "aka": [
+      "Multipurpose Internet Mail Extensions",
+      "마임 타입",
+      "Content-Type",
+      "application/wasm",
+      "스크립트나 웹 빌드가 실행 거부됨"
+    ],
+    "ref": [
+      "MDN · HTTP MIME 타입 안내",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/MIME_types"
+    ],
+    "group": "배포·운영",
+    "example": "서버가 .wasm 파일을 application/octet-stream이 아닌 application/wasm으로 응답하도록 맞추자 Godot 웹 게임 로딩 오류가 사라집니다.",
+    "contrast": "파일 이름 확장자(.js, .wasm)만 맞는다고 브라우저가 믿어 주지 않으며, 특히 ES 모듈과 WebAssembly는 서버의 정확한 MIME Type 헤더가 일치해야 실행됩니다."
+  },
+  {
+    "term": "Code Signing",
+    "ko": "코드 서명",
+    "meaning": "설치형 데스크톱·모바일 실행 파일(.exe, .dmg, .apk)에 개발자 인증서로 디지털 도장을 찍어 배포 중 파일이 변조되지 않았음을 운영체제에 증명하는 절차입니다. 서명이 빠지면 학교 PC에서 Windows SmartScreen이나 macOS Gatekeeper가 실행을 막습니다.",
+    "id": "tauri",
+    "aka": [
+      "코드 사이닝",
+      "앱 디지털 서명",
+      "Windows SmartScreen 경고",
+      "macOS 확인되지 않은 개발자 차단"
+    ],
+    "ref": [
+      "Tauri · Windows 앱 코드 서명 안내",
+      "https://v2.tauri.app/distribute/sign/windows/"
+    ],
+    "group": "배포·운영",
+    "example": "Tauri로 만든 교실용 설치 파일에 코드 서명 인증서를 적용해 배포하면 학생 Windows PC에서 파란색 경고창 차단 없이 설치됩니다.",
+    "contrast": "앱 빌드가 성공해 내 컴퓨터에서 실행되는 것과 다른 학교 PC에서 경고 없이 열리는 것은 별개이며, 유료 인증서 비용과 매년 갱신 절차가 부담이면 웹 링크나 PWA가 현실적입니다."
+  }
+]

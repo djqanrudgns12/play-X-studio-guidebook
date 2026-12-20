@@ -1,0 +1,86 @@
+{
+ "unity": {
+  "title": "편집기에서는 정상인데 빌드에서만 분홍색이 되는 GLB 재질",
+  "problem": "glTFast로 가져온 열차가 편집기나 빌드 한쪽에서만 분홍색으로 보입니다.",
+  "decision": "편집기에서도 분홍색이면 재질의 셰이더가 현재 렌더 파이프라인과 맞지 않는 경우입니다. 내장 셰이더는 Render Pipeline Converter로 바꾸고, 직접 만든 셰이더는 URP용으로 다시 작성합니다. 편집기에서는 정상이고 빌드에서만 분홍색이면 필요한 셰이더 변형이 빌드에 들어가지 않은 것입니다.",
+  "test": "편집기에서 장면을 실행해 추적한 변형을 ShaderVariantCollection으로 저장하고 Preloaded Shaders에 넣은 뒤 다시 빌드합니다. 이 빌드에서 색이 돌아오면 변형 누락으로 결론을 내립니다.",
+  "refs": [["glTFast · 셰이더 변형 포함", "https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.12/manual/ProjectSetup.html"], ["Render Pipeline Converter", "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/features/rp-converter.html"]]
+ },
+ "godot": {
+  "title": "물리 틱과 화면 갱신이 어긋나 생기는 떨림",
+  "problem": "144Hz 모니터에서 열차가 계단처럼 끊기고 60Hz 노트북에서는 덜 보입니다.",
+  "decision": "프로젝트 설정의 Physics Ticks per Second를 잠시 10으로 낮춰 증상을 키웁니다. 이때 Physics Interpolation을 끄면 끊기고 켜면 매끄러워지면 원인은 물리 틱과 화면 갱신의 차이입니다. 켜도 끊기면 _physics_process 밖에서 위치를 바꾸는 코드를 찾습니다.",
+  "test": "10틱에서 두 설정을 번갈아 녹화해 비교합니다. 순간이동 직후 꼬리처럼 번지면 위치를 정한 뒤 reset_physics_interpolation()을 호출했는지 봅니다. 판별 뒤에는 틱 수를 원래 값으로 되돌립니다.",
+  "refs": [["물리 보간 빠른 시작", "https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_quick_start_guide.html"], ["물리 보간 사용법", "https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/using_physics_interpolation.html"]]
+ },
+ "unreal": {
+  "title": "얇은 벽을 넘어 실내로 번지는 Lumen 간접광",
+  "problem": "대합실 안쪽 모서리가 바깥 햇빛을 받은 것처럼 밝게 번집니다. 벽은 편집기 화면에서 빈틈 없이 막혀 있습니다.",
+  "decision": "Epic의 Lumen 문서는 빛이 새지 않도록 벽을 10cm 이상 두께로 만들라고 안내합니다. 먼저 벽 메시가 평면 한 장인지 두께가 있는지 확인합니다. Lumen Scene 시각화에서 벽 일부가 비어 보이면 Lumen이 추적하는 장면에 벽이 제대로 표현되지 않은 것이고, 벽이 온전히 보이는데 번지면 두께 부족을 먼저 의심합니다.",
+  "test": "평면 벽을 10cm 두께의 상자로 바꿔 같은 시점과 조명에서 비교합니다. 번짐이 사라지면 두께, 남으면 Lumen Scene에서 빠진 메시를 원인으로 봅니다.",
+  "refs": [["Lumen 기술 세부 사항", "https://dev.epicgames.com/documentation/en-us/unreal-engine/lumen-technical-details-in-unreal-engine"]]
+ },
+ "phaser": {
+  "title": "내 컴퓨터에서는 보이고 배포하면 빠지는 그림",
+  "problem": "index.html을 더블클릭해 열면 그림이 하나도 나오지 않고, 배포한 주소에서는 일부 그림만 빠집니다.",
+  "decision": "Phaser 로더는 네트워크 요청으로 파일을 받으며, 브라우저는 로컬 파일 시스템을 직접 읽는 것을 막습니다. 모든 그림이 실패하면 로컬 웹 서버로 다시 엽니다. 서버에서 일부만 실패하면 FILE_LOAD_ERROR에서 실패한 파일의 키와 주소를 기록합니다. macOS 기본 디스크는 대소문자를 구분하지 않지만 리눅스 기반 서버는 구분하는 경우가 많습니다.",
+  "test": "네트워크 탭에서 실패한 요청이 404이고 코드의 Hero.png와 실제 hero.png처럼 대소문자만 다르면 경로 표기 문제로 결론을 내립니다.",
+  "refs": [["Phaser 로더 개념", "https://phaser.io/oss/docs/phaser/concepts/loader"], ["Loader 이벤트", "https://phaser.io/oss/docs/api-documentation/event/loader-events"]]
+ },
+ "three": {
+  "title": "따로 붙인 텍스처만 물 빠진 색으로 보이는 이유",
+  "problem": "GLB 열차에 따로 불러온 노선 표지 그림을 붙이자 표지만 흐리게 보입니다.",
+  "decision": "GLTFLoader는 GLB 안의 텍스처에 색 공간을 지정하지만, 따로 불러온 색 텍스처는 texture.colorSpace를 SRGBColorSpace로 직접 지정해야 합니다. normalMap, roughnessMap 같은 데이터 텍스처는 기본값을 유지합니다. 모델 전체가 Blender와 다르게 보이면 색 공간보다 조명, 환경 맵, 톤 매핑을 비교합니다.",
+  "test": "같은 그림을 GLB에 넣은 경우와 따로 불러온 경우를 나란히 두고, colorSpace 지정 뒤 둘이 같아지면 색 공간 누락으로 결론을 내립니다.",
+  "refs": [["three.js 색 관리", "https://threejs.org/manual/pages/color-management.html"], ["GLTFLoader", "https://threejs.org/docs/pages/GLTFLoader.html"]]
+ },
+ "blender": {
+  "title": "엔진에서 한쪽 면이 비어 보이는 표지판",
+  "problem": "Blender에서는 보이던 표지판이 엔진에서는 뒤에서 볼 때 사라지거나, 앞에서 봐도 비어 있습니다.",
+  "decision": "Viewport Overlays의 Face Orientation을 켜면 앞면은 파란색, 뒷면은 빨간색으로 표시됩니다. 카메라 쪽 면이 빨간색이면 법선이 뒤집힌 것이므로 Recalculate Outside로 바로잡습니다. 모두 파란색인데 뒤에서만 사라지면 단면 재질입니다. 재질의 Backface Culling을 켜면 glTF doubleSided가 꺼진 채 내보내집니다.",
+  "test": "법선만 고친 파일과 Backface Culling만 끈 파일을 따로 내보내, 엔진에서 어느 쪽이 해결되는지로 원인을 정합니다.",
+  "refs": [["Blender glTF 2.0 내보내기", "https://docs.blender.org/manual/en/5.2/addons/scene_gltf2.html"]]
+ },
+ "tauri": {
+  "title": "앱에 들어 있는 모델은 열리고 고른 파일은 열리지 않는 경우",
+  "problem": "앱에 포함한 기본 열차는 보이는데, 교사가 다운로드 폴더에서 고른 GLB는 빈 화면으로 남습니다.",
+  "decision": "빌드에 포함된 파일은 프런트엔드의 상대 경로로 읽습니다. 디스크의 다른 파일은 convertFileSrc로 바꾼 주소로 열고, tauri.conf.json에서 app.security.assetProtocol을 켜고 허용 경로를 scope에 넣어야 합니다. CSP를 쓴다면 모델 요청이 속하는 connect-src에 asset:와 http://asset.localhost를 허용합니다.",
+  "test": "scope에 $DOWNLOAD/**만 넣고 다운로드 폴더 파일은 열리되 바탕화면 파일은 막히면 허용 범위가 원인입니다.",
+  "refs": [["convertFileSrc와 asset 프로토콜", "https://v2.tauri.app/reference/javascript/api/namespacecore/"]]
+ },
+ "matter": {
+  "title": "ㄱ자 블록의 홈에 구슬이 들어가지 않는 경우",
+  "problem": "ㄱ자 블록 안쪽 홈에 구슬을 넣으려 해도 보이지 않는 벽에 막힌 듯 튕겨 나갑니다.",
+  "decision": "Bodies.fromVertices는 poly-decomp가 제공된 경우에만 오목한 꼭짓점을 볼록한 조각으로 나눕니다. 제공되지 않으면 꼭짓점 전체를 감싸는 볼록 껍질을 충돌 모양으로 씁니다. 디버그 렌더러의 와이어프레임에서 홈이 메워진 외곽선이 보이면 이 경우이고, 외곽선이 맞는데도 튕기면 구슬 속도와 블록 두께를 따로 봅니다.",
+  "test": "poly-decomp를 설치해 Common.setDecomp로 넘긴 뒤 body.parts의 개수가 늘고 구슬이 홈에 들어가면 볼록 껍질이 원인이라고 판단합니다.",
+  "refs": [["Matter.Bodies · fromVertices", "https://brm.io/matter-js/docs/classes/Bodies.html"]]
+ },
+ "glb": {
+  "title": "다른 뷰어에서는 열리는데 내 페이지에서만 실패하는 GLB",
+  "problem": "온라인 뷰어에서 잘 보이던 GLB가 직접 만든 Three.js 페이지에서만 오류를 냅니다.",
+  "decision": "GLB의 JSON 부분에서 extensionsRequired를 확인합니다. KHR_draco_mesh_compression이 있으면 DRACOLoader, EXT_meshopt_compression이 있으면 meshopt 디코더, KHR_texture_basisu가 있으면 KTX2Loader를 GLTFLoader에 연결합니다. 목록이 비어 있으면 주소와 서버 응답부터 봅니다.",
+  "test": "네트워크 탭에서 GLB 요청이 200인데 오류가 나면 디코더 누락, 404이면 경로 문제입니다. 디코더 파일 요청도 같은 방식으로 봅니다.",
+  "refs": [["GLTFLoader 확장과 디코더", "https://threejs.org/docs/pages/GLTFLoader.html"], ["glTF 2.0 명세", "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"]]
+ },
+ "projection": {
+  "title": "원근 카메라용 크기 조절 코드를 직교 카메라에 쓴 경우",
+  "problem": "직교 카메라로 바꾸자 창 크기에 따라 섬이 옆으로 늘어나고, 카메라를 가까이 옮겨도 커지지 않습니다.",
+  "decision": "PerspectiveCamera는 aspect로 화면 비율을 맞추지만 OrthographicCamera는 left, right, top, bottom으로 보이는 범위를 정합니다. 크기 처리 코드가 aspect만 바꾸면 직교 화면은 늘어납니다. 확대는 거리 대신 zoom을 바꾸고 updateProjectionMatrix()를 호출합니다.",
+  "test": "창 비율을 바꿔 원형 표지가 타원이 되면 범위 재계산 누락, zoom을 바꿔도 크기가 그대로면 updateProjectionMatrix() 누락으로 판단합니다.",
+  "refs": [["OrthographicCamera", "https://threejs.org/docs/pages/OrthographicCamera.html"], ["PerspectiveCamera", "https://threejs.org/docs/pages/PerspectiveCamera.html"]]
+ },
+ "rapier": {
+  "title": "닿는 것은 보이는데 충돌 이벤트가 오지 않는 경우",
+  "problem": "주사위가 바닥에 부딪혀 멈추는데 점수 계산 코드가 한 번도 실행되지 않습니다.",
+  "decision": "Rapier는 기본적으로 충돌 이벤트를 만들지 않습니다. 두 충돌체 중 하나 이상에 ActiveEvents.COLLISION_EVENTS를 켜고, world.step(eventQueue)에 큐를 넘겨 drainCollisionEvents로 꺼냅니다. 동적 바디가 없는 키네마틱·고정 바디 쌍은 기본적으로 충돌 검사를 하지 않으므로 ActiveCollisionTypes.KINEMATIC_FIXED를 더합니다.",
+  "test": "동적 주사위와 고정 바닥에서는 이벤트가 오고 키네마틱 막대와 고정 벽에서만 오지 않으면 충돌 유형 설정이 원인입니다.",
+  "refs": [["충돌 이벤트", "https://rapier.rs/docs/user_guides/javascript/advanced_collision_detection_js"], ["충돌체 설정", "https://rapier.rs/docs/user_guides/javascript/colliders"]]
+ },
+ "unitycli": {
+  "title": "에이전트가 보고한 Unity 실패를 종료 코드로 나누기",
+  "problem": "AI 에이전트가 Unity CLI로 시험을 돌린 뒤 실패했다고만 보고해, 코드를 고칠지 대기 시간을 늘릴지 정하지 못합니다.",
+  "decision": "unity command에 --wait를 붙이면 컴파일이나 빌드 실패는 6, 시험 실패는 8, 편집기 종료는 12, 시간 초과는 14로 끝납니다. 실행 중인 편집기를 제어하는 unity command는 Unity Pipeline 패키지가 필요하고, 프로젝트를 배치 모드로 실행하는 unity run과는 경로가 다릅니다.",
+  "test": "종료 코드가 8이면 NUnit 보고서에서 실패한 시험만 요약하게 하고, 14이면 --timeout을 늘려 같은 명령을 다시 실행해 결과가 바뀌는지 봅니다.",
+  "refs": [["Unity CLI · 편집기와 프로젝트 명령", "https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands"]]
+ }
+}

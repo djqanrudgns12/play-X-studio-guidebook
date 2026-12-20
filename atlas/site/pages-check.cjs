@@ -1,0 +1,94 @@
+// 공개된 정적 사이트에서 글 열기·원고 검색·모형 실행을 확인합니다. 계정과 입력 자료를 사용하지 않습니다.
+const { chromium, webkit } = require('playwright')
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const path = require('node:path')
+const root = path.resolve(__dirname,'../..')
+const base = 'https://play-x-studio.pages.dev/'
+const build = fs.readFileSync(path.join(root,'pages-v2/index.html'),'utf8').match(/catalog\.js\?v=([a-f0-9]+)/)[1]
+const output = process.argv[2]
+const run = async (type,width,height) => {
+  const name = type===chromium&&width<600?'chromium-mobile':type.name()
+  const browser = await type.launch({args:type===chromium?['--enable-unsafe-swiftshader']:[]})
+  const limit = setTimeout(()=>{console.error(name,'브라우저 응답 시간 초과');process.exitCode=1;browser.close().catch(()=>{})},55000)
+  const errors = [], posts = [], routes = []
+  try {
+    const p = await browser.newPage({viewport:{width,height},locale:'ko-KR',reducedMotion:'reduce'})
+    p.setDefaultTimeout(16500)
+    p.on('pageerror',e=>errors.push(e.message.slice(0,160)))
+    p.on('console',e=>{ if(e.type()==='error')errors.push(e.text().slice(0,160)) })
+    p.on('response',r=>{ if(r.status()>=400)errors.push([r.status(),r.url()]) })
+    p.on('request',r=>{ if(r.method()!=='GET'||r.url().includes('/api/ask'))posts.push(r.method()+' '+r.url()) })
+    const ready = async key=>{
+      await p.waitForFunction(k=>window.PX_RELEASE===true&&pathNow===k&&!document.querySelector('main.lost'),key)
+      await p.evaluate(()=>document.fonts.ready)
+      assert(await p.isVisible('main h1'))
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+      routes.push(key)
+    }
+    const snap = async key=>{
+      if(!output)return
+      await p.screenshot({path:path.join(output,name+'-'+key+'.png')})
+      const tree = await p.locator('body').ariaSnapshot()
+      fs.writeFileSync(path.join(output,name+'-'+key+'.txt'),tree)
+    }
+    const page = await p.goto(base)
+    assert.equal(page.status(),200)
+    await ready('home')
+    assert.equal(await p.evaluate(()=>PX_VERSION),build)
+    assert.equal(await p.locator('footer a[href*="review"]').count(),0)
+    await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
+    await snap('home')
+    if(width>=600){
+      await p.click('.cover a[href="#read/station"]')
+      await ready('read/station')
+      await p.click('[data-do=live]')
+      await p.waitForSelector('.trainview canvas:visible')
+      await p.click('[data-do=stop]')
+      await p.waitForFunction(()=>document.querySelector('.trainview output')?.textContent==='정차')
+      assert.match(await p.innerText('.tally'),/1회.*열림/)
+      await snap('station')
+      await p.goBack()
+      await ready('home')
+      await p.click('main a[href="#read/unity"]')
+      await ready('read/unity')
+      assert(await p.locator('.fromsource a[href^="https://"]').count()>0)
+      assert.equal(await p.locator('.sheet img').count(),0)
+    } else {
+      await p.click('main a[href="#recommend/0"]')
+      await ready('recommend/0')
+      assert.equal(await p.locator('main .rankline a').first().getAttribute('href'),'#read/githubpages')
+      await p.locator('main .rankline a').first().click()
+      await ready('read/githubpages')
+      await p.click('.actions [data-ask]')
+      await p.waitForSelector('#askForm button:enabled')
+      await p.fill('#askBox','GitHub Pages에서 점수판 서버를 실행할 수 있습니까?')
+      await p.click('#askForm button')
+      await p.waitForSelector('.citation a[href="#read/githubpages"]')
+      assert.equal(await p.innerText('.turn strong'),'가이드북에서 찾은 내용')
+      await p.click('[data-reset-talk]')
+      assert.equal(await p.innerText('#askForm button'),'자료 찾기')
+      await p.click('[data-dismiss-panel]')
+      await p.click('#bar .searchbtn')
+      await p.fill('#find input','타우리')
+      await p.click('#results a[href="#read/tauri"]')
+      await ready('read/tauri')
+      await p.goBack()
+      await ready('read/githubpages')
+    }
+    assert.deepEqual(posts,[])
+    assert.deepEqual(errors,[])
+    console.log(JSON.stringify({name,build,width,height,routes,errors,posts}))
+  } catch(e) {
+    console.error(name,routes,errors.slice(0,4),String(e.stack).slice(0,350))
+    process.exitCode=1
+  } finally {clearTimeout(limit);await browser.close()}
+}
+;(async()=>{
+  if(output)fs.mkdirSync(output,{recursive:true})
+  const browsers=process.argv.slice(3)
+  assert(browsers.every(n=>['chromium','chromium-mobile','webkit'].includes(n)),'검사 대상 브라우저가 올바르지 않습니다.')
+  if(!browsers.length||browsers.includes('chromium'))await run(chromium,1440,900)
+  if(!browsers.length||browsers.includes('chromium-mobile'))await run(chromium,360,740)
+  if(!browsers.length||browsers.includes('webkit'))await run(webkit,390,844)
+})().catch(e=>{console.error(e.message);process.exitCode=1})
