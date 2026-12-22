@@ -186,14 +186,120 @@ const runFreshGate = async () => {
     await p3.waitForFunction(()=>pathNow==='read/aitool'&&document.querySelectorAll('.px-spec-tr').length>=3)
     const stageColor=await p3.evaluate(()=>getComputedStyle(document.querySelector('.px-prompt-sec .px-stage-text')).color)
     assert.equal(stageColor,'rgb(230, 240, 251)','요청 스테이지 텍스트 대비 손상: '+stageColor)
-    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length,hybridVerified:true}))
+    // P0-7: 긴 일반 글(firebase, godot)에서도 우측 목차 6개 상한 유지 + data-rail 보존
+    for(const longId of ['firebase','godot']){
+      await p3.goto(base+'#read/'+longId)
+      await p3.waitForFunction(k=>pathNow===k&&!document.querySelector('main.lost'),'read/'+longId)
+      const rc=await p3.locator('.onpage button[data-section]').count()
+      assert(rc>=2&&rc<=6,'우측 목차 6개 초과 ('+longId+'): '+rc)
+    }
+    // P0-2: 본문 등록 실패(HTTP 200 빈 응답) 후 '다시 시도' 복구 검증
+    let scopeHits=0
+    await p3.route('**/entries/scope.js*',async route=>{
+      scopeHits++
+      if(scopeHits===1)return route.fulfill({status:200,contentType:'application/javascript',body:'/* malformed empty */'})
+      return route.continue()
+    })
+    await p3.goto(base+'#read/scope')
+    await p3.waitForSelector('main.lost [data-retry]')
+    await p3.click('main.lost [data-retry]')
+    await p3.waitForFunction(()=>pathNow==='read/scope'&&!document.querySelector('main.lost'))
+    assert.equal(scopeHits,2,'로더 재시도 네트워크 재요청 실패: '+scopeHits)
+    await p3.unroute('**/entries/scope.js*')
+    // 일반 분야 상위 탭 진입 패널(deploy 관리 5단계 · mechanics 기능 6묶음 · backend 공유 4단계)
+    await p3.goto(base+'#topic/deploy')
+    await p3.waitForFunction(()=>pathNow==='topic/deploy'&&document.querySelectorAll('.px-spectrum-grid li').length===5)
+    await p3.goto(base+'#topic/mechanics')
+    await p3.waitForFunction(()=>pathNow==='topic/mechanics'&&document.querySelectorAll('.px-mech-grid a').length===6)
+    await p3.goto(base+'#topic/backend')
+    await p3.waitForFunction(()=>pathNow==='topic/backend'&&document.querySelectorAll('.px-cat-entry .flow button').length>=4)
+    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length,hybridVerified:true,loaderRetry:scopeHits}))
+  } finally {await browser.close()}
+}
+// ADR-0007 필수 추가 뷰포트(320×568 · 844×390 · 1024×768 · 1280×720 · WebKit 844×390) 및 P0 회귀 검증
+const runResponsiveMatrix = async (engine, list) => {
+  const browser = await engine.launch({args:engine===chromium?['--enable-unsafe-swiftshader']:[]})
+  try {
+    for(const {width,height,mode} of list){
+      const p = await browser.newPage({viewport:{width,height},locale:'ko-KR',reducedMotion:'reduce'})
+      await p.addInitScript(()=>{try{localStorage.setItem('px-guide-level',JSON.stringify('expert'))}catch{}})
+      p.setDefaultTimeout(16500)
+      const errs=[]
+      p.on('pageerror',e=>errs.push(e.message.slice(0,160)))
+      p.on('console',e=>{if(e.type()==='error')errs.push(e.text().slice(0,160))})
+      await p.goto(base+'#topic/basics')
+      await p.waitForFunction(()=>window.PX_RELEASE===true&&pathNow==='topic/basics')
+      await p.evaluate(()=>document.fonts.ready)
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${engine.name()} ${width}x${height} 가로 넘침`)
+      if(mode==='xs320'){
+        assert.equal(await p.locator('#bar .searchbtn').getAttribute('aria-label'),'가이드북 검색','320px 검색 버튼 aria-label 누락')
+        assert(await p.locator('#bar .px-brand-short').isVisible(),'320px 축약 브랜드 숨김')
+        assert(await p.locator('.px-tabs-toggle').isVisible(),'320px 탭 펼치기 버튼 누락')
+        await p.click('.px-tabs-toggle')
+        assert.equal(await p.locator('.px-tabs-toggle').getAttribute('aria-expanded'),'true')
+        // P0-1: 모바일 목차 드로어 높이 및 끝 항목(보관함) 접근
+        await p.click('#bar [data-action="menu"]')
+        await p.waitForSelector('body.hasNav')
+        const navInfo=await p.evaluate(()=>({h:Math.round(document.getElementById('nav').getBoundingClientRect().height),tabInert:!!document.getElementById('tabbar')?.inert}))
+        assert(navInfo.h<=height+2,'320px 드로어 화면 밖 잘림: '+navInfo.h)
+        assert.equal(navInfo.tabInert,true,'드로어 개방 시 #tabbar inert 누락')
+        await p.locator('#nav a[href="#saved"]').scrollIntoViewIfNeeded()
+        await p.click('#nav a[href="#saved"]')
+        await p.waitForFunction(()=>pathNow==='saved')
+      }
+      if(mode==='land844'){
+        const barH=await p.evaluate(()=>Math.round(document.getElementById('bar').getBoundingClientRect().height))
+        assert(barH<=50,'844x390 상단 바 높이 초과: '+barH)
+        assert(!(await p.locator('#tabbar').isVisible()),'844x390 하단 탭 숨김 실패')
+        const menuH=await p.evaluate(()=>Math.round(document.querySelector('#bar [data-action="menu"]').getBoundingClientRect().height))
+        assert(menuH>=44,'844x390 상단 버튼 44px 미달: '+menuH)
+        await p.click('#bar [data-action="menu"]')
+        await p.waitForSelector('body.hasNav')
+        const navH=await p.evaluate(()=>Math.round(document.getElementById('nav').getBoundingClientRect().height))
+        assert(navH<=height+2,'844x390 드로어 잘림: '+navH)
+        assert(await p.locator('#nav a.px-side-contents').isVisible(),'가로 모드 드로어 전체 목차 링크 누락')
+        await p.locator('#nav a[href="#saved"]').scrollIntoViewIfNeeded()
+        await p.click('#nav a[href="#saved"]')
+        await p.waitForFunction(()=>pathNow==='saved')
+        await p.evaluate(()=>{location.hash='read/konva'})
+        await p.waitForFunction(()=>pathNow==='read/konva')
+        const devH=await p.evaluate(()=>Math.round(document.querySelector('.nativeStage .device').getBoundingClientRect().height))
+        assert(devH<=Math.round(height*0.68),'844x390 시연 높이 상한 초과(스크롤 갇힘 위험): '+devH)
+      }
+      if(mode==='tab1024'){
+        await p.evaluate(()=>{location.hash='read/vibe'})
+        await p.waitForFunction(()=>pathNow==='read/vibe')
+        assert(await p.locator('.px-inline-toc').isVisible(),'1024x768 태블릿 목차 칩 미표시')
+        assert(await p.locator('.px-inline-toc button').count()<=5,'태블릿 목차 칩 5개 초과')
+      }
+      if(mode==='board1280'){
+        await p.evaluate(()=>{location.hash='read/vibe'})
+        await p.waitForFunction(()=>pathNow==='read/vibe')
+        assert(await p.locator('.onpage button[data-section]').count()<=6,'1280x720 우측 목차 6개 초과')
+      }
+      assert.deepEqual(errs,[],`${engine.name()} ${width}x${height} 콘솔 오류: `+JSON.stringify(errs))
+      console.log(JSON.stringify({name:`responsive-${engine.name()}-${width}x${height}`,build,mode,ok:true}))
+      await p.close()
+    }
   } finally {await browser.close()}
 }
 ;(async()=>{
   if(output)fs.mkdirSync(output,{recursive:true})
   const browsers=posArgs.slice(1)
   assert(browsers.every(n=>['chromium','chromium-mobile','webkit'].includes(n)),'검사 대상 브라우저가 올바르지 않습니다.')
-  if(!browsers.length||browsers.includes('chromium')){await run(chromium,1440,900);await runFreshGate()}
+  if(!browsers.length||browsers.includes('chromium')){
+    await run(chromium,1440,900)
+    await runFreshGate()
+    await runResponsiveMatrix(chromium,[
+      {width:320,height:568,mode:'xs320'},
+      {width:844,height:390,mode:'land844'},
+      {width:1024,height:768,mode:'tab1024'},
+      {width:1280,height:720,mode:'board1280'}
+    ])
+  }
   if(!browsers.length||browsers.includes('chromium-mobile'))await run(chromium,360,740)
-  if(!browsers.length||browsers.includes('webkit'))await run(webkit,390,844)
+  if(!browsers.length||browsers.includes('webkit')){
+    await run(webkit,390,844)
+    await runResponsiveMatrix(webkit,[{width:844,height:390,mode:'land844'}])
+  }
 })().catch(e=>{console.error(e.message);process.exitCode=1})

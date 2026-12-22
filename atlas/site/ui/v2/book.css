@@ -1,5 +1,5 @@
 /* 02 · 구분선과 같은 기준선으로 제목, 수치, 보조 정보를 정돈합니다. */
-:root{--ink:var(--px-surface-stage);--secondary:var(--px-text-secondary);--muted:var(--px-text-muted);--line:var(--px-bg-subtle);--soft:var(--px-surface-tint);--prose:18px;--navH:65px}
+:root{--ink:var(--px-surface-stage);--secondary:var(--px-text-secondary);--muted:var(--px-text-muted);--line:var(--px-bg-subtle);--soft:var(--px-surface-tint);--prose:18px;--navH:var(--px-topbar-h)}
 body{font-kerning:normal;text-rendering:optimizeLegibility;letter-spacing:-.013em}
 body.large{--prose:21px}
 #main h1,#main h2,#main h3,.brand b{font-synthesis:none;letter-spacing:-.035em;line-height:1.33}
@@ -181,10 +181,10 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
  .conditionCompare .duo>div{padding:11px}#main .rating p{font-size:16px}
  #bar .askTop span{display:none}
 }
-@media(max-width:479px){#bar .smallbrand{font-size:15px}#bar .crumb .smallbrand{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}#bar{gap:2px;padding-inline:6px}.starts a b{font-size:14px}}
-@media(max-width:479px){#bar .smallbrand{visibility:hidden}#bar .crumb{flex:1}.starts a{padding-inline:2px}#main .pageintro{flex-wrap:wrap}.starts a b{font-size:14px}#main .chooseTabs{gap:5px}}
+@media(max-width:479px){#bar .smallbrand{font-size:15px}#bar .crumb .smallbrand{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex}#bar{gap:2px;padding-inline:6px}.starts a b{font-size:14px}}
+@media(max-width:479px){#bar .crumb{flex:1}.starts a{padding-inline:2px}#main .pageintro{flex-wrap:wrap}.starts a b{font-size:14px}#main .chooseTabs{gap:5px}}
 @media(max-height:540px){
- #utility[data-mode=ask]{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);top:8px;bottom:auto}
+ #utility[data-mode=ask]{height:calc(var(--px-vv-h) - 16px);max-height:calc(var(--px-vv-h) - 16px);top:calc(var(--px-vv-top) + 8px);bottom:auto}
  #utility .grip{padding:1px 9px}.chathead{margin:3px 14px}#askForm{padding:4px 12px}#askForm textarea{height:52px;margin:0}#askForm small{display:none}#askForm>div{position:absolute;right:17px;bottom:14px}#askForm textarea{padding-right:96px}.suggest{padding:1px 12px}
 }
 @media print{#utility,.starts,.askTop,.mapBtn,.askHere,.situation{display:none!important}.rankReturn{break-inside:avoid}}

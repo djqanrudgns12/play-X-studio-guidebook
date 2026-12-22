@@ -4,7 +4,7 @@
 
 ## 1. 프로젝트 개요 & 진입 경로
 - **목적**: School-X · Play-X Studio 교사용 게임 제작 가이드북 (`pages-v2/` 정적 SPA, Cloudflare Pages).
-- **원고·목차**: `atlas/site/content/` (`records.json`, `tree.mjs`, `v2/terms.json`, `v2/rankings.mjs`, `v2/practice.json`)
+- **원고·목차**: `atlas/site/content/` (`records.json`, `tree.mjs`, `v2/fields/`, `v2/versus.mjs`, `v2/terms.json`, `v2/rankings.mjs`, `v2/practice.json`)
 - **UI·미디어**: `atlas/site/ui/` (토큰: `tokens.css` · 내부 교정 도구: `design-lab.html`) · `atlas/site/media/`
 - **빌드·검증**: `atlas/site/build/` (`index.mjs`, `check-public.mjs`, `fonts.py`, `verify-design-tokens.mjs`, `lint-wiki.mjs`)
 - **공통 디자인 규약**: [design.md](./design.md) · **위키 색인**: [wiki/index.md](./wiki/index.md)

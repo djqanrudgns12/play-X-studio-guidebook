@@ -54,8 +54,15 @@ for(const o of data.items){
  refs[id]=o.refs
  entries[id]=o
  write('entries/'+id+'.js','PX_PAGES.'+id+'='+JSON.stringify(o)+';')
- const topics=[...(o.essay||[]).map(s=>s[0]),o.caseStudy?.title,...(o.howto?.traps||[]).map(t=>t[0])].filter(Boolean)
- chapters.push({id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay,badge:o.extras?.badge||''})
+ const topics=[...(o.essay||[]).map(s=>s[0]),o.caseStudy?.title,...(o.howto?.traps||[]).map(t=>t[0]),...(o.extras?.traps||[]).map(t=>t.symptom)].filter(Boolean)
+ const flags=[]
+ if(o.extras?.meta?.sunset)flags.push('sunset')
+ if(o.extras?.meta?.notice?.kind)flags.push(o.extras.meta.notice.kind)
+ const chap={id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay,badge:o.extras?.badge||''}
+ if(o.extras?.depth)chap.depth=o.extras.depth
+ if(o.extras?.scope)chap.scope=o.extras.scope
+ if(flags.length)chap.flags=flags
+ chapters.push(chap)
 }
 data.items=chapters
 // 목록과 검색에 쓰는 요약만 첫 화면에 싣고, 뜻·예시·차이·요청 문장은 용어를 펼칠 때 lexicon.js로 받습니다.
@@ -148,7 +155,7 @@ const metaDesc='School-X 교사를 위한 게임 제작 가이드북. 장르와 
 const corpus=JSON.stringify([data,lexicon,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
 execFileSync('uv',['run','--with','fonttools[woff]==4.69.1','--with','brotli==1.2.1','python','site/build/fonts.py',path.resolve(root),'--source',FONT_SOURCE],{input:corpus,stdio:['pipe','inherit','inherit']})
 const fontHash=createHash('sha256').update(fs.readFileSync(out('fonts/ui.woff2'))).digest('hex').slice(0,12)
-const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,BRAND_ICONS,fontHash])).digest('hex').slice(0,12)
+const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,art,widths,icons,BRAND_ICONS,fontHash])).digest('hex').slice(0,12)
 const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,BRAND_ICONS,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
 write('scripts/catalog.js','Object.assign(window,'+JSON.stringify(index)+')')
 const layerOrder='@layer reset, tokens, base, shell, components, views, demos;'

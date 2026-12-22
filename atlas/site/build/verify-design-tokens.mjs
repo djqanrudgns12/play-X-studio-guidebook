@@ -46,6 +46,7 @@ const REQUIRED_TOKENS = [
 
 const ALLOWED_WEIGHT = /^(400|500|600|700|normal|bold|inherit|var\(--px-fw-[a-z-]+\))$/i
 const ALLOWED_WIDTH_BP = new Set([479, 480, 767, 768, 1023, 1024, 1279, 1280])
+const ALLOWED_HEIGHT_BP = new Set([480, 520, 540, 960])
 
 function walkFiles(dir, ext, base = '') {
   const out = []
@@ -133,9 +134,16 @@ for (const rel of cssFiles) {
   if (transAll.length) errors.push(`${rel}: transition: all 금지 (${transAll.length}건)`)
   if (layoutTrans.length) errors.push(`${rel}: 레이아웃 속성 transition 금지 (${layoutTrans.length}건)`)
   if (willChange.length && !rel.startsWith('demos/')) errors.push(`${rel}: 정적 CSS will-change 금지 (${willChange.length}건)`)
-  for (const m of raw.matchAll(/@media[^{]*\((?:min|max)-width\s*:\s*(\d+)px\)/gi)) {
-    const px = Number(m[1])
-    if (!ALLOWED_WIDTH_BP.has(px)) errors.push(`${rel}: 5단 외 폭 브레이크포인트 @media ${px}px`)
+  for (const m of raw.matchAll(/@media\s*([^{]+)\{/gi)) {
+    const cond = m[1]
+    for (const wm of cond.matchAll(/(?:min|max)-width\s*:\s*(\d+)px/gi)) {
+      const px = Number(wm[1])
+      if (!ALLOWED_WIDTH_BP.has(px)) errors.push(`${rel}: 5단 외 폭 브레이크포인트 @media ${px}px`)
+    }
+    for (const hm of cond.matchAll(/(?:min|max)-height\s*:\s*(\d+)px/gi)) {
+      const px = Number(hm[1])
+      if (!ALLOWED_HEIGHT_BP.has(px)) errors.push(`${rel}: 허용 목록 외 높이 브레이크포인트 @media ${px}px`)
+    }
   }
 }
 
