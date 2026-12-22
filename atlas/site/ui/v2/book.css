@@ -22,11 +22,10 @@ body.large{--prose:21px}
 #bar .crumb .deskcrumb{min-width:0}
 #bar .deskcrumb b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 #bar .searchbtn{flex-shrink:0}
-.askTop,.askHere,.mapBtn,.resume,.starts a,.rankReturn,.when,.situation,.criteria summary,.otherRanks summary,.ratings summary,.moreTerms summary,.grip,.grip span,.chathead,.mapTop,.panelScroll button,.panelScroll>a,#askForm>div{display:flex;align-items:center;gap:8px}
-.askTop,.askHere{color:var(--px-accent-hover);font-weight:600;font-size:15px;line-height:1.4;min-height:40px}
+.askHere,.mapBtn,.resume,.starts a,.rankReturn,.when,.situation,.criteria summary,.otherRanks summary,.ratings summary,.moreTerms summary,.grip,.grip span,.chathead,.mapTop,.panelScroll button,.panelScroll>a,#askForm>div{display:flex;align-items:center;gap:8px}
+.askHere{color:var(--px-accent-hover);font-weight:600;font-size:15px;line-height:1.4;min-height:40px}
 .askHere{padding:6px 9px}
-.askTop{background:var(--px-surface-tint);border-radius:10px;padding:8px 12px;white-space:nowrap}
-.askHere:hover,.askTop:hover,.resume:hover{color:var(--px-surface-stage-deep);background:var(--px-accent-soft);border-radius:9px}
+.askHere:hover,.resume:hover{color:var(--px-surface-stage-deep);background:var(--px-accent-soft);border-radius:9px}
 button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 #main .actions{gap:8px;flex-wrap:wrap}
 .homeHead .resume{background:var(--soft);padding:7px 14px;color:var(--px-accent-hover);font-size:15px;max-width:48%;border-radius:22px}
@@ -118,34 +117,16 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 
 #utility{position:fixed;z-index:40;right:22px;top:calc(var(--navH) + 12px);width:min(406px,calc(100vw - 24px));max-height:calc(100vh - var(--navH) - 30px);max-height:calc(100dvh - var(--navH) - 30px);background:var(--px-bg-canvas);border:1px solid var(--px-raw-blue-100);border-radius:18px;box-shadow:0 16px 56px var(--px-bg-scrim),0 2px 8px var(--px-accent-soft);display:flex;flex-direction:column;overflow:hidden}
 #utility[data-mode=map]{width:340px}
-#utility[data-mode=ask]{height:min(665px,calc(100dvh - var(--navH) - 30px))}
 #utility .grip{padding:9px 12px 9px 17px;background:var(--px-surface-tint);justify-content:space-between;border-bottom:1px solid var(--line);touch-action:none;cursor:grab}
 .grip span svg{color:var(--px-text-muted)}
 #utility b{font-size:17px}
 .grip:active{cursor:grabbing}
-#utility .panelScroll,.chatlog{overflow:auto;overscroll-behavior:contain;padding:12px 19px 18px;min-height:0}
+#utility .panelScroll{overflow:auto;overscroll-behavior:contain;padding:12px 19px 18px;min-height:0}
 #utility .mapTop{border-bottom:1px solid var(--line);padding:4px 0 11px;justify-content:space-between}
 #utility .panelScroll h3{color:var(--muted);font-size:14px;margin:18px 0 6px}
 .panelScroll button,.panelScroll>a{width:100%;justify-content:space-between;text-align:left;min-height:41px;padding:7px;border-radius:8px;font-size:16px}
-.panelScroll button:hover,.panelScroll>a:hover,.suggest button:hover{background:var(--px-surface-tint);color:var(--px-accent-hover)}
+.panelScroll button:hover,.panelScroll>a:hover{background:var(--px-surface-tint);color:var(--px-accent-hover)}
 .panelScroll [data-clear-history]{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px}
-.chathead{justify-content:space-between;margin:14px 18px;line-height:1.35}
-.chathead button{white-space:nowrap;font-size:14px;color:var(--px-tone-slate);min-height:32px}
-.chatlog{flex:1;position:relative;scrollbar-width:thin}
-.chatlog:empty{display:none}
-.turn p{margin:6px 0;line-height:1.65;color:var(--px-surface-stage-deep);font-size:16px;white-space:pre-line}
-.turn .question{background:var(--px-surface-tint);padding:11px 15px;margin:0 0 16px 14%;border-radius:15px 15px 4px 15px;color:var(--px-surface-stage-deep)}
-.turn strong{font-size:14px;color:var(--px-tone-slate)}
-.turn+.turn{margin-top:23px}
-.citation{display:flex;flex-wrap:wrap;gap:6px 14px}
-.suggest{padding:2px 18px 16px;overflow:auto}
-.suggest button{display:block;text-align:left;color:var(--px-accent-hover);width:100%;border:1px solid var(--px-raw-blue-100);border-radius:10px;padding:11px;margin:8px 0;line-height:1.5;font-size:16px}
-#askForm{border-top:1px solid var(--line);padding:14px 18px 16px;flex:none;margin-top:auto}
-#askForm label,#askForm small{font-size:13px;line-height:1.5;color:var(--px-tone-slate)}
-#askForm textarea{resize:vertical;min-height:56px;width:100%;max-height:24dvh;background:var(--px-surface-tint);border:1px solid var(--px-text-on-dark-muted);padding:10px 12px;border-radius:10px;font:inherit;font-size:16px;color:var(--px-surface-stage-deep);margin:7px 0}
-#askForm>div{justify-content:space-between}
-#askForm button{color:white;background:var(--px-accent);padding:10px 14px;border-radius:10px;white-space:nowrap;font-size:15px}
-#askForm button:disabled{background:var(--px-tone-slate)}
 #utility button:focus-visible,.rank button:focus-visible{outline:3px solid var(--px-accent);outline-offset:-3px}
 @media(min-width:1280px){#main{max-width:1280px}#main .row a{padding:14px 0}.navlinks a{font-size:17px;min-height:37px}}
 @media(max-width:1279px){#main .ranking{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}#main .shelf{padding:18px}.starts a{gap:9px}.starts a>svg:last-child{display:none}#main .rankline small{font-size:16px}}
@@ -155,7 +136,7 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
  #main.home .cover h2{font-size:31px}#main.home .lead p{font-size:17px}
  .rankReturn{gap:8px}.rankReturn strong{flex-direction:column;gap:1px;align-items:flex-end}
  #bar .searchbtn{width:40px;min-height:42px;min-width:40px;padding:0;justify-content:center;background:none;border:0}#bar .searchbtn span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#bar .searchbtn kbd{display:none}
- .askTop{gap:5px;padding:8px;min-width:40px;justify-content:center}#bar .bare{min-width:38px}#bar{gap:5px}
+ #bar .bare{min-width:38px}#bar{gap:5px}
  #main .situation{display:block;font-size:16px}#main .situation select{display:block;width:100%;margin-top:7px}
  #main .smalltabs a,#main .chooseTabs button{font-size:15px;padding:7px 10px}
  #main .shelf .heading h2{font-size:18px}
@@ -163,7 +144,6 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 @media(max-width:767px){
  #utility,#utility[data-mode]{inset:auto 8px max(8px,env(safe-area-inset-bottom)) 8px;width:auto;max-height:calc(100vh - 22px);max-height:calc(100dvh - 22px)}
  #utility .grip{cursor:auto;padding:5px 12px 5px 18px}#utility .grip span svg{display:none}
- #utility[data-mode=ask]{height:min(78dvh,620px)}
 }
 @media(max-width:479px){
  #main .otherAreas{grid-template-columns:1fr}#main .shelf{margin:22px 0 10px}
@@ -179,15 +159,14 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
  .rankReturn{grid-template-columns:1fr 16px}.rankReturn strong{grid-row:2;flex-direction:row;gap:9px;align-items:center}
  #main .term summary{flex-wrap:wrap;gap:5px 9px}#main .term summary span{min-width:75px}
  .conditionCompare .duo>div{padding:11px}#main .rating p{font-size:16px}
- #bar .askTop span{display:none}
 }
 @media(max-width:479px){#bar .smallbrand{font-size:15px}#bar .crumb .smallbrand{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}#bar{gap:2px;padding-inline:6px}.starts a b{font-size:14px}}
 @media(max-width:479px){#bar .smallbrand{visibility:hidden}#bar .crumb{flex:1}.starts a{padding-inline:2px}#main .pageintro{flex-wrap:wrap}.starts a b{font-size:14px}#main .chooseTabs{gap:5px}}
 @media(max-height:540px){
- #utility[data-mode=ask]{height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);top:8px;bottom:auto}
- #utility .grip{padding:1px 9px}.chathead{margin:3px 14px}#askForm{padding:4px 12px}#askForm textarea{height:52px;margin:0}#askForm small{display:none}#askForm>div{position:absolute;right:17px;bottom:14px}#askForm textarea{padding-right:96px}.suggest{padding:1px 12px}
+
+ #utility .grip{padding:1px 9px}
 }
-@media print{#utility,.starts,.askTop,.mapBtn,.askHere,.situation{display:none!important}.rankReturn{break-inside:avoid}}
+@media print{#utility,.starts,.mapBtn,.askHere,.situation{display:none!important}.rankReturn{break-inside:avoid}}
 
 .nearby{margin:-11px 0 14px;display:flex;gap:6px 18px;flex-wrap:wrap}
 .nearby details[open]{width:100%}
@@ -249,8 +228,6 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 #main details.essay .diagram h3{display:none}
 #main details.essay .diagram{margin-top:3px}
 #main .onpage{max-height:calc(100vh - var(--navH) - 75px);overflow:auto;scrollbar-width:thin}
-#askForm label{display:block;margin-bottom:5px}
-@media(max-height:520px){#askForm textarea{padding:8px 112px 8px 10px}#askForm>div{right:19px;bottom:13px}.suggest{padding-top:0}}
 
 .indexPlate{width:100%;display:block;aspect-ratio:1.95;height:auto;border-radius:12px}
 .plateFallback{max-width:460px;margin:24px auto}.plateFallback figcaption{margin-top:8px;color:var(--secondary);font-size:15px}

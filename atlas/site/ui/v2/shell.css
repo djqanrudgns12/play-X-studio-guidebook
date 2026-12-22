@@ -249,17 +249,6 @@ body.gate-open #work {
   color: var(--px-text-primary);
 }
 
-#bar .askTop {
-  background: var(--px-accent-soft);
-  color: var(--px-accent);
-  border-radius: var(--px-radius-sm);
-}
-
-#bar .askTop:hover {
-  background: var(--px-raw-blue-100);
-  color: var(--px-accent-hover);
-}
-
 /* 클린 미스트 히어로 (탁한 회청색 그라디언트 제거) */
 #main.home .cover {
   background: var(--px-bg-grouped);
@@ -526,13 +515,11 @@ body.gate-open #work {
   }
 
   #bar .searchbtn span,
-  #bar .searchbtn kbd,
-  #bar .askTop span {
+  #bar .searchbtn kbd {
     display: none;
   }
 
   #bar .searchbtn,
-  #bar .askTop,
   #bar .bare {
     min-width: var(--px-touch-min);
     min-height: var(--px-touch-min);

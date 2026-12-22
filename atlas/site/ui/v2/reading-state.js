@@ -57,11 +57,10 @@ let utilityTrigger,utilityKind='',pendingContext=null
 const railTargets=()=>[...main.querySelectorAll('article,[data-rail]')]
 function closeUtility(returnFocus=true){
  if(utility.hidden)return
- stopInference();utility.hidden=true;utilityKind='';utility.innerHTML=''
+ utility.hidden=true;utilityKind='';utility.innerHTML=''
  if(returnFocus&&utilityTrigger?.isConnected)utilityTrigger.focus({preventScroll:true})
 }
 function showUtility(kind,title,html){
- if(utilityKind==='ask')stopInference()
  if(utility.hidden)utilityTrigger=document.activeElement
  utilityKind=kind;utility.hidden=false;utility.dataset.mode=kind;utility.setAttribute('aria-label',title)
  utility.innerHTML=`<div class="grip"><span>${icon('grip-vertical',16)}<b>${title}</b></span><button class="bare" data-dismiss-panel aria-label="패널 닫기">${icon('x',20)}</button></div>${html}`

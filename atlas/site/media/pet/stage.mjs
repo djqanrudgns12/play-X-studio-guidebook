@@ -1,4 +1,4 @@
-import {AmbientLight, CanvasTexture, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, SRGBColorSpace, Vector3, WebGLRenderer} from 'three'
+import {AmbientLight, CanvasTexture, DirectionalLight, Group, HemisphereLight, Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, Quaternion, Scene, SRGBColorSpace, TextureLoader, Vector3, WebGLRenderer} from 'three'
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
 import {I, Motion, RIG, reach, clamp} from './motion.mjs'
 
@@ -20,7 +20,9 @@ export async function createPet(canvas, {data, random} = {}) {
   scene.add(new HemisphereLight(0xffffff, 0xaeb9cc, 1.75), new AmbientLight(0xffffff, .35))
   for (const [x, y, z, k] of [[-1.6, 2.6, 2.6, 1.55], [2.4, 1.4, .6, .70], [.4, 1.8, -2.6, 1.15]]) {const l = new DirectionalLight(0xffffff, k); l.position.set(x, y, z); scene.add(l)}
   const floor = shadow(); scene.add(floor)
-  const gltf = await new GLTFLoader().parseAsync(data, ''), model = gltf.scene; root.add(model); root.updateMatrixWorld(true)
+  // 사이트 CSP는 blob을 이미지로만 허용합니다. fetch를 쓰는 ImageBitmapLoader 대신 <img>로 무늬를 읽습니다.
+  const loader = new GLTFLoader().register(parser => {parser.textureLoader = new TextureLoader(parser.options.manager); return {name: 'PX_image_texture'}})
+  const gltf = await loader.parseAsync(data, ''), model = gltf.scene; root.add(model); root.updateMatrixWorld(true)
   const node = {}; model.traverse(o => {node[o.name.replace(/^mixamorig:?/, '')] = o; if (o.isMesh) {o.frustumCulled = false; if (o.isSkinnedMesh) o.normalizeSkinWeights()}})
   const bone = {}
   for (const [name, o] of Object.entries(node)) if (o.isBone) {o.parent.getWorldQuaternion(q1); bone[name] = {o, rest: o.quaternion.clone(), up: q1.clone(), down: q1.clone().invert(), at: o.position.clone(), delta: new Quaternion()}}
