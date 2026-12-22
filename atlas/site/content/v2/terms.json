@@ -265,7 +265,8 @@
     "aka": [
       "CoT",
       "단계별 사고",
-      "Chain-of-thought prompting"
+      "Chain-of-thought prompting",
+      "사고 사슬"
     ],
     "ref": [
       "OpenAI · Reasoning best practices (영어)",
@@ -478,7 +479,8 @@
       "컨텍스트 윈도우",
       "문맥 한도",
       "AI 기억 용량",
-      "대화가 길어지자 초반 규칙을 잊음"
+      "대화가 길어지자 초반 규칙을 잊음",
+      "컨텍스트 창"
     ],
     "ref": [
       "Anthropic · 문맥 창 작동 원리",
@@ -1100,7 +1102,8 @@
     "id": "harness",
     "aka": [
       "GUI 에이전트",
-      "화면 조작 AI"
+      "화면 조작 AI",
+      "컴퓨터 유즈"
     ],
     "ref": [
       "Claude · Computer use tool (영어)",
@@ -3400,7 +3403,8 @@
     "id": "",
     "aka": [
       "레이스 컨디션",
-      "경합 조건"
+      "경합 조건",
+      "경쟁 조건"
     ],
     "ref": [
       "useEffect – React (영어)",
@@ -5780,7 +5784,8 @@
     "id": "debug",
     "aka": [
       "End-to-End 테스트",
-      "시나리오 테스트"
+      "시나리오 테스트",
+      "E2E 테스트"
     ],
     "ref": [
       "End-to-end, component, API, and accessibility testing in Cypress | Cypress Documentation (영어)",
@@ -6195,7 +6200,8 @@
     "id": "",
     "aka": [
       "미사용 코드",
-      "불필요 코드"
+      "불필요 코드",
+      "데드 코드"
     ],
     "ref": [
       "no-unreachable - ESLint - Pluggable JavaScript Linter (영어)",
@@ -6267,7 +6273,8 @@
       "Camel case",
       "PascalCase",
       "Snake case",
-      "Kebab case"
+      "Kebab case",
+      "네이밍 규칙"
     ],
     "ref": [
       "PEP 8 – Style Guide for Python Code | peps.python.org (영어)",
@@ -6881,7 +6888,7 @@
     "era": "core",
     "short": "현재 웹페이지 안에 다른 웹페이지를 끼워 넣는 태그",
     "example": "수업 자료 페이지 본문 한가운데에 유튜브 강의 영상을 iframe으로 넣습니다.",
-    "contrast": "iframe은 다른 웹페이지를 통째로 끼우고, API 호출은 데이터만 받아옵니다.",
+    "contrast": "iframe은 다른 웹페이지를 통째로 끼우고, API 호출은 데이터만 받아옵니다. 상대 사이트가 frame-ancestors로 막으면 내용이 나타나지 않습니다. 학생이 만든 HTML을 띄울 때는 sandbox 속성을 붙입니다.",
     "say": "유튜브 수업 영상을 반응형 크기의 iframe으로 삽입해 주세요.",
     "seen": "유튜브·구글 설문 공유 코드의 <iframe src=\"...\"> 태그"
   },
@@ -8441,7 +8448,8 @@
     "id": "react",
     "aka": [
       "VDOM",
-      "가상 문서 객체 모델"
+      "가상 문서 객체 모델",
+      "가상 DOM"
     ],
     "ref": [
       "Vue 공식 문서 · Rendering Mechanism (Virtual DOM)",
@@ -9331,7 +9339,8 @@
     "aka": [
       "Minify",
       "난독화 압축",
-      "축소화"
+      "축소화",
+      "미니파이"
     ],
     "ref": [
       "MDN · Minification",
@@ -9883,7 +9892,7 @@
   {
     "term": "WCAG",
     "ko": "웹 콘텐츠 접근성 지침",
-    "meaning": "인식의 용이성, 운용의 용이성, 이해의 용이성, 견고성 4원칙을 바탕으로 A, AA, AAA 등급별 접근성 준수 기준을 제시합니다.",
+    "meaning": "인식의 용이성, 운용의 용이성, 이해의 용이성, 견고성 네 원칙 아래 A, AA, AAA 등급으로 기준을 나눕니다. WCAG 2.2의 AA 기준에는 누르는 영역을 최소 24×24 CSS 픽셀로 두는 항목과 그 예외가 들어 있습니다.",
     "id": "",
     "aka": [
       "Web Content Accessibility Guidelines",
@@ -19284,7 +19293,8 @@
     "id": "shader",
     "aka": [
       "윤곽선 셰이더",
-      "테두리 셰이더"
+      "테두리 셰이더",
+      "외곽선"
     ],
     "ref": [
       "Three.js · OutlinePass (영어)",
@@ -23165,7 +23175,8 @@
     "id": "follow",
     "aka": [
       "카메라 셰이크",
-      "Camera Shake"
+      "Camera Shake",
+      "스크린 셰이크"
     ],
     "ref": [
       "Phaser.Cameras.Scene2D.Effects.Shake - Phaser v4.3.0 · Phaser (영어)",
@@ -24263,7 +24274,8 @@
     "id": "jump",
     "aka": [
       "손맛",
-      "주스(Juice)"
+      "주스(Juice)",
+      "게임 필"
     ],
     "ref": [
       "Game Feel: The Secret Ingredient (영어)",
@@ -24761,7 +24773,8 @@
     "id": "state",
     "aka": [
       "BT",
-      "행동 나무"
+      "행동 나무",
+      "비헤이비어 트리"
     ],
     "ref": [
       "Introduction to Behavior Trees — LimboAI 1.0 documentation (영어)",
@@ -24832,7 +24845,8 @@
       "Navigation Mesh",
       "네비메시",
       "이동 가능 구역 메시",
-      "3D NPC 길 찾기 바닥"
+      "3D NPC 길 찾기 바닥",
+      "내비메시"
     ],
     "ref": [
       "Godot · 3D 내비게이션 개요",
@@ -25307,7 +25321,8 @@
       "서버 권위 판정",
       "Server-Authoritative",
       "멀티플레이 점수 조작 방지",
-      "Server Authority"
+      "Server Authority",
+      "권한 서버"
     ],
     "ref": [
       "Heroic Labs · Nakama 권위 멀티플레이 개념",
@@ -27059,7 +27074,7 @@
     "era": "core",
     "short": "처음 이용한 사용자가 며칠 뒤 다시 돌아오는 비율",
     "example": "단원 복습 퀴즈를 배포한 뒤 다음 차시 수업에서 학생들이 오답 노트를 다시 열어 재도전하는 비율을 확인합니다.",
-    "contrast": "Retention은 사용자가 다시 돌아오는 비율이고, Conversion Rate는 특정 목표 행동 달성 비율입니다.",
+    "contrast": "Retention은 며칠 뒤 다시 돌아온 비율이고, Funnel은 한 번 쓰는 동안 단계마다 남은 비율입니다.",
     "say": "다음 차시 복습에서 학생이 지난 오답 문제만 바로 다시 풀어 볼 수 있도록 이어 풀기 진입 버튼을 만들어 Retention을 높여 주세요.",
     "seen": "GA4 Retention 개요 보고서와 다음 차시 복습 재접속률"
   },
@@ -27232,24 +27247,24 @@
   {
     "term": "Session Replay",
     "ko": "세션 리플레이(사용 녹화 재생)",
-    "meaning": "사용자가 누르고 스크롤한 과정을 다시 재생해 어디서 막혔는지 보는 도구입니다. 학생이 쓰는 화면에 붙이면 행동 기록을 수집하게 되므로 개인정보 처리부터 확인합니다.",
+    "meaning": "사용자가 누르고 스크롤한 과정을 다시 재생해 어디서 막혔는지 보는 도구입니다. Microsoft는 만 18세 미만을 대상으로 하는 사이트와 앱에 Clarity를 쓰지 않도록 안내하므로 학생용 화면에는 붙이지 않습니다.",
     "id": "",
     "aka": [
       "세션 녹화",
       "사용자 행동 재생"
     ],
     "ref": [
-      "Microsoft Clarity · About Clarity (영어)",
-      "https://learn.microsoft.com/en-us/clarity/setup-and-installation/about-clarity"
+      "Microsoft Learn · Clarity FAQ (영어)",
+      "https://learn.microsoft.com/en-us/clarity/faq"
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
     "star": 2,
     "era": "trend",
     "short": "사용자의 클릭·스크롤·화면 전환 과정을 영상처럼 재현해 보는 분석",
-    "example": "제출 버튼이 안 눌린다는 제보를 받고 세션 리플레이로 클릭 직전 입력 상태를 확인합니다.",
+    "example": "동료 교사용 시범 페이지에서 제출 버튼을 여러 번 누른 장면을 다시 재생해 보고 버튼 위치를 옮깁니다.",
     "contrast": "Session Replay는 한 사용자의 전체 흐름을 시간순 재생하고, Heatmap은 여러 사람의 클릭을 겹쳐 봅니다.",
-    "say": "학생 이름과 입력칸 텍스트를 마스킹 처리한 Microsoft Clarity Session Replay 연동 코드를 작성해 주세요.",
+    "say": "동료 교사 시범 페이지에만 Session Replay를 붙이고 입력칸 글자는 모두 가려 주세요.",
     "seen": "Microsoft Clarity의 Recordings 메뉴와 개인정보 마스킹"
   },
   {
@@ -27295,8 +27310,8 @@
     "era": "core",
     "short": "클릭·터치·스크롤이 몰리는 위치를 색의 진하기로 보여 주는 지도",
     "example": "버튼이 아닌 제목 그림을 학생들이 자꾸 누르는 현상을 클릭 히트맵으로 발견합니다.",
-    "contrast": "Heatmap은 여러 사용자의 클릭 밀도를 한 화면에 겹치고, Session Replay는 한 명씩 재생합니다.",
-    "say": "학생들의 클릭 좌표를 밀도 색상으로 겹쳐 보여 주는 Heatmap 디버그 오버레이를 만들어 주세요.",
+    "contrast": "Heatmap은 여러 사용자의 클릭 밀도를 한 화면에 겹치고, Session Replay는 한 명씩 재생합니다. 기기마다 화면 크기가 다르면 누른 자리가 어긋나므로 화면 폭별로 나눠 봅니다.",
+    "say": "클릭한 좌표를 이 기기에만 모아 밀도 색상으로 겹쳐 보여 주는 Heatmap 시험 화면을 만들어 주세요.",
     "seen": "Microsoft Clarity의 Heatmaps 클릭·스크롤 밀도 지도"
   },
   {
@@ -29144,7 +29159,8 @@
     "aka": [
       "CREATE VIEW",
       "가상 테이블",
-      "저장된 조회"
+      "저장된 조회",
+      "SQL View"
     ],
     "ref": [
       "PostgreSQL · CREATE VIEW",
@@ -42650,7 +42666,8 @@
     "aka": [
       "타입 체크",
       "tsc --noEmit",
-      "타입 검증"
+      "타입 검증",
+      "타입 검사"
     ],
     "ref": [
       "TypeScript TSConfig · noEmit",
@@ -51931,7 +51948,8 @@
     "aka": [
       "호출 순서",
       "스택 초과",
-      "stack overflow"
+      "stack overflow",
+      "스택 오버플로"
     ],
     "ref": [
       "MDN Web Docs",
@@ -68890,7 +68908,8 @@
     "aka": [
       "저작권법 제25조",
       "학교교육 목적 이용",
-      "수업목적 저작물"
+      "수업목적 저작물",
+      "수업 목적 이용"
     ],
     "ref": [
       "저작권법 제25조(학교교육 목적 등에의 이용) | 국가법령정보센터",
