@@ -39,7 +39,7 @@ code_refs:
 - **자동 회전 캐러셀은 전 화면 금지**합니다.
 - **가로 스냅 레일**: `767px` 이하 전문가 홈 커리큘럼 카드와 `introgenre` `.genrestrip`(8항목, `#topic/design/genres` 연결)에만 허용합니다. 3조건(항목 ≤12개 · 전체 보기 경로 존재 · 다음 항목 12~16% 노출), `IntersectionObserver` 끝 판정(scroll 이벤트 금지), 44px prev/next 버튼(키보드 포커스 접근 허용), ≤5개 mandatory 덱만 6px `aria-hidden` 도트 표시.
 - **브레드크럼**: `<main>` 맨 위 H1 앞 `<nav aria-label="현재 위치"><ol>` + `aria-current="page"`. 상단 바 `.crumb`는 브랜드로 축소하고 본문 `.subline`은 제거합니다.
-  - `#read/{id}`: PC 4단(`홈 › 분야 › 묶음 › 글`) / 태블릿 3단 / 모바일 2단. `#read/legacy`: `홈 › 전체 목차 › 지원 종료 기록`. `#lexicon/{term}`: `홈 › 용어 백과`.
+  - `#read/{id}`: PC 4단(`홈 › 분야 › 묶음 › 글`) / 태블릿 3단 / 모바일 2단. `#lexicon/{term}`: `홈 › 용어 백과`.
   - CSS `data-depth`로 리사이즈 재렌더 없이 절삭하며, 현재 항목 한 줄 ellipsis 예외는 본문 H1에 동일 전체 제목이 보일 때만 허용합니다.
   - `수준: 전문가 ▾` 스위처는 `<ol>` 밖 우측 묶음에 분리 배치합니다.
 

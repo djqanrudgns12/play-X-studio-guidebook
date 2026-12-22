@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import {tree,moved,tracks,pairs,routes} from './tree.mjs'
+import {tree,moved,retired,tracks,pairs,routes} from './tree.mjs'
 import {supplemental} from './v2/supplement.mjs'
 import {guides,howto} from './v2/guides.mjs'
 import {leads,sentences} from './v2/teaching.mjs'
@@ -112,7 +112,6 @@ export function assemble(){
    assert(!/(세요|어요|해요|까요|예요|이에요|해 줘)[.!?]/.test(stripMarkup(t.label+' '+t.cause+' '+t.action)),'증상 바 문체 '+catId)
   }
  }
- bind('legacy','deploy','지원 종료 기록','archive',true)
  assert.equal(byId.size,seen.size,'경로 없는 항목')
  for(const [label,,,rank,group] of scenarios){
   assert(rank.length>=2&&new Set(rank.map(r=>r[0])).size===rank.length,label)
@@ -125,5 +124,6 @@ export function assemble(){
  for(const id of Object.keys(queries))assert(byId.has(id),'검색 별칭 '+id)
  const places=new Set(cats.flatMap(c=>[c.id,...c.subs.map(([slug])=>c.id+'/'+slug)]))
  for(const [id,[base,...rest]] of Object.entries(moved))for(const to of [base,...rest.map(r=>r[1])])assert(places.has(to),'옮긴 주소 '+id+' → '+to)
- return {items,cats,groups,moved,tracks,pairs,choices:scenarios,galleries,routes,triage:stepTriage}
+ for(const [id,to] of Object.entries(retired))assert(!byId.has(id)&&(to==='contents'||to.startsWith('read/')&&byId.has(to.slice(5))),'정리한 글 '+id+' → '+to)
+ return {items,cats,groups,moved,retired,tracks,pairs,choices:scenarios,galleries,routes,triage:stepTriage}
 }

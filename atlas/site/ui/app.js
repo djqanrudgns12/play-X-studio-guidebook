@@ -91,8 +91,11 @@ async function render(){
  const cycle=++revision
  let path=location.hash==='#/'?'home':location.hash.slice(1)||'home'
  // 개편 전에 공유된 분류 주소는 새 위치로 바꿔 엽니다.
- const relocated=movedTopic(path)
- if(relocated){path=relocated;saveVisit(history.state,'#'+path)}
+ const relocated=movedTopic(path)||retiredPath(path)
+ if(relocated){
+  if(path.startsWith('read/'))setTimeout(()=>say('정리한 글이라 비슷한 내용으로 안내합니다.'),400)
+  path=relocated;saveVisit(history.state,'#'+path)
+ }
  let [key,x,y,z]=path.split('/')
  if(pathNow===path&&!main.hasAttribute('aria-busy'))return
  readingMemory.remember();closeUtility(false)
@@ -217,7 +220,7 @@ function openFinder(){
    if(parts.length>1&&parts.every(part=>i.search.some(field=>field.includes(part))))value+=20
    return [i,value]
   }).filter(([,s])=>s>0).sort((a,b)=>b[1]-a[1]).map(([o])=>o):['vibe','station','unity','godot','matter','react','baas','iaas'].map(item)
-  const page=q&&!results.length?['introgenre','vibe'].map(item):results.filter(o=>o.id!=='legacy')
+  const page=q&&!results.length?['introgenre','vibe'].map(item):results
   function hit(o){return link('read/'+o.id,groupIcon(cat(o.cat))+`<span><strong>${esc(o.name)}</strong><small>${cat(o.cat).name} · ${o.sub}</small></span>`+icon('arrow-up-right',16))}
   const cue=term?`<div class="gloss"><strong>${esc(term.term)} · ${esc(term.ko)}</strong><p>${esc(termFull(term).meaning||term.short||'')}</p>${textAction('lexicon/'+encodeURIComponent(term.term),'용어 백과에서 보기')}</div>`:''
   const termHits=q.length>1?indexTerms.filter(t=>t!==term&&t.exact.some(w=>w.startsWith(q))).sort((a,b)=>(b.star||0)-(a.star||0)).slice(0,4):[]

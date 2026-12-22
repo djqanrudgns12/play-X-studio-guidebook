@@ -7,7 +7,7 @@ const files = new Set([
   'lexicon.json','v2/creators.json','v2/lexicon-groups.json','chat-eval.json','chat-questions.json','chat-synonyms.json','chat-notes.json','chat-vectors.json'
 ])
 const fields = {
-  assembled: 'items cats groups moved tracks pairs choices galleries routes triage',
+  assembled: 'items cats groups moved tracks pairs choices galleries routes triage retired',
   a: 'id name en alias lead fit risk note prompt essay howto project archived cat sub slug signals next refs demo extras',
   x: 'badge quick clinic panel builder checks trapsDetail promptCheck',
   h: 'steps done traps',
@@ -34,7 +34,7 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
     if (name.endsWith('.json') && !files.has(name)) throw Error('미등록 원고 ' + name)
   }
   check('assembled', assembled)
-  const {items,choices,pairs,cats,tracks,triage={}} = assembled
+  const {items,choices,pairs,cats,tracks,triage={},retired={}} = assembled
   const pages = new Map(items.map(o=>[o.id,o]))
   const docs = new Map()
   function add(id,kind,page,title,alias,paragraphs,url,link='#read/'+page) {
@@ -131,7 +131,10 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
   // 보충 지식: 원고에 없는 교실 상황을 공식 문서로 확인해 적은 챗봇 전용 자료
   for (const n of notes) {
     check('n',n)
-    add('n:'+n.id,'note',n.page,n.title,[pages.get(n.page)?.name],[n.body],n.url)
+    // 연결한 글이 정리되었으면 옛 주소와 같은 곳으로 잇습니다.
+    const page = pages.has(n.page) ? n.page : retired[n.page]?.replace('read/','')
+    if (!pages.has(page)) throw Error('보충 지식의 글 없음 '+n.id+' → '+n.page)
+    add('n:'+n.id,'note',page,n.title,[pages.get(page).name],[n.body],n.url)
   }
   tracks.forEach((row,i)=>{
     const [title,lead,keys] = tuple(row,3)

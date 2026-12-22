@@ -26,7 +26,7 @@ const practice=JSON.parse(include('site/content/v2/practice.json','{}'))
 const termGroups=JSON.parse(include('site/content/v2/lexicon-groups.json','[]'))
 const creators=JSON.parse(include('site/content/v2/creators.json','[]'))
 const conceptJs=include('site/ui/v2/concepts.js','window.PX_CONCEPTS={html(){return ""}}')
-if(!preview&&(terms.length<110||new Set(terms.map(t=>t.term)).size!==terms.length||terms.some(t=>!t.group||!t.example||!t.contrast)||Object.keys(practice).length<21))throw Error('용어 또는 실무 원고를 확인합니다.')
+if(!preview&&(terms.length<110||new Set(terms.map(t=>t.term)).size!==terms.length||terms.some(t=>!t.group||!t.example||!t.contrast)||Object.keys(practice).length<20))throw Error('용어 또는 실무 원고를 확인합니다.')
 
 // 챗봇 지식은 화면용으로 가공하기 전 원고에서 뽑습니다. 원고를 고치면 함께 다시 만들어집니다.
 const questionsFile='site/content/chat-questions.json'
@@ -186,6 +186,6 @@ if(!release){
    ledger.push('')
   }
  }
- ledger.push('## 용어의 원문','',...terms.map(t=>'- ['+t.term+' · '+t.ko+']('+t.ref[1]+') · '+t.meaning),'','## 지원 종료 기록','',...entries.legacy.refs.map(([label,url])=>'- ['+label+']('+url+')'))
+ ledger.push('## 용어의 원문','',...terms.map(t=>'- ['+t.term+' · '+t.ko+']('+t.ref[1]+') · '+t.meaning))
  fs.writeFileSync('../docs/v2/catalog.md',ledger.join('\n')+'\n')
 }

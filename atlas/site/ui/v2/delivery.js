@@ -11,7 +11,6 @@ const companion={
  ionic:['capacitor','Ionic은 화면을 구성합니다. Capacitor는 그 화면을 앱에 담고 카메라 같은 기기 기능을 연결합니다.'],
  expo:['reactnative','React Native가 기기의 화면을 만듭니다. Expo는 개발 중인 화면을 열고 설치 파일을 만드는 과정을 돕습니다.'],
  flame:['flutter','Flutter는 설정과 메뉴를 만듭니다. Flame은 매 순간 주인공을 움직이고 충돌을 계산합니다.'],
- compose:['kmp','Kotlin Multiplatform은 여러 기기에서 규칙과 데이터를 공유합니다. Compose Multiplatform을 더하면 화면 코드도 공유할 수 있습니다.'],
  reactthreefiber:['three','Three.js가 입체 장면을 그립니다. React Three Fiber는 React 화면의 상태에 맞춰 물체와 조명을 바꿉니다.']
 }
 function connections(o){
@@ -21,8 +20,8 @@ function connections(o){
  return `<details class="essay" data-rail="함께 쓰는 도구"><summary>${icon('layers',18)}<span>함께 쓰는 도구 · ${esc(item(id).name)}</span>${icon('chevron-down',16)}</summary><p>${esc(spec[spec.length-1])}</p>${textAction('read/'+id,item(id).name)}</details>`
 }
 const getMode=id=>({
- pwa:0,capacitor:1,ionic:1,flutter:2,flame:2,reactnative:2,expo:2,nativescript:2,kmp:2,compose:2,maui:2,swiftui:2,jetpack:2,
- tauri:3,wails:3,neutralino:3,winui:3,avalonia:3,qtquick:3,electron:4
+ pwa:0,capacitor:1,ionic:1,flutter:2,flame:2,reactnative:2,expo:2,kmp:2,maui:2,swiftui:2,jetpack:2,
+ tauri:3,winui:3,electron:4
 })[id]
 function deviceSketch(i){
  const phone=i===1||i===2, web=i===0, edge=phone?76:14,w=208-2*edge, screen=phone?84:22, width=208-screen*2
