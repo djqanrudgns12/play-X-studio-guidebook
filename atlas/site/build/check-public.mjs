@@ -69,7 +69,7 @@ for (const ch of DATA.items) {
 }
 
 const expected = new Set(['index.html', '404.html', 'robots.txt', '_headers', 'styles/guide.css',
-  'favicon.ico', 'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.webmanifest',
+  'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png', 'site.webmanifest',
   'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/lexicon.js',
   'models/station.glb', 'models/coast.glb'])
 for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','phaser','pixi','planck','rapier','space'])
@@ -99,7 +99,7 @@ assert(t2Total <= 163840, 'Tier-2 합계 용량 초과: ' + t2Total)
 // 브랜드 마스터 아이콘 (Prism Play-X) 다규격 및 HTML 연결 검증
 assert.match(ART['brand-mark'] || '', /^images\/brand-mark-[a-f0-9]{8}\.webp$/, '브랜드 마크(라이트) 누락/형식 오류')
 assert.match(ART['brand-mark-dark'] || '', /^images\/brand-mark-dark-[a-f0-9]{8}\.webp$/, '브랜드 마크(다크) 누락/형식 오류')
-for (const tag of ['href="favicon.ico"', 'href="favicon.svg"', 'href="apple-touch-icon.png"', 'href="site.webmanifest"']) {
+for (const tag of ['href="favicon.ico"', 'href="favicon.svg"', 'href="favicon-16x16.png"', 'href="apple-touch-icon.png"', 'href="site.webmanifest"', 'og-image.png']) {
   assert(html.includes(tag), 'index.html 브랜드 아이콘 링크 누락: ' + tag)
 }
 const manifest = JSON.parse(read('site.webmanifest'))

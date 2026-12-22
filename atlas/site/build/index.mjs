@@ -132,12 +132,14 @@ if(fs.existsSync(brandDir)){
  const lightMaster=path.join(brandDir,'master-light.png')
  const darkMaster=path.join(brandDir,'master-dark.png')
  const favSvg=path.join(brandDir,'favicon.svg')
+ const ogImg=path.join(brandDir,'og-image.png')
  const lightBuf=fs.readFileSync(lightMaster)
  const darkBuf=fs.readFileSync(darkMaster)
  const svgBuf=fs.readFileSync(favSvg)
+ const ogBuf=fs.readFileSync(ogImg)
  const lightHash8=createHash('sha256').update(lightBuf).digest('hex').slice(0,8)
  const darkHash8=createHash('sha256').update(darkBuf).digest('hex').slice(0,8)
- brandHash=createHash('sha256').update(lightBuf).update(darkBuf).update(svgBuf).digest('hex').slice(0,12)
+ brandHash=createHash('sha256').update(lightBuf).update(darkBuf).update(svgBuf).update(ogBuf).digest('hex').slice(0,12)
  const markDest='images/brand-mark-'+lightHash8+'.webp'
  const darkMarkDest='images/brand-mark-dark-'+darkHash8+'.webp'
  execFileSync(imageCommand,[lightMaster,'-resize','144x144','-strip','-quality','88',out(markDest)])
@@ -145,8 +147,9 @@ if(fs.existsSync(brandDir)){
  art['brand-mark']=markDest
  art['brand-mark-dark']=darkMarkDest
  copy(favSvg,'favicon.svg')
+ copy(ogImg,'og-image.png')
  execFileSync(imageCommand,[lightMaster,'-define','icon:auto-resize=48,32,16',out('favicon.ico')])
- for(const [sz,name] of [[32,'favicon-32x32.png'],[180,'apple-touch-icon.png'],[192,'icon-192.png'],[512,'icon-512.png']]){
+ for(const [sz,name] of [[16,'favicon-16x16.png'],[32,'favicon-32x32.png'],[180,'apple-touch-icon.png'],[192,'icon-192.png'],[512,'icon-512.png']]){
   execFileSync(imageCommand,[lightMaster,'-resize',`${sz}x${sz}`,'-unsharp','0x0.5+0.4+0.02','-strip',out(name)])
  }
  write('site.webmanifest',JSON.stringify({
@@ -158,8 +161,8 @@ if(fs.existsSync(brandDir)){
   background_color:'#ffffff',
   theme_color:'#f6f8fb',
   icons:[
-   {src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},
-   {src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}
+   {src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any maskable'},
+   {src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}
   ]
  },null,2)+'\n')
 }
@@ -204,9 +207,9 @@ const styles=`${layerOrder}\n${fontFace}\n@layer tokens{\n${tokensCss}\n}\n@laye
 write('styles/guide.css',transformSync(styles,{loader:'css',minify:true,charset:'utf8'}).code)
 const fontPreload='<link rel="preload" as="font" type="font/woff2" href="fonts/ui.woff2?v='+fontHash+'" crossorigin>'
 const tags=['catalog','reader'].map(k=>'<script src="scripts/'+k+'.js?v='+version+'" defer></script>').join('')
-const html=indexTemplate.replace('<style>/*STYLE*/</style>','<meta name="description" content="'+metaDesc+'">'+fontPreload+'<link rel="stylesheet" href="styles/guide.css?v='+version+'">'+tags).replace('<!--BUNDLE-->','')
+const html=indexTemplate.replace('<style>/*STYLE*/</style>','<meta name="description" content="'+metaDesc+'"><meta property="og:description" content="'+metaDesc+'">'+fontPreload+'<link rel="stylesheet" href="styles/guide.css?v='+version+'">'+tags).replace('<!--BUNDLE-->','')
 write('index.html',html)
-write('404.html',notFoundTemplate.replace('{{HOME}}',release?'/':'index.html'))
+write('404.html',notFoundTemplate.replaceAll('{{HOME}}',release?'/':'index.html').replaceAll('{{BASE}}',release?'/':''))
 copy('site/build/headers.txt','_headers')
 write('robots.txt','User-agent: *\nDisallow: /\n')
 console.log(JSON.stringify({root,version,articles:chapters.length,refs:new Set(Object.values(refs).flat().map(r=>r[1])).size,terms:terms.length,studies:Object.keys(extra).length,practice:Object.keys(practice).length,rankings:data.choices.length,icons:iconNames.size}))

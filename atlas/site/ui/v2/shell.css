@@ -631,6 +631,10 @@ body.gate-open #work {
 
   #bar .smallbrand {
     visibility: visible;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--px-raw-space-2);
+    max-width: 100%;
     font-size: var(--px-fs-label);
   }
 
@@ -640,6 +644,9 @@ body.gate-open #work {
 
   #bar .crumb .px-brand-short {
     display: inline;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   #bar .searchbtn span,
