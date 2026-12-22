@@ -2494,31 +2494,8 @@
     "id": "serverapi",
     "name": "서버와 API",
     "alias": "백엔드 서버 요청 응답 API 점수 검증 점수판 순위표 랭킹",
-    "lead": "API는 화면과 서버가 주고받는 요청과 응답의 약속입니다.",
-    "fit": "점수 기록을 중복 없이 저장하려면 서버가 제출 번호와 이미 처리한 기록을 비교합니다.",
-    "risk": "브라우저가 보낸 결과는 사용자가 바꿀 수 있습니다. 점수의 범위와 요청 권한을 서버에서도 확인합니다.",
-    "refs": [
-      [
-        "developer.mozilla.org · 서버와 API",
-        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
-      ]
-    ],
-    "essay": [
-      [
-        "한 번만 저장하는 방법",
-        "한 판이 끝날 때 고유한 제출 번호를 만듭니다. 네트워크가 끊겨 다시 보내도 서버는 같은 번호의 기록을 하나만 보관합니다."
-      ],
-      [
-        "공개 범위",
-        "개인 기록과 공개 순위표의 항목을 나눕니다. 순위표에서 닉네임을 숨겼더라도 응답에 원래 이름이 남아 있으면 화면 밖에서 읽을 수 있습니다."
-      ]
-    ],
-    "prompt": "같은 판의 점수를 다시 전송해도 한 번만 기록합니다. 저장이 끝나면 제출한 기록 번호를 표시합니다.",
-    "next": [
-      "hono",
-      "fastapi",
-      "baas"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "hono",
@@ -2610,21 +2587,8 @@
     "id": "local",
     "name": "기기 내 저장",
     "alias": "IndexedDB localStorage 로컬 저장",
-    "lead": "현재 브라우저의 저장 공간에 설정과 진행 기록을 남깁니다.",
-    "fit": "계정 없이 이전 장면을 이어 갈 때 유용합니다.",
-    "risk": "공용 기기에서 다음 사용자에게 기록이 남을 수 있고 저장소를 지우면 사라집니다.",
-    "refs": [
-      [
-        "developer.mozilla.org · 기기 내 저장",
-        "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "baas",
-      "serverapi",
-      "sync"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "baas",
@@ -2757,21 +2721,8 @@
     "id": "sync",
     "name": "실시간 동기화",
     "alias": "WebSocket 방 멀티플레이",
-    "lead": "같은 방의 여러 기기에 차례와 점수 등 공통 상태를 전달합니다.",
-    "fit": "각자 다른 기기로 같은 판을 보며 협력할 수 있습니다.",
-    "risk": "연결만 열어서는 동시 입력의 순서와 중복 제출이 해결되지 않습니다.",
-    "refs": [
-      [
-        "developers.cloudflare.com · 실시간 동기화",
-        "https://developers.cloudflare.com/durable-objects/best-practices/websockets/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "colyseus",
-      "nakama",
-      "durableobjects"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "colyseus",
