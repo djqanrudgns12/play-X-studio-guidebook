@@ -1289,7 +1289,7 @@
     ],
     "essay": null,
     "next": [
-      "planck",
+      "box2d",
       "body",
       "collision"
     ]
@@ -1382,29 +1382,9 @@
       ]
     ],
     "next": [
-      "planck",
+      "rapier",
       "arcade",
       "box2d"
-    ]
-  },
-  {
-    "id": "planck",
-    "name": "Planck.js",
-    "alias": "플랭크 Box2D JavaScript",
-    "lead": "Box2D의 개념을 JavaScript와 TypeScript로 옮긴 2D 물리 엔진입니다.",
-    "fit": "웹에서 거리 관절, 체인, 회전축을 설계하기 좋습니다.",
-    "risk": "최신 Box2D의 함수를 그대로 호출하는 바인딩과는 동작과 명칭이 다릅니다.",
-    "refs": [
-      [
-        "github.com · Planck.js",
-        "https://github.com/piqnt/planck.js"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "box2d",
-      "joint",
-      "matter"
     ]
   },
   {
@@ -1424,7 +1404,7 @@
     "next": [
       "arcade",
       "matter",
-      "planck"
+      "joint"
     ]
   },
   {
@@ -1442,27 +1422,7 @@
     ],
     "essay": null,
     "next": [
-      "jolt",
-      "body",
-      "collision"
-    ]
-  },
-  {
-    "id": "jolt",
-    "name": "Jolt Physics",
-    "alias": "졸트 피직스 C++",
-    "lead": "멀티코어 환경을 고려한 3D 강체와 충돌 감지 라이브러리입니다.",
-    "fit": "다수의 입체 물체와 복잡한 충돌을 처리하는 네이티브 프로젝트에 적합합니다.",
-    "risk": "선택한 엔진에서 지원하는 기능과 원본 라이브러리의 차이를 확인해야 합니다.",
-    "refs": [
-      [
-        "github.com · Jolt Physics",
-        "https://github.com/jrouwe/JoltPhysics"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "rapier",
+      "babylon",
       "body",
       "collision"
     ]
@@ -3503,48 +3463,6 @@
     "essay": null,
     "next": [
       "deploy"
-    ]
-  },
-  {
-    "id": "legacy",
-    "name": "Flash Player · Xamarin · Glitch",
-    "alias": "어도비 플래시 Flash Adobe Xamarin.Forms 자마린 재머린 글리치 Glitch 호스팅",
-    "lead": "옛 수업 자료에 이 이름이 나오면 사용하던 기능과 현재 지원 범위를 먼저 확인합니다.",
-    "fit": "게임의 규칙과 그림은 살리고, 실행하거나 배포하는 방법만 바꿀 수 있는지 살핍니다.",
-    "risk": "종료된 플러그인과 개발 도구를 새로 설치하거나 예전 호스팅 주소를 수업 링크로 배포하지 않습니다.",
-    "refs": [
-      [
-        "adobe.com · 지원 종료 자료 읽기",
-        "https://www.adobe.com/products/flashplayer/end-of-life.html"
-      ],
-      [
-        "Microsoft · Xamarin 지원 일정",
-        "https://dotnet.microsoft.com/en-us/platform/support/policy/xamarin"
-      ],
-      [
-        "Glitch · 프로젝트 호스팅 종료 공지",
-        "https://blog.glitch.com/post/changes-are-coming-to-glitch/"
-      ]
-    ],
-    "archived": true,
-    "essay": [
-      [
-        "Adobe Flash Player",
-        "Adobe는 2020년 12월 31일 Flash Player 지원을 종료했습니다. 기존 교안의 입력과 성공 조건을 먼저 적고, 브라우저에서 재생할 새 장면은 Canvas 또는 Phaser로 검토합니다."
-      ],
-      [
-        "Xamarin",
-        "Microsoft는 2024년 5월 1일 Xamarin 지원을 종료했습니다. 기존 Xamarin.Forms 앱은 .NET MAUI로 옮길 수 있는지 확인합니다. 사용하는 기기 기능과 외부 패키지의 호환성을 따로 점검합니다."
-      ],
-      [
-        "Glitch 프로젝트 호스팅",
-        "2025년 7월 8일 프로젝트 호스팅이 종료됐습니다. 보관해 둔 원본에 서버 프로그램이 들어 있는지 먼저 확인합니다. HTML 파일만 있는 작품과 실시간 점수를 처리하는 앱은 배포 경로가 다릅니다."
-      ]
-    ],
-    "next": [
-      "phaser",
-      "maui",
-      "githubpages"
     ]
   }
 ]

@@ -17,6 +17,7 @@ code_refs:
 
 ## 분류 주소 이동 (`#topic/...`)
 - 분류를 옮기거나 합치면 `atlas/site/content/tree.mjs`의 `moved`에 옛 주소와 새 위치를 남깁니다. `movedTopic()`(`catalog.js`)이 옛 소분류 이름과 옛 번호 주소(`#topic/engine/1`)를 모두 새 주소로 바꾸고, 방문 기록은 늘리지 않습니다.
+- 글을 빼면 같은 파일의 `retired`에 옛 id와 대신 볼 글을 남깁니다. `retiredPath()`(`catalog.js`)가 `#read/<옛 id>`를 새 글로 바꾸고 안내 문구를 띄웁니다. 저장한 책갈피도 새 글로 바뀝니다.
 - `library.mjs`가 이동할 위치가 실제로 있는지 빌드 때 검사하고, `pages-check.cjs`가 옛 주소 전체를 브라우저에서 확인합니다.
 - `px-guide-navClosed`에는 묶음 id(`make` · `game` · `tools` · `publish` · `shelf`)를 저장합니다. 개편 전 값(`quick`, `g0`~`g5`)은 무시됩니다.
 

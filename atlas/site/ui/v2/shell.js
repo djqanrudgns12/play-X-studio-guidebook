@@ -119,8 +119,8 @@ function closeLevelPopover(returnFocus=false){
 function breadcrumbHTML(key,c,o,sub){
  const parts=[['home','홈']]
  if(o){
-  if(o.id==='legacy'||o.archived){
-   parts.push(['contents','전체 목차'],['',o.id==='legacy'?'지원 종료 기록':o.name])
+  if(o.archived){
+   parts.push(['contents','전체 목차'],['',o.name])
   }else{
    const g=cat(o.cat)
    if(g)parts.push(['topic/'+g.id,g.name])
