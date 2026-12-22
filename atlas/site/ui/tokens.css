@@ -203,12 +203,13 @@
   --px-dur-panel: 190ms;
   --px-dur-sheet: 220ms;
 
-  /* ── 계층 3: 컴포넌트 치수 (Component Tokens) ────────────────── */
+  /* ── 계층 3: 컴포넌트 치수 (ADR-0007 정본 치수 통일) ─────────── */
   --px-sidebar-w: 244px;
   --px-topbar-h: 64px;
+  --px-topbar-h-landscape: 48px;
   --px-tabbar-h: 56px;
-  --px-rail-w: 208px;
-  --px-read-max: 720px;
+  --px-rail-w: 160px;
+  --px-read-max: 870px;
   --px-page-pad: 24px;
   --px-col-gap: 24px;
   --px-utility-ask-w: 400px;
@@ -217,6 +218,8 @@
   --px-blur-chrome: 12px;
   --px-icon-stroke: 1.6;
   --px-crumb-max: 12em;
+  --px-vv-h: 100dvh;
+  --px-vv-top: 0px;
 }
 
 @media (max-width: 1279px) {
@@ -247,6 +250,12 @@
 @media (max-width: 479px) {
   :root {
     --px-page-pad: 16px;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  :root {
+    --px-topbar-h: var(--px-topbar-h-landscape);
   }
 }
 

@@ -131,13 +131,46 @@ function sharedNote(o){
  const focus=observations[o.id]||extendedMedia[o.id]?.[1]
  return focus?`<div class="notebox"><b>공유 시연</b><span>${focus}</span></div>`:''
 }
+function selectRailNodes(el){
+ const all=[el,...el.querySelectorAll('[data-rail]')]
+ if(all.length<=6)return all
+ // ADR-0007 P0-7: data-rail 속성은 readingMemory·빠른 이동용으로 유지하고 우측 목차 표시만 최대 6개로 선별합니다.
+ const demote=new Set(['함께 읽기','핵심 용어','추천 순위','대표 사례','실무 판단','함께 쓰는 도구','제작 사례'])
+ const picked=[all[0]],rest=[]
+ for(let i=1;i<all.length;i++){
+  if(demote.has(all[i].dataset.rail))rest.push(all[i])
+  else picked.push(all[i])
+ }
+ const combined=[...picked,...rest]
+ if(combined.length<=6)return combined
+ // 마지막에 근거와 출처가 있으면 6번째 자리에 고정합니다.
+ const refsNode=all.find(n=>n.dataset?.rail==='근거와 출처')
+ const head=picked.filter(n=>n!==refsNode).slice(0,refsNode?5:6)
+ return refsNode?[...head,refsNode]:head
+}
 function mountReader(entry){
  const el=main.querySelector('article')
- const nodes=[el,...el.querySelectorAll('[data-rail]')]
+ const nodes=selectRailNodes(el)
  const lateral=document.createElement('aside')
  lateral.className='onpage';lateral.setAttribute('aria-label','본문 탐색')
  lateral.innerHTML=`<strong>이 글에서</strong>${nodes.map((n,i)=>`<button data-section="${i}">${i===0?'개요':n.dataset.rail}</button>`).join('')}<hr><button data-cite>${icon('link',15)} 링크 복사</button>`
  main.append(lateral)
+ const jumpTo=i=>{
+  const target=nodes[i];if(!target)return
+  if(target.tagName==='DETAILS')target.open=true
+  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})
+ }
+ // ADR-0007: 1024-1279px(태블릿 가로)에서 우측 목차가 숨으므로 긴 글 제목 아래 컴팩트 목차 칩 1줄(≤6개)을 제공합니다.
+ const actionsEl=el.querySelector('.actions')
+ let inlineToc=null
+ if(actionsEl&&nodes.length>=4){
+  inlineToc=document.createElement('nav')
+  inlineToc.className='px-inline-toc'
+  inlineToc.setAttribute('aria-label','이 글 바로 가기')
+  inlineToc.innerHTML=nodes.slice(1).map((n,i)=>`<button type="button" data-inline-sec="${i+1}">${esc(n.dataset.rail)}</button>`).join('')
+  actionsEl.after(inlineToc)
+  inlineToc.querySelectorAll('[data-inline-sec]').forEach(b=>{b.onclick=()=>jumpTo(+b.dataset.inlineSec)})
+ }
  const buttons=lateral.querySelectorAll('[data-section]')
  let frame=0
  function update(){
@@ -147,17 +180,14 @@ function mountReader(entry){
  }
  const scroll=()=>{if(!frame)frame=requestAnimationFrame(update)}
  window.addEventListener('scroll',scroll,{passive:true});update()
- buttons.forEach((b,i)=>b.onclick=()=>{
-  const target=nodes[i];if(target.tagName==='DETAILS')target.open=true
-  target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start'})
- })
+ buttons.forEach((b,i)=>{b.onclick=()=>jumpTo(i)})
  const copy=async()=>{
   try{await navigator.clipboard.writeText(location.href);say(location.protocol==='file:'?'이 기기의 파일 주소를 복사했습니다.':'글 주소를 복사했습니다.')}
   catch{say('주소 표시줄에서 이 글의 링크를 복사할 수 있습니다.')}
  }
  lateral.querySelector('[data-cite]').onclick=copy
  main.querySelector('[data-articlelink]').onclick=copy
- return ()=>{window.removeEventListener('scroll',scroll);cancelAnimationFrame(frame)}
+ return ()=>{window.removeEventListener('scroll',scroll);cancelAnimationFrame(frame);inlineToc?.remove()}
 }
 // 절차 글은 순서와 확인 기준을 먼저 보여 주고, 막히는 상황은 증상으로 찾게 합니다.
 function howtoBlock(o){

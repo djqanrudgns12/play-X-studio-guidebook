@@ -1,6 +1,7 @@
 // 공개 빌드를 배포하기 전에 실제 산출물과 목차가 가리키는 파일을 대조합니다.
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, lstatSync } from 'node:fs'
+import { gzipSync } from 'node:zlib'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -46,7 +47,26 @@ const preloadMatch = html.match(/<link[^>]*rel="preload"[^>]*href="(fonts\/ui\.w
 assert(preloadMatch, 'index.html에 fonts/ui.woff2 preload가 누락되었습니다.')
 assert.equal(preloadMatch[1], cssFontMatch[1], 'preload와 @font-face의 글꼴 URL/해시가 다릅니다.')
 const uiFontSize = lstatSync(join(root, 'fonts/ui.woff2')).size
+if (uiFontSize > 300000) console.warn('[check-public] fonts/ui.woff2 경고(300KB 초과):', uiFontSize)
 assert(uiFontSize <= 360000, 'fonts/ui.woff2 크기 상한 초과: ' + uiFontSize)
+
+// ADR-0007 성능 예산 및 초기 카탈로그 허용 키 검사
+const catalogBuf = readFileSync(join(root, 'scripts/catalog.js'))
+const readerBuf = readFileSync(join(root, 'scripts/reader.js'))
+const cssBuf = readFileSync(join(root, 'styles/guide.css'))
+const catalogGz = gzipSync(catalogBuf, { level: 9 }).length
+const initJsGz = catalogGz + gzipSync(readerBuf, { level: 9 }).length
+const cssGz = gzipSync(cssBuf, { level: 9 }).length
+assert(catalogBuf.length <= 550 * 1024, '초기 catalog.js 원본 상한(550KB) 초과: ' + catalogBuf.length)
+assert(catalogGz <= 150 * 1024, '초기 catalog.js gzip 상한(150KB) 초과: ' + catalogGz)
+assert(initJsGz <= 230 * 1024, '초기 JS 합계 gzip 상한(230KB) 초과: ' + initJsGz)
+assert(cssGz <= 40 * 1024, 'styles/guide.css gzip 상한(40KB) 초과: ' + cssGz)
+const ALLOWED_CHAPTER_KEYS = new Set(['id','name','cat','sub','slug','lead','signals','alias','en','demo','archived','topics','deep','badge','depth','scope','flags'])
+for (const ch of DATA.items) {
+  for (const k of Object.keys(ch)) {
+    assert(ALLOWED_CHAPTER_KEYS.has(k), '초기 카탈로그에 비허용 키 유입: ' + ch.id + '.' + k)
+  }
+}
 
 const expected = new Set(['index.html', '404.html', 'robots.txt', '_headers', 'styles/guide.css',
   'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js',
@@ -114,6 +134,9 @@ for (const {id} of DATA.items) {
   const path = 'entries/' + id + '.js'
   expected.add(path)
   const entry = read(path)
+  const entryBytes = lstatSync(join(root, path)).size
+  if (entryBytes > 24 * 1024) console.warn('[check-public] 개별 본문 경고(24KB 초과):', id, entryBytes)
+  assert(entryBytes <= 48 * 1024, '개별 본문 상한(48KB) 초과: ' + id + ' ' + entryBytes)
   const prefix = 'PX_PAGES.' + id + '='
   assert(entry.startsWith(prefix) && entry.endsWith(';'), '본문 형식 오류 ' + id)
   const body = JSON.parse(entry.slice(prefix.length, -1))

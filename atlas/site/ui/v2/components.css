@@ -2761,7 +2761,586 @@ body.gate-open #siteFooter.px-footer {
   color: var(--px-text-primary);
 }
 
-/* 11. 5단 반응형 마감 (허용 브레이크포인트 767px · 479px 준수) */
+/* 12. ADR-0007 전역 확장 컴포넌트 (배너 · meta 띠 · observe · myth · 분야 진입 패널 · 3축 반응형) */
+#main.reading article {
+  container-type: inline-size;
+  container-name: px-article;
+}
+
+#main .comparison {
+  container-type: inline-size;
+  container-name: px-compare;
+}
+
+#main .rank {
+  container-type: inline-size;
+  container-name: px-rank;
+}
+
+/* 최상단 경고·종료 배너 (<aside>, role=alert 미사용, AA 대비 준수) */
+.px-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--px-raw-space-3);
+  margin: var(--px-raw-space-4) 0;
+  padding: var(--px-raw-space-4) var(--px-raw-space-5);
+  border-radius: var(--px-radius-md);
+  color: var(--px-text-primary);
+  font-size: var(--px-fs-label);
+  line-height: 1.58;
+}
+
+.px-banner.is-danger {
+  background: var(--px-danger-soft);
+  border-left: 3px solid var(--px-danger);
+}
+
+.px-banner.is-danger > svg {
+  color: var(--px-danger);
+  flex: none;
+  margin-top: 2px;
+}
+
+.px-banner.is-warn {
+  background: var(--px-warning-soft);
+  border-left: 3px solid var(--px-warning);
+}
+
+.px-banner.is-warn > svg {
+  color: var(--px-warning);
+  flex: none;
+  margin-top: 2px;
+}
+
+.px-banner-body {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.px-banner-body b {
+  display: block;
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-text-primary);
+  margin-bottom: 2px;
+}
+
+.px-banner-body p {
+  margin: 0;
+  color: var(--px-text-primary);
+}
+
+.px-banner-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--px-raw-space-2);
+  margin-top: var(--px-raw-space-2);
+  font-size: var(--px-fs-caption);
+  color: var(--px-text-secondary);
+}
+
+.px-banner-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0 var(--px-raw-space-3);
+  border-radius: var(--px-radius-xs);
+  background: var(--px-bg-canvas);
+  border: 1px solid var(--px-line-hairline);
+  color: var(--px-accent);
+  font-weight: var(--px-fw-semibold);
+}
+
+.px-banner-link:hover {
+  border-color: var(--px-accent);
+}
+
+/* 판·확인일 기준 띠 */
+.px-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--px-raw-space-2) var(--px-raw-space-5);
+  margin: var(--px-raw-space-3) 0 var(--px-raw-space-4);
+  padding: var(--px-raw-space-2) 0;
+  border-bottom: 1px solid var(--px-line-hairline);
+  font-size: var(--px-fs-caption);
+  color: var(--px-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.px-meta-strip b {
+  margin-right: 6px;
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+}
+
+.px-meta-strip small {
+  font-size: var(--px-fs-caption);
+  color: var(--px-text-muted);
+}
+
+.px-meta-strip.is-compact {
+  margin: var(--px-raw-space-2) 0;
+  padding: 0;
+  border-bottom: 0;
+  gap: var(--px-raw-space-1) var(--px-raw-space-3);
+}
+
+/* 시연 관찰 포인트 (concept 전용) */
+.px-obs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--px-raw-space-3);
+}
+
+.px-obs-list li {
+  display: grid;
+  grid-template-columns: minmax(120px, auto) minmax(0, 1fr);
+  gap: var(--px-raw-space-3);
+  align-items: baseline;
+  padding: var(--px-raw-space-3) var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  background: var(--px-bg-grouped);
+}
+
+.px-obs-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--px-fs-label);
+  color: var(--px-accent);
+  white-space: nowrap;
+}
+
+.px-obs-ctrl b {
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+}
+
+.px-obs-list p {
+  margin: 0;
+  font-size: var(--px-fs-label);
+  line-height: 1.58;
+  color: var(--px-text-secondary);
+}
+
+/* myth 모드 실전 동작 박스 */
+.px-good-quote {
+  margin: 0 0 var(--px-raw-space-4);
+  padding: var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  background: var(--px-success-soft);
+  border-left: 3px solid var(--px-success);
+  font-size: var(--px-fs-body);
+  line-height: 1.62;
+  color: var(--px-text-primary);
+}
+
+/* Track B·C·D 보존된 적용과 제약 2열 카드 */
+#main .twopoints.px-twopoints {
+  border-top: 1px solid var(--px-line-hairline);
+  margin: var(--px-raw-space-8) 0 var(--px-raw-space-6);
+  padding: var(--px-raw-space-6) 0 0;
+  gap: var(--px-raw-space-5);
+}
+
+#main .twopoints.px-twopoints > div {
+  padding: var(--px-raw-space-5);
+  border-radius: var(--px-radius-md);
+  background: var(--px-bg-grouped);
+}
+
+#main .twopoints.px-twopoints h2 {
+  font-size: var(--px-fs-body);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-text-primary);
+  margin-bottom: var(--px-raw-space-2);
+}
+
+/* 막힐 때: 고쳐졌는지 확인 줄 */
+#main.reading article.px-hybrid-article .px-trap-fix .px-trap-verify,
+.px-trap-verify {
+  margin-top: var(--px-raw-space-3);
+  padding-top: var(--px-raw-space-2);
+  border-top: 1px solid var(--px-line-hairline);
+  font-size: var(--px-fs-label);
+  line-height: 1.55;
+  color: var(--px-text-primary);
+}
+
+.px-trap-verify strong {
+  color: var(--px-success);
+  font-weight: var(--px-fw-semibold);
+  margin-right: 6px;
+}
+
+/* 공용 태블릿 확인표 안내 배지 */
+.px-check-local {
+  font-style: normal;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-medium);
+  color: var(--px-text-muted);
+  padding: 2px 8px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-bg-canvas);
+  border: 1px solid var(--px-line-hairline);
+}
+
+/* 모바일 스펙 표 접근 가능한 열 라벨 */
+.px-col-label-m {
+  display: none;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-muted);
+  margin-bottom: 2px;
+}
+
+/* 목록 행 상태 배지 (종료·연령·과금·약관) & C등급 간결 행 */
+.px-flag-tag {
+  display: inline-flex;
+  align-items: center;
+  font-style: normal;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  padding: 2px 8px;
+  margin-left: var(--px-raw-space-2);
+  border-radius: var(--px-radius-full);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.px-flag-tag.is-sunset,
+.px-flag-tag.is-age {
+  background: var(--px-danger-soft);
+  color: var(--px-danger);
+}
+
+.px-flag-tag.is-billing,
+.px-flag-tag.is-terms {
+  background: var(--px-warning-soft);
+  color: var(--px-text-primary);
+  border: 1px solid var(--px-warning-border);
+}
+
+#main .row.is-compact a {
+  padding-block: var(--px-raw-space-3);
+  min-height: 56px;
+}
+
+/* 1024-1279px 태블릿 가로 전용 컴팩트 목차 칩 1줄 */
+.px-inline-toc {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--px-raw-space-2);
+  margin: 0 0 var(--px-raw-space-5);
+  padding: var(--px-raw-space-2) 0;
+  border-top: 1px solid var(--px-line-hairline);
+  border-bottom: 1px solid var(--px-line-hairline);
+}
+
+.px-inline-toc button {
+  min-height: 36px;
+  padding: 0 var(--px-raw-space-3);
+  border-radius: var(--px-radius-full);
+  background: var(--px-bg-grouped);
+  color: var(--px-text-secondary);
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  white-space: nowrap;
+  transition: background-color var(--px-dur-hover) var(--px-ease), color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-inline-toc button:hover {
+  background: var(--px-accent-soft);
+  color: var(--px-accent);
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .px-inline-toc {
+    display: flex;
+  }
+}
+
+/* 일반 분야 진입 패널 (배포 관리 5단계 · 기능 6묶음) */
+.px-cat-entry {
+  margin: var(--px-raw-space-5) 0 var(--px-raw-space-6);
+}
+
+.px-deploy-spectrum,
+.px-mech-menu {
+  padding: var(--px-raw-space-5) var(--px-raw-space-6);
+  border-radius: var(--px-radius-lg);
+  background: var(--px-bg-grouped);
+}
+
+.px-ce-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--px-raw-space-2);
+  margin-bottom: var(--px-raw-space-4);
+}
+
+.px-ce-head h2 {
+  font-size: var(--px-fs-title3);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-text-primary);
+}
+
+.px-ce-head span {
+  font-size: var(--px-fs-caption);
+  color: var(--px-text-muted);
+}
+
+.px-spectrum-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--px-raw-space-2);
+}
+
+.px-spectrum-grid li a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--px-raw-space-1);
+  height: 100%;
+  padding: var(--px-raw-space-3);
+  border-radius: var(--px-radius-md);
+  background: var(--px-bg-canvas);
+  border: 1px solid var(--px-line-hairline);
+  text-align: left;
+  transition: border-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-spectrum-grid li a:hover {
+  border-color: var(--px-accent);
+}
+
+.px-sp-no {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-accent-soft);
+  color: var(--px-accent);
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+}
+
+.px-spectrum-grid b {
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+  line-height: 1.35;
+}
+
+.px-spectrum-grid small {
+  font-size: var(--px-fs-caption);
+  color: var(--px-text-secondary);
+  line-height: 1.45;
+}
+
+.px-mech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--px-raw-space-2);
+}
+
+.px-mech-grid a {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--px-raw-space-3);
+  min-height: var(--px-touch-min);
+  padding: var(--px-raw-space-3) var(--px-raw-space-4);
+  border-radius: var(--px-radius-md);
+  background: var(--px-bg-canvas);
+  border: 1px solid var(--px-line-hairline);
+  text-align: left;
+  transition: border-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-mech-grid a:hover {
+  border-color: var(--px-accent);
+}
+
+.px-mech-num {
+  flex: none;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--px-accent);
+  padding-top: 2px;
+}
+
+.px-mech-grid b {
+  display: block;
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+}
+
+.px-mech-grid small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--px-fs-caption);
+  color: var(--px-text-secondary);
+  line-height: 1.45;
+}
+
+.px-mech-grid a > svg {
+  margin-left: auto;
+  color: var(--px-text-placeholder);
+  flex: none;
+  align-self: center;
+}
+
+/* #compare 최상단 versus 결정 요약 */
+.px-versus-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--px-raw-space-4);
+  margin: var(--px-raw-space-4) 0;
+  padding: var(--px-raw-space-4) var(--px-raw-space-5);
+  border-radius: var(--px-radius-md);
+  background: var(--px-accent-soft);
+}
+
+.px-versus-strip b {
+  display: block;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-accent);
+  margin-bottom: 4px;
+}
+
+.px-versus-strip p {
+  margin: 0;
+  font-size: var(--px-fs-label);
+  line-height: 1.55;
+  color: var(--px-text-primary);
+}
+
+/* 320-479px 단계·분류 탭 펼치기 버튼 (기본 숨김) */
+.px-tabs-toggle {
+  display: none;
+}
+
+/* 컨테이너 쿼리 기반 내부 열 수 전환 (ADR-0007 3축 반응형) */
+@container px-article (max-width: 639px) {
+  .px-clinic-grid,
+  .px-trap-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .px-clinic-col.is-good {
+    border-left: 0;
+    border-top: 1px solid var(--px-line-hairline);
+  }
+}
+
+@container px-article (max-width: 599px) {
+  .px-spec-thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .px-spec-tr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--px-raw-space-2);
+    padding: var(--px-raw-space-4) 0;
+  }
+
+  .px-col-label-m {
+    display: block;
+  }
+
+  .px-obs-list li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--px-raw-space-1);
+  }
+}
+
+@container px-compare (max-width: 559px) {
+  .px-versus-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 전자칠판(1280×720) · 저높이 노트북: quick 1줄 압축 */
+@media (min-width: 1024px) and (max-height: 960px) {
+  .px-q3 {
+    margin: var(--px-raw-space-3) 0 var(--px-raw-space-5);
+    padding: var(--px-raw-space-3) 0;
+  }
+
+  .px-q3-item {
+    padding: 0 var(--px-raw-space-4);
+  }
+
+  .px-q3-item dt {
+    margin-bottom: 2px;
+  }
+}
+
+/* 스마트폰 가로(≤480px landscape): 폭이 넉넉한 2열은 유지하고 세로 패딩만 압축 */
+@media (max-height: 480px) and (orientation: landscape) {
+  .px-triage {
+    padding: var(--px-raw-space-3) var(--px-raw-space-4);
+    margin: var(--px-raw-space-4) 0;
+  }
+
+  .px-clinic-col {
+    padding: var(--px-raw-space-3) var(--px-raw-space-4);
+  }
+
+  .px-q3 {
+    padding: var(--px-raw-space-2) 0;
+    margin: var(--px-raw-space-3) 0;
+  }
+
+  .px-stage-text {
+    padding: var(--px-raw-space-3) var(--px-raw-space-4);
+  }
+
+  .px-spectrum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 11. 5단 반응형 마감 (허용 브레이크포인트 1279px · 1023px · 767px · 479px 준수) */
+@media (max-width: 1279px) {
+  .px-spectrum-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .px-spectrum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .px-mech-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 767px) {
   .px-triage {
     padding: var(--px-raw-space-5) var(--px-raw-space-4);
@@ -2769,8 +3348,6 @@ body.gate-open #siteFooter.px-footer {
 
   .px-triage-grid,
   .px-triage-rx,
-  .px-clinic-grid,
-  .px-trap-grid,
   .px-q3 {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -2793,11 +3370,6 @@ body.gate-open #siteFooter.px-footer {
     padding: var(--px-raw-space-5) var(--px-raw-space-4);
   }
 
-  .px-clinic-col.is-good {
-    border-left: 0;
-    border-top: 1px solid var(--px-line-hairline);
-  }
-
   .px-clinic-why {
     grid-template-columns: minmax(0, 1fr);
     padding: var(--px-raw-space-4);
@@ -2815,27 +3387,18 @@ body.gate-open #siteFooter.px-footer {
     font-size: var(--px-fs-caption);
   }
 
-  .px-spec-thead {
-    display: none;
-  }
-
-  .px-spec-tr {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--px-raw-space-2);
-    padding: var(--px-raw-space-4) 0;
-  }
-
-  .px-spec-tr > div[data-col]:not(:first-child)::before {
-    content: attr(data-col);
-    display: block;
-    font-size: var(--px-fs-caption);
-    font-weight: var(--px-fw-semibold);
-    color: var(--px-text-muted);
-    margin-bottom: 2px;
-  }
-
   .px-checklist {
     padding: var(--px-raw-space-4);
+  }
+
+  .px-deploy-spectrum,
+  .px-mech-menu {
+    padding: var(--px-raw-space-4);
+  }
+
+  .px-spectrum-grid,
+  .px-mech-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2853,6 +3416,25 @@ body.gate-open #siteFooter.px-footer {
   .px-step-row > a > svg {
     display: none;
   }
+
+  /* 320-479px 단계·분류 탭 4-5줄 폭발 방지: 기본 2줄 이내 + 펼치기 토글 */
+  .px-fold-tabs:not(.is-open) > a:nth-of-type(n + 4):not(.chosen) {
+    display: none;
+  }
+
+  .px-fold-tabs .px-tabs-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--px-touch-min);
+    padding: 0 var(--px-raw-space-3);
+    border-radius: var(--px-radius-sm);
+    border: 1px dashed var(--px-line-strong);
+    background: var(--px-bg-canvas);
+    color: var(--px-accent);
+    font-size: var(--px-fs-caption);
+    font-weight: var(--px-fw-semibold);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2865,7 +3447,10 @@ body.gate-open #siteFooter.px-footer {
   .px-bchip,
   .px-check-fill,
   .px-check-row,
-  .px-chk-box {
+  .px-chk-box,
+  .px-inline-toc button,
+  .px-spectrum-grid li a,
+  .px-mech-grid a {
     transition: none;
   }
 }

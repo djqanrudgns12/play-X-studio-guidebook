@@ -92,7 +92,13 @@ const link=(to,label,css='')=>`<a href="#${to}" class="${css}">${label}</a>`
 const groupIcon=(d,size=18)=>`<span class="gicon ${d.id}">${icon(d.icon,size)}</span>`
 const textAction=(to,label)=>link(to,label+icon('chevron-right',16),'textlink')
 const subTitle=(a,b='')=>`<div class="heading"><h2>${a}</h2>${b}</div>`
-const row=(o,sub=false)=>`<div class="row">${link('read/'+o.id,`${sub?groupIcon(cat(o.cat)):''}<span><strong>${esc(o.name)}${o.deep?icon('book-open-text',16):''}${o.demo||conceptIds.includes(o.id)?icon('circle-play',16):''}</strong><small>${sub?cat(o.cat).name+'　/　':''}${esc(o.lead)}</small></span>${icon('chevron-right',17)}`)}${bookmark(o.id)}</div>`
+const FLAG_LABELS={sunset:'종료 예정',age:'연령 제한',billing:'과금 주의',terms:'약관 주의'}
+const flagBadges=o=>(o.flags||[]).map(f=>FLAG_LABELS[f]?`<em class="px-flag-tag is-${esc(f)}">${FLAG_LABELS[f]}</em>`:'').join('')
+const row=(o,sub=false)=>{
+ const compact=o.depth==='C'&&o.scope
+ const desc=compact?o.scope:o.lead
+ return `<div class="row${compact?' is-compact':''}">${link('read/'+o.id,`${sub?groupIcon(cat(o.cat)):''}<span><strong>${esc(o.name)}${flagBadges(o)}${o.deep?icon('book-open-text',16):''}${o.demo||conceptIds.includes(o.id)?icon('circle-play',16):''}</strong><small>${sub?cat(o.cat).name+'　/　':''}${esc(desc)}</small></span>${icon('chevron-right',17)}`)}${bookmark(o.id)}</div>`
+}
 const pageIntro=(name,desc='',end='')=>`<div class="pageintro"><div><h1>${esc(name)}</h1>${desc?`<p>${esc(desc)}</p>`:''}</div>${end}</div>`
 const refsHTML=list=>list.map(([name,url])=>{
  const domain=new URL(url).hostname.replace(/^www\./,'')
@@ -127,8 +133,9 @@ function category(c,group){
  if(c.id==='lab')return pageIntro('실험실',c.lead)+`<div class="empty">${icon('flask-conical',32)}<h2>실험실</h2><p>분과원이 직접 만든 실험은 조작 전후의 차이와 재현 방법, 작은 화면과 키보드에서의 동작을 확인한 뒤 수록합니다.</p>${textAction('read/matter','가이드에 수록된 물리 시연 보기')}</div>`
  if(c.steps&&typeof renderStepCategory==='function')return renderStepCategory(c,group)
  const subs=allSubs(c.id),pair=PAIRS.findIndex(([,ids])=>ids.some(i=>item(i).cat===c.id))
- return `<div class="category">${pageIntro(c.name,c.lead,pair===-1?'':link('compare/'+pair,icon('columns-2',17)+'비교하기','soft'))}<nav class="tabs smalltabs" aria-label="하위 영역">${['전체',...subs].map((t,i)=>link('topic/'+c.id+(i?'/'+c.subs[i-1][0]:''),(i&&c.steps?i+'. ':'')+t,+group===i?'chosen':'')).join('')}</nav>
- ${taskRoute(c,group)}${subs.map((s,i)=>{
+ const entryPanel=typeof renderCategoryEntryPanel==='function'?renderCategoryEntryPanel(c,group):taskRoute(c,group)
+ return `<div class="category">${pageIntro(c.name,c.lead,pair===-1?'':link('compare/'+pair,icon('columns-2',17)+'비교하기','soft'))}<nav class="tabs smalltabs${subs.length>=4?' px-fold-tabs':''}" aria-label="하위 영역">${['전체',...subs].map((t,i)=>link('topic/'+c.id+(i?'/'+c.subs[i-1][0]:''),(i&&c.steps?i+'. ':'')+t,+group===i?'chosen':'')).join('')}${subs.length>=4?'<button type="button" class="px-tabs-toggle" aria-expanded="false" data-tabs-toggle>전체 주제 펼치기</button>':''}</nav>
+ ${entryPanel}${subs.map((s,i)=>{
  if(+group&&i!==+group-1)return ''
  const subset=members(c.id).filter(o=>o.sub===s)
  const [,,about,done]=c.subs[i]
