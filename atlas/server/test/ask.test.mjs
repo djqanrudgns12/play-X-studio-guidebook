@@ -162,8 +162,8 @@ test('공개 원고만 사용하고 텍스트만 전송하며 누적 사용량�
 test('종류별 자동 강도와 명시 강도에 따라 원문·출력 수를 제한', async t => {
   const f = fixture(t)
   for (const [kind, effort, n, max] of [
-    ['define', 'low', 5, 1536], ['howto', 'medium', 8, 3072], ['general', 'medium', 8, 3072], ['recommend', 'medium', 8, 3072],
-    ['compare', 'medium', 8, 3072], ['debug', 'medium', 8, 3072], ['complex', 'high', 12, 6144]
+    ['define', 'low', 5, 1536], ['howto', 'high', 12, 6144], ['general', 'high', 12, 6144], ['recommend', 'high', 12, 6144],
+    ['compare', 'high', 12, 6144], ['debug', 'high', 12, 6144], ['complex', 'high', 12, 6144]
   ]) {
     const res = await f.read({ kind, ids: f.docs.slice(0, 12).map(d => d.id) })
     assert.equal(res.meta.sources.length, n)
@@ -172,6 +172,8 @@ test('종류별 자동 강도와 명시 강도에 따라 원문·출력 수를 �
   }
   await f.read({ kind: 'define', effort: 'high' })
   assert.equal(f.calls.at(-1).max_tokens, 6144)
+  await f.read({ kind: 'debug', effort: 'medium' })
+  assert.equal(f.calls.at(-1).max_tokens, 3072)
 })
 
 test('토큰 초과 시 자료를 줄여 다시 계수하고 그래도 초과하면 생성하지 않음', async t => {

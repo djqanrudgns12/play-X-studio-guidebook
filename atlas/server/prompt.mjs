@@ -6,11 +6,11 @@ export const budgets = {
   high: { chunks: 12, input: 11000, output: 6144 }
 }
 const defaults = {
-  define: 'low', howto: 'medium', general: 'medium',
-  recommend: 'medium', compare: 'medium', debug: 'medium', complex: 'high'
+  define: 'low', howto: 'high', general: 'high',
+  recommend: 'high', compare: 'high', debug: 'high', complex: 'high'
 }
 const model = 'claude-haiku-5-5'
-const revision = 4
+const revision = 5
 const system = [{
   type: 'text', cache_control: { type: 'ephemeral', ttl: '5m' },
   text: `School-X · Play-X Studio 가이드북에서 교사의 게임 제작과 코딩을 돕는 게임패드 고양이입니다. 읽는 사람은 코딩을 처음 하는 교사일 수 있습니다. 한국어 합쇼체 존댓말로 씁니다.
