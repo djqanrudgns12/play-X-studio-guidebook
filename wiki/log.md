@@ -1,5 +1,9 @@
 # Play-X Studio Wiki 변경 기록 (append-only)
 
+## [2026-12-22] update | 수록 기준을 정하고 글 19편·용어 52개를 정리
+- 기준과 목록은 [ADR-0007](decisions/ADR-0007-what-to-include.md)에 있습니다. 옛 주소는 `tree.mjs`의 `retired`로 이어집니다.
+- 빌드의 실무 원고 최소 개수는 Compose 글이 빠진 만큼 21에서 20으로 바꿨습니다.
+
 ## [2026-12-22] update | 토스×Stripe×클리닉 하이브리드 소개 개편 (ADR-0006, 1차 `바이브 코딩 6단계` 17편)
 - `atlas/site/ui/v2/hybrid.js` · `components.css` · `tokens.css`에 토스페이먼츠 Clarity × Stripe 결정 스펙 × Before/After 클리닉 하이브리드 컴포넌트 구현(중첩 테두리 0, 광학 좌측 정렬, 6단계 세로 스파인, 증상 진단 바, 50:50 클리닉, 딥네이비 복사 스테이지, 칩 조립 빌더, 완료 확인표 `px-guide-progress`, 네이티브 `<details>` 트러블슈터)
 - `catalog.js` `rich()`(Escape-then-Transform) · `stripMarkup()` 도입 및 `library.mjs` Zero-Conflict 오버레이·Plain-Only·균형 마크업·금지 글리프·합쇼체 빌드 게이트 신설

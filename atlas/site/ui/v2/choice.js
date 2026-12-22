@@ -103,7 +103,7 @@ function shortTerms(o){
 function showcase(){
  const areas=[
   ['게임 장르',genreItems.map(o=>[o.id,o.id,o.name])],
-  ['2D 조작과 물리 계산',[['excalibur','excalibur','충돌이 시작되는 순간'],['konva','konva','책상 배치 바꾸기'],['pixi','pixi','위성 개수 바꾸기'],['arcade','arcade','회전하는 그림과 충돌 범위'],['matter','matter','상자 넘어뜨리기'],['planck','planck','두 진자의 주기']]],
+  ['2D 조작과 물리 계산',[['excalibur','excalibur','충돌이 시작되는 순간'],['konva','konva','책상 배치 바꾸기'],['pixi','pixi','위성 개수 바꾸기'],['arcade','arcade','회전하는 그림과 충돌 범위'],['matter','matter','상자 넘어뜨리기'],['box2d','planck','두 진자의 주기']]],
   ['3D 장면',[['station','station','정차와 통과'],['rapier','rapier','블록의 연쇄 충돌'],['babylon','babylon','두 축이 함께 도는 원리'],['projection','coast','직교와 원근 비교']]],
   ['움직임과 깊이',[['parallax','parallax','배경의 거리'],['easing','easing','속도 곡선']]]
  ]
@@ -116,7 +116,7 @@ const publishSteps=[
  ['실시간 대전','방의 상태를 유지할 서버','사이트를 닫았다 돌아왔을 때도 현재 차례를 복구해야 합니다. 한 방의 상태를 누가 기록하고 복구할지 정합니다.','colyseus','durableobjects']
 ]
 function deliveryTool(o){
- if(!['githubpages','deploy','workersstatic','r2','netlify','vercel','itch','firebasehosting','gitlabpages'].includes(o.id))return ''
+ if(!['githubpages','deploy','workersstatic','r2','netlify','vercel','itch','firebasehosting'].includes(o.id))return ''
  return `<section class="publish fieldcase" data-rail="배포 방식"><h2>무엇을 올립니까?</h2><div class="tabs">${publishSteps.map(([label],i)=>`<button data-mode-pick="${i}">${label}</button>`).join('')}</div><div class="routeAnswer" aria-live="polite"></div></section>`
 }
 function mountDelivery(){
