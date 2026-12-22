@@ -745,75 +745,8 @@
     "id": "unity",
     "name": "Unity",
     "alias": "유니티 C#",
-    "lead": "C# 스크립트와 컴포넌트를 게임 오브젝트에 붙여 2D와 3D 장면을 구성합니다.",
-    "fit": "같은 규칙의 물체가 반복되거나 기존 C# 코드와 프리팹을 활용할 때 적합합니다.",
-    "risk": "편집기에서 본 품질이 휴대폰에서도 유지되는지는 기기에서 첫 로딩과 프레임 시간을 측정해야 알 수 있습니다.",
-    "refs": [
-      [
-        "Unity · URP 3D Sample",
-        "https://unity.com/demos/urp-3d-sample"
-      ],
-      [
-        "glTFast 6.12 · GLB 가져오기",
-        "https://docs.unity3d.com/Packages/com.unity.cloud.gltfast@6.12/manual/ImportEditor.html"
-      ],
-      [
-        "프리팹",
-        "https://docs.unity3d.com/6000.0/Documentation/Manual/Prefabs.html"
-      ],
-      [
-        "트리거 감지",
-        "https://docs.unity3d.com/6000.0/Documentation/Manual/collider-interactions-ontrigger.html"
-      ],
-      [
-        "FixedUpdate",
-        "https://docs.unity3d.com/6000.0/Documentation/ScriptReference/MonoBehaviour.FixedUpdate.html"
-      ],
-      [
-        "docs.unity3d.com · Unity",
-        "https://docs.unity3d.com/6000.0/Documentation/Manual/webgl-browsercompatibility.html"
-      ],
-      [
-        "Unity: Unity CLI 1.0 정식 출시 발표 (영어)",
-        "https://unity.com/the-unity-cli-1.0-is-here"
-      ],
-      [
-        "Unity: 편집기 프로젝트 명령과 Pipeline 조건 (영어)",
-        "https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands"
-      ],
-      [
-        "Unity: 웹 애플리케이션 배포와 압축 헤더 (영어)",
-        "https://docs.unity3d.com/Manual/webgl-deploying.html"
-      ],
-      [
-        "Unity 6 · 인스펙터 사용법과 편집기 화면",
-        "https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheInspector.html"
-      ]
-    ],
-    "essay": [
-      [
-        "프리팹과 인스턴스",
-        "프리팹은 반복 배치할 물체의 원본입니다. 열차 두 대를 같은 프리팹에서 만들면 공통 부품은 원본에서, 각 열차의 출발 위치는 장면에서 바꿀 수 있습니다."
-      ],
-      [
-        "GLB를 가져오는 순서",
-        "glTFast 6.12의 기본 임포터를 사용하는 프로젝트에서는 GLB를 Assets에 넣습니다. Inspector에서 가져오기 경고를 확인하고 생성된 프리팹을 장면에 놓습니다. 열차 부품만 묶어 움직일 수 있는지 확인합니다."
-      ],
-      [
-        "진입과 정차",
-        "승강장에는 Is Trigger를 켠 충돌체를 둡니다. 열차에는 중심을 나타내는 작은 충돌체와 Rigidbody를 둡니다. OnTriggerEnter는 진입 시 한 번 발생합니다. 영역에 머무는 동안 정지했는지를 별도로 확인합니다."
-      ],
-      [
-        "물리 갱신 시점",
-        "FixedUpdate는 고정된 시간 간격의 물리 단계에서 호출됩니다. 화면을 한 번 그리는 동안 한 번도 호출되지 않거나 여러 번 호출될 수 있습니다."
-      ]
-    ],
-    "prompt": "열차 두 대가 같은 프리팹을 사용합니다. 차체 색은 함께 바뀌고 출발 위치는 따로 유지합니다.",
-    "next": [
-      "station",
-      "godot",
-      "unreal"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "godot",
@@ -826,106 +759,29 @@
     "id": "unreal",
     "name": "Unreal Engine",
     "alias": "언리얼 UE5 블루프린트",
-    "lead": "조명과 재질이 복잡한 입체 공간을 구성하고 블루프린트 또는 C++로 동작을 지정합니다.",
-    "fit": "고성능 PC에서 실시간 조명과 넓은 공간이 핵심인 장면에 적합합니다.",
-    "risk": "Pixel Streaming은 서버가 렌더링한 영상을 전송합니다. 사용자 수가 늘면 GPU 비용과 지연을 함께 검토합니다.",
-    "refs": [
-      [
-        "City Sample · Lumen 비교",
-        "https://dev.epicgames.com/documentation/en-us/unreal-engine/city-sample-project-unreal-engine-demonstration"
-      ],
-      [
-        "Trigger Volume",
-        "https://dev.epicgames.com/documentation/en-us/unreal-engine/trigger-volume-actors-in-unreal-engine"
-      ],
-      [
-        "glTF 가져오기",
-        "https://dev.epicgames.com/documentation/en-us/unreal-engine/gltf-file-format-support-in-unreal-engine"
-      ],
-      [
-        "dev.epicgames.com · Unreal Engine",
-        "https://dev.epicgames.com/documentation/en-us/unreal-engine/overview-of-pixel-streaming-in-unreal-engine"
-      ],
-      [
-        "Epic Games · Unreal Editor 화면 구성",
-        "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-editor-interface"
-      ]
-    ],
-    "essay": [
-      [
-        "Lumen과 간접광",
-        "햇빛은 건물과 바닥에 부딪힌 뒤 그늘에 있는 표면도 밝힙니다. 두 도로 그림에서 고가도로 아래의 차량과 기둥을 비교하면 간접광이 미치는 범위를 읽을 수 있습니다."
-      ],
-      [
-        "블루프린트의 겹침 이벤트",
-        "승강장에 Trigger Volume을 배치하고 열차의 감지 부품만 겹침 대상으로 지정합니다. 진입하면 영역 안에 있다고 기록하고, 이탈하면 해제합니다. 이동이 끝나는 순간에 이 기록을 확인합니다."
-      ]
-    ],
-    "next": [
-      "station",
-      "unity",
-      "godot"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "gdevelop",
     "name": "GDevelop",
     "alias": "지디벨롭 노코드 이벤트",
-    "lead": "조건과 행동을 표처럼 연결해 게임 규칙을 만드는 편집기입니다.",
-    "fit": "이벤트 순서를 눈으로 읽으며 빠르게 첫 판을 시험할 수 있습니다.",
-    "risk": "조건이 늘어나면 중복 규칙을 함수와 그룹으로 분리해야 합니다.",
-    "refs": [
-      [
-        "wiki.gdevelop.io · GDevelop",
-        "https://wiki.gdevelop.io/gdevelop5/events/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "construct",
-      "unity",
-      "godot"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "construct",
     "name": "Construct 3",
     "alias": "컨스트럭트 웹 편집기",
-    "lead": "브라우저의 레이아웃과 이벤트 시트에서 게임을 구성합니다.",
-    "fit": "설치 제약이 있는 환경에서 장면과 조건을 함께 설계하기 쉽습니다.",
-    "risk": "내보내기 대상과 프로젝트 크기에 따라 필요한 요금제가 달라집니다.",
-    "refs": [
-      [
-        "construct.net · Construct 3",
-        "https://www.construct.net/en/make-games/manuals/construct-3"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "gdevelop",
-      "unity",
-      "godot"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "unitycli",
     "name": "Unity CLI",
     "alias": "유니티 명령줄 Pipeline",
-    "lead": "터미널과 AI 에이전트에서 Unity 편집기 작업을 호출하는 도구입니다.",
-    "fit": "반복 작업을 실행한 뒤 편집기의 상태와 실패 원인을 종료 코드에서 확인할 때 적합합니다.",
-    "risk": "Unity CLI와 Pipeline 패키지, 편집기의 역할과 설치 상태를 구분해야 합니다.",
-    "refs": [
-      [
-        "docs.unity.com · Unity CLI",
-        "https://docs.unity.com/en-us/unity-cli/reference/editor-project-commands"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "unity",
-      "godot",
-      "unreal"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "phaser",
@@ -938,200 +794,50 @@
     "id": "excalibur",
     "name": "Excalibur.js",
     "alias": "엑스칼리버 TypeScript",
-    "lead": "배우처럼 움직이는 객체와 장면을 TypeScript로 구성하는 2D 엔진입니다.",
-    "fit": "객체의 행동과 충돌 반응을 하나씩 분리하기 좋습니다.",
-    "risk": "예제와 설치한 패키지의 버전이 다르면 타입 정의부터 대조합니다.",
-    "refs": [
-      [
-        "excaliburjs.com · Excalibur.js",
-        "https://excaliburjs.com/docs/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "phaser",
-      "pixi",
-      "konva"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "pixi",
     "name": "PixiJS",
     "alias": "픽시 2D renderer",
-    "lead": "많은 2D 이미지와 효과를 빠르게 그리는 렌더링 라이브러리입니다.",
-    "fit": "직접 만든 게임 규칙에 화면 계층과 필터를 붙이기 좋습니다.",
-    "risk": "충돌, 승패, 저장 규칙까지 자동으로 생기지 않습니다.",
-    "refs": [
-      [
-        "pixijs.com · PixiJS",
-        "https://pixijs.com/8.x/guides/getting-started/intro"
-      ],
-      [
-        "토론 · 브라우저 게임의 엔진 선택",
-        "https://www.reddit.com/r/gamedev/comments/1x2h3hn/what_engine_do_you_use_for_browserbased_games/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "phaser",
-      "canvas",
-      "webgl"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "konva",
     "name": "Konva",
     "alias": "콘바 react-konva vue-konva 2D 캔버스 드래그 보드게임",
-    "lead": "캔버스 위의 도형을 개별 객체로 다루고 선택과 이동을 처리합니다.",
-    "fit": "보드게임에서 카드를 옮기거나 지도 편집기에서 도형을 선택할 때 적합합니다.",
-    "risk": "그림을 끌 수 있어도 서로 밀거나 튕기는 힘은 자동으로 계산되지 않습니다.",
-    "refs": [
-      [
-        "Konva: 공식 개요 문서",
-        "https://konvajs.org/docs/overview.html"
-      ],
-      [
-        "Konva: react-konva 공식 문서",
-        "https://konvajs.org/docs/react/index.html"
-      ],
-      [
-        "Konva: 성능 최적화 공식 가이드",
-        "https://konvajs.org/docs/performance/All_Performance_Tips.html"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "정적인 배경과 자주 움직이는 말을 서로 다른 Konva Layer로 분리하고 불필요한 도형의 listening 속성을 껐는지 확인합니다. 마우스와 터치 기기 양쪽에서 드래그 시작, 경계 제한, 놓기 판정이 같은 좌표로 작동하는지 점검합니다."
-      ]
-    ],
-    "next": [
-      "pixi",
-      "phaser",
-      "excalibur"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "three",
     "name": "Three.js",
     "alias": "쓰리 스리 3.js WebGL",
-    "lead": "모델과 조명, 카메라를 배치해 브라우저에 3D 장면을 그립니다.",
-    "fit": "모형을 돌려 보거나 카메라 시점을 실시간으로 비교하는 데 적합합니다.",
-    "risk": "게임의 승패나 물리 규칙은 따로 설계합니다. 현재 WebGLRenderer에는 WebGL 2가 필요합니다.",
-    "refs": [
-      [
-        "threejs.org · Three.js",
-        "https://threejs.org/docs/pages/WebGLRenderer.html"
-      ],
-      [
-        "three.js: 기초 개념 안내 (영어)",
-        "https://threejs.org/manual/#en/fundamentals"
-      ],
-      [
-        "three.js: Mesh 문서 (영어)",
-        "https://threejs.org/docs/pages/Mesh.html"
-      ],
-      [
-        "three.js: PerspectiveCamera와 near, far (영어)",
-        "https://threejs.org/docs/pages/PerspectiveCamera.html"
-      ],
-      [
-        "Khronos: glTF 형식 소개 (영어)",
-        "https://www.khronos.org/gltf/"
-      ]
-    ],
-    "essay": [
-      [
-        "카메라를 고정하는 이유",
-        "같은 섬을 그려도 렌즈와 위치가 함께 바뀌면 크기 변화의 원인을 구분하기 어렵습니다. 거리와 각도를 고정하고 투영만 바꾸면 앞쪽과 뒤쪽의 크기 차이를 읽을 수 있습니다."
-      ],
-      [
-        "화면에서 사라진 모델",
-        "장면에서 제거해도 GPU에 올린 재질과 텍스처는 남을 수 있습니다. 뷰어를 닫을 때 공유 여부를 확인하고 더 이상 쓰지 않는 자원과 입력 이벤트를 해제합니다."
-      ],
-      [
-        "화면이 검은 경우",
-        "카메라가 물체를 향하는지, 가까운 면과 먼 면 사이에 모델이 들어오는지 확인합니다. 조명의 영향을 받지 않는 단색 재질로 바꿔 보이면 조명과 원래 재질을 점검합니다."
-      ]
-    ],
-    "next": [
-      "glb",
-      "projection",
-      "blender"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "babylon",
     "name": "Babylon.js",
     "alias": "바빌론 웹 3D 엔진",
-    "lead": "장면 구성부터 재질, 입력, 디버깅 도구까지 포함한 웹 3D 엔진입니다.",
-    "fit": "상호작용이 많은 3D 콘텐츠를 Inspector로 들여다보기 좋습니다.",
-    "risk": "작은 모형 하나만 보여 주려면 가져오는 기능과 로딩 비용을 줄여야 합니다.",
-    "refs": [
-      [
-        "doc.babylonjs.com · Babylon.js",
-        "https://doc.babylonjs.com/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "three",
-      "playcanvas",
-      "reactthreefiber"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "playcanvas",
     "name": "PlayCanvas",
     "alias": "플레이캔버스",
-    "lead": "웹 기반 장면 편집기와 자바스크립트 3D 엔진을 제공합니다.",
-    "fit": "브라우저에서 여러 사람이 장면을 조정할 때 편리합니다.",
-    "risk": "협업 편집기의 공유 설정과 엔진 자체의 라이선스는 별개입니다.",
-    "refs": [
-      [
-        "developer.playcanvas.com · PlayCanvas",
-        "https://developer.playcanvas.com/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "three",
-      "babylon",
-      "reactthreefiber"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "reactthreefiber",
     "name": "React Three Fiber",
     "alias": "R3F 리액트쓰리파이버 Three.js React 3D 선언적렌더러",
-    "lead": "Three.js 장면의 물체와 빛을 React 컴포넌트로 표현합니다.",
-    "fit": "React에서 선택한 모형을 3D 화면에 표시하고 조작 패널과 연결할 때 유용합니다.",
-    "risk": "물체를 매 프레임 새로 만들면 처리 비용이 늘어납니다. 단순한 뷰어라면 Three.js만으로도 충분합니다.",
-    "refs": [
-      [
-        "React Three Fiber: 공식 소개 문서",
-        "https://r3f.docs.pmnd.rs/getting-started/introduction"
-      ],
-      [
-        "React Three Fiber: Performance pitfalls 공식 문서",
-        "https://r3f.docs.pmnd.rs/advanced/pitfalls"
-      ],
-      [
-        "React Three Fiber: Hooks 공식 문서",
-        "https://r3f.docs.pmnd.rs/api/hooks"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "useFrame 내부에서 ref 객체의 속성만 프레임 간격 delta에 맞춰 직접 변형하고 React 상태 갱신이 없는지 코드를 대조합니다. 장면을 교체할 때 Three.js WebGLRenderer의 info 값에서 지오메트리와 텍스처 수가 계속 늘어나지 않는지 확인합니다."
-      ]
-    ],
-    "next": [
-      "three",
-      "babylon",
-      "playcanvas"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "body",
@@ -1217,114 +923,29 @@
     "id": "arcade",
     "name": "Arcade Physics",
     "alias": "아케이드 피직스 Phaser",
-    "lead": "Phaser 안에서 원과 회전하지 않는 직사각형으로 충돌을 계산합니다.",
-    "fit": "발판, 단순 탄막, 벽 튕김처럼 빠른 판정에 어울립니다.",
-    "risk": "그림을 돌려도 직사각형 충돌체는 회전하지 않습니다.",
-    "refs": [
-      [
-        "phaser.io · Arcade Physics",
-        "https://phaser.io/oss/docs/phaser/concepts/physics"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "phaser",
-      "matter",
-      "jump"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "matter",
     "name": "Matter.js",
     "alias": "매터 마터 2D 강체",
-    "lead": "웹에서 무게와 회전, 마찰이 있는 2D 물체를 계산합니다.",
-    "fit": "상자를 쌓거나 구슬로 탑을 허무는 놀이에 적합합니다.",
-    "risk": "매우 빠른 작은 물체는 얇은 벽을 통과하는지 확인해야 합니다.",
-    "refs": [
-      [
-        "brm.io · Matter.js",
-        "https://brm.io/matter-js/docs/"
-      ],
-      [
-        "Matter.js: 공식 소개와 기능 (영어)",
-        "https://brm.io/matter-js/"
-      ],
-      [
-        "Glenn Fiedler: Fix Your Timestep (영어)",
-        "https://gafferongames.com/post/fix_your_timestep/"
-      ],
-      [
-        "Phaser: 물리 개념, Arcade와 Matter (영어)",
-        "https://phaser.io/oss/docs/phaser/concepts/physics"
-      ],
-      [
-        "Rapier: 물리 엔진 문서 (영어)",
-        "https://rapier.rs/docs/"
-      ],
-      [
-        "GitHub · Matter.js 상자 쌓기 예제",
-        "https://github.com/liabru/matter-js/blob/master/examples/stack.js"
-      ]
-    ],
-    "essay": [
-      [
-        "한쪽으로 넘어지는 이유",
-        "공이 상자의 무게중심을 비켜 치면 회전이 발생합니다. 첫 접촉 직후 가장 아래쪽 상자의 기울기와 위쪽 상자가 움직이기 시작하는 시점을 구분합니다."
-      ],
-      [
-        "반복 실행",
-        "프레임마다 일정한 시간 단위로 물리를 계산하고 그 결과를 그립니다. 같은 초기 위치에서 출발했는지 확인한 뒤 계산 간격과 반발 계수를 비교합니다."
-      ],
-      [
-        "벽을 통과하는 현상",
-        "빠른 물체가 한 계산 단계에서 얇은 벽을 건너뛰는 현상을 터널링이라고 합니다. 첫 접촉 전후의 위치를 기록하고 시간 간격을 줄였을 때도 재현되는지 확인합니다."
-      ]
-    ],
-    "next": [
-      "rapier",
-      "arcade",
-      "box2d"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "box2d",
     "name": "Box2D",
     "alias": "박스투디 C 물리",
-    "lead": "평면 세계의 강체와 관절을 계산하는 물리 엔진입니다.",
-    "fit": "접촉, 회전축, 이동 제한이 촘촘하게 얽힌 장치에 유용합니다.",
-    "risk": "화면의 픽셀을 물리 단위로 바꾸는 비율을 정합니다. 버전이 다른 함수 예제는 섞지 않습니다.",
-    "refs": [
-      [
-        "box2d.org · Box2D",
-        "https://box2d.org/documentation/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "arcade",
-      "matter",
-      "joint"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "rapier",
     "name": "Rapier",
     "alias": "라피에 라피어 Rust WASM",
-    "lead": "2D와 3D를 따로 제공하며 웹에서는 WebAssembly로 물리를 계산합니다.",
-    "fit": "3D 웹 장면에 동적 강체와 충돌 감지를 연결할 때 유용합니다.",
-    "risk": "웹 모듈을 비동기로 초기화해야 합니다. 시각 모델과 물리 좌표도 일치시켜야 합니다.",
-    "refs": [
-      [
-        "rapier.rs · Rapier",
-        "https://rapier.rs/docs/user_guides/javascript/getting_started_js/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "babylon",
-      "body",
-      "collision"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "state",
@@ -2732,6 +2353,69 @@
     "id": "vercel",
     "name": "Vercel",
     "alias": "버셀 vercel.app Next.js 넥스트 SSR 서버렌더링 Fluid 미리보기배포 Hobby 서버리스",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "entry",
+    "name": "엔트리",
+    "alias": "Entry playentry 블록 코딩 실과 소프트웨어",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "scratch",
+    "name": "Scratch",
+    "alias": "스크래치 블록 코딩 학급 계정",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "makecodearcade",
+    "name": "MakeCode Arcade",
+    "alias": "메이크코드 아케이드 마이크로소프트 블록 코딩",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "kaplay",
+    "name": "KAPLAY",
+    "alias": "카플레이 Kaboom 카붐 kaboom.js",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "twine",
+    "name": "Twine",
+    "alias": "트와인 갈림길 이야기 텍스트 게임",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "defold",
+    "name": "Defold",
+    "alias": "디폴드 Lua 게임 오브젝트",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "cocos",
+    "name": "Cocos Creator",
+    "alias": "코코스 크리에이터 TypeScript",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "renpy",
+    "name": "Ren’Py",
+    "alias": "렌파이 비주얼 노벨 분기",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "pygame",
+    "name": "Pygame",
+    "alias": "파이게임 Python SDL",
     "refs": [],
     "next": []
   }

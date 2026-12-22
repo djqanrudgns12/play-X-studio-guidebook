@@ -33,10 +33,10 @@ export const tree=[
  ['tools','도구 고르기',[
  ['engine','엔진과 라이브러리','box','게임 전체를 만드는 엔진과 필요한 기능만 더하는 라이브러리를 나누어 고릅니다.',[
  ['studio','설치해서 쓰는 엔진','unity godot unreal unitycli','PC에 설치한 편집기에서 장면과 동작을 만듭니다.'],
- ['visual','조건표로 만드는 엔진','gdevelop construct','코드 대신 조건과 행동을 짝지어 규칙을 만듭니다.'],
- ['web2d','웹 2D','phaser excalibur pixi konva','브라우저에서 2D 게임을 실행하거나 그림을 움직입니다.'],
+ ['visual','블록과 조건표로 만들기','entry scratch makecodearcade gdevelop construct','글로 된 코드 대신 블록이나 조건표로 규칙을 만듭니다.'],
+ ['web2d','웹 2D','phaser excalibur pixi konva kaplay','브라우저에서 2D 게임을 실행하거나 그림을 움직입니다.'],
  ['web3d','웹 3D','three babylon playcanvas reactthreefiber','브라우저에서 입체 장면을 그립니다.'],
- ['compact','2D와 이야기 게임','defold cocos renpy pygame','작은 2D 게임이나 대화 중심 게임, 파이썬 수업에 맞춘 도구입니다.'],
+ ['compact','2D와 이야기 게임','defold cocos renpy pygame twine','작은 2D 게임이나 대화 중심 게임, 파이썬 수업에 맞춘 도구입니다.'],
  ['physics','물리 계산','arcade matter box2d rapier','충돌과 회전을 계산하는 기능만 따로 붙입니다.']]],
  ['frontend','화면과 UI','panels-top-left','게임 바깥의 설정, 점수표, 자료 화면을 구성합니다.',[
  ['ui','화면의 기본','webui responsive motionpref tailwind','기기 크기와 접근성을 고려해 버튼과 점수표를 놓습니다.'],
