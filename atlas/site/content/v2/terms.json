@@ -6410,7 +6410,8 @@
     "id": "",
     "aka": [
       "폼 검증",
-      "유효성 검사"
+      "유효성 검사",
+      "Validation"
     ],
     "ref": [
       "MDN · Constraint validation",
@@ -8795,7 +8796,6 @@
     "meaning": "보관해 둔 옛 값을 먼저 보여 주고, 뒤에서 새 값을 받아 바꿔 끼우는 React 도구입니다. 기본 설정에서는 다른 탭에 갔다 돌아올 때도 다시 받습니다.",
     "id": "nextjs",
     "aka": [
-      "Stale-While-Revalidate",
       "Vercel SWR"
     ],
     "ref": [
@@ -10018,7 +10018,11 @@
     "id": "serverapi",
     "aka": [
       "요청 응답",
-      "Req / Res"
+      "Req / Res",
+      "Request",
+      "Response",
+      "HTTP Request",
+      "HTTP Response"
     ],
     "ref": [
       "MDN · HTTP 메시지",
@@ -10041,7 +10045,8 @@
     "aka": [
       "상태 코드",
       "응답 코드",
-      "HTTP Status"
+      "HTTP Status",
+      "HTTP Status Code"
     ],
     "ref": [
       "MDN · HTTP 응답 상태 코드",
@@ -10087,7 +10092,11 @@
     "aka": [
       "Unauthorized",
       "Forbidden",
-      "권한 오류"
+      "권한 오류",
+      "401 Unauthorized",
+      "403 Forbidden",
+      "401",
+      "403"
     ],
     "ref": [
       "MDN · HTTP response status codes",
@@ -10132,7 +10141,8 @@
     "aka": [
       "429 에러",
       "호출 한도 초과",
-      "레이트 리밋 에러"
+      "레이트 리밋 에러",
+      "429"
     ],
     "ref": [
       "MDN · 429 Too Many Requests",
@@ -10177,7 +10187,9 @@
     "aka": [
       "HTTP Header",
       "요청 헤더",
-      "응답 헤더"
+      "응답 헤더",
+      "Request Header",
+      "Response Header"
     ],
     "ref": [
       "MDN · HTTP 헤더",
@@ -10246,7 +10258,11 @@
     "aka": [
       "Payload Body",
       "요청 바디",
-      "HTTP Body"
+      "HTTP Body",
+      "Body",
+      "Payload",
+      "HTTP Request Body",
+      "Request Payload"
     ],
     "ref": [
       "MDN · HTTP 메시지",
@@ -10450,7 +10466,9 @@
     "aka": [
       "API 엔드포인트",
       "API 경로",
-      "API 주소"
+      "API 주소",
+      "API Endpoint",
+      "Endpoint URL"
     ],
     "ref": [
       "What Is an API Endpoint? | IBM (영어)",
@@ -10496,7 +10514,8 @@
       "Representational State Transfer",
       "RESTful API",
       "레스트 API",
-      "HTTP 요청 규칙"
+      "HTTP 요청 규칙",
+      "REST API"
     ],
     "ref": [
       "MDN · REST 용어 정의",
@@ -10565,7 +10584,9 @@
       "Exponential Backoff",
       "지수 백오프",
       "재시도 전략",
-      "Backoff"
+      "Backoff",
+      "Retry",
+      "Retry Policy"
     ],
     "ref": [
       "Timeouts, retries, and backoff with jitter | AWS Builder Center (영어)",
@@ -10676,7 +10697,8 @@
     "id": "serverapi",
     "aka": [
       "API 버전닝",
-      "버전 분리"
+      "버전 분리",
+      "Versioning"
     ],
     "ref": [
       "Microsoft · Web API 설계 가이드",
@@ -11906,7 +11928,9 @@
     "aka": [
       "액세스 토큰",
       "리프레시 토큰",
-      "토큰 재발급"
+      "토큰 재발급",
+      "Access Token",
+      "Refresh Token"
     ],
     "ref": [
       "OAuth.net · OAuth 2.0",
@@ -11928,7 +11952,8 @@
     "id": "serverapi",
     "aka": [
       "Bearer 인증",
-      "Authorization 헤더"
+      "Authorization 헤더",
+      "Bearer Authentication"
     ],
     "ref": [
       "MDN · Authorization header",
@@ -11996,7 +12021,8 @@
       "Row Level Security",
       "알엘에스",
       "행 보안 정책",
-      "로그인했는데 다른 학생의 점수와 기록까지 그대로 보여요"
+      "로그인했는데 다른 학생의 점수와 기록까지 그대로 보여요",
+      "Row-Level Security"
     ],
     "ref": [
       "Supabase · 행 수준 보안",
@@ -12065,7 +12091,9 @@
     "aka": [
       "이중 인증",
       "다요소 인증",
-      "OTP"
+      "OTP",
+      "Two-Factor Authentication",
+      "Multi-Factor Authentication"
     ],
     "ref": [
       "OWASP · Multifactor Authentication Cheat Sheet",
@@ -12179,7 +12207,6 @@
     "id": "",
     "aka": [
       "패스키",
-      "WebAuthn",
       "FIDO2"
     ],
     "ref": [
@@ -12382,8 +12409,7 @@
     "aka": [
       "Cross-Origin Resource Sharing",
       "코르스",
-      "교차 출처 차단 오류",
-      "Access-Control-Allow-Origin"
+      "교차 출처 차단 오류"
     ],
     "ref": [
       "MDN · CORS 안내",
@@ -12520,7 +12546,8 @@
     "meaning": "이메일 형식, 글자 수, 숫자 범위 같은 규칙을 서버에서 다시 확인해 비정상 데이터 저장과 보안 공격을 막는 기본 방어선입니다.",
     "id": "serverapi",
     "aka": [
-      "서버 검증"
+      "서버 검증",
+      "Server-Side Input Validation"
     ],
     "ref": [
       "OWASP · Input Validation Cheat Sheet",
@@ -13474,7 +13501,8 @@
     "id": "serverapi",
     "aka": [
       "FormData 업로드",
-      "파일 전송 형식"
+      "파일 전송 형식",
+      "multipart/form-data"
     ],
     "ref": [
       "IETF · RFC 7578 multipart/form-data",
@@ -15545,7 +15573,10 @@
     "aka": [
       "TLS 인증서",
       "보안 인증서",
-      "SSL/TLS 인증서"
+      "SSL/TLS 인증서",
+      "Certificate",
+      "Digital Certificate",
+      "TLS Certificate"
     ],
     "ref": [
       "Cloudflare · What is an SSL certificate?",
@@ -17136,7 +17167,8 @@
     "aka": [
       "캐시 퍼지",
       "Cache Purge",
-      "캐시 초기화"
+      "캐시 초기화",
+      "Purge Cache"
     ],
     "ref": [
       "Cloudflare Docs · Purge cache",
@@ -44029,5 +44061,3780 @@
     "seen": "package.json의 packageManager 필드와 터미널의 corepack: command not found",
     "code": "node --version\ncorepack --version",
     "checked": "2026.12.22"
+  },
+  {
+    "term": "GET",
+    "ko": "조회 요청",
+    "meaning": "목록이나 파일을 읽을 때 씁니다. 검색 조건은 주소에 붙이므로 비밀번호나 토큰을 넣지 않습니다.",
+    "id": "serverapi",
+    "aka": [
+      "HTTP GET",
+      "가져오기"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/GET"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 5,
+    "era": "core",
+    "short": "주소가 가리키는 자료를 읽어 오는 요청",
+    "example": "교사가 오늘의 급식표를 열면 날짜에 맞는 식단을 가져옵니다.",
+    "contrast": "GET은 조회용이며 신청을 확정하는 작업에는 POST 등을 씁니다.",
+    "say": "급식 날짜를 바꿀 때 GET으로 그날 식단만 조회해 주세요.",
+    "seen": "Network → Headers → Request Method에 GET",
+    "code": "fetch('/api/menu?day=mon')"
+  },
+  {
+    "term": "POST",
+    "ko": "데이터 제출 요청",
+    "meaning": "새 글을 쓰거나 채점을 요청할 때 씁니다. 같은 요청을 다시 보내면 서버가 두 번 처리할 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "HTTP POST"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 5,
+    "era": "core",
+    "short": "서버가 처리할 자료를 요청 본문에 담아 보내는 방식",
+    "example": "학생이 독서 감상문을 보내면 서버가 새 글 번호를 돌려줍니다.",
+    "contrast": "PUT은 정해진 주소의 내용을 교체하고 POST의 처리 방법은 받는 쪽에서 정합니다.",
+    "say": "감상문 POST가 중복 도착해도 같은 제출 번호로 글 하나만 생성해 주세요.",
+    "seen": "Network → Payload의 Request Payload",
+    "code": "fetch('/api/reviews', {method:'POST', body: formData})"
+  },
+  {
+    "term": "PUT",
+    "ko": "전체 저장 요청",
+    "meaning": "완성된 내용을 한 번에 전송합니다. 같은 내용으로 반복해도 의도한 저장 결과가 같습니다.",
+    "id": "serverapi",
+    "aka": [
+      "HTTP PUT",
+      "전체 교체"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PUT"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "지정한 주소에 내용을 새로 저장하거나 통째로 바꾸는 요청",
+    "example": "교사가 자리 배치도 전체를 새 학기 배치도로 교체합니다.",
+    "contrast": "PATCH는 바뀐 부분만 보낼 수 있지만 PUT에서 빠진 항목은 사라질 수 있습니다.",
+    "say": "자리 배치도 PUT에 빈 자리까지 모두 포함해 주세요.",
+    "seen": "API 명세의 PUT /layouts/{id}",
+    "code": "PUT /layouts/3"
+  },
+  {
+    "term": "PATCH",
+    "ko": "부분 수정 요청",
+    "meaning": "자료 전체를 다시 보내지 않고 바꿀 값이나 작업을 전달합니다. 어떤 형식으로 보낼지는 API 명세에서 확인합니다.",
+    "id": "serverapi",
+    "aka": [
+      "HTTP PATCH",
+      "일부 수정"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/PATCH"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "지정한 자료에서 바꿀 부분을 알려 주는 요청",
+    "example": "모둠 소개 글은 그대로 두고 발표 순번만 고칩니다.",
+    "contrast": "PUT과 달리 수를 하나 더하는 PATCH는 반복할 때마다 결과가 달라질 수 있습니다.",
+    "say": "발표 순번 PATCH에서 소개 글과 모둠장 변경은 거부해 주세요.",
+    "seen": "Network의 PATCH /teams/4",
+    "code": "PATCH /teams/4"
+  },
+  {
+    "term": "HTTP DELETE",
+    "ko": "삭제 요청",
+    "meaning": "삭제할 대상을 경로로 지정합니다. 서버는 요청자가 그 대상을 지울 수 있는지 확인해야 합니다.",
+    "id": "serverapi",
+    "aka": [
+      "DELETE",
+      "DELETE request method",
+      "HTTP 삭제"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/DELETE"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "주소로 지정한 자료를 지워 달라는 요청",
+    "example": "작성자가 실수로 두 번 올린 학급 신문 기사 중 하나를 내립니다.",
+    "contrast": "SQL DELETE는 표에서 행을 지우는 명령이고 HTTP DELETE의 실제 보관 방식은 서버가 정합니다.",
+    "say": "학급 신문 기사의 HTTP DELETE 요청을 작성자와 지도 교사에게만 허용해 주세요.",
+    "seen": "Network → Request Method에 DELETE",
+    "code": "DELETE /articles/8"
+  },
+  {
+    "term": "HTTP HEAD",
+    "ko": "본문 없는 조회",
+    "meaning": "큰 파일을 받기 전에 제공 여부나 크기 정보를 살필 때 씁니다. 서버가 크기를 알려 주지 않는 경우도 있습니다.",
+    "id": "deploy",
+    "aka": [
+      "HEAD",
+      "HEAD 요청",
+      "헤더 조회"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/HEAD"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "파일 본문을 받지 않고 조회 응답의 헤더를 확인하는 요청",
+    "example": "야외 학습 지도 묶음을 내려받기 전에 예상 용량을 보여 줍니다.",
+    "contrast": "GET은 보통 본문도 전송하고 HEAD는 헤더만 돌려줍니다.",
+    "say": "지도 파일에 HEAD를 보내고 길이 정보가 없으면 용량 미상으로 표시해 주세요.",
+    "seen": "Network에서 HEAD와 Content-Length",
+    "code": "fetch('/maps.zip', {method:'HEAD'})"
+  },
+  {
+    "term": "OPTIONS",
+    "ko": "통신 방법 확인 요청",
+    "meaning": "브라우저가 다른 출처로 수정 요청을 보내기 전에 자동으로 쓰기도 합니다. 이 단계가 막히면 실제 요청이 가지 않을 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "HTTP OPTIONS",
+      "옵션 요청"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/OPTIONS"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "주어진 주소에서 어떤 통신 방법을 허용하는지 묻는 요청",
+    "example": "작품 설명을 고쳤는데 서버에 OPTIONS만 찍히면 사전 요청 응답을 확인합니다.",
+    "contrast": "OPTIONS는 요청 방식이고 CORS 사전 요청은 이 방식을 쓰는 한 가지 사례입니다.",
+    "say": "작품 수정 경로의 OPTIONS 응답에 허용한 출처와 PATCH가 함께 나오는지 확인해 주세요.",
+    "seen": "Network → Method에 OPTIONS",
+    "code": "OPTIONS /art/7"
+  },
+  {
+    "term": "200 OK",
+    "ko": "요청 성공",
+    "meaning": "조회라면 보통 요청한 자료가 본문에 들어 있습니다. 기대한 형식의 자료가 왔는지는 본문도 확인합니다.",
+    "id": "debug",
+    "aka": [
+      "200",
+      "HTTP 200",
+      "정상 응답"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/200"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 5,
+    "era": "core",
+    "short": "요청이 성공했음을 알리는 대표 상태 코드",
+    "example": "단어 목록에 200이 떴는데 화면이 비면 JSON 대신 로그인 페이지가 왔는지 봅니다.",
+    "contrast": "204도 성공이지만 본문을 싣지 않습니다.",
+    "say": "단어장 API가 200 OK와 HTML을 함께 보내면 JSON으로 읽기 전에 로그인 여부를 확인해 주세요.",
+    "seen": "Network → Status에 200",
+    "code": "response.status === 200"
+  },
+  {
+    "term": "201 Created",
+    "ko": "새 자료 생성 완료",
+    "meaning": "서버가 새 항목을 만든 뒤 보냅니다. 응답의 Location 헤더로 새 주소를 알려 줄 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "201",
+      "HTTP 201"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/201"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "요청을 처리해 새 자료가 생겼음을 알리는 코드",
+    "example": "교사가 과학 관찰방을 만들면 새 방 주소를 받아 입장 QR을 그립니다.",
+    "contrast": "202는 접수 단계이고 201은 이미 자료가 생긴 상태입니다.",
+    "say": "관찰방 생성에 성공하면 201 Created와 새 방의 Location을 반환해 주세요.",
+    "seen": "POST 응답의 Status Code와 Location",
+    "code": "Location: /rooms/12"
+  },
+  {
+    "term": "202 Accepted",
+    "ko": "처리 접수",
+    "meaning": "시간이 걸리는 작업을 맡길 때 씁니다. 접수 뒤에 실패할 수도 있어 진행 상태를 확인할 방법이 필요합니다.",
+    "id": "serverapi",
+    "aka": [
+      "202",
+      "처리 대기"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/202"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "서버가 일을 접수했으나 완료 여부는 아직 모른다는 응답",
+    "example": "학급 문집 PDF 제작을 접수한 뒤 준비 중 표시를 띄웁니다.",
+    "contrast": "201은 새 자료가 만들어졌음을 알리고 202는 작업 결과를 보장하지 않습니다.",
+    "say": "문집 제작이 202 Accepted를 반환하면 작업 번호로 완료 여부를 조회해 주세요.",
+    "seen": "POST /exports 응답의 202",
+    "code": "response.status === 202"
+  },
+  {
+    "term": "204 No Content",
+    "ko": "본문 없는 성공",
+    "meaning": "삭제나 저장을 마친 뒤 결과 자료를 따로 보낼 필요가 없을 때 씁니다. 빈 본문을 JSON으로 읽으면 오류가 납니다.",
+    "id": "serverapi",
+    "aka": [
+      "204",
+      "빈 응답"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/204"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "요청을 처리했고 돌려줄 본문은 없다는 성공 코드",
+    "example": "그림 별표를 해제하면 확인 메시지만 띄우고 그림은 그대로 둡니다.",
+    "contrast": "빈 목록을 뜻하는 JSON 배열은 본문이 있으므로 204로 보낼 수 없습니다.",
+    "say": "별표 해제 후 204 No Content이면 json() 호출을 생략해 주세요.",
+    "seen": "Network에서 204 직후 Unexpected end of JSON input",
+    "code": "if (response.status === 204) return;"
+  },
+  {
+    "term": "206 Partial Content",
+    "ko": "일부 구간 응답",
+    "meaning": "동영상 재생 위치를 옮기거나 다운로드를 이어 갈 때 봅니다. 서버가 보낸 구간은 Content-Range 등으로 확인합니다.",
+    "id": "audio",
+    "aka": [
+      "206",
+      "부분 다운로드"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/206"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "요청한 파일 구간을 정상적으로 보냈다는 코드",
+    "example": "발음 듣기 녹음을 중간부터 재생하면 필요한 구간만 내려받습니다.",
+    "contrast": "200으로 파일 전체를 받을 때와 달리 일부만 받아도 성공입니다.",
+    "say": "발음 파일을 탐색할 때 206 Partial Content의 구간이 요청한 범위와 맞는지 확인해 주세요.",
+    "seen": "Network → Media의 206",
+    "code": "Range: bytes=0-1023"
+  },
+  {
+    "term": "301 Moved Permanently",
+    "ko": "영구 주소 이동",
+    "meaning": "서버가 Location으로 새 주소를 알립니다. 브라우저가 이전 결과를 기억할 수 있어 목적지가 확정된 뒤 씁니다.",
+    "id": "deploy",
+    "aka": [
+      "301 Redirect",
+      "301",
+      "영구 리디렉션"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/301"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "이 자료의 주소가 영구적으로 바뀌었음을 알리는 코드",
+    "example": "학교 도메인 변경 뒤에도 인쇄한 학급 소식지 QR이 새 주소를 엽니다.",
+    "contrast": "308과 달리 POST가 이동하면서 GET으로 바뀔 수 있습니다.",
+    "say": "소식지의 옛 조회 주소만 301 Redirect로 새 도메인에 연결해 주세요.",
+    "seen": "Network → Headers의 301과 Location",
+    "code": "Location: https://news.example.org/"
+  },
+  {
+    "term": "302 Found",
+    "ko": "임시 주소 이동",
+    "meaning": "브라우저가 Location을 따라 이동합니다. 로그인 화면으로 계속 되돌아갈 때는 이동 순서와 쿠키를 함께 봅니다.",
+    "id": "debug",
+    "aka": [
+      "302",
+      "임시 리디렉션"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/302"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "이번에는 다른 주소에서 자료를 받으라는 응답",
+    "example": "도서 대출 화면을 처음 여는 교사를 로그인 화면으로 잠시 보냅니다.",
+    "contrast": "301은 영구 이동이고 302는 원래 주소를 계속 사용합니다.",
+    "say": "대출 화면에서 302 Found가 반복되는 경로와 세션 쿠키 유무를 값 없이 기록해 주세요.",
+    "seen": "Network에서 Preserve log를 켰을 때 반복되는 302",
+    "code": "Location: /login"
+  },
+  {
+    "term": "303 See Other",
+    "ko": "처리 결과 조회로 이동",
+    "meaning": "폼 제출을 처리한 서버가 확인 페이지 주소를 보냅니다. 브라우저는 그 주소를 GET으로 열어 새로고침 때 같은 폼이 다시 전송될 가능성을 줄입니다.",
+    "id": "serverapi",
+    "aka": [
+      "303",
+      "제출 후 이동"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/303"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "제출 뒤 결과를 다른 주소에서 조회하도록 하는 응답",
+    "example": "체험 활동 신청서를 보낸 뒤 접수증을 엽니다.",
+    "contrast": "307은 이동할 때 원래 메서드와 본문을 유지합니다.",
+    "say": "신청 POST 뒤에 303 See Other로 접수증을 열고 새로고침 시 재제출되는지 확인해 주세요.",
+    "seen": "폼 제출 기록의 POST 303 다음 GET",
+    "code": "Location: /receipt"
+  },
+  {
+    "term": "304 Not Modified",
+    "ko": "기존 사본 재사용",
+    "meaning": "브라우저가 가진 사본과 서버 자료의 버전을 비교할 때 나옵니다. 서버는 본문을 다시 보내지 않습니다.",
+    "id": "deploy",
+    "aka": [
+      "304",
+      "변경 없음"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/304"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "조건부 조회 결과가 그대로라 저장해 둔 자료를 쓰라는 응답",
+    "example": "학생들이 교가 악보를 다시 열 때 바뀌지 않은 파일을 재사용합니다.",
+    "contrast": "204는 돌려줄 내용이 없는 성공이고 304는 가진 사본을 쓰라는 신호입니다.",
+    "say": "악보가 바뀌었는데도 304 Not Modified가 나오면 배포 전후 ETag를 비교해 주세요.",
+    "seen": "Network의 304와 If-None-Match",
+    "code": "If-None-Match: \"music-a\""
+  },
+  {
+    "term": "307 Temporary Redirect",
+    "ko": "요청 방식을 유지하는 임시 이동",
+    "meaning": "원래 주소를 계속 쓰되 이번 요청은 지정된 주소로 보냅니다. 자료도 다시 전송되므로 이동 대상이 신뢰할 수 있는 주소인지 확인합니다.",
+    "id": "deploy",
+    "aka": [
+      "307",
+      "임시 경로 이동"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/307"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "일시적으로 다른 주소에 같은 방식과 본문으로 다시 보내라는 응답",
+    "example": "실험 보고서 업로드 주소를 점검하는 동안 같은 사이트의 예비 경로로 보냅니다.",
+    "contrast": "302는 POST가 GET으로 바뀔 수 있고 307은 POST를 유지합니다.",
+    "say": "보고서 전송이 307 Temporary Redirect를 거쳐도 파일과 POST가 유지되는지 확인해 주세요.",
+    "seen": "Network에서 POST 307 다음 POST",
+    "code": "Location: /backup/upload"
+  },
+  {
+    "term": "308 Permanent Redirect",
+    "ko": "요청 방식을 유지하는 영구 이동",
+    "meaning": "API 주소가 확정적으로 바뀌었을 때 씁니다. 이동한 뒤에도 수정 요청이 그대로 전달됩니다.",
+    "id": "deploy",
+    "aka": [
+      "308",
+      "영구 경로 이동"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/308"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "이후에도 새 주소를 쓰고 메서드와 본문을 유지하라는 응답",
+    "example": "사육 일지 편집 주소 끝에 빗금을 붙여도 저장 요청을 유지합니다.",
+    "contrast": "307도 요청 방식을 유지하지만 일시적인 이동입니다.",
+    "say": "사육 일지의 예전 저장 주소가 308 Permanent Redirect로 한 번만 이동하게 설정해 주세요.",
+    "seen": "Network → Status Code의 308",
+    "code": "Location: /api/journal/"
+  },
+  {
+    "term": "400 Bad Request",
+    "ko": "잘못된 요청",
+    "meaning": "깨진 JSON이나 잘못된 요청 형식이 원인일 수 있습니다. 같은 값을 다시 보내기 전에 오류 본문과 전송한 항목을 대조합니다.",
+    "id": "debug",
+    "aka": [
+      "400",
+      "잘못된 요청 형식"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/400"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 5,
+    "era": "core",
+    "short": "서버가 요청에 문제가 있다고 판단해 처리를 거절한 코드",
+    "example": "수학 문항 가져오기에 실패해 마지막 쉼표가 남았는지 확인합니다.",
+    "contrast": "415는 지원하지 않는 자료 형식임을 구체적으로 알립니다.",
+    "say": "문항 가져오기에서 400 Bad Request가 오면 문제가 된 필드명만 안내해 주세요.",
+    "seen": "Console의 400 (Bad Request)",
+    "code": "response.status === 400"
+  },
+  {
+    "term": "405 Method Not Allowed",
+    "ko": "허용하지 않는 요청 방식",
+    "meaning": "읽기 전용 경로에 쓰기를 시도할 때 생길 수 있습니다. 응답의 Allow 헤더에서 가능한 방식을 확인합니다.",
+    "id": "debug",
+    "aka": [
+      "405",
+      "메서드 오류"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/405"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "주소는 맞아도 그 주소에서 쓸 수 없는 요청 방식이라는 응답",
+    "example": "시간표 조회 주소에 수정 요청을 잘못 보내 저장에 실패합니다.",
+    "contrast": "404는 대상을 찾을 수 없고 405는 요청 방식을 지원하지 않습니다.",
+    "say": "시간표 저장 시 405 Method Not Allowed가 난 주소의 Allow와 실제 메서드를 대조해 주세요.",
+    "seen": "Network의 405와 Response Headers → Allow",
+    "code": "Allow: GET, HEAD"
+  },
+  {
+    "term": "408 Request Timeout",
+    "ko": "요청 수신 시간 초과",
+    "meaning": "서버가 대기 중이던 연결을 닫을 때 보낼 수 있습니다. 브라우저가 미리 열어 둔 연결에서도 보입니다.",
+    "id": "debug",
+    "aka": [
+      "408",
+      "요청 시간 초과"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/408"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "서버가 요청을 다 받기 전에 기다리기를 끝냈다는 코드",
+    "example": "학교 무선망이 끊긴 뒤 사진 전송 기록의 408과 전송 시각을 대조합니다.",
+    "contrast": "504는 중간 서버가 다음 서버의 응답을 기다리다 난 시간 초과입니다.",
+    "say": "관찰 사진 전송 중 408 Request Timeout이 뜨면 다시 보낼 사진을 고르게 해 주세요.",
+    "seen": "서버 접근 로그의 408",
+    "code": "response.status === 408"
+  },
+  {
+    "term": "409 Conflict",
+    "ko": "현재 상태와 충돌",
+    "meaning": "같은 이름이 이미 있거나 자리가 방금 찼을 때 쓸 수 있습니다. 최신 상태를 읽고 사용자가 다시 고를 수 있게 합니다.",
+    "id": "serverapi",
+    "aka": [
+      "409",
+      "저장 충돌"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/409"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "서버에 있는 자료의 현재 상태와 요청이 충돌했다는 코드",
+    "example": "두 모둠이 마지막 실험대를 동시에 예약하면 한쪽에 남은 실험대를 다시 보여 줍니다.",
+    "contrast": "400은 요청 자체의 문제를 넓게 가리키고 409는 현재 상태와의 충돌을 짚습니다.",
+    "say": "실험대 예약이 409 Conflict이면 작성한 메모를 보존하고 빈자리만 갱신해 주세요.",
+    "seen": "POST /reservations의 409",
+    "code": "response.status === 409"
+  },
+  {
+    "term": "410 Gone",
+    "ko": "영구 제공 종료",
+    "meaning": "기한이 지난 링크를 더 이상 제공하지 않을 때 씁니다. 자동으로 다시 부르기보다 새 경로를 안내합니다.",
+    "id": "serverapi",
+    "aka": [
+      "410",
+      "사라진 자료"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/410"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "원래 있던 자료를 앞으로도 제공하지 않을 가능성이 크다는 응답",
+    "example": "지난 학기 학습지 공유가 끝나면 현재 학기 자료실을 안내합니다.",
+    "contrast": "404만으로는 자료가 영구히 사라졌는지 알 수 없습니다.",
+    "say": "학기말 공유가 끝난 주소에 410 Gone을 보내고 자료실 링크를 표시해 주세요.",
+    "seen": "Network → Status의 410",
+    "code": "response.status === 410"
+  },
+  {
+    "term": "412 Precondition Failed",
+    "ko": "수정 조건 불일치",
+    "meaning": "수정 전에 읽었던 버전과 현재 버전이 같은지 서버가 확인합니다. 달라졌다면 덮어쓰기 전에 두 내용을 비교합니다.",
+    "id": "serverapi",
+    "aka": [
+      "412",
+      "사전 조건 실패"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/412"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "요청에 붙인 조건이 더 이상 맞지 않아 처리를 거절한 코드",
+    "example": "동료 교사가 고친 행사 진행표 위에 내 초안을 덮어쓰지 않도록 막습니다.",
+    "contrast": "409는 일반적인 충돌이고 412는 요청 헤더에 명시한 조건이 어긋난 경우입니다.",
+    "say": "진행표 저장이 412 Precondition Failed로 막히면 최신본과 내 초안을 나란히 표시해 주세요.",
+    "seen": "If-Match를 넣은 PUT의 412",
+    "code": "If-Match: \"plan-4\""
+  },
+  {
+    "term": "413 Content Too Large",
+    "ko": "요청 용량 초과",
+    "meaning": "파일 하나의 크기와 요청 전체 크기를 함께 봅니다. 앱 앞에서 요청을 받는 중계 서버에도 제한이 있을 수 있습니다.",
+    "id": "debug",
+    "aka": [
+      "413 Payload Too Large",
+      "413 Request Entity Too Large",
+      "413"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/413"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "업로드한 요청이 서버의 허용 크기를 넘었다는 코드",
+    "example": "미술 작품 사진 여러 장을 한 번에 올리지 못하면 나눠 보냅니다.",
+    "contrast": "415는 파일 종류나 본문 형식이 맞지 않을 때 나옵니다.",
+    "say": "그림 업로드가 413 Payload Too Large로 실패하면 사진 축소와 나눠 보내기를 제안해 주세요.",
+    "seen": "Console에 413 (Payload Too Large)",
+    "code": "response.status === 413"
+  },
+  {
+    "term": "415 Unsupported Media Type",
+    "ko": "지원하지 않는 본문 형식",
+    "meaning": "실제 자료와 Content-Type이 맞는지 확인합니다. 서버가 받아들이는 파일 형식이나 압축 방식도 살핍니다.",
+    "id": "debug",
+    "aka": [
+      "415",
+      "미디어 형식 오류"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/415"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "서버가 요청 본문의 형식을 받아들이지 않는다는 응답",
+    "example": "음성 일지를 올릴 때 녹음 파일 형식을 서버가 지원하는지 확인합니다.",
+    "contrast": "413은 크기 문제이므로 파일 종류만 바꿔도 해결되지 않을 수 있습니다.",
+    "say": "음성 일지의 415 Unsupported Media Type을 재현해 녹음 형식과 전송 헤더를 대조해 주세요.",
+    "seen": "업로드 POST의 415와 Content-Type",
+    "code": "response.status === 415"
+  },
+  {
+    "term": "422 Unprocessable Content",
+    "ko": "요청 내용 검증 실패",
+    "meaning": "필수 값이 비거나 범위를 벗어난 경우 API가 이 코드를 보낼 수 있습니다. 응답에서 어느 항목을 고칠지 찾습니다.",
+    "id": "fastapi",
+    "aka": [
+      "422 Unprocessable Entity",
+      "422",
+      "유효성 오류"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/422"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "형식과 문법은 읽었지만 내용대로 처리할 수 없다는 응답",
+    "example": "독서 기록의 마지막 쪽이 시작 쪽보다 작아 입력칸에 오류를 띄웁니다.",
+    "contrast": "415는 자료 형식이 맞지 않고 422는 읽은 내용에 문제가 있습니다.",
+    "say": "독서 기록 API가 422 Unprocessable Content를 주면 해당 쪽수 칸에 이유를 표시해 주세요.",
+    "seen": "FastAPI 문서의 422 Validation Error",
+    "code": "response.status === 422"
+  },
+  {
+    "term": "502 Bad Gateway",
+    "ko": "중계 서버의 응답 수신 오류",
+    "meaning": "앱 앞의 중계 서버가 요청을 전달했지만 응답을 제대로 처리할 수 없을 때 나옵니다. 두 서버의 같은 시각 기록을 비교합니다.",
+    "id": "debug",
+    "aka": [
+      "502",
+      "잘못된 게이트웨이"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/502"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "중계 서버가 뒤쪽 서버에서 유효한 응답을 받지 못한 상태",
+    "example": "영어 대화 연습 화면이 멈춰 음성 변환 서버의 연결 기록을 확인합니다.",
+    "contrast": "504는 응답을 제때 받지 못했다는 뜻입니다.",
+    "say": "대화 연습 중 502 Bad Gateway가 나면 중계 서버와 변환 서버의 요청 번호를 대조해 주세요.",
+    "seen": "Network와 프록시 로그의 502",
+    "code": "response.status === 502"
+  },
+  {
+    "term": "503 Service Unavailable",
+    "ko": "일시적인 서비스 불가",
+    "meaning": "점검 중이거나 요청이 몰렸을 때 보입니다. Retry-After가 있으면 그만큼 기다린 뒤 재시도할 수 있습니다.",
+    "id": "debug",
+    "aka": [
+      "503",
+      "서버 점검"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/503"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "서버가 지금 요청을 처리할 준비가 안 됐다는 응답",
+    "example": "운동회 득점판에 접속이 몰리면 마지막 집계와 갱신 지연 안내를 함께 띄웁니다.",
+    "contrast": "429는 호출 제한에 걸린 경우이고 503은 서비스가 요청을 처리하기 힘든 상태입니다.",
+    "say": "득점판이 503 Service Unavailable을 받으면 Retry-After가 끝날 때까지 갱신을 보류해 주세요.",
+    "seen": "Network → Status에 503, Response Headers에 Retry-After",
+    "code": "response.status === 503"
+  },
+  {
+    "term": "504 Gateway Timeout",
+    "ko": "중계 서버의 대기 시간 초과",
+    "meaning": "뒤에서 작업이 계속되는 동안에도 중계 서버가 먼저 기다리기를 끝낼 수 있습니다. 같은 일을 다시 맡기기 전에 처리 결과를 조회합니다.",
+    "id": "debug",
+    "aka": [
+      "504",
+      "게이트웨이 시간 초과"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/504"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "중계 서버가 다음 서버의 답을 제때 받지 못한 상태",
+    "example": "긴 토론 녹음을 요약하다 멈추면 기존 작업 번호로 진행 상황을 확인합니다.",
+    "contrast": "408은 서버가 요청을 받는 쪽에서 기다리다 끝낸 경우입니다.",
+    "say": "토론 요약에서 504 Gateway Timeout이 나면 새 작업을 만들기 전에 기존 결과를 확인해 주세요.",
+    "seen": "함수 호출 앞단의 504 Gateway Timeout",
+    "code": "response.status === 504"
+  },
+  {
+    "term": "Authorization Header",
+    "ko": "인증 정보 헤더",
+    "meaning": "서버가 요청을 확인할 수 있도록 Bearer 같은 방식 이름과 인증 정보를 보냅니다. 개발자 도구 화면을 공유할 때 값은 가립니다.",
+    "id": "debug",
+    "aka": [
+      "Authorization 요청 헤더",
+      "HTTP Authorization",
+      "인증 헤더"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Authorization"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "보호된 자료를 요청할 때 인증 방식을 적고 증표를 싣는 칸",
+    "example": "교사만 보는 상담 일정이 401을 반환해 헤더가 빠졌는지 확인합니다.",
+    "contrast": "Bearer는 이 칸에 쓰는 방식 중 하나입니다. 서버 비밀 키를 화면 코드에 넣어 보내면 유출됩니다.",
+    "say": "상담 일정의 Authorization 헤더는 전송 여부만 기록하고 값은 로그에서 제외해 주세요.",
+    "seen": "Network → Request Headers → Authorization"
+  },
+  {
+    "term": "Origin",
+    "ko": "요청 출처",
+    "meaning": "브라우저가 교차 출처 요청 등에 붙입니다. 주소 전체를 복사할 때와 달리 경로나 검색어는 들어가지 않습니다.",
+    "id": "debug",
+    "aka": [
+      "출처 헤더",
+      "오리진"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "요청을 일으킨 페이지의 프로토콜·호스트·포트를 알리는 헤더",
+    "example": "교실 컴퓨터의 개발 서버 포트를 바꾼 뒤 출처 허용 목록을 다시 확인합니다.",
+    "contrast": "같은 사이트라도 포트나 하위 도메인이 다르면 출처가 달라질 수 있습니다.",
+    "say": "발표 도구의 Origin 허용 목록에서 경로를 빼고 실제 개발 포트를 반영해 주세요.",
+    "seen": "Request Headers → Origin",
+    "code": "Origin: https://board.example.org"
+  },
+  {
+    "term": "Same-Origin Policy",
+    "ko": "동일 출처 정책",
+    "meaning": "브라우저는 보통 프로토콜과 호스트와 포트가 모두 같아야 같은 출처로 봅니다. 다른 사이트에 로그인한 사용자의 자료를 함부로 읽지 못하게 합니다.",
+    "id": "debug",
+    "aka": [
+      "SOP",
+      "동일 출처 원칙"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "다른 출처의 문서나 데이터를 스크립트가 읽는 일을 제한하는 규칙",
+    "example": "학급 홈에 끼워 넣은 외부 설문지의 답을 부모 창에서 직접 읽지 못합니다.",
+    "contrast": "CORS는 서버가 다른 출처에 응답 읽기를 허용할 수 있도록 한 절차입니다.",
+    "say": "설문 창의 동일 출처 정책을 지키면서 두 창이 출처를 확인한 뒤 postMessage로 완료 신호만 주고받게 해 주세요.",
+    "seen": "Console의 Blocked a frame with origin"
+  },
+  {
+    "term": "Preflight Request",
+    "ko": "사전 요청",
+    "meaning": "브라우저는 다른 출처에 JSON을 보내거나 특정 헤더를 붙일 때 먼저 OPTIONS로 허용 여부를 확인합니다. 허용 결과를 저장해 두면 매번 보이지는 않습니다.",
+    "id": "debug",
+    "aka": [
+      "CORS preflight",
+      "프리플라이트",
+      "예비 요청",
+      "Access-Control-Request-Method",
+      "Access-Control-Request-Headers"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Preflight_request"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "다른 출처에 실제 요청을 보내도 되는지 먼저 묻는 절차",
+    "example": "만들기 활동 채점이 시작되지 않아 POST 앞의 OPTIONS 응답을 확인합니다.",
+    "contrast": "사전 요청 성공은 브라우저의 전송 조건이 맞았다는 뜻이며 실제 채점 권한은 서버가 따로 검사합니다.",
+    "say": "채점 API의 Preflight Request에서 요청한 메서드와 헤더가 모두 허용되는지 확인해 주세요.",
+    "seen": "Network의 Type이 preflight인 OPTIONS 행",
+    "code": "Access-Control-Request-Method: POST"
+  },
+  {
+    "term": "Access-Control-Allow-Origin",
+    "ko": "응답을 읽을 수 있는 출처",
+    "meaning": "서버가 허용한 출처 하나를 응답에 적습니다. 쿠키를 포함하는 교차 출처 요청에서는 별표로 모든 출처를 지정할 수 없습니다.",
+    "id": "debug",
+    "aka": [
+      "ACAO",
+      "허용 출처"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Origin"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "어느 출처의 웹 화면에 응답을 열어 줄지 적는 헤더",
+    "example": "온라인 학예회 페이지에서만 읽던 안내가 새 도메인에서 막혀 응답 헤더를 살핍니다.",
+    "contrast": "Origin은 브라우저가 알린 출처이고 이 값은 서버가 허용한 출처입니다.",
+    "say": "학예회 API가 허용 목록에 있는 출처만 Access-Control-Allow-Origin에 넣고 Vary에 Origin도 추가해 주세요.",
+    "seen": "Console의 No 'Access-Control-Allow-Origin' header",
+    "code": "Access-Control-Allow-Origin: https://show.example.org"
+  },
+  {
+    "term": "Access-Control-Allow-Credentials",
+    "ko": "인증 정보 포함 허용",
+    "meaning": "쿠키를 포함해 다른 출처로 보낸 요청의 응답을 화면 코드가 읽으려면 서버가 이 헤더에 true를 보냅니다. 허용 출처도 구체적으로 적어야 합니다.",
+    "id": "debug",
+    "aka": [
+      "ACAC",
+      "자격 증명 허용"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Credentials"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "쿠키 등을 포함한 교차 출처 요청을 허용한다고 알리는 헤더",
+    "example": "도서관 예약 사이트와 API 주소가 달라 로그인 뒤에도 내 예약을 읽지 못합니다.",
+    "contrast": "fetch의 credentials는 요청 쪽 옵션이고 이 헤더는 서버의 허용 표시입니다.",
+    "say": "도서관 API가 승인한 화면에만 Access-Control-Allow-Credentials와 정확한 출처를 반환해 주세요.",
+    "seen": "Network → Response Headers의 Access-Control-Allow-Credentials",
+    "code": "Access-Control-Allow-Credentials: true"
+  },
+  {
+    "term": "Access-Control-Allow-Methods",
+    "ko": "교차 출처 요청 방식 허용",
+    "meaning": "브라우저가 쓰려는 방식과 서버의 허용 범위를 대조합니다. 실제 경로에서도 해당 방식을 처리해야 합니다.",
+    "id": "debug",
+    "aka": [
+      "ACAM",
+      "CORS 메서드"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Methods"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "다른 출처에서 쓸 수 있는 요청 방식을 사전 응답에 적는 헤더",
+    "example": "학급 달력 조회는 되는데 날짜 변경만 막혀 PATCH가 허용됐는지 봅니다.",
+    "contrast": "Allow는 해당 자원이 지원하는 방식을 알리고 이 헤더는 CORS 사전 확인에 쓰입니다.",
+    "say": "달력 수정 경로의 OPTIONS 응답에 필요한 PATCH만 Access-Control-Allow-Methods에 추가해 주세요.",
+    "seen": "OPTIONS 응답의 Access-Control-Allow-Methods",
+    "code": "Access-Control-Allow-Methods: GET, PATCH"
+  },
+  {
+    "term": "Access-Control-Allow-Headers",
+    "ko": "교차 출처 요청 헤더 허용",
+    "meaning": "브라우저가 쓰겠다고 알린 헤더를 서버가 허용하는지 확인합니다. 인증값 자체를 이 목록에 쓰지 않습니다.",
+    "id": "debug",
+    "aka": [
+      "ACAH",
+      "허용 헤더"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Allow-Headers"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "실제 요청에 붙여도 되는 헤더 이름을 사전 응답에 적는 칸",
+    "example": "교사용 채팅 기록 조회에 토큰을 붙인 뒤 Authorization 허용 오류가 납니다.",
+    "contrast": "Expose-Headers는 화면에서 읽을 응답 헤더를 정합니다.",
+    "say": "채팅 기록 조회에 필요한 Authorization을 Access-Control-Allow-Headers에 명시해 주세요.",
+    "seen": "Console의 Request header field authorization is not allowed",
+    "code": "Access-Control-Allow-Headers: Authorization, Content-Type"
+  },
+  {
+    "term": "Access-Control-Expose-Headers",
+    "ko": "응답 헤더 공개",
+    "meaning": "개발자 도구에는 보이지만 자바스크립트로 읽지 못하는 헤더가 있습니다. 서버가 필요한 이름을 여기에 적어 공개합니다.",
+    "id": "debug",
+    "aka": [
+      "노출 헤더",
+      "CORS 응답 헤더"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Expose-Headers"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "다른 출처의 화면 코드가 추가로 읽을 수 있는 응답 헤더 목록",
+    "example": "활동 결과표 다운로드 때 서버가 정한 파일명을 화면에서도 읽습니다.",
+    "contrast": "Allow-Headers는 실제 요청에 실을 헤더를 허용합니다. Set-Cookie는 공개 목록에 넣어도 화면 코드에서 읽을 수 없습니다.",
+    "say": "결과표 다운로드에 Access-Control-Expose-Headers로 Content-Disposition을 공개해 주세요.",
+    "seen": "Network에는 값이 있으나 response.headers.get()이 null인 경우",
+    "code": "Access-Control-Expose-Headers: Content-Disposition"
+  },
+  {
+    "term": "Access-Control-Max-Age",
+    "ko": "사전 요청 결과의 유효 시간",
+    "meaning": "반복 요청에서 앞선 허용 결과를 쓰면 OPTIONS 왕복이 줄어듭니다. 브라우저마다 인정하는 시간에는 상한이 있습니다.",
+    "id": "debug",
+    "aka": [
+      "preflight cache",
+      "사전 확인 캐시"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Access-Control-Max-Age"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 2,
+    "era": "core",
+    "short": "브라우저가 CORS 허용 결과를 재사용할 수 있는 초 단위 시간",
+    "example": "색칠판이 붓질을 묶어 저장할 때 매번 사전 요청을 하는지 봅니다.",
+    "contrast": "Cache-Control의 max-age는 자료의 응답을 재사용하는 기간에 쓰입니다.",
+    "say": "색칠판의 Access-Control-Max-Age 설정 뒤 연속 저장에서 OPTIONS 횟수가 줄었는지 확인해 주세요.",
+    "seen": "OPTIONS 응답의 Access-Control-Max-Age",
+    "code": "Access-Control-Max-Age: 300"
+  },
+  {
+    "term": "credentials",
+    "ko": "요청의 인증 정보 전송 옵션",
+    "meaning": "기본값 same-origin은 같은 출처에서만 쿠키를 주고받습니다. include를 지정해도 SameSite와 브라우저의 쿠키 차단 설정이 적용됩니다.",
+    "id": "debug",
+    "aka": [
+      "credentials: include",
+      "Request.credentials",
+      "쿠키 포함"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Request/credentials"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "fetch에서 쿠키를 보낼 범위와 쿠키 응답을 받아들일지 정하는 값",
+    "example": "합창 연습실 화면과 출석 서버가 서로 다른 하위 도메인이라 세션 전송을 점검합니다.",
+    "contrast": "서버의 CORS 허용 설정만 바꿔도 브라우저의 쿠키 전송 옵션은 그대로입니다.",
+    "say": "합창 출석용으로 허용한 API에만 credentials를 include로 설정해 주세요.",
+    "seen": "fetch 옵션의 credentials 또는 Request.credentials",
+    "code": "fetch(url, {credentials:'include'})"
+  },
+  {
+    "term": "no-cors",
+    "ko": "응답을 읽을 수 없는 교차 출처 요청 모드",
+    "meaning": "브라우저가 다른 출처로 제한된 요청을 보내도 스크립트는 응답 본문이나 헤더를 읽을 수 없습니다. JSON을 읽어야 하는 앱에서 CORS 오류를 해결할 수 없습니다.",
+    "id": "debug",
+    "aka": [
+      "mode: no-cors",
+      "불투명 응답",
+      "opaque"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Request/mode"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "요청 방식을 제한하고 다른 출처의 응답을 화면 코드에 감추는 모드",
+    "example": "동물 도감 데이터를 요청했는데 상태가 0이고 본문이 비어 있어 모드를 확인합니다.",
+    "contrast": "서버가 CORS를 허용한 일반 요청은 응답 자료를 읽을 수 있습니다.",
+    "say": "도감 조회에서 no-cors를 제거하고 서버가 허용한 출처에서 JSON을 읽는지 확인해 주세요.",
+    "seen": "fetch 옵션의 mode와 response.type이 opaque인 응답",
+    "code": "response.type === 'opaque'"
+  },
+  {
+    "term": "Set-Cookie",
+    "ko": "쿠키 설정 헤더",
+    "meaning": "로그인 응답에서 쿠키 이름과 값, 만료 조건 등을 지정합니다. 브라우저가 거부하면 개발자 도구에서 이유를 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "쿠키 발급",
+      "쿠키 저장"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "서버가 브라우저에 쿠키와 전송 조건을 알려 주는 응답 헤더",
+    "example": "학급 회의에 들어갈 때마다 별명을 다시 묻는 기기에서 쿠키 저장 여부를 살핍니다.",
+    "contrast": "Set-Cookie는 서버가 보내고 Cookie는 조건에 맞을 때 브라우저가 되돌려 보냅니다.",
+    "say": "회의 입장 응답의 Set-Cookie가 차단된 이유를 쿠키 값은 가리고 확인해 주세요.",
+    "seen": "Network → Cookies의 Response Cookies와 경고 표시",
+    "code": "Set-Cookie: theme=light; Path=/; Secure; SameSite=Lax"
+  },
+  {
+    "term": "HttpOnly",
+    "ko": "스크립트 읽기 차단",
+    "meaning": "서버가 발급한 로그인 쿠키에 붙여 스크립트로 값이 새는 위험을 줄입니다. 브라우저는 조건이 맞는 요청에 이 쿠키를 계속 보냅니다.",
+    "id": "safecheck",
+    "aka": [
+      "HTTP 전용 쿠키",
+      "document.cookie 차단"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "페이지 스크립트가 쿠키 값을 직접 읽지 못하게 하는 속성",
+    "example": "상담 예약 화면에서 교사의 로그인 쿠키를 화면 코드로 읽을 수 없도록 합니다.",
+    "contrast": "Secure는 전송 경로를 제한합니다. HttpOnly로도 로그인 상태를 악용한 요청까지 차단되지는 않습니다.",
+    "say": "상담실 세션 쿠키에 HttpOnly를 설정하고 화면은 내 계정 API로 로그인 상태를 확인하게 해 주세요.",
+    "seen": "Application → Cookies → HttpOnly",
+    "code": "HttpOnly; Secure; SameSite=Lax"
+  },
+  {
+    "term": "Secure",
+    "ko": "보안 연결 전용 쿠키",
+    "meaning": "공개 서버에서는 로그인 쿠키를 HTTPS로만 보내도록 설정합니다. localhost에서는 브라우저가 예외를 둘 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "Secure Cookie",
+      "쿠키 보안 속성"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Cookies"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "쿠키가 암호화된 연결로만 전송되도록 제한하는 속성",
+    "example": "학생 자치회 투표 사이트를 임시 HTTP 주소로 열어 로그인 유지가 안 되는 원인을 찾습니다.",
+    "contrast": "HttpOnly는 자바스크립트의 접근을 막고 Secure는 통신 경로를 제한합니다.",
+    "say": "자치회 투표의 운영 쿠키에 Secure를 켜고 HTTPS 주소에서 재접속을 확인해 주세요.",
+    "seen": "Application → Cookies → Secure",
+    "code": "Secure; HttpOnly"
+  },
+  {
+    "term": "SameSite",
+    "ko": "사이트 간 쿠키 전송 제한",
+    "meaning": "Strict는 같은 사이트로 제한하고 Lax는 외부 링크를 따라가는 일반적인 최상위 GET 이동 등도 허용합니다. None에는 Secure가 필요하며 브라우저가 별도로 차단할 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "SameSite=Lax",
+      "SameSite=Strict",
+      "SameSite=None"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "다른 사이트에서 시작한 요청에 쿠키를 보낼 조건",
+    "example": "학습방 안에 삽입한 스톱워치와 새 탭에서 연 스톱워치의 로그인 여부가 달라집니다.",
+    "contrast": "CORS는 출처 간 응답 읽기를 다루고 SameSite는 사이트 간 쿠키 전송에 관여합니다.",
+    "say": "스톱워치를 삽입했을 때와 새 탭일 때의 SameSite 차단 사유를 비교해 주세요.",
+    "seen": "Application → Cookies → SameSite",
+    "code": "SameSite=Lax"
+  },
+  {
+    "term": "Cookie Domain",
+    "ko": "쿠키를 보낼 호스트 범위",
+    "meaning": "Domain을 생략하면 발급한 호스트에만 돌아갑니다. 상위 도메인을 지정하면 그 아래 다른 서비스에도 전송될 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "Domain 속성",
+      "쿠키 도메인"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "쿠키를 발급한 호스트 외에 어느 하위 도메인까지 보낼지 정하는 값",
+    "example": "교사용 시험지 편집 쿠키가 학생 연습 사이트로 넘어가지 않도록 범위를 좁힙니다.",
+    "contrast": "Path는 주소의 경로를 기준으로 쿠키 전송 범위를 제한합니다.",
+    "say": "시험지 편집 쿠키에서 Domain 지정을 빼고 발급 호스트에서만 동작하게 해 주세요.",
+    "seen": "Application → Cookies → Domain"
+  },
+  {
+    "term": "Cookie Path",
+    "ko": "쿠키를 보낼 경로",
+    "meaning": "경로를 /lab으로 정하면 /lab과 그 아래에 해당하는 경로로 쿠키를 보냅니다. 같은 이름의 쿠키가 경로마다 따로 남을 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "Path 속성",
+      "쿠키 경로"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "요청 주소의 경로가 맞을 때만 쿠키를 보내도록 정하는 값",
+    "example": "식물 관찰 앱에서 로그아웃 뒤에도 쿠키가 남아 발급과 삭제 때 지정한 경로를 비교합니다.",
+    "contrast": "Path로 전송 범위를 줄여도 사용자 권한은 서버가 따로 확인해야 합니다.",
+    "say": "식물 관찰 앱에서 쿠키 삭제 응답의 Path와 Domain이 발급 때와 일치하게 해 주세요.",
+    "seen": "Application → Cookies → Path",
+    "code": "Path=/lab"
+  },
+  {
+    "term": "Max-Age",
+    "ko": "쿠키 유지 시간",
+    "meaning": "0으로 설정하면 해당 쿠키가 바로 만료됩니다. Expires도 함께 지정했다면 Max-Age가 우선합니다.",
+    "id": "safecheck",
+    "aka": [
+      "쿠키 수명",
+      "쿠키 만료 초"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Cookies"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "쿠키가 몇 초 뒤 만료될지 지정하는 속성",
+    "example": "공용 태블릿에서 도형 퍼즐 난이도 선택을 수업 시간 동안만 기억합니다.",
+    "contrast": "Cache-Control의 max-age는 응답 재사용에 쓰입니다. 쿠키 만료와 서버 세션 만료도 따로 관리합니다.",
+    "say": "퍼즐 난이도 쿠키의 Max-Age를 수업 길이에 맞춰 초 단위로 계산해 주세요.",
+    "seen": "Set-Cookie의 Max-Age",
+    "code": "Max-Age=2400"
+  },
+  {
+    "term": "Cookie Expires",
+    "ko": "쿠키 만료 일시",
+    "meaning": "행사 마감처럼 만료 시점이 정해진 경우에 씁니다. 이 속성과 Max-Age를 모두 생략하면 세션 쿠키가 됩니다.",
+    "id": "safecheck",
+    "aka": [
+      "Expires 속성",
+      "쿠키 만료 날짜"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Practical_implementation_guides/Cookies"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "쿠키를 언제까지 보관할지 날짜와 시각으로 지정하는 속성",
+    "example": "교내 책 축제 안내 배너를 다시 보지 않겠다는 선택을 행사 끝날 때까지 보관합니다.",
+    "contrast": "Max-Age는 남은 초를 적고 Expires는 만료 시각을 적습니다.",
+    "say": "책 축제 종료 시각을 GMT로 변환해 안내 배너 쿠키의 Expires에 지정해 주세요.",
+    "seen": "Application → Cookies → Expires / Max-Age",
+    "code": "Expires=Fri, 01 Jan 2027 00:00:00 GMT"
+  },
+  {
+    "term": "HSTS",
+    "ko": "HTTPS 접속 강제 정책",
+    "meaning": "HTTPS 응답으로 정책을 받은 브라우저는 다음부터 HTTP 주소도 연결 전에 HTTPS로 바꿉니다. 하위 도메인까지 포함하려면 모두 HTTPS가 되는지 먼저 확인합니다.",
+    "id": "deploy",
+    "aka": [
+      "Strict-Transport-Security",
+      "HTTP Strict Transport Security"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "브라우저가 일정 기간 해당 호스트에 HTTPS로만 접속하게 하는 정책",
+    "example": "오래된 과학실 즐겨찾기로 다시 접속해도 보안 연결을 사용합니다.",
+    "contrast": "서버의 301 이동은 첫 HTTP 요청이 도착한 뒤에 일어나고 기억된 HSTS는 전송 전에 동작합니다.",
+    "say": "과학실 앱의 HSTS 설정에서 HTTPS가 준비되지 않은 하위 도메인까지 포함하는지 확인해 주세요.",
+    "seen": "Network → Strict-Transport-Security"
+  },
+  {
+    "term": "ETag",
+    "ko": "자료 버전 표식",
+    "meaning": "브라우저는 저장해 둔 표식을 다음 조회에 보내 바뀌었는지 확인할 수 있습니다. 편집할 때는 강한 표식으로 덮어쓰기를 막을 수도 있습니다.",
+    "id": "deploy",
+    "aka": [
+      "Entity Tag",
+      "엔티티 태그"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/ETag"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "서버가 같은 주소의 자료 버전을 구분해 붙이는 값",
+    "example": "낱말 카드 그림을 교체하자 서버의 표식도 바뀌어 새 그림을 받습니다.",
+    "contrast": "Last-Modified는 수정 시각이고 ETag는 서버가 정한 버전 식별자입니다.",
+    "say": "그림 파일을 교체할 때 ETag가 달라지고 그 뒤 조회에서 새 그림을 받는지 확인해 주세요.",
+    "seen": "Response Headers → ETag",
+    "code": "ETag: \"cards-b\""
+  },
+  {
+    "term": "If-None-Match",
+    "ko": "기존 버전과 다를 때 조회",
+    "meaning": "기존 사본의 ETag를 넣어 조회합니다. 일치하면 서버는 보통 본문 없이 304를 보냅니다.",
+    "id": "deploy",
+    "aka": [
+      "조건부 GET",
+      "이태그 재검사"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-None-Match"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "이미 가진 버전과 일치하지 않을 때만 자료를 받겠다는 조건",
+    "example": "오늘의 영어 표현을 다시 열면 바뀐 날에만 새 음성 목록을 받습니다.",
+    "contrast": "If-Match는 일치할 때 진행하고 If-None-Match는 일치하지 않을 때 진행합니다.",
+    "say": "영어 표현 목록을 If-None-Match로 재조회해 바뀌지 않은 날에는 304를 보내게 해 주세요.",
+    "seen": "Request Headers → If-None-Match",
+    "code": "If-None-Match: \"phrases-a\""
+  },
+  {
+    "term": "If-Match",
+    "ko": "버전 일치 조건",
+    "meaning": "편집을 시작하며 받은 강한 ETag를 수정 요청에 넣습니다. 사이에 자료가 바뀌면 서버가 412로 거절할 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "조건부 저장",
+      "동시 수정 방지"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "서버 버전이 지정한 표식과 맞을 때만 처리해 달라는 조건",
+    "example": "두 교사가 동시에 손본 평가 기준표의 한쪽 수정이 사라지는 일을 막습니다.",
+    "contrast": "If-None-Match는 지정한 버전과 다른 경우에 요청한 작업을 진행합니다.",
+    "say": "평가 기준표 PUT에서 If-Match를 서버가 검사하고 불일치하면 저장하지 않게 해 주세요.",
+    "seen": "저장 요청의 If-Match와 응답 412",
+    "code": "If-Match: \"rubric-a\""
+  },
+  {
+    "term": "Vary",
+    "ko": "캐시 구분 기준",
+    "meaning": "같은 주소도 언어나 요청 출처에 따라 다른 응답을 줄 수 있습니다. 캐시가 서로 다른 조건의 응답을 섞지 않도록 기준을 알립니다.",
+    "id": "deploy",
+    "aka": [
+      "Vary: Origin",
+      "응답 구분 헤더"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Vary"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "같은 주소의 응답을 어떤 요청 헤더별로 나눌지 알리는 값",
+    "example": "전시 해설을 영어로 본 기기 때문에 다른 기기까지 영어 설명이 뜨는 문제를 점검합니다.",
+    "contrast": "ETag는 개별 버전을 식별하고 Vary는 사본을 고를 때 볼 헤더를 지정합니다.",
+    "say": "전시 해설이 언어별로 저장되도록 Vary에 Accept-Language를 포함해 주세요.",
+    "seen": "응답 헤더의 Vary",
+    "code": "Vary: Accept-Language"
+  },
+  {
+    "term": "no-cache",
+    "ko": "재사용 전 확인",
+    "meaning": "사본을 보관할 수 있지만 그대로 재사용하기 전에 서버의 확인을 받습니다. 바뀌지 않았으면 본문을 다시 내려받지 않아도 됩니다.",
+    "id": "deploy",
+    "aka": [
+      "Cache-Control: no-cache"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "저장한 응답을 다시 쓰기 전에 서버에 확인하라는 지시",
+    "example": "새 버전을 자주 배포하는 받아쓰기 앱이 시작 문서를 열 때 변경 여부를 확인합니다.",
+    "contrast": "no-store는 새 응답을 캐시에 보관하지 말라는 지시입니다.",
+    "say": "받아쓰기 앱의 첫 HTML에 no-cache를 설정하고 변경이 없을 때 재검증 응답을 확인해 주세요.",
+    "seen": "Network → Cache-Control에 no-cache",
+    "code": "Cache-Control: no-cache"
+  },
+  {
+    "term": "no-store",
+    "ko": "응답 보관 금지",
+    "meaning": "개인별 내용이 담긴 응답을 남기지 않도록 지정합니다. 이미 저장된 사본이나 앱이 따로 저장한 데이터까지 지워 주지는 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "Cache-Control: no-store",
+      "캐시 저장 금지"
+    ],
+    "ref": [
+      "Cloudflare Docs",
+      "https://developers.cloudflare.com/cache/concepts/cache-control/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "브라우저와 중간 HTTP 캐시에 해당 응답을 저장하지 말라는 지시",
+    "example": "공용 컴퓨터에서 개별 읽기 진단 결과가 HTTP 캐시에 남지 않게 합니다.",
+    "contrast": "no-cache는 저장 후 확인을 허용합니다. no-store를 써도 서버의 접근 권한 검사는 필요합니다.",
+    "say": "읽기 진단 결과 API에 no-store를 붙이고 앱의 별도 저장 목록에서도 제외해 주세요.",
+    "seen": "민감한 응답의 Cache-Control",
+    "code": "Cache-Control: no-store"
+  },
+  {
+    "term": "Cache-Control: max-age",
+    "ko": "응답 재사용 시간",
+    "meaning": "유효한 사본이 있으면 서버에 재확인하지 않고 쓸 수 있습니다. 중간 캐시에 머문 시간도 고려합니다.",
+    "id": "deploy",
+    "aka": [
+      "캐시 유효 시간"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "응답을 만든 뒤 몇 초 동안 최신으로 볼지 정하는 지시",
+    "example": "학교 상징 그림에 긴 재사용 시간을 주고 수정할 때 파일명을 바꿉니다.",
+    "contrast": "쿠키의 Max-Age는 쿠키가 만료되는 시간을 다룹니다.",
+    "say": "교표 파일에만 긴 max-age를 설정하고 이름이 바뀌면 HTML도 새 주소를 쓰게 해 주세요.",
+    "seen": "Response Headers → Cache-Control의 max-age",
+    "code": "Cache-Control: max-age=3600"
+  },
+  {
+    "term": "CDN Cache",
+    "ko": "콘텐츠 전송망 캐시",
+    "meaning": "같은 공개 파일을 여러 기기가 받을 때 원본 서버에 몰리는 요청을 줄입니다. 학생별로 달라지는 응답은 공유 대상에서 제외합니다.",
+    "id": "deploy",
+    "aka": [
+      "엣지 캐시",
+      "공유 캐시"
+    ],
+    "ref": [
+      "Cloudflare Docs",
+      "https://developers.cloudflare.com/cache/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "여러 이용자에게 보낼 자료의 사본을 가까운 서버에 보관하는 기능",
+    "example": "30대의 태블릿이 같은 별자리 배경을 내려받을 때 저장된 사본을 활용합니다.",
+    "contrast": "브라우저 캐시는 한 브라우저에 남지만 CDN 캐시는 여러 사람이 함께 씁니다.",
+    "say": "별자리 배경만 CDN Cache에 두고 개인 관찰 기록은 공유 캐시에서 제외해 주세요.",
+    "seen": "Cloudflare의 Caching → Cache Rules"
+  },
+  {
+    "term": "CF-Cache-Status",
+    "ko": "클라우드플레어 캐시 처리 결과",
+    "meaning": "HIT는 사본을 찾았다는 뜻이고 MISS는 쓸 사본이 없어 원본 서버에 요청했다는 뜻입니다. 캐시 대상에서 제외된 응답은 다른 값이 나올 수 있습니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "Cache HIT",
+      "Cache MISS",
+      "캐시 적중",
+      "캐시 미스"
+    ],
+    "ref": [
+      "Cloudflare Docs",
+      "https://developers.cloudflare.com/cache/concepts/cache-responses/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "Cloudflare가 요청을 캐시에서 처리했는지 알리는 응답 헤더",
+    "example": "새 체육대회 규칙판을 배포한 뒤 옛 그림이 보이는 기기의 응답을 확인합니다.",
+    "contrast": "200은 요청 성공을 뜻하고 캐시 사용 여부는 이 헤더로 구분합니다.",
+    "say": "규칙판 이미지와 HTML의 CF-Cache-Status를 따로 기록해 어느 쪽에서 이전 판을 보냈는지 확인해 주세요.",
+    "seen": "Network → Response Headers → cf-cache-status",
+    "code": "CF-Cache-Status: HIT"
+  },
+  {
+    "term": "Retry-After",
+    "ko": "재시도 대기 안내",
+    "meaning": "429나 503 응답에 올 수 있습니다. 값이 대기할 초인지 HTTP 날짜인지 구분해 재시도 시점을 계산합니다.",
+    "id": "api",
+    "aka": [
+      "재요청 시각",
+      "재시도 간격"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "서버가 다음 요청까지 기다리라고 알려 주는 시간이나 시각",
+    "example": "모둠별 AI 힌트 요청이 몰리면 다시 누를 수 있는 때를 알려 줍니다.",
+    "contrast": "백오프는 앱이 기다릴 간격을 정하는 방법이고 이 헤더는 서버가 보낸 안내입니다.",
+    "say": "힌트 요청의 Retry-After를 두 형식 모두 읽고 값이 없을 때만 제한된 백오프를 사용해 주세요.",
+    "seen": "Network → 429 응답의 Retry-After",
+    "code": "response.headers.get('Retry-After')"
+  },
+  {
+    "term": "Timeout",
+    "ko": "요청 대기 시간 제한",
+    "meaning": "앱에서 기다릴 시간을 정하면 응답이 없어도 다음 행동을 선택할 수 있습니다. 클라이언트가 중단해도 서버 작업은 계속될 수 있습니다.",
+    "id": "debug",
+    "aka": [
+      "타임아웃",
+      "시간 초과"
+    ],
+    "ref": [
+      "Axios Documentation",
+      "https://axios-http.com/docs/req_config"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "정해진 시간 안에 답이 없을 때 기다리기를 멈추는 기준",
+    "example": "새 학기 교실 배정 화면이 멈추면 마지막 저장 상태를 다시 조회합니다.",
+    "contrast": "브라우저의 시간 초과는 서버가 보내는 408이나 504 없이도 발생합니다.",
+    "say": "교실 배정 저장에 Timeout을 두고 시간이 지나면 재전송 전에 저장 결과부터 조회해 주세요.",
+    "seen": "Axios 설정의 timeout과 오류 ECONNABORTED",
+    "code": "axios.get('/rooms', {timeout: 5000})"
+  },
+  {
+    "term": "AbortController",
+    "ko": "웹 요청 취소 제어기",
+    "meaning": "fetch에 제어기의 signal을 넘기고 필요 없어진 요청은 abort()로 취소합니다. 이미 끝난 응답도 화면에 섞이지 않도록 현재 선택을 확인합니다.",
+    "id": "debug",
+    "aka": [
+      "abort()",
+      "AbortSignal",
+      "요청 취소"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "진행 중인 웹 요청을 바깥에서 취소할 수 있게 하는 객체",
+    "example": "교사가 반을 바꾼 뒤 먼저 연 반의 느린 응답이 새 명단을 덮지 않게 합니다.",
+    "contrast": "시간 제한은 정해진 시간이 지날 때 작동하고 취소 제어기는 선택이 바뀐 즉시 쓸 수 있습니다.",
+    "say": "학급 선택이 바뀌면 이전 조회를 AbortController로 취소하고 새 반의 목록만 표시해 주세요.",
+    "seen": "fetch의 signal 옵션, 선택 변경 시 c.abort() 호출과 AbortError",
+    "code": "const c = new AbortController()\nconst pending = fetch(url, {signal: c.signal})"
+  },
+  {
+    "term": "response.ok",
+    "ko": "응답 성공 여부",
+    "meaning": "fetch는 404나 500을 받아도 응답 객체를 돌려줄 수 있습니다. 본문을 정상 자료로 쓰기 전에 성공 여부를 검사합니다.",
+    "id": "debug",
+    "aka": [
+      "Response.ok",
+      "res.ok",
+      "fetch 오류 처리"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Response/ok"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 5,
+    "era": "core",
+    "short": "fetch 응답의 상태 코드가 200부터 299 사이인지 알려 주는 값",
+    "example": "학생 작품 목록을 못 불러왔을 때 빈 전시회로 잘못 표시하지 않습니다.",
+    "contrast": "네트워크 연결 실패는 응답 자체를 받지 못할 수 있어 별도 예외 처리가 필요합니다.",
+    "say": "작품 목록 fetch에서 response.ok를 먼저 검사해 조회 실패와 작품 없음 문구를 구별해 주세요.",
+    "seen": "if (!response.ok) 분기",
+    "code": "if (!response.ok) throw new Error(String(response.status))"
+  },
+  {
+    "term": "response.json()",
+    "ko": "응답의 JSON 읽기",
+    "meaning": "결과를 기다린 뒤 객체나 배열 등을 사용합니다. 본문이 비어 있거나 HTML이면 JSON 해석에 실패합니다.",
+    "id": "serverapi",
+    "aka": [
+      "res.json()",
+      "await response.json()",
+      "JSON 응답 해석"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Response/json"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 5,
+    "era": "core",
+    "short": "응답 본문을 끝까지 읽어 자바스크립트 값으로 바꾸는 메서드",
+    "example": "도시별 날씨 자료를 받아 기온 막대그래프를 그립니다.",
+    "contrast": "response.text()는 문자열을 돌려주고 응답 객체의 json()은 JSON 문법을 해석합니다.",
+    "say": "날씨 조회에서 response.json() 전에 상태와 형식을 확인하고 빈 응답은 건너뛰게 해 주세요.",
+    "seen": "await response.json()과 Unexpected token '<'",
+    "code": "const weather = await response.json()"
+  },
+  {
+    "term": "Response Body",
+    "ko": "응답 본문",
+    "meaning": "목록이나 이미지, 오류 설명이 여기에 담깁니다. fetch에서는 본문을 한 번 읽고 그 결과를 재사용합니다.",
+    "id": "serverapi",
+    "aka": [
+      "response.body",
+      "응답 데이터"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Response/body"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 4,
+    "era": "core",
+    "short": "서버가 상태 코드와 헤더에 이어 보내는 실제 내용",
+    "example": "도형 넓이 계산기에서 서버가 보낸 단위와 계산값을 함께 확인합니다.",
+    "contrast": "Request Body는 앱이 보내는 내용이고 Response Body는 서버가 돌려주는 내용입니다.",
+    "say": "넓이 계산 결과의 Response Body를 한 번만 읽어 표와 그래프에서 공유해 주세요.",
+    "seen": "Network → Response 또는 fetch의 response.body",
+    "code": "const result = await response.text()"
+  },
+  {
+    "term": "Accept",
+    "ko": "받을 수 있는 형식",
+    "meaning": "같은 주소에서 JSON이나 CSV를 제공할 때 원하는 형식을 알립니다. 지원하는 형식이 없으면 서버 설정에 따라 406이 오거나 기본 형식을 받을 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "Accept 헤더",
+      "응답 형식 요청"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "요청하는 쪽에서 어떤 형식의 응답을 읽을 수 있는지 알리는 값",
+    "example": "학생은 식물 목록을 화면으로 보고 교사는 같은 자료를 표 파일로 받습니다.",
+    "contrast": "Content-Type은 실제 본문 형식이고 Accept는 받을 수 있는 형식입니다.",
+    "say": "식물 목록 내보내기에 Accept로 CSV를 요청하고 응답 Content-Type도 확인해 주세요.",
+    "seen": "Request Headers → Accept",
+    "code": "Accept: text/csv"
+  },
+  {
+    "term": "Location",
+    "ko": "이동 또는 생성 주소",
+    "meaning": "리디렉션 응답에서 브라우저가 따라갈 주소를 알려 줍니다. 201 응답에서는 새로 만든 자료의 주소로 쓰입니다.",
+    "id": "serverapi",
+    "aka": [
+      "Location 헤더",
+      "새 자원 위치"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Location"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "응답에서 다음에 방문할 주소나 새 항목의 위치를 알리는 헤더",
+    "example": "출석판을 만들면 새 출석판 주소를 받아 교실 화면에 연결합니다.",
+    "contrast": "주소를 알려 주는 응답 헤더와 브라우저의 현재 주소를 다루는 window.location은 쓰임이 다릅니다.",
+    "say": "출석판 생성 응답의 Location에서 같은 사이트 주소만 골라 입장 링크로 표시해 주세요.",
+    "seen": "Network → Response Headers → Location",
+    "code": "Location: /boards/7"
+  },
+  {
+    "term": "Content-Disposition",
+    "ko": "파일 표시와 다운로드 방식",
+    "meaning": "응답에 attachment를 쓰면 다운로드를 유도하고 파일명도 제시할 수 있습니다. 한글 이름은 filename*에 맞게 인코딩합니다.",
+    "id": "serverapi",
+    "aka": [
+      "attachment",
+      "inline",
+      "다운로드 파일명"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Disposition"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "파일을 화면에 열지 첨부로 내려받을지 제안하는 헤더",
+    "example": "수료증 미리보기는 브라우저에서 열고 저장 버튼을 누르면 파일을 내려받습니다.",
+    "contrast": "Content-Type이 파일 종류를 알리면 이 헤더는 표시 방법을 안내합니다.",
+    "say": "수료증 저장 응답의 Content-Disposition에 한글 파일명과 영문 대체 이름을 지정해 주세요.",
+    "seen": "Response Headers의 attachment와 filename",
+    "code": "Content-Disposition: attachment; filename=\"award.pdf\""
+  },
+  {
+    "term": "Content-Length",
+    "ko": "본문 바이트 길이",
+    "meaning": "전체 크기를 미리 알면 진행률을 표시하는 데 쓸 수 있습니다. 길이를 알 수 없는 전송에서는 이 헤더가 빠질 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "전송 길이",
+      "본문 크기"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Length"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "전송하는 본문의 크기를 바이트 단위로 알리는 헤더",
+    "example": "운동 자세 영상 내려받기에서 전체 크기를 모를 때는 받은 용량만 표시합니다.",
+    "contrast": "본문을 압축하면 Content-Length는 압축한 크기를 나타내며 압축을 푼 뒤의 크기와 다를 수 있습니다.",
+    "say": "운동 영상의 Content-Length가 없을 때 진행률 대신 받은 바이트만 표시해 주세요.",
+    "seen": "Network → Content-Length",
+    "code": "response.headers.get('Content-Length')"
+  },
+  {
+    "term": "Content-Encoding",
+    "ko": "본문 압축 방식",
+    "meaning": "받는 쪽은 이 값을 보고 본래 내용을 읽도록 압축을 풉니다. 실제 압축과 헤더가 다르면 정상 파일도 열리지 않을 수 있습니다.",
+    "id": "",
+    "aka": [
+      "압축 헤더",
+      "본문 인코딩"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "본문에 적용한 압축 등의 변환 방식을 알려 주는 헤더",
+    "example": "웹 게임의 압축된 실행 파일이 배포 뒤에만 열리지 않아 설정을 살핍니다.",
+    "contrast": "Content-Type은 압축을 풀고 읽을 자료의 종류를 가리킵니다.",
+    "say": "게임 빌드 파일의 실제 압축과 Content-Encoding을 대조하고 이중 압축을 방지해 주세요.",
+    "seen": "Network의 Content-Encoding과 ERR_CONTENT_DECODING_FAILED",
+    "code": "Content-Encoding: br"
+  },
+  {
+    "term": "Last-Modified",
+    "ko": "마지막 변경 시각",
+    "meaning": "브라우저가 이 시각을 다음 요청의 If-Modified-Since에 넣어 변경 여부를 물을 수 있습니다. 수정 시각만으로는 짧은 간격의 변경을 구분하기 어렵습니다.",
+    "id": "deploy",
+    "aka": [
+      "If-Modified-Since",
+      "최종 수정일"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Last-Modified"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "서버가 자료를 마지막으로 수정한 시각을 알리는 헤더",
+    "example": "반복해서 내려받는 학급 규칙 PDF가 개정됐는지 확인합니다.",
+    "contrast": "ETag는 시각과 무관하게 버전을 구분할 수 있습니다.",
+    "say": "학급 규칙 파일을 교체할 때 Last-Modified도 갱신되는지 확인해 주세요.",
+    "seen": "Response Headers → Last-Modified",
+    "code": "response.headers.get('Last-Modified')"
+  },
+  {
+    "term": "Referer",
+    "ko": "요청 직전 페이지 주소",
+    "meaning": "브라우저 정책에 따라 경로를 빼거나 헤더 자체를 생략합니다. 주소에 민감한 정보를 담으면 다른 곳에 전달될 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "Referrer",
+      "유입 주소"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referer"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "어떤 페이지에서 요청했는지 전체 또는 일부 주소를 알리는 헤더",
+    "example": "진로 탐색 자료의 외부 링크를 따라갈 때 개인별 경로가 넘어가는지 살핍니다.",
+    "contrast": "Origin은 보통 출처만 담고 Referer에는 경로나 검색 조건도 포함될 수 있습니다.",
+    "say": "진로 자료 외부 링크의 Referer에 개인별 경로가 실리지 않도록 설정해 주세요.",
+    "seen": "Network → Request Headers → Referer"
+  },
+  {
+    "term": "Referrer-Policy",
+    "ko": "유입 주소 공개 정책",
+    "meaning": "개인용 페이지에서 외부 자료를 열 때 이전 주소 노출을 줄일 수 있습니다. no-referrer를 쓰면 Referer를 보내지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "noreferrer",
+      "no-referrer",
+      "리퍼러 정책"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "브라우저가 다음 요청에 이전 주소를 얼마나 넣을지 정하는 규칙",
+    "example": "비공개 진학 계획 화면에서 대학 안내 사이트로 갈 때 원래 주소를 숨깁니다.",
+    "contrast": "이 정책은 보내는 주소 정보를 줄이며 대상 사이트에 대한 접근 권한을 정하지 않습니다.",
+    "say": "진학 계획 페이지에 Referrer-Policy를 no-referrer로 지정하고 외부 이동 요청을 확인해 주세요.",
+    "seen": "Response Headers → Referrer-Policy",
+    "code": "Referrer-Policy: no-referrer"
+  },
+  {
+    "term": "Percent-encoding",
+    "ko": "주소 문자 인코딩",
+    "meaning": "주소 일부에 한글이나 구분 문자를 넣을 때 씁니다. 값을 이미 인코딩한 뒤 다시 변환하면 서버에서 원문을 못 찾을 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "URL Encoding",
+      "퍼센트 인코딩",
+      "encodeURIComponent"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Percent-encoding"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "데이터 형식",
+    "star": 3,
+    "era": "core",
+    "short": "주소에서 특별한 뜻이 있는 문자 등을 %와 숫자·문자로 바꾸는 방식",
+    "example": "독서 검색어에 들어간 &가 검색 조건 두 개로 갈라지지 않게 합니다.",
+    "contrast": "변환한 값은 다시 읽을 수 있으므로 비밀을 숨길 수 없습니다.",
+    "say": "책 제목의 &와 한글이 한 번만 URL 인코딩되도록 검색 주소를 구성해 주세요.",
+    "seen": "Network → Payload → Query String Parameters(View URL-encoded)의 %26",
+    "code": "encodeURIComponent('봄&여름')"
+  },
+  {
+    "term": "application/x-www-form-urlencoded",
+    "ko": "주소 형식의 폼 본문",
+    "meaning": "파일이 없는 HTML 폼을 POST로 보낼 때 쓰는 기본 형식입니다. 서버도 같은 형식으로 본문을 읽어야 값이 나옵니다.",
+    "id": "serverapi",
+    "aka": [
+      "URL encoded form",
+      "폼 인코딩"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "데이터 형식",
+    "star": 3,
+    "era": "core",
+    "short": "이름과 값을 등호로 잇고 항목 사이는 &로 나누는 폼 형식",
+    "example": "교구 대여 신청에서 날짜와 교구 종류를 함께 보냅니다.",
+    "contrast": "주소의 쿼리와 비슷하게 보이지만 POST 폼에서는 본문에 담깁니다.",
+    "say": "교구 신청 서버가 application/x-www-form-urlencoded 본문에서 날짜와 품목을 읽게 해 주세요.",
+    "seen": "Network → Payload → Form Data와 Content-Type",
+    "code": "new URLSearchParams({item:'ball', day:'mon'})"
+  },
+  {
+    "term": "gzip",
+    "ko": "지집 압축",
+    "meaning": "서버가 문서와 스크립트를 압축해 보내고 브라우저가 풀어 읽습니다. 원본과 실제 전송 크기를 비교해 효과를 확인합니다.",
+    "id": "deploy",
+    "aka": [
+      "gzip compression",
+      ".gz"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Gzip_compression"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "데이터 형식",
+    "star": 3,
+    "era": "core",
+    "short": "문서와 스크립트 등의 전송 크기를 줄이는 압축 형식",
+    "example": "긴 퀴즈 문제은행을 처음 내려받을 때 걸리는 시간을 줄입니다.",
+    "contrast": "ZIP은 여러 파일을 한 묶음으로 만들 수 있고 gzip은 여기서 한 응답을 압축합니다.",
+    "say": "문제은행 JSON에 gzip을 켜기 전후 전송량과 본문 일치 여부를 비교해 주세요.",
+    "seen": "Response Headers에 Content-Encoding: gzip",
+    "code": "Content-Encoding: gzip"
+  },
+  {
+    "term": "Brotli",
+    "ko": "브로틀리 압축",
+    "meaning": "지원하는 브라우저에는 서버가 br로 압축한 자료를 보낼 수 있습니다. 미리 압축한 파일은 서버의 응답 헤더도 맞춰야 합니다.",
+    "id": "deploy",
+    "aka": [
+      "br",
+      ".br",
+      "Brotli compression"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Brotli_compression"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "데이터 형식",
+    "star": 3,
+    "era": "core",
+    "short": "웹 파일을 원래 내용 그대로 복원할 수 있게 줄이는 압축 방식",
+    "example": "학교 역사 연표 앱의 큰 스크립트에 브로틀리 파일을 준비합니다.",
+    "contrast": "gzip과 사용하는 형식이 달라 확장자만 바꾸면 올바르게 풀리지 않습니다.",
+    "say": "연표 스크립트의 Brotli 파일은 br 지원 요청에만 보내고 나머지에는 원본을 제공해 주세요.",
+    "seen": "Network의 Accept-Encoding에 br, 배포 폴더의 .br",
+    "code": "Content-Encoding: br"
+  },
+  {
+    "term": "Swagger UI",
+    "ko": "스웨거 API 문서 화면",
+    "meaning": "각 요청의 필수 입력과 반환 예시를 펼쳐 봅니다. 실행 버튼은 실제 요청을 보내므로 쓰기 기능은 시험 서버에서 확인합니다.",
+    "id": "fastapi",
+    "aka": [
+      "Swagger",
+      "스웨거",
+      "Try it out"
+    ],
+    "ref": [
+      "Swagger UI",
+      "https://swagger.io/tools/swagger-ui/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "API 설계",
+    "star": 4,
+    "era": "core",
+    "short": "API 명세를 읽어 주소별 입력칸과 실행 결과를 보여 주는 도구",
+    "example": "교사가 단어 시험을 만들기 전에 예제 반 코드로 문항 조회를 시험합니다.",
+    "contrast": "OpenAPI는 명세를 쓰는 규격이고 Swagger UI는 그 명세를 화면으로 보여 줍니다.",
+    "say": "시험 서버의 Swagger UI에서 문항 조회에 필요한 반 코드와 응답 예시를 표시해 주세요.",
+    "seen": "FastAPI의 /docs → Try it out → Execute"
+  },
+  {
+    "term": "Postman",
+    "ko": "포스트맨",
+    "meaning": "화면을 완성하기 전에도 메서드와 본문을 바꿔 응답을 볼 수 있습니다. 공유하는 요청에는 실제 토큰과 학생 자료를 빼야 합니다.",
+    "id": "serverapi",
+    "aka": [
+      "API 클라이언트",
+      "포스트맨 요청"
+    ],
+    "ref": [
+      "Postman Docs",
+      "https://learning.postman.com/docs/sending-requests/requests/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "API 설계",
+    "star": 3,
+    "era": "core",
+    "short": "주소와 전송할 값을 직접 넣어 API를 시험하는 도구",
+    "example": "출석 앱의 서버가 가상 반 번호를 받으면 어떤 자료를 주는지 살핍니다.",
+    "contrast": "데스크톱 클라이언트에서 성공해도 브라우저의 CORS 조건은 별도로 확인합니다.",
+    "say": "가상 반 번호로 출석 조회를 재현하는 Postman 요청을 인증값 없이 구성해 주세요.",
+    "seen": "Postman → Send와 Body, Headers 탭"
+  },
+  {
+    "term": "Axios",
+    "ko": "액시오스",
+    "meaning": "여러 요청에서 공통 주소와 시간 제한을 재사용할 수 있습니다. 기본 설정에서 성공 범위를 벗어난 상태는 예외 처리 쪽으로 전달합니다.",
+    "id": "serverapi",
+    "aka": [
+      "axios.get",
+      "axios.post",
+      "HTTP 클라이언트"
+    ],
+    "ref": [
+      "Axios",
+      "https://github.com/axios/axios"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "API 설계",
+    "star": 4,
+    "era": "core",
+    "short": "브라우저와 Node.js에서 HTTP 요청을 보내는 라이브러리",
+    "example": "여러 학년의 낱말 시험지를 같은 API 주소에서 불러옵니다.",
+    "contrast": "fetch는 브라우저 내장 기능이고 Axios는 프로젝트에 따로 추가합니다.",
+    "say": "학년별 시험지 조회를 공통 Axios 인스턴스로 묶고 응답 404를 별도 처리해 주세요.",
+    "seen": "import axios from 'axios'와 AxiosError",
+    "code": "const api = axios.create({baseURL:'/api'})"
+  },
+  {
+    "term": "Interceptor",
+    "ko": "요청·응답 가로채기",
+    "meaning": "요청마다 공통 헤더를 넣거나 오류 표시를 한곳에서 처리합니다. 화면을 열 때마다 중복 등록되지 않게 관리합니다.",
+    "id": "serverapi",
+    "aka": [
+      "Axios Interceptors",
+      "인터셉터"
+    ],
+    "ref": [
+      "Axios Documentation",
+      "https://axios-http.com/docs/interceptors"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "API 설계",
+    "star": 3,
+    "era": "core",
+    "short": "여러 API 요청을 보내기 전이나 응답을 받은 뒤 같은 일을 하는 함수",
+    "example": "학급 밴드 연습 앱에서 로그인이 풀리면 한 번만 안내합니다.",
+    "contrast": "서버 미들웨어와 달리 Axios 인터셉터는 그 클라이언트를 거치는 통신에만 적용됩니다.",
+    "say": "밴드 연습 앱의 Axios 응답 Interceptor가 중복 등록되어 만료 안내가 반복되지 않게 해 주세요.",
+    "seen": "axios.interceptors.response.use와 eject",
+    "code": "api.interceptors.response.eject(id)"
+  },
+  {
+    "term": "Base URL",
+    "ko": "API 기본 주소",
+    "meaning": "개발용과 배포용 서버를 바꿀 때 기준 주소를 구분합니다. 경로에 이미 들어 있는 부분을 또 붙이면 엉뚱한 주소로 요청합니다.",
+    "id": "deploy",
+    "aka": [
+      "baseURL",
+      "API_BASE_URL",
+      "기준 URL"
+    ],
+    "ref": [
+      "Swagger Documentation",
+      "https://swagger.io/docs/specification/v3_0/api-host-and-base-path/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "API 설계",
+    "star": 4,
+    "era": "core",
+    "short": "각 API 경로 앞에 공통으로 붙는 서버 주소와 기본 경로",
+    "example": "미로 게임을 배포했는데 순위 조회가 여전히 교사 컴퓨터의 localhost를 찾습니다.",
+    "contrast": "엔드포인트는 개별 기능을 부르는 경로와 방식까지 정합니다.",
+    "say": "미로 게임의 운영 Base URL에 localhost나 중복된 /api가 없는지 확인해 주세요.",
+    "seen": "OpenAPI의 servers → url과 Axios의 baseURL",
+    "code": "const baseURL = '/api'"
+  },
+  {
+    "term": "curl",
+    "ko": "컬 명령",
+    "meaning": "브라우저 없이도 응답 헤더와 본문을 확인할 수 있습니다. 개발자 도구에서 복사한 명령에는 로그인 쿠키 등이 섞일 수 있어 그대로 공유하지 않습니다.",
+    "id": "debug",
+    "aka": [
+      "cURL",
+      "Copy as cURL",
+      "터미널 요청"
+    ],
+    "ref": [
+      "curl Manual",
+      "https://curl.se/docs/manpage.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "API 설계",
+    "star": 4,
+    "era": "core",
+    "short": "터미널에서 주소를 지정해 서버와 데이터를 주고받는 도구",
+    "example": "새 학급 홈페이지의 자료 링크가 HTML을 돌려주는지 파일을 돌려주는지 봅니다.",
+    "contrast": "curl은 브라우저의 동일 출처 정책을 적용하지 않아 CORS 문제는 브라우저에서 재현해야 합니다.",
+    "say": "공개 자료 링크의 상태와 헤더만 보는 curl 명령을 쿠키 없이 작성해 주세요.",
+    "seen": "Network → Copy → Copy as cURL",
+    "code": "curl -I https://example.org/guide.pdf"
+  },
+  {
+    "term": "Presigned URL",
+    "ko": "서명된 한시적 주소",
+    "meaning": "서버가 읽기나 업로드 작업을 지정해 주소를 만듭니다. 주소를 가진 다른 사람도 유효한 동안 쓸 수 있으므로 공개 게시판이나 로그에 남기지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "Signed URL",
+      "임시 다운로드 링크",
+      "사전 서명 URL"
+    ],
+    "ref": [
+      "Amazon S3 User Guide",
+      "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "API 설계",
+    "star": 3,
+    "era": "core",
+    "short": "특정 파일을 정해진 조건과 기간 안에서 사용할 수 있는 주소",
+    "example": "작품 원본을 볼 권한을 확인한 뒤에만 임시 다운로드 주소를 발급합니다.",
+    "contrast": "임시 주소는 허가받은 화면에 전달할 수 있지만 서명용 비밀 키는 서버에서만 다룹니다.",
+    "say": "작품별 열람 권한을 검사한 뒤 짧게 유효한 읽기 전용 Presigned URL을 발급해 주세요.",
+    "seen": "S3 SDK의 getSignedUrl과 S3 콘솔의 Share with a presigned URL"
+  },
+  {
+    "term": "Health Check",
+    "ko": "서버 상태 확인",
+    "meaning": "호스팅 서비스가 정해진 경로에 요청을 보냅니다. 준비되지 않은 서버로 접속이 몰리는 일을 줄일 수 있습니다.",
+    "id": "render",
+    "aka": [
+      "헬스 체크",
+      "Health Check Path",
+      "healthz"
+    ],
+    "ref": [
+      "Render Docs",
+      "https://render.com/docs/health-checks"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "서버 구조",
+    "star": 3,
+    "era": "core",
+    "short": "배포한 서버가 요청을 받을 수 있는지 주기적으로 확인하는 검사",
+    "example": "동아리 신청을 열기 전 새 서버가 정상 응답하는지 확인합니다.",
+    "contrast": "이 검사가 성공해도 실제 신청 저장과 권한 검사까지 성공한다고 볼 수 없습니다.",
+    "say": "신청 서버의 Health Check 경로에는 준비 상태만 반환하고 내부 오류 정보는 제외해 주세요.",
+    "seen": "Render의 Health Check Path와 배포 로그",
+    "code": "GET /healthz"
+  },
+  {
+    "term": "Route Handler",
+    "ko": "경로별 요청 처리 함수",
+    "meaning": "입력값과 권한을 확인하고 해당 기능을 호출해 결과를 응답합니다. 같은 경로에도 조회와 저장 함수를 따로 연결할 수 있습니다.",
+    "id": "express",
+    "aka": [
+      "Request Handler",
+      "라우트 핸들러"
+    ],
+    "ref": [
+      "Express Documentation",
+      "https://expressjs.com/en/guide/routing.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "서버 구조",
+    "star": 4,
+    "era": "core",
+    "short": "특정 경로와 요청 방식이 맞을 때 실행되는 서버 함수",
+    "example": "단원별 평가 API에서 조회는 문항을 돌려주고 등록은 교사 권한을 확인합니다.",
+    "contrast": "라우팅은 실행할 함수를 고르고 핸들러는 선택된 요청을 처리합니다.",
+    "say": "평가 문항 등록 Route Handler가 저장 전에 교사 권한을 검사하게 해 주세요.",
+    "seen": "Express의 app.post(path, handler)",
+    "code": "app.post('/questions', createQuestion)"
+  },
+  {
+    "term": "Error Handling Middleware",
+    "ko": "공통 오류 처리 함수",
+    "meaning": "예상한 입력 오류와 예기치 못한 장애를 구분해 알립니다. 자세한 내부 기록이 사용자 화면으로 흘러나오지 않도록 합니다.",
+    "id": "express",
+    "aka": [
+      "Error Handler",
+      "오류 미들웨어"
+    ],
+    "ref": [
+      "Express Documentation",
+      "https://expressjs.com/en/guide/error-handling.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "서버 구조",
+    "star": 3,
+    "era": "core",
+    "short": "여러 경로에서 일어난 서버 오류를 모아 응답하는 함수",
+    "example": "화분 성장 기록이 저장되지 않으면 학생에게 재시도 안내와 접수 번호를 보여 줍니다.",
+    "contrast": "일반 처리 함수는 정상 요청을 맡고 Express의 오류 미들웨어는 첫 인자로 오류를 받습니다.",
+    "say": "성장 기록 API의 Error Handling Middleware에서 데이터베이스 오류 원문을 숨기고 요청 번호를 응답해 주세요.",
+    "seen": "Express의 (err, req, res, next) 함수",
+    "code": "app.use((err, req, res, next) => res.status(500).end())"
+  },
+  {
+    "term": "Request ID",
+    "ko": "요청 추적 번호",
+    "meaning": "한꺼번에 많은 호출이 들어와도 서버별 기록에서 같은 번호를 찾을 수 있습니다. 사용자 정보나 토큰을 번호로 쓰지 않습니다.",
+    "id": "debug",
+    "aka": [
+      "X-Request-ID",
+      "Correlation ID",
+      "요청 ID"
+    ],
+    "ref": [
+      "GitLab Docs",
+      "https://docs.gitlab.com/administration/logs/tracing_correlation_id/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "서버 구조",
+    "star": 3,
+    "era": "core",
+    "short": "한 요청이 거쳐 간 기록을 모아 찾도록 붙이는 식별자",
+    "example": "30명이 동시에 빙고판을 저장하다 실패한 한 건만 골라 확인합니다.",
+    "contrast": "요청 번호는 한 번의 통신을 찾고 멱등성 키는 재전송된 같은 작업을 구별합니다.",
+    "say": "빙고 저장 실패 화면에 Request ID를 표시하고 서버 로그에 같은 번호를 기록해 주세요.",
+    "seen": "응답의 X-Request-ID와 서버 로그의 correlation_id",
+    "code": "response.headers.get('X-Request-ID')"
+  },
+  {
+    "term": "Anonymous Sign-in",
+    "ko": "수파베이스 익명 로그인",
+    "meaning": "Supabase Auth에서 익명 로그인으로 만든 사용자도 authenticated 역할을 씁니다. 일반 가입자에게만 허용할 작업은 RLS 정책에서 is_anonymous 클레임까지 검사합니다.",
+    "id": "supabase",
+    "aka": [
+      "signInAnonymously",
+      "익명 사용자",
+      "게스트 로그인"
+    ],
+    "ref": [
+      "Supabase Docs",
+      "https://supabase.com/docs/guides/auth/auth-anonymous"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "Supabase에서 이메일 없이 참여자별 로그인 사용자 ID를 주는 기능",
+    "example": "한글 자음 놀이에 바로 들어온 아이가 같은 브라우저에서 자기 진도만 이어 봅니다.",
+    "contrast": "로그인 전의 anon 역할과 다릅니다. 익명 사용자는 인증 수단을 연결하지 않으면 로그아웃 뒤 같은 기록에 다시 접근하기 어렵습니다.",
+    "say": "자음 놀이의 Anonymous Sign-in 사용자는 자기 진도만 쓰고 정식 가입자용 공유 기능은 이용할 수 없게 해 주세요.",
+    "seen": "Supabase Auth 설정의 Allow anonymous sign-ins와 is_anonymous",
+    "code": "await supabase.auth.signInAnonymously()"
+  },
+  {
+    "term": "Publishable Key",
+    "ko": "수파베이스 공개용 키",
+    "meaning": "Supabase에서 프로젝트 주소와 함께 클라이언트를 초기화할 때 씁니다. 키만으로 사용자 신원을 알 수 없어 로그인 상태와 테이블 권한, 행 보안 정책(RLS)을 함께 확인합니다.",
+    "id": "supabase",
+    "aka": [
+      "sb_publishable_",
+      "공개 키",
+      "게시 가능 키"
+    ],
+    "ref": [
+      "Supabase Docs",
+      "https://supabase.com/docs/guides/api/api-keys"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 5,
+    "era": "core",
+    "short": "Supabase에서 웹 화면 같은 공개 앱 구성 요소를 식별하는 키",
+    "example": "학급 우체통을 배포하기 전 공개용 키로 로그인 없이 읽을 수 있는 자료를 점검합니다.",
+    "contrast": "Publishable Key와 기존 anon 키는 화면 코드에 넣을 수 있습니다. Secret Key와 service_role 키는 서버 전용입니다.",
+    "say": "우체통 화면에 Publishable Key만 사용하고 미로그인 상태에서 편지 본문이 보이지 않게 해 주세요.",
+    "seen": "Supabase → Settings → API Keys의 Publishable key",
+    "code": "createClient(projectUrl, publishableKey)"
+  },
+  {
+    "term": "WITH CHECK",
+    "ko": "새 행 허용 조건",
+    "meaning": "PostgreSQL(Supabase) 행 보안 정책에서 INSERT로 추가하거나 UPDATE로 수정한 결과를 검사합니다. 조건에 맞지 않으면 저장이 거절되며 UPDATE 정책에서 생략하면 USING 조건이 새 행 검사에도 쓰입니다.",
+    "id": "supabase",
+    "aka": [
+      "RLS WITH CHECK",
+      "쓰기 정책"
+    ],
+    "ref": [
+      "Supabase Docs",
+      "https://supabase.com/docs/guides/database/postgres/row-level-security"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "PostgreSQL 행 보안 정책에서 저장할 새 행을 검사하는 조건",
+    "example": "게임 기록은 읽을 수 있는데 새 점수를 쓰지 못해 제출자 ID 조건을 확인합니다.",
+    "contrast": "USING은 기존 행을 대상으로 검사하고 WITH CHECK는 저장할 새 값을 검사합니다.",
+    "say": "점수 등록 정책의 WITH CHECK가 다른 사용자 ID를 담은 시험용 행을 거부하는지 확인해 주세요.",
+    "seen": "Supabase 정책 편집기와 new row violates row-level security policy",
+    "code": "WITH CHECK ((select auth.uid()) = user_id)"
+  },
+  {
+    "term": "Supabase Secret Key",
+    "ko": "수파베이스 서버 비밀 키",
+    "meaning": "관리 작업처럼 높은 권한이 필요한 서버 코드에만 둡니다. 사용자 저장 오류를 해결할 때는 원래 권한으로 재현해 정책을 바로잡습니다.",
+    "id": "supabase",
+    "aka": [
+      "sb_secret_",
+      "Secret Key",
+      "수파베이스 비공개 키"
+    ],
+    "ref": [
+      "Supabase Docs",
+      "https://supabase.com/docs/guides/api/api-keys"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "행 보안을 우회할 수 있어 서버에서만 쓰는 고권한 키",
+    "example": "그리기 대회 접수가 막혀도 관리자 키를 배포하지 않고 제출 조건을 확인합니다.",
+    "contrast": "화면 코드에는 Publishable Key나 기존 anon 키를 쓸 수 있습니다. Secret Key와 기존 service_role 키는 화면이나 공개 환경 변수에 두면 안 됩니다.",
+    "say": "대회 접수 오류를 학생 권한으로 재현하고 Supabase Secret Key가 브라우저 번들에 없는지 확인해 주세요.",
+    "seen": "Supabase → Settings → API Keys의 Secret keys"
+  },
+  {
+    "term": "Identity Provider",
+    "ko": "신원 제공자",
+    "meaning": "학교 계정으로 여러 앱에 들어갈 때 어느 서비스가 본인을 확인할지 정합니다. 로그인에 성공한 뒤 앱에서 할 수 있는 일은 따로 정합니다.",
+    "id": "baas",
+    "aka": [
+      "IdP",
+      "인증 제공자"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Identity_provider"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "외부 앱을 대신해 사용자 신원을 확인하는 서비스",
+    "example": "교직원 연수 자료실에서 학교가 지정한 계정으로만 로그인합니다.",
+    "contrast": "인증 제공자가 본인임을 확인하고 자료실 서버는 열람 대상인지 확인합니다.",
+    "say": "연수 자료실의 Identity Provider 설정을 확인하고 허용한 학교 소속을 서버에서 별도로 검사해 주세요.",
+    "seen": "통합 로그인 설정의 Identity Provider와 IdP metadata"
+  },
+  {
+    "term": "Client ID",
+    "ko": "앱 식별자",
+    "meaning": "인증 제공자에게 어느 앱이 권한을 요청했는지 알립니다. 개발용과 배포용을 따로 등록하면 각각의 복귀 주소와 짝을 맞춥니다.",
+    "id": "baas",
+    "aka": [
+      "client_id",
+      "OAuth 클라이언트 ID"
+    ],
+    "ref": [
+      "IETF RFC 6749",
+      "https://www.rfc-editor.org/rfc/rfc6749.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "외부 로그인 서비스에서 등록된 앱을 구별하는 공개 식별자",
+    "example": "학급 달력 연결 화면에 연습용 앱 이름이 떠서 등록 정보를 비교합니다.",
+    "contrast": "Client ID는 화면 코드에 넣을 수 있습니다. Client Secret은 서버에서만 보관합니다.",
+    "say": "학급 달력의 개발용과 운영용 Client ID가 각자 등록된 복귀 주소와 짝을 이루는지 확인해 주세요.",
+    "seen": "Google Cloud → Google Auth Platform → Clients의 Client ID"
+  },
+  {
+    "term": "Client Secret",
+    "ko": "앱 인증 비밀값",
+    "meaning": "비밀을 보관할 수 있는 서버 앱이 인증 코드를 토큰으로 바꿀 때 등에 씁니다. 브라우저만으로 동작하는 앱은 비밀값을 감출 수 없어 공개 클라이언트용 절차가 필요합니다.",
+    "id": "safecheck",
+    "aka": [
+      "client_secret",
+      "OAuth 클라이언트 보안 비밀번호"
+    ],
+    "ref": [
+      "Auth0 Docs",
+      "https://auth0.com/docs/get-started/applications/application-settings"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "인증 제공자에게 서버 앱임을 증명할 때 쓰는 비밀값",
+    "example": "학급 파일 보관함을 연결할 때 서버에서만 외부 서비스의 비밀값을 읽습니다.",
+    "contrast": "Client ID는 화면에 포함해도 됩니다. Client Secret은 화면 코드와 배포 파일에 포함하면 안 됩니다.",
+    "say": "보관함의 Client Secret을 서버에서만 읽고 클라이언트에는 공개 식별자만 전달하게 해 주세요.",
+    "seen": "OAuth 클라이언트 설정의 Client secrets와 토큰 교환 코드"
+  },
+  {
+    "term": "OAuth Scope",
+    "ko": "접근 허용 범위",
+    "meaning": "권한 동의 화면에서 자료를 보기만 하는지 수정까지 하는지 살핍니다. 이용자가 일부 권한만 승인할 수도 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "scopes",
+      "권한 범위",
+      "동의 항목"
+    ],
+    "ref": [
+      "OAuth.net",
+      "https://oauth.net/2/scope/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "앱이 외부 계정에서 할 수 있도록 요청하는 작업의 범위",
+    "example": "학사 일정을 읽어 오는 앱이 캘린더 삭제까지 요구하지 않는지 확인합니다.",
+    "contrast": "교사와 학생의 역할은 앱 내부 권한이고 스코프는 위임받는 외부 권한의 범위입니다.",
+    "say": "학사 일정 조회에 필요한 읽기 전용 OAuth Scope만 요청하고 거절하면 직접 입력을 제공해 주세요.",
+    "seen": "Google Auth Platform → Data Access와 OAuth 요청의 scope 매개변수"
+  },
+  {
+    "term": "Authorization Code",
+    "ko": "인가 코드",
+    "meaning": "외부 사이트에서 돌아올 때 복귀 주소로 전달됩니다. 한 번 교환한 코드를 다시 쓰거나 주소 전체를 기록에 남기지 않습니다.",
+    "id": "baas",
+    "aka": [
+      "OAuth code",
+      "인증 코드 교환",
+      "authorization_code"
+    ],
+    "ref": [
+      "OAuth.net",
+      "https://oauth.net/2/grant-types/authorization-code/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "사용자가 허용한 뒤 앱이 받아 토큰과 교환하는 임시 코드",
+    "example": "학급 사진첩 연결을 마친 뒤 새로고침해도 같은 코드로 재요청하지 않게 합니다.",
+    "contrast": "접근 토큰은 API 호출에 쓰고 인가 코드는 토큰을 받을 때 씁니다.",
+    "say": "사진첩의 Authorization Code를 한 번만 교환하고 완료 뒤 주소창에서 코드를 제거해 주세요.",
+    "seen": "로그인 콜백의 code와 grant_type=authorization_code"
+  },
+  {
+    "term": "redirect_uri_mismatch",
+    "ko": "로그인 복귀 주소 불일치",
+    "meaning": "개발 환경에서는 되는데 배포 뒤 막힐 때 프로토콜, 호스트, 포트와 경로 끝의 빗금까지 대조합니다. 실제 인증 요청이 보내는 주소를 기준으로 봅니다.",
+    "id": "debug",
+    "aka": [
+      "리디렉션 URI 불일치",
+      "OAuth 주소 오류"
+    ],
+    "ref": [
+      "Google Identity",
+      "https://developers.google.com/identity/protocols/oauth2/web-server"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "인증 요청의 복귀 주소가 등록값과 일치하지 않는 오류",
+    "example": "방과후 출결 앱의 배포 주소에만 붙은 경로 때문에 구글 로그인에 실패합니다.",
+    "contrast": "CORS는 다른 출처 응답을 읽을 때의 규칙이고 이 오류는 로그인 제공자의 복귀 주소 검사에서 발생합니다.",
+    "say": "출결 앱에서 redirect_uri_mismatch가 난 요청의 redirect_uri만 추려 등록값과 다른 부분을 표시해 주세요.",
+    "seen": "Google 로그인 오류 400의 redirect_uri_mismatch"
+  },
+  {
+    "term": "OAuth state",
+    "ko": "인증 요청 대조값",
+    "meaning": "요청마다 예측하기 어려운 값을 만들어 시작한 세션과 연결합니다. 돌아온 값이 다르거나 빠지면 처리를 중단합니다.",
+    "id": "safecheck",
+    "aka": [
+      "state parameter",
+      "로그인 상태값"
+    ],
+    "ref": [
+      "IETF RFC 6749",
+      "https://www.rfc-editor.org/rfc/rfc6749.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "시작한 인증 요청과 돌아온 응답이 한 쌍인지 확인하는 값",
+    "example": "교사가 두 개의 퀴즈 제작 창에서 계정을 연결해도 각 창이 시작한 요청을 구분합니다.",
+    "contrast": "state는 인증 요청과 응답을 잇고 OIDC의 nonce는 ID 토큰과 요청을 연결합니다.",
+    "say": "퀴즈 제작기에서 OAuth state가 누락되거나 일치하지 않으면 계정 연결을 중단하게 해 주세요.",
+    "seen": "OAuth 요청과 콜백의 state 매개변수"
+  },
+  {
+    "term": "ID Token",
+    "ko": "신원 확인 토큰",
+    "meaning": "앱이 발급자와 수신 대상, 서명, 만료 등을 검증한 뒤 신원을 확인합니다. 내용에 개인정보가 있을 수 있어 로그에 남기지 않습니다.",
+    "id": "baas",
+    "aka": [
+      "id_token",
+      "OIDC ID 토큰",
+      "Identity Token"
+    ],
+    "ref": [
+      "OpenID Connect Core",
+      "https://openid.net/specs/openid-connect-core-1_0.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "인증 제공자가 어떤 사용자를 인증했는지 앱에 알리는 증표",
+    "example": "학교 계정으로 접속한 합주단원이 어느 계정인지 확인하고 단원 명단과 연결합니다.",
+    "contrast": "Access Token은 외부 API 접근에 쓰며 ID Token을 대신 보내면 안 됩니다.",
+    "say": "합주단 로그인 서버에서 검증된 ID Token의 발급자와 사용자 식별자 조합으로 계정을 연결해 주세요.",
+    "seen": "OpenID Connect의 토큰 응답 id_token"
+  },
+  {
+    "term": "JWT Claim",
+    "ko": "토큰에 담긴 정보 항목",
+    "meaning": "sub는 대상 식별자, exp는 만료 시각을 나타냅니다. 서버는 토큰 검증을 통과한 뒤 신뢰할 수 있는 항목만 사용합니다.",
+    "id": "safecheck",
+    "aka": [
+      "claims",
+      "클레임",
+      "sub",
+      "exp",
+      "iss",
+      "aud"
+    ],
+    "ref": [
+      "IETF RFC 7519",
+      "https://datatracker.ietf.org/doc/html/rfc7519"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "토큰이 사용자나 발급 조건에 관해 밝히는 이름과 값 한 쌍",
+    "example": "온라인 독서 동아리에서 표시 이름을 변경해도 같은 회원으로 인식합니다.",
+    "contrast": "토큰 내용을 읽는 일과 발급자가 보낸 값인지 검증하는 일은 별개입니다.",
+    "say": "독서 회원 계정은 검증한 JWT Claim 중 iss와 sub로 찾고 화면의 표시 이름으로 찾지 않게 해 주세요.",
+    "seen": "인증 라이브러리의 decoded claims와 exp 검사"
+  },
+  {
+    "term": "OIDC nonce",
+    "ko": "로그인 요청별 난수",
+    "meaning": "로그인을 시작할 때 임의의 값을 만들어 두고 반환된 토큰의 nonce와 대조합니다. 값이 맞지 않으면 이전 응답이 섞였을 가능성이 있어 거절합니다.",
+    "id": "safecheck",
+    "aka": [
+      "nonce",
+      "재사용 방지 값"
+    ],
+    "ref": [
+      "Google Identity",
+      "https://developers.google.com/identity/openid-connect/openid-connect"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "한 번의 인증 요청과 그 요청으로 받은 ID 토큰을 잇는 값",
+    "example": "한 대의 태블릿에서 교사가 바뀌었을 때 이전 로그인 응답을 새 로그인에 쓰지 않게 합니다.",
+    "contrast": "OAuth state는 콜백의 값이고 OIDC nonce는 ID 토큰 안에서 확인합니다.",
+    "say": "공용 태블릿 로그인 때 보낸 nonce와 ID 토큰의 값이 다르면 새 로그인을 요구하게 해 주세요.",
+    "seen": "OIDC 인증 요청의 nonce와 ID 토큰 검증 오류"
+  },
+  {
+    "term": "JWKS",
+    "ko": "서명 확인용 키 목록",
+    "meaning": "서버의 인증 라이브러리가 신뢰하는 발급자의 목록에서 맞는 키를 골라 서명을 확인합니다. 발급자가 키를 교체하면 목록도 갱신해야 합니다.",
+    "id": "debug",
+    "aka": [
+      "JSON Web Key Set",
+      "jwks_uri",
+      "공개키 목록"
+    ],
+    "ref": [
+      "Auth0 Docs",
+      "https://auth0.com/docs/secure/tokens/json-web-tokens/json-web-key-sets"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 2,
+    "era": "core",
+    "short": "로그인 제공자가 토큰 서명 확인에 필요한 공개키를 내놓는 형식",
+    "example": "인증 제공자의 키가 바뀐 뒤 학습 플래너에서 새 로그인만 실패하는 원인을 확인합니다.",
+    "contrast": "검증용 공개키는 공개할 수 있습니다. 토큰을 만드는 개인키는 화면 코드에 두면 안 됩니다.",
+    "say": "학습 플래너가 정해 둔 발급자의 JWKS를 쓰고 키 교체 때 인증 라이브러리가 목록을 갱신하는지 확인해 주세요.",
+    "seen": "OpenID 설정의 jwks_uri와 signing key 관련 오류"
+  },
+  {
+    "term": "Refresh Token Rotation",
+    "ko": "갱신 토큰 교체",
+    "meaning": "이전 갱신 토큰의 재사용을 제한하고 새 값을 다음 갱신에 씁니다. 동시 요청이 같은 토큰으로 중복 갱신하지 않도록 관리합니다.",
+    "id": "baas",
+    "aka": [
+      "회전식 갱신",
+      "리프레시 토큰 회전"
+    ],
+    "ref": [
+      "Auth0 Docs",
+      "https://auth0.com/docs/secure/tokens/refresh-tokens/refresh-token-rotation"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "접근 토큰을 갱신할 때 갱신용 토큰도 새로 발급하는 방식",
+    "example": "두 탭에서 연 코딩 일지가 수업 중 동시에 로그아웃되는 원인을 살핍니다.",
+    "contrast": "접근 토큰만 새로 받는 경우와 달리 다음에 쓸 갱신 토큰도 바뀝니다.",
+    "say": "코딩 일지에서 Refresh Token Rotation이 켜져 있을 때 여러 요청이 한 번의 갱신 결과를 함께 쓰게 해 주세요.",
+    "seen": "Auth0의 Refresh Token Rotation과 갱신 오류 로그"
+  },
+  {
+    "term": "Token Revocation",
+    "ko": "토큰 폐기",
+    "meaning": "외부 계정 연결을 해제하거나 기기를 잃어버렸을 때 사용합니다. 이미 발급한 접근 토큰이 언제까지 유효한지는 서비스에 따라 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "revoke",
+      "권한 철회",
+      "토큰 무효화"
+    ],
+    "ref": [
+      "OAuth.net",
+      "https://oauth.net/2/token-revocation/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "발급한 토큰을 더 이상 쓰지 못하도록 인증 서버에 요청하는 절차",
+    "example": "학급 영상 보관함에서 퇴임한 지도 교사의 외부 계정 연결을 해제합니다.",
+    "contrast": "브라우저에서 값을 지워도 서버에 발급된 토큰이 함께 폐기된다고 보장할 수 없습니다.",
+    "say": "보관함 연동을 끊을 때 Token Revocation을 요청하고 기존 접근 토큰이 남는 시간도 확인해 주세요.",
+    "seen": "OAuth 설정의 revocation_endpoint"
+  },
+  {
+    "term": "Session ID",
+    "ko": "세션 식별자",
+    "meaning": "로그인한 뒤 서버가 발급한 식별자를 쿠키 등에 담아 보냅니다. 다른 사람이 가져다 쓸 위험이 있어 주소나 로그에 남기지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "세션 번호",
+      "세션 아이디",
+      "session identifier"
+    ],
+    "ref": [
+      "OWASP Session Management Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "여러 요청을 서버에 보관된 같은 로그인 상태와 연결하는 값",
+    "example": "교내 방송 편집실에서 담당 교사를 바꾸면 이전 로그인 식별자가 더 이상 통하지 않게 합니다.",
+    "contrast": "사용자 ID는 계정을 가리키고 세션 ID는 한 번의 로그인 상태를 가리킵니다.",
+    "say": "방송 편집실 로그인 성공 시 Session ID를 교체하고 로그아웃하면 서버에서도 무효화해 주세요.",
+    "seen": "세션 저장소 키와 로그인 응답의 세션 쿠키"
+  },
+  {
+    "term": "Session Timeout",
+    "ko": "세션 만료",
+    "meaning": "마지막 이용 이후의 시간과 로그인 이후의 총시간을 구분합니다. 화면의 타이머와 함께 서버에서도 만료를 검사합니다.",
+    "id": "safecheck",
+    "aka": [
+      "자동 로그아웃",
+      "비활동 만료",
+      "세션 제한 시간"
+    ],
+    "ref": [
+      "OWASP Session Management Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "정해진 시간이나 비활동 기간이 지나면 로그인을 끝내는 규칙",
+    "example": "공용 전자칠판에 열어 둔 성취도 화면이 한동안 입력이 없으면 잠깁니다.",
+    "contrast": "요청 시간 초과는 한 번의 통신에 대한 대기를 끝내고 세션 만료는 해당 로그인 상태를 끝냅니다.",
+    "say": "전자칠판의 Session Timeout이 지나면 서버에서 기존 세션을 거부하고 화면에서도 기록을 가리게 해 주세요.",
+    "seen": "인증 설정의 Inactivity timeout과 Absolute timeout"
+  },
+  {
+    "term": "TOTP",
+    "ko": "시간 기반 일회용 비밀번호",
+    "meaning": "관리자 로그인에 추가 확인 수단으로 쓸 수 있습니다. 기기 시각이 크게 어긋나면 방금 본 코드도 거절될 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "인증 앱 코드",
+      "시간 기반 OTP",
+      "Time-Based One-Time Password"
+    ],
+    "ref": [
+      "IETF RFC 6238",
+      "https://www.rfc-editor.org/rfc/rfc6238.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "인증 앱이 시간에 따라 바꾸어 보여 주는 일회용 코드",
+    "example": "교사 기기 교체 전 성적 관리 화면의 인증 앱과 계정 복구 절차를 확인합니다.",
+    "contrast": "문자 인증은 서버에서 코드를 보내며 TOTP는 인증 앱에서 생성합니다. 등록용 비밀값을 공개 화면 코드에 넣으면 안 됩니다.",
+    "say": "교사 설정에 TOTP 등록 확인과 기기 분실 시 복구 절차 안내를 추가해 주세요.",
+    "seen": "보안 설정의 Authenticator app과 TOTP"
+  },
+  {
+    "term": "WebAuthn",
+    "ko": "웹 인증 API",
+    "meaning": "기기에 등록된 인증 수단이 서버의 일회성 요청에 응답하고 서버가 이를 확인합니다. 지문이나 얼굴 원본을 학급 앱에 저장할 필요가 없습니다.",
+    "id": "baas",
+    "aka": [
+      "Web Authentication API",
+      "웹인증"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "웹 앱에서 기기의 인증 수단으로 공개키 기반 로그인을 처리하는 API",
+    "example": "교사가 수업 준비 앱을 열 때 노트북의 잠금 해제로 로그인합니다.",
+    "contrast": "패스키는 로그인에 쓰는 자격 증명이고 WebAuthn은 웹에서 이를 등록하고 쓰는 인터페이스입니다.",
+    "say": "수업 준비 앱의 WebAuthn 지원 여부를 확인하고 사용할 수 없는 기기에는 기존 로그인을 제공해 주세요.",
+    "seen": "navigator.credentials.create()의 publicKey 옵션"
+  },
+  {
+    "term": "Broken Access Control",
+    "ko": "접근 제어 실패",
+    "meaning": "화면에서 교사 버튼을 숨겨도 서버의 권한 확인이 빠지면 문제가 생깁니다. 각 요청에서 역할과 소속, 접근할 대상까지 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "접근 권한 검사 누락",
+      "권한 오류",
+      "접근 통제 취약점"
+    ],
+    "ref": [
+      "OWASP Top 10",
+      "https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "허용하지 않은 사용자에게 기능이나 자료가 열리는 보안 결함",
+    "example": "발표 평가 앱에서 학생 계정으로는 다른 반의 평가 집계가 열리지 않아야 합니다.",
+    "contrast": "인증 실패는 신원 확인 문제이고 접근 제어 실패는 허용 범위를 잘못 판단한 문제입니다.",
+    "say": "평가 집계 API의 Broken Access Control을 막도록 담당 학급과 교사 역할을 서버에서 모두 검사해 주세요.",
+    "seen": "OWASP Top 10의 Broken Access Control 항목"
+  },
+  {
+    "term": "IDOR",
+    "ko": "대상별 권한 검사 누락",
+    "meaning": "서버가 자료를 찾을 때 요청자의 접근 범위 안에서 찾도록 제한합니다. 조회와 수정, 첨부 파일 다운로드를 각각 검사합니다.",
+    "id": "safecheck",
+    "aka": [
+      "Insecure Direct Object Reference",
+      "BOLA",
+      "객체 수준 권한 오류"
+    ],
+    "ref": [
+      "OWASP IDOR Prevention Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "대상 번호만 알면 권한 없는 자료도 열리는 문제",
+    "example": "개인별 과학 실험 노트 첨부는 작성자와 담당 교사만 볼 수 있게 합니다.",
+    "contrast": "추측하기 어려운 UUID를 써도 대상별 권한 확인은 필요합니다.",
+    "say": "실험 노트 IDOR 예방을 위해 첨부 조회도 로그인 사용자가 열 수 있는 노트로 제한해 주세요.",
+    "seen": "API 보안 검토의 IDOR와 Broken Object Level Authorization"
+  },
+  {
+    "term": "Security Misconfiguration",
+    "ko": "보안 설정 오류",
+    "meaning": "개발용 오류 화면이나 공개 저장소 설정이 배포 환경에 남을 수 있습니다. 운영에 필요한 기능과 공개 범위만 남깁니다.",
+    "id": "safecheck",
+    "aka": [
+      "잘못된 공개 설정",
+      "보안 구성 오류"
+    ],
+    "ref": [
+      "OWASP Top 10",
+      "https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "서비스 설정이 잘못되어 불필요한 정보나 기능이 노출되는 문제",
+    "example": "교내 독서 인증서가 저장된 폴더를 공개 폴더와 분리합니다.",
+    "contrast": "코드가 정상 작동해도 설정 하나로 자료가 외부에 노출될 수 있습니다.",
+    "say": "독서 인증서 배포 전 Security Misconfiguration 점검에 저장소 공개 범위와 디버그 설정을 포함해 주세요.",
+    "seen": "OWASP Top 10의 Security Misconfiguration"
+  },
+  {
+    "term": "CSRF Token",
+    "ko": "요청 위조 방지 값",
+    "meaning": "서버가 기대하는 값을 폼이나 요청 헤더에 보내고 서버에서 검증합니다. 값이 빠지거나 맞지 않으면 변경을 거절합니다.",
+    "id": "safecheck",
+    "aka": [
+      "위조 방지 토큰",
+      "안티 CSRF 토큰"
+    ],
+    "ref": [
+      "OWASP CSRF Prevention Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "쿠키로 로그인한 사용자의 변경 요청을 서버에서 확인하는 추가 값",
+    "example": "교사가 학급 초대 코드를 새로 발급하는 폼에 요청 위조 방지 값을 붙입니다.",
+    "contrast": "로그인 쿠키는 브라우저가 자동으로 보낼 수 있고 이 값은 앱이 변경 요청에 명시적으로 넣습니다.",
+    "say": "초대 코드 재발급 폼에서 CSRF Token이 빠지거나 다르면 서버가 발급을 거절하게 해 주세요.",
+    "seen": "폼의 숨은 csrf_token 필드와 X-CSRF-Token 헤더"
+  },
+  {
+    "term": "Output Encoding",
+    "ko": "출력 위치에 맞는 문자 변환",
+    "meaning": "일반 문구는 텍스트로 넣고 HTML이나 속성 등 넣는 위치에 맞춰 처리합니다. 주소를 링크로 만들 때는 허용한 주소 형식인지도 검사합니다.",
+    "id": "safecheck",
+    "aka": [
+      "출력 인코딩",
+      "HTML escaping",
+      "이스케이프"
+    ],
+    "ref": [
+      "OWASP XSS Prevention Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "입력한 글이 화면에서 실행 코드로 해석되지 않도록 처리하는 방법",
+    "example": "학생이 쓴 수학 부등식의 꺾쇠가 그대로 보이게 합니다.",
+    "contrast": "HTML 정화는 일부 서식을 허용할 때 쓰고 출력 인코딩은 글자 자체를 안전하게 표시할 때 씁니다.",
+    "say": "수학 풀이 표시에서 Output Encoding이 빠진 부분은 일반 텍스트로 출력해 주세요.",
+    "seen": "XSS 경고가 난 innerHTML 사용 지점과 템플릿의 자동 이스케이프",
+    "code": "answer.textContent = solution"
+  },
+  {
+    "term": "SSRF",
+    "ko": "서버 요청 위조",
+    "meaning": "외부 링크 미리보기나 이미지 불러오기 기능을 만들 때 주의합니다. 허용한 출처와 통신 방식만 쓰고 리디렉션 목적지도 검사합니다.",
+    "id": "safecheck",
+    "aka": [
+      "Server-Side Request Forgery",
+      "서버 측 요청 위조"
+    ],
+    "ref": [
+      "OWASP SSRF Prevention Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "사용자가 준 주소 때문에 서버가 의도하지 않은 곳에 접속하는 문제",
+    "example": "수업 카드에 등록한 박물관 링크의 미리보기는 승인된 공개 사이트에서만 불러옵니다.",
+    "contrast": "CSRF는 사용자의 브라우저가 요청을 보내고 SSRF는 앱 서버가 요청을 보냅니다.",
+    "say": "박물관 링크 미리보기의 SSRF 예방을 위해 허용한 HTTPS 호스트만 연결하고 자동 이동은 차단해 주세요.",
+    "seen": "URL 가져오기 기능의 보안 검토에서 SSRF 경고"
+  },
+  {
+    "term": "Open Redirect",
+    "ko": "검사 없는 주소 이동",
+    "meaning": "로그인 후 원래 화면으로 돌아가는 주소에 특히 주의합니다. 서버에 등록한 경로만 허용하고 나머지는 기본 화면으로 보냅니다.",
+    "id": "safecheck",
+    "aka": [
+      "Unvalidated Redirect",
+      "열린 리디렉션"
+    ],
+    "ref": [
+      "OWASP Unvalidated Redirects and Forwards Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "외부에서 받은 목적지를 확인하지 않고 그곳으로 보내는 문제",
+    "example": "학생회 공모전 로그인 뒤 학교 앱을 벗어나지 않도록 돌아갈 화면을 제한합니다.",
+    "contrast": "정상 리디렉션은 서비스가 허용한 목적지를 사용합니다.",
+    "say": "공모전 로그인 후 Open Redirect가 생기지 않도록 returnTo를 등록된 화면 목록에서만 선택하게 해 주세요.",
+    "seen": "로그인 처리 코드의 next 또는 returnTo와 Open Redirect 경고"
+  },
+  {
+    "term": "Mass Assignment",
+    "ko": "입력 항목 무분별한 저장",
+    "meaning": "화면에 보이는 입력칸만으로 서버가 받을 값을 제한할 수 없습니다. 서버에서 기능별로 변경 가능한 항목을 명시합니다.",
+    "id": "safecheck",
+    "aka": [
+      "과다 바인딩",
+      "일괄 할당",
+      "Overposting"
+    ],
+    "ref": [
+      "OWASP Mass Assignment Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Mass_Assignment_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "요청에 든 값을 그대로 저장해 수정 금지 항목까지 바뀌는 문제",
+    "example": "독서 동아리 프로필 편집에서 자기소개를 고쳐도 운영진 여부는 바뀌지 않게 합니다.",
+    "contrast": "형식 검사는 값이 맞는지 보고 허용 필드 검사는 이 요청으로 그 항목을 바꿔도 되는지 봅니다.",
+    "say": "프로필 수정의 Mass Assignment를 막도록 자기소개와 별명만 추려서 저장해 주세요.",
+    "seen": "서버 검토에서 요청 본문 전체를 update로 넘기는 코드",
+    "code": "const changes = { bio: body.bio, nickname: body.nickname }"
+  },
+  {
+    "term": "CSV Injection",
+    "ko": "표 파일 수식 삽입",
+    "meaning": "입력한 문구가 수식으로 읽힐 수 있으면 문자로 보존되는 형식을 선택합니다. CSV를 제공할 때는 대상 프로그램에서 다시 열어 문구로 남는지 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "Formula Injection",
+      "엑셀 수식 주입"
+    ],
+    "ref": [
+      "OWASP CSV Injection",
+      "https://owasp.org/www-community/attacks/CSV_Injection"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "내보낸 글이 스프레드시트에서 수식으로 실행되는 문제",
+    "example": "학급 설문 응답을 내려받을 때 등호로 시작하는 풀이가 수식으로 계산되지 않게 합니다.",
+    "contrast": "쉼표와 따옴표를 처리해 열을 맞추는 일만으로 수식 해석까지 막을 수는 없습니다.",
+    "say": "설문 내보내기의 CSV Injection을 예방하고 등호로 시작하는 답도 원문 그대로 남는지 확인해 주세요.",
+    "seen": "표 파일 내보내기 검토의 Formula Injection 경고"
+  },
+  {
+    "term": "Secure Context",
+    "ko": "보안 컨텍스트",
+    "meaning": "일반적으로 HTTPS에서 열어야 하며 개발용 localhost가 예외로 인정될 수 있습니다. 삽입한 화면은 상위 페이지의 환경도 영향을 줍니다.",
+    "id": "debug",
+    "aka": [
+      "안전한 실행 환경",
+      "isSecureContext"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Secure_Contexts"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "브라우저가 민감한 기능을 허용할 수 있다고 판단한 실행 환경",
+    "example": "교사 노트북에서 되던 받아쓰기 녹음이 학교 내부 IP 주소로 연 태블릿에서 막힙니다.",
+    "contrast": "보안 환경을 만족해도 마이크 사용에는 사용자의 허용이 필요합니다.",
+    "say": "태블릿 녹음이 막힐 때 isSecureContext 값과 마이크 권한 상태를 따로 표시해 주세요.",
+    "seen": "Console의 window.isSecureContext와 secure context 경고",
+    "code": "window.isSecureContext"
+  },
+  {
+    "term": "Permissions-Policy",
+    "ko": "브라우저 기능 허용 정책",
+    "meaning": "카메라나 마이크 같은 기능을 어느 출처에서 쓸 수 있을지 제한합니다. 다만 이 HTTP 헤더는 Chrome·Edge 등 Chromium 계열만 지원하고 iPad의 Safari와 Firefox에서는 동작하지 않으므로 삽입 화면에는 iframe의 allow 속성도 함께 설정합니다.",
+    "id": "debug",
+    "aka": [
+      "권한 정책",
+      "iframe allow"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Permissions-Policy"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "문서와 삽입 화면에서 쓸 수 있는 브라우저 기능의 범위를 정하는 헤더",
+    "example": "음악방에 끼워 넣은 리코더 녹음기에서 마이크 요청이 뜨지 않아 상위 문서 정책을 봅니다.",
+    "contrast": "사이트가 정책으로 기능을 허용해도 사용자가 직접 허가해야 할 수 있습니다.",
+    "say": "리코더 녹음기의 Permissions-Policy와 iframe allow를 비교해 필요한 출처에만 마이크를 허용해 주세요.",
+    "seen": "Console의 Permissions policy violation",
+    "code": "Permissions-Policy: microphone=(self)"
+  },
+  {
+    "term": "connect-src",
+    "ko": "스크립트 통신 대상 제한",
+    "meaning": "fetch나 WebSocket의 목적지를 제한합니다. 허용한 주소가 빠지면 상대 서버의 응답을 받기 전에 브라우저에서 막힐 수 있습니다.",
+    "id": "debug",
+    "aka": [
+      "CSP connect-src",
+      "연결 허용 주소"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/connect-src"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "화면 스크립트가 연결할 수 있는 API와 소켓 주소를 정하는 CSP 항목",
+    "example": "줄넘기 횟수판이 배포 뒤 실시간 집계 서버에 연결하지 못합니다.",
+    "contrast": "CORS는 상대 서버의 응답 공개 조건이고 connect-src는 현재 페이지가 연결할 수 있는 곳을 정합니다.",
+    "say": "줄넘기 화면의 connect-src에 필요한 집계 API와 보안 소켓 주소만 추가해 주세요.",
+    "seen": "Console의 Refused to connect와 connect-src",
+    "code": "connect-src 'self' https://api.example.org wss://live.example.org"
+  },
+  {
+    "term": "script-src",
+    "ko": "스크립트 실행 출처 제한",
+    "meaning": "허용할 출처나 특정 스크립트의 해시 등을 정합니다. 페이지에 직접 적은 코드도 정책에 따라 차단됩니다.",
+    "id": "deploy",
+    "aka": [
+      "CSP script-src",
+      "외부 스크립트 차단"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "브라우저가 어떤 자바스크립트를 실행할 수 있는지 정하는 CSP 항목",
+    "example": "도형 그리기 도구가 배포 후 시작하지 않아 차단된 라이브러리를 찾습니다.",
+    "contrast": "connect-src는 실행한 코드가 통신할 곳을 정합니다.",
+    "say": "도형 도구에서 script-src에 막힌 인라인 코드를 같은 사이트의 별도 파일로 옮겨 실행되게 해 주세요.",
+    "seen": "Console의 Refused to execute inline script",
+    "code": "script-src 'self'"
+  },
+  {
+    "term": "frame-ancestors",
+    "ko": "페이지 삽입 허용 대상",
+    "meaning": "내 화면을 담을 수 있는 상위 페이지의 출처를 응답 헤더로 정합니다. none을 지정하면 같은 사이트의 삽입도 허용되지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "CSP frame-ancestors",
+      "프레임 조상"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "다른 페이지에서 내 화면을 끼워 넣을 수 있는지 정하는 CSP 항목",
+    "example": "학생 활동 모음에서 개인정보 변경 창만 다른 페이지 안에 표시되지 않게 합니다.",
+    "contrast": "frame-src는 내 페이지가 어떤 화면을 불러올지 정하는 반대 방향의 규칙입니다.",
+    "say": "개인정보 변경 화면의 frame-ancestors를 유지하고 활동 모음에서는 새 탭 링크를 제공해 주세요.",
+    "seen": "Console의 Refused to frame과 frame-ancestors",
+    "code": "Content-Security-Policy: frame-ancestors 'none'"
+  },
+  {
+    "term": "Content-Security-Policy-Report-Only",
+    "ko": "콘텐츠 정책 시험 모드",
+    "meaning": "조건에 걸리는 스크립트나 연결을 찾아 배포 전에 조정합니다. 기존에 강제 중인 정책은 계속 적용됩니다.",
+    "id": "deploy",
+    "aka": [
+      "CSP Report-Only",
+      "정책 위반 보고"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 2,
+    "era": "core",
+    "short": "새 정책을 실제로 차단하기 전에 위반 내역을 살피는 응답 헤더",
+    "example": "온라인 음악회 재생 화면의 새 보안 규칙이 반주 음원을 막을지 미리 봅니다.",
+    "contrast": "일반 Content-Security-Policy는 정책을 위반한 동작을 실제로 제한합니다.",
+    "say": "음악회 시험 서버에만 Report-Only를 추가해 위반 주소를 확인하고 기존 강제 정책은 유지해 주세요.",
+    "seen": "Console의 [Report Only]와 Response Headers"
+  },
+  {
+    "term": "X-Content-Type-Options",
+    "ko": "형식 추측 방지",
+    "meaning": "nosniff를 지정하면 잘못된 형식으로 온 스크립트나 스타일 파일이 차단될 수 있습니다. 응답 본문과 Content-Type이 맞는지 확인합니다.",
+    "id": "debug",
+    "aka": [
+      "nosniff",
+      "MIME sniffing"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "서버가 밝힌 자료 형식을 브라우저가 임의로 바꾸지 않게 하는 헤더",
+    "example": "학급 달력의 색깔이 사라져 CSS 주소에서 오류 안내용 HTML을 돌려주고 있는지 확인합니다.",
+    "contrast": "Content-Type이 형식을 지정하고 nosniff는 그 지정을 존중하게 합니다.",
+    "say": "달력 CSS의 Content-Type을 바로잡고 X-Content-Type-Options는 nosniff로 유지해 주세요.",
+    "seen": "Network의 nosniff와 Console의 MIME type 오류",
+    "code": "X-Content-Type-Options: nosniff"
+  },
+  {
+    "term": "Subresource Integrity",
+    "ko": "외부 파일 무결성 검사",
+    "meaning": "HTML에 정해 둔 해시와 파일 내용이 맞지 않으면 브라우저가 사용을 막습니다. 라이브러리를 바꿀 때는 검토한 파일과 해시를 함께 갱신합니다.",
+    "id": "safecheck",
+    "aka": [
+      "SRI",
+      "integrity 속성"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "외부에서 받은 스크립트나 스타일 파일이 기대한 내용과 같은지 확인하는 기능",
+    "example": "그래프 수업용 라이브러리를 교체한 뒤 무결성 오류가 떠서 파일 판을 확인합니다.",
+    "contrast": "CSP는 허용 규칙을 정하고 SRI는 받은 파일의 내용이 맞는지 검사합니다.",
+    "say": "그래프 도구는 판을 고정하고 검토한 파일의 SRI 값과 교차 출처 설정을 함께 확인해 주세요.",
+    "seen": "script 요소의 integrity와 Failed to find a valid digest"
+  },
+  {
+    "term": "Clickjacking",
+    "ko": "클릭 가로채기",
+    "meaning": "사용자가 보는 화면과 실제로 눌리는 대상이 달라집니다. 관리자 페이지를 외부 사이트에 끼워 넣을 수 없도록 제한합니다.",
+    "id": "safecheck",
+    "aka": [
+      "UI redress",
+      "클릭재킹"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/Clickjacking"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 2,
+    "era": "core",
+    "short": "다른 화면을 겹쳐 놓아 의도하지 않은 버튼을 누르게 하는 속임수",
+    "example": "교사가 평가 공개 버튼을 다른 화면에서 실수로 누르지 않도록 보호합니다.",
+    "contrast": "CSRF는 원치 않은 요청을 일으키고 클릭재킹은 실제 화면 조작을 잘못 유도합니다.",
+    "say": "평가 공개 화면의 Clickjacking을 막도록 응답에 외부 삽입 금지 정책을 설정해 주세요.",
+    "seen": "보안 점검의 Clickjacking과 X-Frame-Options 경고"
+  },
+  {
+    "term": "WAF",
+    "ko": "웹 애플리케이션 방화벽",
+    "meaning": "공개 폼에 비정상 요청이 몰릴 때 특정 요청을 차단하거나 추가 확인을 요구할 수 있습니다. 정상 요청도 걸릴 수 있어 차단 기록을 살핍니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "Web Application Firewall",
+      "웹 방화벽"
+    ],
+    "ref": [
+      "Cloudflare Docs",
+      "https://developers.cloudflare.com/waf/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "서버에 들어오는 웹 요청을 규칙에 따라 검사하고 걸러 내는 장치",
+    "example": "학교 축제 신청서에서 긴 소개 글만 거절돼 어느 규칙에 걸렸는지 확인합니다.",
+    "contrast": "앱 내부에서 누가 어떤 자료를 볼 수 있는지 판단하는 권한 검사는 별도로 필요합니다.",
+    "say": "축제 신청서의 WAF 차단 기록에서 요청 번호와 규칙을 찾아 정상 글이 막힌 이유를 확인해 주세요.",
+    "seen": "Cloudflare의 Security → Security rules와 Security → Analytics → Events(Security Events)"
+  },
+  {
+    "term": "Cloudflare Turnstile",
+    "ko": "클라우드플레어 턴스타일",
+    "meaning": "화면의 위젯이 확인 토큰을 발급하면 서버가 Siteverify로 검사합니다. 위젯을 보여 주는 것만으로는 제출 경로가 보호되지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "Turnstile",
+      "턴스타일",
+      "Siteverify",
+      "sitekey"
+    ],
+    "ref": [
+      "Cloudflare Docs",
+      "https://developers.cloudflare.com/turnstile/get-started/server-side-validation/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "제출 전 브라우저에서 받은 확인 결과를 서버가 검증하는 도구",
+    "example": "공개 운동회 응원 메시지가 자동으로 대량 등록되는 일을 줄입니다.",
+    "contrast": "사이트 키인 sitekey는 화면에 넣을 수 있습니다. 검증용 secret key는 서버에서만 쓰며 이 검사를 통과해도 신원은 별도로 확인합니다.",
+    "say": "응원 글 저장 전에 Turnstile 토큰을 서버에서 검증하고 검증 실패 시 저장을 보류해 주세요.",
+    "seen": "Cloudflare Turnstile의 Sitekey, Secret key와 Siteverify 응답"
+  },
+  {
+    "term": "Session Hijacking",
+    "ko": "세션 탈취",
+    "meaning": "세션 식별자가 유출되면 비밀번호를 바꿔도 남은 세션이 위험할 수 있습니다. 서버에서 해당 세션을 종료하고 식별자가 로그나 주소에 남지 않게 합니다.",
+    "id": "safecheck",
+    "aka": [
+      "세션 가로채기",
+      "로그인 도용"
+    ],
+    "ref": [
+      "OWASP Session Management Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 2,
+    "era": "core",
+    "short": "다른 사람의 유효한 세션으로 그 사람처럼 접속하는 문제",
+    "example": "공용 컴퓨터에서 학교 신문 편집 권한이 다음 사용자에게 넘어가지 않도록 합니다.",
+    "contrast": "비밀번호 유출과 달리 이미 인증을 마친 상태를 도용할 수 있습니다.",
+    "say": "신문 편집기의 세션 탈취 피해를 줄이도록 모든 기기에서 로그아웃할 때 서버 세션도 폐기해 주세요.",
+    "seen": "인증 보안 점검의 Session Hijacking과 기기별 로그인 목록"
+  },
+  {
+    "term": "Credential Stuffing",
+    "ko": "유출된 로그인 정보의 재사용",
+    "meaning": "비밀번호를 여러 곳에 같이 쓰면 한 곳의 사고가 번질 수 있습니다. 관리자 계정에 추가 인증을 설정하고 비정상적인 실패가 몰리면 알림을 받습니다.",
+    "id": "safecheck",
+    "aka": [
+      "크리덴셜 스터핑",
+      "계정 도용 시도"
+    ],
+    "ref": [
+      "OWASP Credential Stuffing Prevention Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 2,
+    "era": "core",
+    "short": "다른 서비스에서 유출된 계정과 비밀번호 조합을 재사용하는 공격",
+    "example": "교사 자료 공유실에서 여러 계정의 로그인 실패가 동시에 늘어 알림을 확인합니다.",
+    "contrast": "무차별 대입은 후보를 계속 추측하고 이 공격은 이미 유출된 조합을 이용합니다.",
+    "say": "자료 공유실의 Credential Stuffing 피해를 줄이도록 관리자 추가 인증과 반복 실패 알림을 설정해 주세요.",
+    "seen": "Cloudflare의 Leaked credentials detection과 OWASP 보안 점검의 Credential Stuffing"
+  },
+  {
+    "term": "CAPTCHA",
+    "ko": "자동 입력 방지 확인",
+    "meaning": "공개 게시판이나 가입 화면에서 반복 제출을 줄일 때 씁니다. 확인 과제를 풀기 어려운 이용자에게는 접근 가능한 대안이 필요합니다.",
+    "id": "safecheck",
+    "aka": [
+      "캡차",
+      "로봇 확인"
+    ],
+    "ref": [
+      "OWASP Credential Stuffing Prevention Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "자동화된 입력인지 가리기 위해 사람에게 요구하는 확인 절차",
+    "example": "학교 축제 방명록에서 반복 제출이 감지될 때만 추가 확인을 요청합니다.",
+    "contrast": "로그인은 계정을 확인하고 CAPTCHA는 자동 입력 여부를 판단하는 데 쓰입니다.",
+    "say": "방명록 CAPTCHA를 완료하기 어려운 학생도 교사 도움으로 참여할 수 있는 대체 절차를 마련해 주세요.",
+    "seen": "로그인 폼의 로봇이 아닙니다 또는 CAPTCHA required"
+  },
+  {
+    "term": "Webhook Signature",
+    "ko": "웹훅 서명",
+    "meaning": "제공자의 검증 절차에 따라 받은 본문과 서명을 대조한 뒤에만 일을 처리합니다. 같은 알림이 다시 도착할 수 있어 전송 번호로 중복 여부도 확인합니다.",
+    "id": "serverapi",
+    "aka": [
+      "웹훅 검증",
+      "X-Hub-Signature-256"
+    ],
+    "ref": [
+      "GitHub Docs",
+      "https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "자동 알림이 약속한 곳에서 변조 없이 왔는지 확인하는 값",
+    "example": "게임 자료 저장소의 변경 알림을 검증한 뒤 교사용 배포 현황판을 갱신합니다.",
+    "contrast": "GitHub 웹훅 서명은 요청 헤더로 오지만 검증에 쓰는 공유 비밀값은 서버에만 둡니다.",
+    "say": "현황판 서버에서 GitHub Webhook Signature를 원본 본문으로 검증하고 실패한 알림은 거절해 주세요.",
+    "seen": "GitHub 웹훅 요청의 X-Hub-Signature-256"
+  },
+  {
+    "term": "Argon2id",
+    "ko": "비밀번호 저장용 해시 방식",
+    "meaning": "비밀번호를 직접 관리해야 하는 서버에서 검증된 라이브러리로 사용합니다. 비밀번호를 저장할 때마다 라이브러리가 새로운 무작위 값인 솔트를 만들도록 합니다.",
+    "id": "safecheck",
+    "aka": [
+      "Argon2",
+      "아르곤투아이디"
+    ],
+    "ref": [
+      "OWASP Password Storage Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "계산 시간과 메모리를 들여 비밀번호를 검증용 값으로 바꾸는 방식",
+    "example": "교내 자료 대여 앱의 자체 로그인 방식을 검토하며 저장 정책을 확인합니다.",
+    "contrast": "파일 확인용 일반 해시와 달리 비밀번호 추측 비용을 높이도록 설계됐습니다.",
+    "say": "자료 대여 서버에서 비밀번호를 직접 관리한다면 Argon2id 라이브러리로 저장과 검증을 처리해 주세요.",
+    "seen": "서버 인증 설정의 argon2id와 비밀번호 저장 정책"
+  },
+  {
+    "term": "Password Reset Token",
+    "ko": "비밀번호 재설정용 일회성 값",
+    "meaning": "재설정 링크를 보낸 뒤 사용 여부와 만료를 서버가 검사합니다. 계정이 있는지 드러나지 않도록 신청 결과 문구를 통일합니다.",
+    "id": "baas",
+    "aka": [
+      "비밀번호 찾기 링크",
+      "Reset Token"
+    ],
+    "ref": [
+      "OWASP Forgot Password Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "비밀번호를 잊었을 때 재설정 권한을 잠시 확인하는 값",
+    "example": "교사 연수 신청자가 재설정 메일을 두 번 열어도 사용한 링크로 다시 바꿀 수 없게 합니다.",
+    "contrast": "일반 로그인 토큰은 앱 사용에 쓰고 재설정 토큰은 비밀번호 변경에만 씁니다.",
+    "say": "연수 신청의 Password Reset Token을 한 번만 쓸 수 있게 하고 로그에 링크가 남지 않게 해 주세요.",
+    "seen": "비밀번호 재설정 화면의 Invalid or expired reset token"
+  },
+  {
+    "term": "Deny by Default",
+    "ko": "기본 접근 거부",
+    "meaning": "새 경로나 역할을 추가했는데 적용할 규칙이 없을 때 비공개로 둡니다. 확인할 수 없는 권한을 임의로 허용하지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "기본 거부",
+      "기본 차단"
+    ],
+    "ref": [
+      "OWASP Authorization Cheat Sheet",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "허용하는 규칙이 없으면 접근을 거절하는 원칙",
+    "example": "작품 심사 앱에 새로 만든 심사위원 메모를 명시된 담당자만 봅니다.",
+    "contrast": "최소 권한은 허용할 범위를 줄이고 기본 거부는 규칙이 없을 때의 동작을 정합니다.",
+    "say": "심사위원 메모의 Deny by Default 정책에서 역할이 비어 있는 계정이 거절되는지 확인해 주세요.",
+    "seen": "접근 정책의 default deny와 권한 검사 코드"
+  },
+  {
+    "term": "OAuth Consent Screen",
+    "ko": "외부 계정 권한 동의 화면",
+    "meaning": "사용자는 앱 이름과 요청한 권한을 확인하고 동의 여부를 결정합니다. 앱은 필요한 권한만 요청하고 거절한 경우에도 대응합니다.",
+    "id": "baas",
+    "aka": [
+      "동의 화면",
+      "OAuth 동의",
+      "Google Auth Platform",
+      "OAuth consent screen"
+    ],
+    "ref": [
+      "Google Identity",
+      "https://developers.google.com/identity/openid-connect/openid-connect"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "연결할 앱과 그 앱이 요청하는 접근 범위를 보여 주는 화면",
+    "example": "교사가 독서 통계 앱을 구글 계정에 연결하기 전에 요청하는 정보 목록을 살핍니다.",
+    "contrast": "사용자 로그인 화면은 계정을 확인하고 동의 화면은 외부 앱에 넘길 권한을 알립니다.",
+    "say": "독서 통계 앱의 OAuth 동의 화면에 파일 수정 권한이 나타나는 이유를 찾고 불필요한 범위를 제거해 주세요.",
+    "seen": "Google Auth Platform의 Branding과 Data Access 설정"
+  },
+  {
+    "term": "invalid_grant",
+    "ko": "인가 정보 오류",
+    "meaning": "코드가 이미 사용됐거나 갱신 권한이 만료 또는 철회된 경우에 나타날 수 있습니다. 실패한 단계와 사유를 확인하고 필요한 경우에만 다시 연결합니다.",
+    "id": "debug",
+    "aka": [
+      "토큰 교환 실패",
+      "갱신 토큰 만료"
+    ],
+    "ref": [
+      "Google Identity",
+      "https://developers.google.com/identity/protocols/oauth2"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "인증 서버가 제출된 코드나 갱신 토큰을 받아들이지 못한 오류",
+    "example": "학교 계정 연결을 해제한 뒤 시간표 자동 동기화가 멈춘 원인을 찾습니다.",
+    "contrast": "redirect_uri_mismatch는 등록된 복귀 주소와 요청 주소를 우선 대조합니다.",
+    "say": "시간표 연동에서 invalid_grant가 반복되면 자동 갱신을 멈추고 계정 재연결을 안내해 주세요.",
+    "seen": "구글 OAuth 토큰 응답의 error와 error_subtype"
+  },
+  {
+    "term": "access_denied",
+    "ko": "권한 동의 거절",
+    "meaning": "동의 창에서 취소했거나 기관 정책이 승인을 제한할 때 볼 수 있습니다. 반복해서 동의 창을 열기 전에 사용자가 다른 방법을 고르게 합니다.",
+    "id": "baas",
+    "aka": [
+      "OAuth 접근 거절",
+      "동의 취소"
+    ],
+    "ref": [
+      "IETF RFC 6749",
+      "https://www.rfc-editor.org/rfc/rfc6749.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 3,
+    "era": "core",
+    "short": "이용자나 인증 서버가 앱의 권한 요청을 거절했다는 신호",
+    "example": "학교 주소록 접근을 허용하지 않은 교사가 모둠을 직접 입력합니다.",
+    "contrast": "API에서 나중에 만나는 403과 달리 여기서는 권한을 받는 단계가 중단됐습니다.",
+    "say": "주소록 연결에 access_denied가 돌아오면 다시 로그인시키지 말고 수동 입력을 제시해 주세요.",
+    "seen": "계정 연결 복귀 주소의 error=access_denied"
+  },
+  {
+    "term": "WWW-Authenticate",
+    "ko": "서버가 요구하는 인증 방식",
+    "meaning": "401 응답에서 서버가 요구하는 방식을 확인할 수 있습니다. 브라우저에 뜻밖의 기본 인증 창이 떴을 때도 단서가 됩니다.",
+    "id": "debug",
+    "aka": [
+      "HTTP 인증 요구",
+      "인증 챌린지"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/WWW-Authenticate"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 2,
+    "era": "core",
+    "short": "보호된 자료에 접근할 때 쓸 수 있는 인증 방식을 알리는 헤더",
+    "example": "녹음 과제를 듣는 교사 화면에서 계정 선택 대신 비밀번호 팝업이 떠 원인을 찾습니다.",
+    "contrast": "Authorization은 요청에 증표를 보내는 칸이고 이 헤더는 서버의 응답에 담깁니다.",
+    "say": "녹음 파일 요청의 401 응답에서 WWW-Authenticate 방식이 앱의 로그인 방식과 맞는지 확인해 주세요.",
+    "seen": "Network → 401 → Response Headers",
+    "code": "WWW-Authenticate: Bearer"
+  },
+  {
+    "term": "Cache Key",
+    "ko": "캐시 식별 기준",
+    "meaning": "주소와 쿼리 등 어떤 요소를 기준으로 사본을 나눌지 정합니다. Cloudflare 기본 캐시 키는 전체 주소와 쿼리를 모두 포함하지만 Ignore query string을 켜면 쿼리별 결과가 섞일 수 있고, 특정 Query string·Header를 고르는 사용자 지정 캐시 키는 Enterprise 요금제 전용입니다.",
+    "id": "deploy",
+    "aka": [
+      "캐시 키",
+      "Cache Key Template"
+    ],
+    "ref": [
+      "Cloudflare Docs",
+      "https://developers.cloudflare.com/cache/how-to/cache-keys/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "두 요청이 같은 사본을 써도 될지 구분하는 식별자",
+    "example": "학년별 공개 추천 도서에서 4학년과 5학년의 목록이 섞여 학년 값을 확인합니다.",
+    "contrast": "ETag는 한 자료의 버전을 나타내고 캐시 키는 어느 사본을 찾을지 정합니다.",
+    "say": "추천 도서 캐시 규칙에서 Ignore query string 때문에 학년·학기 쿼리가 Cache Key에서 빠지지 않았는지 확인해 주세요.",
+    "seen": "Cloudflare의 Caching → Cache Rules(Cache key · Ignore query string)"
+  },
+  {
+    "term": "Cache-Control: private",
+    "ko": "개별 캐시에만 저장",
+    "meaning": "브라우저 개인 캐시는 저장할 수 있지만 중계 서버의 공유 캐시는 저장할 수 없습니다. 여러 학생이 같은 브라우저를 쓰면 개인 캐시에도 민감한 자료가 남지 않도록 주의합니다.",
+    "id": "safecheck",
+    "aka": [
+      "private cache",
+      "개인 캐시"
+    ],
+    "ref": [
+      "Cloudflare Docs",
+      "https://developers.cloudflare.com/cache/concepts/cache-control/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "여러 이용자가 공유하는 캐시에 응답 저장을 금지하는 지시",
+    "example": "읽기 화면에서 선택한 글자 크기 설정이 다른 이용자에게 전달되지 않게 합니다.",
+    "contrast": "no-store는 브라우저 캐시에도 해당 응답을 저장하지 않도록 지시합니다.",
+    "say": "글자 크기 설정 응답에 Cache-Control의 private을 쓰고 개인 성적 응답에는 no-store를 지정해 주세요.",
+    "seen": "Network의 Cache-Control: private",
+    "code": "Cache-Control: private, no-cache"
+  },
+  {
+    "term": "s-maxage",
+    "ko": "공유 캐시 유효 시간",
+    "meaning": "공유 캐시에서는 max-age나 Expires 대신 이 값을 우선합니다. 브라우저 자체의 캐시 시간은 따로 정할 수 있습니다.",
+    "id": "deploy",
+    "aka": [
+      "공유 캐시 수명",
+      "CDN TTL"
+    ],
+    "ref": [
+      "IETF RFC 9111",
+      "https://www.rfc-editor.org/rfc/rfc9111.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 2,
+    "era": "core",
+    "short": "공유 캐시에서만 응답을 최신으로 볼 기간을 초로 정하는 값",
+    "example": "학교 행사 공개 일정은 교실 브라우저에서 매번 확인하되 CDN에서는 잠깐 재사용합니다.",
+    "contrast": "max-age는 브라우저에도 적용되며 s-maxage는 공유 캐시용입니다.",
+    "say": "행사 일정에 max-age와 s-maxage를 따로 설정해 브라우저와 CDN의 재사용 시간을 구분해 주세요.",
+    "seen": "Cache-Control의 s-maxage 지시어",
+    "code": "Cache-Control: public, max-age=0, s-maxage=60"
+  },
+  {
+    "term": "immutable",
+    "ko": "유효 기간 중 변경 없음",
+    "meaning": "파일이 바뀌면 이름도 바뀌는 자료에 알맞으며 유효 기간 중 불필요한 재확인을 줄입니다. Firefox와 Safari는 지원하지만 Chrome·Edge에서는 이 지시어를 무시하므로 긴 max-age와 파일명 해시를 함께 씁니다.",
+    "id": "deploy",
+    "aka": [
+      "Cache-Control immutable",
+      "불변 캐시"
+    ],
+    "ref": [
+      "IETF RFC 8246",
+      "https://www.rfc-editor.org/rfc/rfc8246.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "유효한 동안 같은 주소의 파일 내용이 바뀌지 않는다는 표시",
+    "example": "음표 학습 게임에서 소리 파일을 교체할 때마다 파일명에 새 버전 값을 붙입니다.",
+    "contrast": "max-age는 유효한 기간을 정하고 immutable은 그 기간에 내용이 그대로임을 알립니다.",
+    "say": "음표 게임에서 파일명에 내용 해시가 붙은 자산에만 immutable을 지정해 주세요.",
+    "seen": "배포 응답의 Cache-Control: immutable",
+    "code": "Cache-Control: public, max-age=86400, immutable"
+  },
+  {
+    "term": "stale-while-revalidate",
+    "ko": "이전 사본을 보여 주며 갱신",
+    "meaning": "캐시가 갱신을 기다리지 않고 이전 응답을 쓸 수 있는 시간을 정합니다. 최신 상태가 꼭 필요한 결과에는 어울리지 않습니다.",
+    "id": "deploy",
+    "aka": [
+      "SWR 캐시 지시어",
+      "백그라운드 재검증"
+    ],
+    "ref": [
+      "IETF RFC 5861",
+      "https://www.rfc-editor.org/rfc/rfc5861.html"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "사본이 낡은 직후 잠깐은 그대로 보여 주면서 새 내용을 확인하는 지시",
+    "example": "공개 과학 뉴스 목록은 먼저 보여 주고 바뀐 기사는 다음 조회부터 반영합니다.",
+    "contrast": "같은 이름에서 유래한 SWR 라이브러리는 화면의 데이터 관리를 맡고 이 지시어는 HTTP 캐시에 보냅니다.",
+    "say": "과학 뉴스 목록에만 stale-while-revalidate를 두고 실시간 좌석 수에는 사용하지 않게 해 주세요.",
+    "seen": "Network → Cache-Control의 stale-while-revalidate",
+    "code": "Cache-Control: max-age=60, stale-while-revalidate=30"
+  },
+  {
+    "term": "Cache Revalidation",
+    "ko": "캐시 재검증",
+    "meaning": "사본의 유효 기간이 지났어도 본문은 그대로일 수 있습니다. 버전이나 수정 시각을 보내 확인하면 바뀌지 않은 파일은 다시 받지 않아도 됩니다.",
+    "id": "deploy",
+    "aka": [
+      "Revalidate",
+      "재확인",
+      "조건부 재검사"
+    ],
+    "ref": [
+      "Cloudflare Docs",
+      "https://developers.cloudflare.com/cache/concepts/revalidation/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "저장한 사본을 계속 사용해도 되는지 원본 서버에 확인하는 일",
+    "example": "이번 주 당번표 사본의 유효 기간이 지나서 서버에 확인한 뒤 바뀌지 않은 사본을 다시 씁니다.",
+    "contrast": "캐시 삭제는 사본을 지우고 재검증은 사본을 남긴 채 유효한지 묻습니다.",
+    "say": "당번표가 만료된 뒤 Cache Revalidation이 이뤄지는지 조건부 요청과 응답 상태로 확인해 주세요.",
+    "seen": "Cloudflare 응답의 CF-Cache-Status: REVALIDATED"
+  },
+  {
+    "term": "Failed to fetch",
+    "ko": "요청 전송 실패 오류",
+    "meaning": "서버가 꺼져 있거나 CORS 차단, 혼합 콘텐츠, 오프라인 상태일 때 Chrome·Edge 콘솔에 뜹니다. 자바스크립트 예외만으로는 정확한 원인을 숨기므로 Network 탭의 상태와 콘솔 경고를 함께 봐야 합니다.",
+    "id": "debug",
+    "aka": [
+      "TypeError: Failed to fetch",
+      "네트워크 요청 실패",
+      "fetch 실패"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Window/fetch"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 5,
+    "era": "core",
+    "short": "fetch가 서버 응답을 받지 못하고 중단됐을 때 나는 브라우저 오류",
+    "example": "교사가 방금 켠 분수 놀이 앱에서 버튼만 누르면 콘솔에 오류가 떠 백엔드 실행 여부와 CORS를 확인합니다.",
+    "contrast": "404나 500은 서버가 응답을 보낸 상태라 fetch가 실패하지 않고 response.ok만 false가 됩니다.",
+    "say": "분수 놀이 저장에서 Failed to fetch가 나면 오프라인 안내를 띄우고 재시도 버튼을 제공해 주세요.",
+    "seen": "Chrome·Edge Console의 TypeError: Failed to fetch",
+    "code": "try { await fetch(url) } catch (e) { showOfflineNotice(e) }"
+  },
+  {
+    "term": "auth.uid()",
+    "ko": "수파베이스 현재 사용자 ID 함수",
+    "meaning": "PostgreSQL 정책 식에서 로그인한 사용자의 JWT 주체(sub)를 UUID로 읽어 소유자 일치 여부를 검사합니다. 로그인하지 않은 요청에서는 NULL을 돌려주며, Supabase는 성능을 위해 (select auth.uid()) 형태로 감싸 쓰기를 권장합니다.",
+    "id": "supabase",
+    "aka": [
+      "auth.uid",
+      "수파베이스 사용자 식별자",
+      "RLS 사용자 ID"
+    ],
+    "ref": [
+      "Supabase Docs",
+      "https://supabase.com/docs/guides/database/postgres/row-level-security"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 5,
+    "era": "core",
+    "short": "Supabase RLS 정책 안에서 요청을 보낸 사용자의 ID를 돌려주는 함수",
+    "example": "학급 농장 키우기 게임에서 학생이 자기 밭 기록만 수정하도록 정책에 조건을 넣습니다.",
+    "contrast": "화면 코드가 보낸 본문의 user_id는 바꿀 수 있지만 auth.uid()는 서버가 검증한 토큰에서 꺼냅니다.",
+    "say": "농장 기록 RLS 정책에서 (select auth.uid()) = user_id로 본인 행만 수정하게 해 주세요.",
+    "seen": "Supabase RLS 정책 편집기의 auth.uid() = user_id",
+    "code": "USING ((select auth.uid()) = user_id)"
+  },
+  {
+    "term": "USING",
+    "ko": "기존 행 허용 조건",
+    "meaning": "PostgreSQL(Supabase)의 SELECT·UPDATE·DELETE 정책에서 어떤 기존 행이 눈에 보이고 대상이 될지 정합니다. 조건이 거짓인 행은 오류가 아니라 빈 결과로 감춰지며, UPDATE가 작동하려면 SELECT 정책의 USING도 통과해야 합니다.",
+    "id": "supabase",
+    "aka": [
+      "RLS USING",
+      "읽기·삭제 정책 조건"
+    ],
+    "ref": [
+      "Supabase Docs",
+      "https://supabase.com/docs/guides/database/postgres/row-level-security"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "인증과 권한",
+    "star": 4,
+    "era": "core",
+    "short": "PostgreSQL 행 보안 정책에서 기존 행의 열람·수정·삭제를 거르는 조건",
+    "example": "별명 뽑기판 관리 기록은 해당 반 담임 교사 계정으로 조회할 때만 목록에 나타납니다.",
+    "contrast": "USING은 이미 저장된 행을 거르고 WITH CHECK는 INSERT나 UPDATE로 저장할 새 행을 검사합니다.",
+    "say": "뽑기판 기록의 SELECT와 DELETE 정책에 본인 학급만 통과시키는 USING 조건을 넣어 주세요.",
+    "seen": "Supabase 정책 편집기의 USING expression과 CREATE POLICY ... USING",
+    "code": "CREATE POLICY \"own rows\" ON logs FOR SELECT USING ((select auth.uid()) = user_id);"
+  },
+  {
+    "term": "X-Frame-Options",
+    "ko": "프레임 삽입 제한 헤더",
+    "meaning": "DENY는 모든 삽입을 막고 SAMEORIGIN은 같은 출처에서만 iframe 삽입을 허용합니다. 특정 외부 도메인만 허용하려 할 때는 최신 브라우저가 지원하는 CSP의 frame-ancestors를 씁니다.",
+    "id": "safecheck",
+    "aka": [
+      "XFO",
+      "DENY",
+      "SAMEORIGIN",
+      "아이프레임 차단"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 4,
+    "era": "core",
+    "short": "이 페이지를 다른 사이트의 iframe 안에 넣을 수 있는지 정하는 응답 헤더",
+    "example": "학급 포털에 외부 사전 페이지를 iframe으로 넣었더니 빈 상자와 차단 메시지가 뜹니다.",
+    "contrast": "CSP frame-ancestors가 함께 있으면 최신 브라우저는 frame-ancestors를 우선하며 X-Frame-Options의 ALLOW-FROM은 지원하지 않습니다.",
+    "say": "학급 관리자 페이지에 X-Frame-Options를 DENY로 설정하고 CSP frame-ancestors도 함께 맞춰 주세요.",
+    "seen": "Console의 Refused to display in a frame because it set 'X-Frame-Options'",
+    "code": "X-Frame-Options: DENY"
+  },
+  {
+    "term": "frame-src",
+    "ko": "삽입 프레임 출처 제한",
+    "meaning": "페이지에 끼워 넣는 유튜브 영상이나 외부 활동 도구의 출처를 제한합니다. 이 지시어를 따로 적지 않으면 브라우저는 child-src와 default-src 규칙을 차례로 따릅니다.",
+    "id": "safecheck",
+    "aka": [
+      "CSP frame-src",
+      "iframe 허용 출처"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-src"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "내 페이지 안의 iframe이 불러올 수 있는 외부 주소를 정하는 CSP 항목",
+    "example": "율동 동영상 안내 페이지에 삽입한 영상 플레이어가 보안 정책에 걸려 열리지 않습니다.",
+    "contrast": "frame-src는 내 페이지가 불러올 iframe 출처를 정하고 frame-ancestors는 내 페이지를 담을 상위 출처를 정합니다.",
+    "say": "율동 안내 페이지의 CSP frame-src에 필요한 영상 임베드 출처만 허용해 주세요.",
+    "seen": "Console의 Refused to frame과 CSP directive: \"frame-src\"",
+    "code": "Content-Security-Policy: frame-src 'self' https://www.youtube-nocookie.com"
+  },
+  {
+    "term": "HMAC",
+    "ko": "비밀 키 기반 메시지 인증 코드",
+    "meaning": "웹훅 알림이나 서명된 쿠키가 중간에 바뀌지 않았는지 서버에서 확인합니다. 보내는 쪽과 받는 쪽이 같은 비밀 키로 계산한 값을 시간차 공격을 막는 비교 함수로 대조합니다.",
+    "id": "safecheck",
+    "aka": [
+      "HMAC-SHA256",
+      "해시 메시지 인증 코드",
+      "웹훅 해시 검증"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Glossary/HMAC"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "공유 비밀 키와 해시 함수를 조합해 메시지 위변조를 검증하는 방식",
+    "example": "학급 방송국 예약 알림 웹훅이 실제 예약 서버에서 온 요청인지 서명을 계산해 확인합니다.",
+    "contrast": "전자서명은 공개키로 누구나 검증할 수 있지만 HMAC은 같은 비밀 키를 쓰므로 비밀 키를 서버에만 두고 화면 코드에는 넣지 않습니다.",
+    "say": "방송 예약 웹훅의 HMAC-SHA256 서명을 서버에서 원본 본문으로 검증하고 키는 환경 변수에만 두어 주세요.",
+    "seen": "웹훅 검증 코드의 createHmac('sha256', secret)과 SubtleCrypto HMAC",
+    "code": "crypto.createHmac('sha256', secret).update(rawBody).digest('hex')"
+  },
+  {
+    "term": "X-Forwarded-For",
+    "ko": "프록시 경유 원본 IP 헤더",
+    "meaning": "Render·Cloudflare·Vercel 뒤에 있는 서버는 직접 연결된 프록시 IP만 보므로 이 헤더로 접속자 IP를 파악합니다. 클라이언트가 앞쪽 값을 임의로 꾸밀 수 있어 신뢰하는 프록시 홉 수만 인정하도록 설정해야 합니다.",
+    "id": "serverapi",
+    "aka": [
+      "XFF",
+      "클라이언트 IP 헤더",
+      "trust proxy"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "서버 구조",
+    "star": 3,
+    "era": "core",
+    "short": "리버스 프록시를 거친 요청에서 원래 접속 IP 목록을 전달하는 헤더",
+    "example": "환경 퀴즈 서버에 호출 제한을 걸었는데 프록시 IP 하나로 묶여 교실 전체가 함께 막힙니다.",
+    "contrast": "신뢰 프록시 설정 없이 X-Forwarded-For 첫 값을 그대로 믿으면 요청자가 헤더를 바꿔 제한을 우회할 수 있습니다.",
+    "say": "환경 퀴즈 Express 서버에 배포 프록시 단계에 맞춰 trust proxy를 설정하고 X-Forwarded-For 위조를 막아 주세요.",
+    "seen": "프록시 뒤 Express의 trust proxy 설정과 Request Headers의 X-Forwarded-For",
+    "code": "app.set('trust proxy', 1)"
+  },
+  {
+    "term": "User-Agent",
+    "ko": "접속 기기·브라우저 식별 헤더",
+    "meaning": "서버 로그에서 특정 기기 오류를 추적하거나 Supabase처럼 브라우저에서 온 서버 키 요청을 차단할 때 참고합니다. 요청자가 값을 임의로 바꿀 수 있어 권한 검사 근거로는 쓰지 않습니다.",
+    "id": "debug",
+    "aka": [
+      "UA",
+      "User-Agent 헤더",
+      "브라우저 문자열"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/User-Agent"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "요청을 보낸 브라우저나 프로그램, 운영체제 정보를 알리는 요청 헤더",
+    "example": "시계 읽기 연습 화면이 교실 아이패드에서만 깨져 서버 기록의 접속 기기 문자열을 살핍니다.",
+    "contrast": "기능 지원 여부는 화면에서 기능 존재 여부로 확인하고 User-Agent는 진단이나 로그 분석에 씁니다.",
+    "say": "시계 연습 앱 오류 기록에 User-Agent만 요약해 남기고 기기 판별은 브라우저 기능 검사로 바꿔 주세요.",
+    "seen": "Network → Request Headers → User-Agent",
+    "code": "req.headers['user-agent']"
+  },
+  {
+    "term": "Cross-Origin-Resource-Policy",
+    "ko": "교차 출처 자원 읽기 정책",
+    "meaning": "same-origin이나 same-site로 정하면 다른 사이트가 no-cors로 자원을 끼워 넣지 못하게 막습니다. COOP·COEP가 켜진 웹 게임이 외부 저장소의 그림이나 음원을 불러올 때는 자원 서버가 cross-origin을 내려줘야 합니다.",
+    "id": "deploy",
+    "aka": [
+      "CORP",
+      "cross-origin 자원 정책"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Resource-Policy"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "보안",
+    "star": 3,
+    "era": "core",
+    "short": "이미지나 스크립트 같은 자원을 다른 출처가 불러와도 되는지 정하는 헤더",
+    "example": "보드게임 방에 공유 메모리 헤더를 켠 뒤 외부 저장소의 말판 그림이 모두 차단돼 응답 헤더를 살핍니다.",
+    "contrast": "CORS는 스크립트의 응답 읽기를 제어하고 CORP는 COEP 환경이나 no-cors 이미지·음원 로딩 자체를 허용할지 정합니다.",
+    "say": "COEP가 켜진 보드게임에서 외부 말판 그림이 열리도록 자산 응답에 Cross-Origin-Resource-Policy를 cross-origin으로 설정해 주세요.",
+    "seen": "Console의 NotSameOriginAfterDefaultedToSameOriginByCoep과 Response Headers",
+    "code": "Cross-Origin-Resource-Policy: cross-origin"
+  },
+  {
+    "term": "AbortSignal.timeout()",
+    "ko": "표준 fetch 시간 제한 신호",
+    "meaning": "별도 라이브러리나 타이머 정리 없이 fetch의 signal 옵션에 넣어 요청 대기 시간을 제한합니다. 제한 시간을 넘기면 AbortError가 아니라 TimeoutError 예외가 발생합니다.",
+    "id": "debug",
+    "aka": [
+      "AbortSignal.timeout",
+      "fetch 타임아웃",
+      "TimeoutError"
+    ],
+    "ref": [
+      "MDN Web Docs",
+      "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "HTTP 기초",
+    "star": 3,
+    "era": "core",
+    "short": "지정한 밀리초가 지나면 fetch 요청을 자동으로 취소하는 신호 생성 메서드",
+    "example": "점심 줄서기 전광판이 응답 없는 API를 무한정 기다리지 않도록 5초 제한을 겁니다.",
+    "contrast": "AbortController.abort()는 사용자가 화면을 바꿀 때 직접 취소해 AbortError를 내고 AbortSignal.timeout()은 시간 만료로 TimeoutError를 냅니다.",
+    "say": "전광판 fetch에 AbortSignal.timeout(5000)을 적용하고 TimeoutError가 나면 안내 문구를 띄워 주세요.",
+    "seen": "fetch의 signal: AbortSignal.timeout(...)과 DOMException: TimeoutError",
+    "code": "await fetch('/api/queue', { signal: AbortSignal.timeout(5000) })"
   }
 ]
