@@ -1,5 +1,10 @@
 # Play-X Studio Wiki 변경 기록 (append-only)
 
+## [2026-12-22] update | 하이브리드 체계 전역 확장 정본 반영 (ADR-0007, 문서 전용)
+- `ADR-0007` 신설: 분야 파일 `fields/<분야>.mjs`(원고 `body` + 확장 `extras`)와 칸별 단일 출처 검사, 글 단위 `kind`(`do` · `concept` · `tool` · `service`) × `depth`(A · B · C), 확장 키 14종, P0 결함 10건, 3축 반응형, 성능 예산, Phase 0~5 순서, 오류 메시지 사전 `#errors/<slug>`
+- `style-guide.md`(키 계약·`quick` 고정 키·깊이별 예산·조사 대응표·상투 방지 7대 금지선), `components.md`(10절 전역 확장 부품), `responsive.md`(3축·정본 치수 `244/236px` · `870px` · `160px`·필수 8케이스), `a11y.md`, `routes-and-state.md`, `build-and-csp.md`(낡은 Phase 1a/1b 예정 문구 현행화), `design.md`(5·8·9·10절), `ADR-0006` 갱신 메모
+- 코드와 `terms.json`은 바꾸지 않음. 예정 항목은 각 문서에 "예정(Phase N)"으로 표시
+
 ## [2026-12-22] update | 토스×Stripe×클리닉 하이브리드 소개 개편 (ADR-0006, 1차 `바이브 코딩 6단계` 17편)
 - `atlas/site/ui/v2/hybrid.js` · `components.css` · `tokens.css`에 토스페이먼츠 Clarity × Stripe 결정 스펙 × Before/After 클리닉 하이브리드 컴포넌트 구현(중첩 테두리 0, 광학 좌측 정렬, 6단계 세로 스파인, 증상 진단 바, 50:50 클리닉, 딥네이비 복사 스테이지, 칩 조립 빌더, 완료 확인표 `px-guide-progress`, 네이티브 `<details>` 트러블슈터)
 - `catalog.js` `rich()`(Escape-then-Transform) · `stripMarkup()` 도입 및 `library.mjs` Zero-Conflict 오버레이·Plain-Only·균형 마크업·금지 글리프·합쇼체 빌드 게이트 신설
