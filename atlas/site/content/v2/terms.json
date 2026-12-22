@@ -15207,7 +15207,8 @@
     "short": "Kotlin 핵심 로직을 Android·iOS·데스크톱에서 공유하는 기술",
     "example": "단어장 채점 엔진은 Kotlin Multiplatform으로 공유하고 iOS 화면만 SwiftUI로 다듬었습니다.",
     "contrast": "Flutter는 UI까지 모두 자체 엔진으로 통일하고, Kotlin Multiplatform은 공통 로직만 공유한 채 플랫폼 고유 UI를 선택할 수 있습니다.",
-    "say": "퀴즈 점수 계산 모듈을 Kotlin Multiplatform 공통 코드 구조로 나누어 주세요."
+    "say": "퀴즈 점수 계산 모듈을 Kotlin Multiplatform 공통 코드 구조로 나누어 주세요.",
+    "seen": "Gradle 설정의 org.jetbrains.kotlin.multiplatform 플러그인"
   },
   {
     "term": "Electron",

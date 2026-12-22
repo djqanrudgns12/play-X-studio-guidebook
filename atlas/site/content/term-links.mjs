@@ -30,5 +30,7 @@ const inLead=(sentence,word)=>{
  const k=s.indexOf(a)
  return k>=0&&!/[a-z]/.test(s.charAt(k-1)+s.charAt(k+a.length))
 }
+// 점수·속도·폴더처럼 풀이 없이도 읽히는 말은 그 글에 연결된 용어일 때만 제목 아래에서 풀이합니다.
+const everyday=new Set(['Website','Directory','Score','Quiz Game','Strategy Game','Hyperlink','Dashboard','Real-time','Velocity / Acceleration','Hang','Surface Reflection'])
 // 첫 문장에 나온 용어 두 개는 제목 아래에서 바로 풀이합니다.
-export const leadTerms=(o,terms)=>terms.filter(t=>star(t)>=3&&!(t.group==='프로그래밍 기초'&&/^[a-z]+$/.test(t.term))&&[t.term,...t.aka].some(a=>a&&a.length>1&&a.length<32&&inLead(o.lead,a))&&t.term.toLowerCase()!==o.name.toLowerCase()).sort((a,b)=>(b.id===o.id)-(a.id===o.id)||(b.star||0)-(a.star||0)).slice(0,2).map(t=>[t.term,t.short])
+export const leadTerms=(o,terms)=>terms.filter(t=>(t.id===o.id||!everyday.has(t.term))&&star(t)>=3&&!(t.group==='프로그래밍 기초'&&/^[a-z]+$/.test(t.term))&&[t.term,...t.aka].some(a=>a&&a.length>1&&a.length<32&&inLead(o.lead,a))&&t.term.toLowerCase()!==o.name.toLowerCase()).sort((a,b)=>(b.id===o.id)-(a.id===o.id)||(b.star||0)-(a.star||0)).slice(0,2).map(t=>[t.term,t.short])
