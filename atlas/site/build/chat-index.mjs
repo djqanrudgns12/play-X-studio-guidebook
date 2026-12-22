@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 import {gzipSync} from 'node:zlib'
@@ -19,15 +20,18 @@ export function localSources() {
   let questions = {}
   try { questions = json('chat-questions') }
   catch (e) { if (e.code !== 'ENOENT') throw e }
-  return {assembled:assemble(),terms:json('v2/terms'),practice:json('v2/practice'),fieldnotes:json('fieldnotes'),questions}
+  let notes = []
+  try { notes = json('chat-notes') }
+  catch (e) { if (e.code !== 'ENOENT') throw e }
+  return {notes,assembled:assemble(),terms:json('v2/terms'),practice:json('v2/practice'),fieldnotes:json('fieldnotes'),questions}
 }
 
 export function searchEngine() {
   return runInNewContext(read('../ui/v2/chat-search.js')+'\nPXChatSearch')
 }
 
-export async function buildChat({assembled,terms,practice,fieldnotes,questions={}}) {
-  const docs = chatSources({assembled,terms,practice,fieldnotes})
+export async function buildChat({assembled,terms,practice,fieldnotes,notes=[],questions={}}) {
+  const docs = chatSources({assembled,terms,practice,fieldnotes,notes})
   const groups = Array.from({length:64},()=>Object.create(null))
   const stats = {count:docs.length,kinds:{},stale:0,questions:0}
   const accepted = new Map()
@@ -91,16 +95,25 @@ export async function buildChat({assembled,terms,practice,fieldnotes,questions={
   }
 
   const engine = searchEngine()
+  const limit = 480000
   let indexJs
   for (const scale of [1,.75,.5,.25,.125]) {
     const index = engine.compile(docs,derived,scale)
     indexJs = ';var PX_CHAT_INDEX='+JSON.stringify(index)+';\nPX_CHAT_INDEX.shardOf='+shardOf.toString()+';\n'
     stats.gzip = gzipSync(indexJs).length
-    if (stats.gzip <= 350000) break
+    if (stats.gzip <= limit) break
   }
-  if (stats.gzip > 350000) throw Error('검색 색인 압축 크기 초과 '+stats.gzip)
+  if (stats.gzip > limit) throw Error('검색 색인 압축 크기 초과 '+stats.gzip)
   const shards = new Map(groups.map((group,i)=>[String(i).padStart(2,'0')+'.json',JSON.stringify(group)]))
-  return {indexJs,shards,stats}
+  // 서버의 뜻 검색용 표. 카드 한 줄이 색인 번호 하나이며 rev가 같을 때만 번호를 믿습니다.
+  const {vectorTable,basis} = await import('./chat-vectors.mjs')
+  const lines = docs.map(d=>[d.id,d.page,d.state==='archived'?1:0,(d.title+(d.alias.length?' ('+d.alias.slice(0,3).join(', ')+')':'')+' — '+[...d.body.replace(/\s+/g,' ')].slice(0,170).join('')).replace(/[\t\n]/g,' ')].join('\t'))
+  const table = vectorTable(docs,questions)
+  stats.vectorless = table.stale
+  const rev = createHash('sha256').update(lines.join('\n')).update(table.bin).digest('hex').slice(0,12)
+  indexJs += 'PX_CHAT_INDEX.rev='+JSON.stringify(rev)+';\n'
+  const find = new Map([['cards.txt',[rev,...lines].join('\n')],['vectors.bin',table.bin],['basis.bin',Buffer.from(basis())]])
+  return {indexJs,shards,find,stats}
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

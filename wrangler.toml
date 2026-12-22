@@ -3,8 +3,8 @@ name = "play-x-studio"
 pages_build_output_dir = "./pages-v2"
 compatibility_date = "2026-12-01"
 
-# 서버 비밀 ANTHROPIC_API_KEY, CHAT_SALT 및 마이그레이션을 적용한
-# CHAT_DB 바인딩을 준비한 뒤에만 활성화합니다.
+# 뜻 검색(/api/find)은 Workers AI로 답하며 비밀값이 필요 없습니다.
+# AI 답변(/api/ask)은 서버 비밀 ANTHROPIC_API_KEY와 CHAT_SALT를 등록한 뒤 CHAT_ENABLED를 "1"로 바꿔 켭니다.
 [vars]
 CHAT_ENABLED = "0"
 CHAT_DAILY_USD = "1"
@@ -12,8 +12,15 @@ CHAT_MONTHLY_USD = "10"
 CHAT_DEVICE_DAILY = "50"
 CHAT_IP_DAILY = "300"
 CHAT_DEVICE_CONCURRENT = "1"
+# 하루 검색 횟수와 그중 재정렬 모델까지 쓰는 횟수. 넘으면 브라우저 검색으로 답합니다.
+FIND_DAILY = "3000"
+RANK_DAILY = "300"
 
-# [[d1_databases]]
-# binding = "CHAT_DB"
-# database_name = "play-x-chat"
-# database_id는 데이터베이스를 만든 뒤 실제 ID로 설정합니다.
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "CHAT_DB"
+database_name = "play-x-chat"
+database_id = "71389436-02a4-4819-974b-ccec13a20577"
+migrations_dir = "migrations"

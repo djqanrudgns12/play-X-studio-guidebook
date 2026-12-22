@@ -4,7 +4,7 @@ import {readdirSync} from 'node:fs'
 // 이전 용어집, 분류·크레딧, 평가·예상 질문은 답변 근거에서 제외한다.
 const files = new Set([
   'records.json','fieldnotes.json','v2/terms.json','v2/practice.json','v2/cases.json','v2/hosts.json',
-  'lexicon.json','v2/creators.json','v2/lexicon-groups.json','chat-eval.json','chat-questions.json','chat-synonyms.json'
+  'lexicon.json','v2/creators.json','v2/lexicon-groups.json','chat-eval.json','chat-questions.json','chat-synonyms.json','chat-notes.json','chat-vectors.json'
 ])
 const fields = {
   assembled: 'items cats groups moved tracks pairs choices galleries routes',
@@ -13,6 +13,7 @@ const fields = {
   p: 'title kind url observe versus prompt',
   q: 'question answer check prompt ref',
   f: 'title problem decision test refs',
+  n: 'id page title body url',
   t: 'term ko meaning id aka ref group sub star era short example contrast say'
 }
 function check(kind, record) {
@@ -26,13 +27,13 @@ function tuple(row, size) {
   return row
 }
 
-export function chatSources({assembled,terms,practice,fieldnotes}) {
+export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
   for (const path of readdirSync(new URL('.', import.meta.url),{recursive:true})) {
     const name = path.replaceAll('\\','/')
     if (name.endsWith('.json') && !files.has(name)) throw Error('미등록 원고 ' + name)
   }
   check('assembled', assembled)
-  const {items,choices,pairs} = assembled
+  const {items,choices,pairs,cats,tracks} = assembled
   const pages = new Map(items.map(o=>[o.id,o]))
   const docs = new Map()
   function add(id,kind,page,title,alias,paragraphs,url,link='#read/'+page) {
@@ -104,7 +105,25 @@ export function chatSources({assembled,terms,practice,fieldnotes}) {
   pairs.forEach((row,i)=>{
     const [title,keys] = tuple(row,2)
     const group = keys.map(key=>pages.get(key))
-    add('v:'+i,'compare','',title,group.map(o=>o.name),group.map(o=>o.name+' '+o.lead),'','#compare/'+i)
+    add('v:'+i,'compare','',title,group.map(o=>o.name),group.map(o=>[o.name+' · '+o.lead,o.name+'에 맞는 경우 · '+o.fit,o.name+'의 제약 · '+o.risk]),'','#compare/'+i)
   })
+  // 분야와 단계: 할 일, 다음으로 넘어가는 기준, 그 안의 글 목록
+  for (const c of cats) for (const [i,row] of c.subs.entries()) {
+    const [slug,title,lead,done] = row
+    const inside = items.filter(o=>o.cat===c.id && o.slug===slug && !o.archived)
+    add('s:'+c.id+'/'+slug,'section','',c.steps?`${c.name} · ${i+1}단계 ${title}`:c.name+' · '+title,[title],
+      [c.lead,lead,done&&'다음으로 넘어가는 기준 · '+done,inside.length&&'읽을 글 · '+inside.map(o=>o.name).join(', ')],'','#topic/'+c.id+'/'+slug)
+  }
+  // 보충 지식: 원고에 없는 교실 상황을 공식 문서로 확인해 적은 챗봇 전용 자료
+  for (const n of notes) {
+    check('n',n)
+    add('n:'+n.id,'note',n.page,n.title,[pages.get(n.page)?.name],[n.body],n.url)
+  }
+  tracks.forEach((row,i)=>{
+    const [title,lead,keys] = tuple(row,3)
+    add('g:'+i,'track','','목표별 읽기 순서 · '+title,[title],[lead,...keys.map((k,n)=>`${n+1}. ${pages.get(k).name} · ${pages.get(k).lead}`)],'','#paths')
+  })
+  // 답변이 다음에 읽을 글을 권할 수 있게 연결합니다. 본문 해시에는 넣지 않습니다.
+  for (const doc of docs.values()) if (doc.page) doc.next = pages.get(doc.page).next.map(id=>pages.get(id)?.name).filter(Boolean).slice(0,4)
   return [...docs.values()]
 }

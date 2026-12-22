@@ -61,6 +61,9 @@
 !/atlas/site/build/lint-wiki.mjs
 !/atlas/site/build/chat-index.mjs
 !/atlas/site/build/chat-eval.mjs
+!/atlas/site/build/chat-questions.mjs
+!/atlas/site/build/chat-answers.mjs
+!/atlas/site/build/chat-vectors.mjs
 
 /docs/*
 !/docs/evidence/

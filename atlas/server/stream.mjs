@@ -32,7 +32,7 @@ export async function consume(stream, size, send, billing, signal) {
     let part = pending + text
     pending = final ? '' : part.match(/\[\d*$/)?.[0] ?? ''
     part = part.slice(0, part.length - pending.length).replace(/\[(\d+)\]/g, (match, n) => {
-      if (/^[1-6]$/.test(n) && Number(n) <= size) {
+      if (/^[1-9]\d?$/.test(n) && Number(n) <= size) {
         cited = true
         return match
       }

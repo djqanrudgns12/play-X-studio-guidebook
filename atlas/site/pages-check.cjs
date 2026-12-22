@@ -90,7 +90,13 @@ const run = async (type,width,height) => {
         sse('delta',{text:'시험 답변입니다. <img src=x onerror=alert(1)> [1]\n\n- **첫째**\n- 둘째'})+
         sse('done',{stop:'end_turn',grounded:true,cached:false,usage:{input:900,output:80,cacheRead:0,cacheWrite:0,usd:0.0001}})})
     })
-    p.on('request',r=>{ if(r.method()!=='GET'&&!r.url().endsWith('/api/ask'))posts.push(r.method()+' '+r.url()) })
+    // 뜻 검색도 가짜로 답합니다. 브라우저가 보낸 후보 순서를 그대로 돌려줍니다.
+    await p.route('**/api/find',route=>{
+      const body=route.request().postDataJSON(),order=body.lexical.map(r=>r[0]).slice(0,12)
+      assert(body.rev&&body.question&&order.length<=12)
+      return route.fulfill({json:{outside:false,picked:0,order,evidence:order}})
+    })
+    p.on('request',r=>{ if(r.method()!=='GET'&&!/\/api\/(ask|find)$/.test(r.url()))posts.push(r.method()+' '+r.url()) })
     const ready = async key=>{
       await p.waitForFunction(k=>window.PX_RELEASE===true&&pathNow===k&&!document.querySelector('main.lost'),key)
       await p.evaluate(()=>document.fonts.ready)

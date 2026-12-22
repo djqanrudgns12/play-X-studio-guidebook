@@ -6,13 +6,13 @@ const guideChat=(()=>{
  const STATE={search:'자료를 찾고 있습니다',think:'답을 정리하고 있습니다'}
  const panel=document.createElement('section')
  panel.id='chat';panel.hidden=true;panel.setAttribute('role','dialog');panel.setAttribute('aria-label','게임패드 고양이와 대화');document.body.append(panel)
- let talk=null,view='talk',engine,run=null,server={provider:'off'},opener,focusPage='',undo=null,popup=null,listQuery='',dots=0
+ let talk=null,view='talk',engine,engineHits=[],run=null,server={provider:'off'},opener,focusPage='',undo=null,popup=null,listQuery='',dots=0
  const q=s=>panel.querySelector(s),pet=(...a)=>window.PXPet?.react(...a)
  const online=()=>server.provider!=='off'&&server.remaining!==0&&navigator.onLine
 
  /* ── 글 표시: 모두 이스케이프한 뒤 정해진 표기만 되살립니다 ── */
  function rich(text,sources=[]){
-  const inline=s=>esc(s).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[(\d)\]/g,(m,n)=>sources.some(v=>v.n===+n)?`<button class="cite" data-cite="${n}" aria-label="출처 ${n}">${n}</button>`:'')
+  const inline=s=>esc(s).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[(\d\d?)\]/g,(m,n)=>sources.some(v=>v.n===+n)?`<button class="cite" data-cite="${n}" aria-label="출처 ${n}">${n}</button>`:'')
   return text.split(/(```[\s\S]*?(?:```|$))/).map(part=>{
    if(part.startsWith('```')){const code=part.replace(/^```[^\n]*\n?/,'').replace(/```$/,'').trimEnd();return `<div class="codeBox"><button data-copy-code aria-label="코드 복사">${icon('copy',16)}</button><pre><code>${esc(code)}</code></pre></div>`}
    return part.split(/\n{2,}/).map(block=>{
@@ -90,7 +90,7 @@ const guideChat=(()=>{
  const figures=()=>{const {today:t,month:m}=S.usage(),row=(n,d)=>{const all=d.ai+d.free;return `<div><dt>${n}</dt><dd><b>${all}</b>문답<small>AI 없이 답함 ${all?Math.round(d.free/all*100):0}%</small><small>토큰 ${(d.input+d.output).toLocaleString('ko-KR')}</small></dd></div>`};return `<dl class="figures">${row('오늘',t)}${row('이번 달',m)}</dl><p class="fineprint">이 기기에서 쓴 양입니다. ${server.resetAt?'AI 답변 횟수는 '+new Date(server.resetAt).toLocaleString('ko-KR',{hour:'numeric',minute:'2-digit',month:'long',day:'numeric'})+'에 다시 채워집니다.':'AI 답변이 연결되지 않아 자료 찾기로 답합니다.'}</p>`}
  const pageHead=(title,back)=>`<div class="setHead"><button class="ghost" data-back="${back}" aria-label="이전 화면으로">${icon('arrow-left',20)}</button><h2>${title}</h2></div>`
  function drawSettings(){
-  q('.chatBody').innerHTML=`<div class="settings">${pageHead('설정','talk')}<button class="setLink" data-archive>${icon('archive',19)}<span><b>보관된 대화</b><small>찾아서 읽고, 꺼내고, 파일로 내보냅니다.</small></span>${icon('chevron-right',18)}</button><h3>고양이</h3><div class="setCard">${segment('petSize','크기',[['s','작게'],['m','보통'],['l','크게']])}${segment('petSide','자리',[['left','왼쪽'],['right','오른쪽']])}${toggle('petStill','가만히 있기','모든 움직임을 멈춥니다.')}${toggle('walk','산책하기','빈 자리가 있을 때만 걷습니다.')}${toggle('petHidden','고양이 숨기기','왼쪽 메뉴 아래에서 다시 부릅니다.')}</div><h3>사용량</h3><div class="setCard pad">${figures()}</div><h3>개인정보</h3><div class="setCard">${toggle('saveHistory','대화 저장','이 브라우저에만 저장합니다.')}<div class="setRow"><span><b>모든 대화 삭제</b><small>보관된 대화도 함께 지웁니다.</small></span><button class="danger" data-clear-all>삭제</button></div></div><p class="fineprint">AI 답변을 쓸 때는 질문, 최근 문답 2개, 찾은 글의 번호를 서버로 보냅니다. 서버는 질문과 답변 원문을 기록하지 않습니다.</p></div>`
+  q('.chatBody').innerHTML=`<div class="settings">${pageHead('설정','talk')}<button class="setLink" data-archive>${icon('archive',19)}<span><b>보관된 대화</b><small>찾아서 읽고, 꺼내고, 파일로 내보냅니다.</small></span>${icon('chevron-right',18)}</button><h3>고양이</h3><div class="setCard">${segment('petSize','크기',[['s','작게'],['m','보통'],['l','크게']])}${segment('petSide','자리',[['left','왼쪽'],['right','오른쪽']])}${toggle('petStill','가만히 있기','모든 움직임을 멈춥니다.')}${toggle('walk','산책하기','빈 자리가 있을 때만 걷습니다.')}${toggle('petHidden','고양이 숨기기','왼쪽 메뉴 아래에서 다시 부릅니다.')}</div><h3>사용량</h3><div class="setCard pad">${figures()}</div><h3>개인정보</h3><div class="setCard">${toggle('saveHistory','대화 저장','이 브라우저에만 저장합니다.')}<div class="setRow"><span><b>모든 대화 삭제</b><small>보관된 대화도 함께 지웁니다.</small></span><button class="danger" data-clear-all>삭제</button></div></div><p class="fineprint">질문하면 질문과 바로 앞 질문을 서버로 보내 뜻이 가까운 글을 찾습니다. AI 답변을 쓸 때는 최근 문답 2개와 찾은 글의 번호도 보냅니다. 처리는 Cloudflare와 Anthropic의 AI가 맡고, 이 서버는 질문 원문을 기록하지 않습니다. 학생 이름 같은 개인정보는 적지 마십시오.</p></div>`
  }
  async function drawArchive(find=''){
   if(!q('.archiveRows'))q('.chatBody').innerHTML=`<div class="settings">${pageHead('보관된 대화','settings')}<label class="listFind">${icon('search',16)}<input type="search" data-find-archive placeholder="제목과 내용에서 찾기" aria-label="보관된 대화 찾기"></label><div class="archiveRows"></div><p class="fineprint">브라우저 데이터를 지우면 함께 사라집니다. 중요한 대화는 파일로 내보냅니다.</p></div>`
@@ -114,7 +114,7 @@ const guideChat=(()=>{
  }
 
  /* ── 검색과 답변 ── */
- const prepare=()=>engine??=PX_LOAD.script('scripts/chat-index.js').then(()=>PXChatSearch.create(PX_CHAT_INDEX)).catch(e=>{engine=null;throw e})
+ const prepare=()=>engine??=PX_LOAD.script('scripts/chat-index.js').then(()=>{const e=PXChatSearch.create(PX_CHAT_INDEX);engineHits=e.docs;return e}).catch(e=>{engine=null;throw e})
  async function chunk(id){
   if(location.protocol==='file:')return null
   const r=await fetch('chat/'+PX_CHAT_INDEX.shardOf(id)+'.json?v='+PX_VERSION);if(!r.ok)throw Error('자료');return (await r.json())[id]
@@ -132,8 +132,23 @@ const guideChat=(()=>{
   await PX_LOAD.script('scripts/lexicon.js');const [meaning,example,contrast]=PX_LEXICON[t.term]
   return {text:`**${t.term}${t.ko&&t.ko!==t.term?' · '+t.ko:''}**\n${meaning} [1]${example?'\n\n**예시** '+example:''}${contrast?'\n\n**차이** '+contrast:''}`,title:t.term}
  }
+ // 뜻 검색: 서버가 질문의 뜻과 가까운 글을 골라 줍니다. 연결되지 않으면 브라우저 검색 결과를 그대로 씁니다.
+ async function meaning(question,history,r,job){
+  if(location.protocol==='file:'||!navigator.onLine||!PX_CHAT_INDEX.rev)return
+  try{
+   const res=await fetch('/api/find',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({v:1,question,previous:history.at(-1)?.q||'',rev:PX_CHAT_INDEX.rev,lexical:r.lexical||[]}),signal:AbortSignal.any([job.ctrl.signal,AbortSignal.timeout(9000)])})
+   if(!res.ok||!res.headers.get('content-type')?.includes('json'))return
+   const d=await res.json(),pick=i=>engineHits.at(i);if(d.outside){r.route='outside';return}
+   const rows=d.order.map(pick).filter(Boolean);if(!rows.length)return
+   Object.assign(r,{route:'ai',hits:rows,evidence:d.evidence.map(i=>pick(i)?.id).filter(Boolean),picked:d.picked})
+   if(d.picked&&rows[0].id.startsWith('t:')&&PXChatSearch.asksMeaning(question))Object.assign(r,{route:'direct',direct:rows[0].id})
+  }catch(e){if(job.ctrl.signal.aborted)throw e}
+ }
  async function found(hits,limit=3){
-  const rows=[];for(const h of hits.slice(0,limit)){const c=await chunk(h.id).catch(()=>null),o=item(h.link.match(/^#read\/([a-z0-9]+)/)?.[1]);const line=(c?.body||o?.lead||'').split('\n').find(l=>l.length>18)||'';rows.push(line.length>150?line.slice(0,149).replace(/\s\S*$/,'')+'…':line)}
+  const rows=[];for(const h of hits.slice(0,limit)){const c=await chunk(h.id).catch(()=>null),o=item(h.link.match(/^#read\/([a-z0-9]+)/)?.[1]);const lines=(c?.body||o?.lead||'').split('\n').filter(l=>l.length>18),cut=(l,n)=>l.length>n?l.slice(0,n-1).replace(/\s\S*$/,'')+'…':l
+   // 첫 자료는 바로 따라 할 수 있게 여러 문장을, 나머지는 한 문장만 보여 줍니다.
+   let text='';if(rows.length)text=cut(lines[0]||'',150);else for(const l of lines.slice(0,7)){if(text&&text.length+l.length>620)break;text+=(text?'\n':'')+l}
+   rows.push(text)}
   return hits.slice(0,limit).map((h,i)=>`**${h.title}** [${i+1}]\n${rows[i]}`).join('\n\n')
  }
  async function answer(question,{force='',effort=S.settings.effort,chosen=''}={}){
@@ -150,6 +165,7 @@ const guideChat=(()=>{
    const began=performance.now(),search=await prepare()
    const history=[];for(let i=0;i<past.length;i++)if(past[i].role==='user'&&past[i+1]?.role==='cat')history.push({q:past[i].text.slice(0,300),a:past[i+1].text.slice(0,300)})
    const page=focusPage||(pathNow.startsWith('read/')?pathNow.slice(5):''),r=search.search(question,{page,history:history.slice(-2)})
+   if(!force&&!chosen&&!['direct','choose','refuse'].includes(r.route))await meaning(question,history,r,job)
    const hold=420-(performance.now()-began);if(hold>0)await new Promise(ok=>setTimeout(ok,hold));if(job.ctrl.signal.aborted)throw new DOMException('','AbortError')
    const pick=chosen||(!force&&r.route==='direct'?r.direct:'')
    if(pick){
@@ -162,7 +178,7 @@ const guideChat=(()=>{
     m.sources=r.hits.slice(0,3).map((h,i)=>sourceOf(h,i+1));m.text=r.hits.length?await found(r.hits):'관련 자료를 찾지 못했습니다. 게임 장르나 도구 이름을 넣어 다시 물어보십시오.'
     S.count('free');pet(r.hits.length?'happy':'sad');await done(r.hits.length?'found':'empty');return
    }
-   m.state='think';live(m);pet('think');await stream({question,kind:r.kind,effort,ids:r.hits.slice(0,6).map(h=>h.id),history:history.slice(-2)},m,job,done)
+   m.state='think';live(m);pet('think');await stream({question,kind:r.kind,effort,ids:r.evidence,history:history.slice(-2)},m,job,done)
   }catch(e){
    if(e.name==='AbortError'){m.text||='답변을 멈췄습니다.';pet('idle');await done(m.sources.length?'stopped':'empty');return}
    m.error=true;m.text=m.text||(navigator.onLine?'답변을 불러오지 못했습니다. 잠시 뒤 다시 물어보십시오.':'인터넷 연결을 확인한 뒤 다시 물어보십시오.');pet('sad');await done('error')
@@ -194,7 +210,7 @@ const guideChat=(()=>{
   else if(!m.text.trim()){m.text='답을 만들지 못했습니다. 아래 자료에서 먼저 확인하십시오.';pet('sad')}
   else pet('happy')
   if(end.stop==='max_tokens')m.text+='\n\n답이 길어 여기서 끊겼습니다. 이어서 물어보면 계속 설명합니다.'
-  const used=new Set([...m.text.matchAll(/\[(\d)\]/g)].map(v=>+v[1]));if(used.size)m.sources=m.sources.filter(s=>used.has(s.n))
+  const used=new Set([...m.text.matchAll(/\[(\d\d?)\]/g)].map(v=>+v[1]));if(used.size)m.sources=m.sources.filter(s=>used.has(s.n))
   S.count(end.cached?'free':'ai',end.usage);if(server.remaining>0){server.remaining--;refreshUsage()}
   await done(end.stop==='end_turn'&&!end.grounded?'general':'ai',{usage:end.usage})
  }

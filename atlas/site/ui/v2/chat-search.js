@@ -97,7 +97,7 @@
       // 예상 질문·원고 관계 문맥이 늘어도 제목·별칭은 보존하고 반복 어휘를 우선한다.
       const proposed = [...new Set(rows[n][2].map(([t]) => t))].filter(t => !main.has(t))
       proposed.sort((a,b) => tf.get(b) - tf.get(a) || b.length - a.length || cmp(a,b))
-      for (const t of proposed.slice(0, Math.ceil(28 * scale))) main.add(t)
+      for (const t of proposed.slice(0, Math.ceil((d.kind === 'term' ? 24 : 60) * scale))) main.add(t)
       const body = [...tf.keys()].filter(t => !main.has(t))
       body.sort((a,b) => tf.get(b) - tf.get(a) || b.length - a.length || cmp(a,b))
       for (const t of [...main, ...body.slice(0, limit)]) {
@@ -106,6 +106,11 @@
       }
       return [d.id, d.title, d.page, d.kind === 'term' ? d.alias : [], d.state === 'archived' ? 1 : 0]
     })
+    // 번호 차이는 36진수, 가중치는 뒤따르는 기호 하나로 적어 전송 크기를 줄입니다.
+    for (const t in postings) {
+      let last = 0
+      postings[t] = postings[t].map(v => { const n = v >>> 5, d = n - last; last = n; return (d ? d.toString(36) : '') + marks[v & 31] }).join('')
+    }
     return {meta, postings}
   }
 
@@ -192,6 +197,15 @@
     'css':'css','html':'html','js':'javascript','sql':'sql','파이썬':'python','블렌더':'blender'
   }
 
+  const marks = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ!#$%&*'
+  const level = new Map([...marks].map((c, i) => [c, i]))
+  function unpack(text) {
+    const list = []
+    let n = 0
+    for (const [, d, c] of text.matchAll(/([0-9a-z]*)([^0-9a-z])/g)) list.push((n += d ? parseInt(d, 36) : 0) * 32 + level.get(c))
+    return list
+  }
+
   function create({meta, postings}) {
     const tier0 = new Map(), tier1 = new Map(), tier2 = new Map()
     const pTier0 = new Map(), pTier1 = new Map(), pTier2 = new Map()
@@ -210,7 +224,7 @@
     }
 
     const docs = meta.map(([id, title, page, aliases, archived], i) => {
-      const kind = ({a:'article',e:'essay',h:'howto',p:'case',t:'term',q:'practice',f:'field',r:'recommend',v:'compare'})[id[0]]
+      const kind = ({a:'article',e:'essay',h:'howto',p:'case',t:'term',q:'practice',f:'field',r:'recommend',v:'compare',s:'section',g:'track',n:'note'})[id[0]]
       if (kind === 'article') {
         articleByPage.set(page, i)
         const ck = key(title)
@@ -246,7 +260,8 @@
         })
       }
       const link = kind === 'term' ? '#lexicon/' + encodeURIComponent(title) :
-        ['recommend','compare'].includes(kind) ? '#' + kind + '/' + id.split(':')[1] : '#read/' + page
+        ['recommend','compare'].includes(kind) ? '#' + kind + '/' + id.split(':')[1] :
+        kind === 'section' ? '#topic/' + id.slice(2) : kind === 'track' ? '#paths' : '#read/' + page
       return {id, title, page, kind, link, archived, aliases}
     })
 
@@ -407,7 +422,7 @@
       // 색인에 없는 한글 오타 단어는 음운 정규화로 한 번 더 조회한다.
       const scores = new Map()
       for (const [t, w] of tokens) {
-        const list = Object.hasOwn(postings, t) ? postings[t] : null
+        const list = Object.hasOwn(postings, t) ? unpack(postings[t]) : null
         if (!list) continue
         const idf = w * Math.log((docs.length + 1) / (list.length + .5))
         for (const packed of list) {
@@ -424,6 +439,7 @@
       for (const [i, raw] of scores) {
         const d = docs[i]
         let weight = d.archived ? .55 : 1
+        if (d.kind === 'section' || d.kind === 'track') weight *= .7
         if (d.kind === 'term') weight *= effectiveKind === 'define' ? 1.25 : .72
         if (effectiveKind === 'debug' && ['field','practice','howto'].includes(d.kind)) weight *= 1.55
         if (effectiveKind === 'recommend' && d.kind === 'recommend') weight *= 1.15
@@ -436,6 +452,7 @@
         ranked.push({i, score: raw * weight})
       }
       ranked.sort((a, b) => b.score - a.score || a.i - b.i)
+      result.lexical = ranked.slice(0, 40).map(r => [r.i, Math.round(r.score * 100) / 100])
 
       // 상위 3자리에 추천(r)/비교(v) 요약만 몰리지 않게 본문 문서와 섞어 배치한다.
       const seen = new Set()
@@ -460,6 +477,15 @@
         if (primary.length + deferred.length >= 12) break
       }
       result.hits = [...primary, ...deferred].slice(0, 6)
+      // 답변 근거: 앞 결과 3건을 먼저 두고, 같은 글의 절차·현장 기록까지 점수 순으로 더합니다. 한 글은 3조각까지입니다.
+      const perPage = new Map()
+      result.evidence = []
+      for (const i of [...result.hits.slice(0, 3).map(h => ranked.find(r => docs[r.i].id === h.id).i), ...ranked.map(r => r.i)]) {
+        const {id, page: from} = docs[i]
+        if (result.evidence.includes(id) || (from && (perPage.get(from) || 0) >= 3)) continue
+        if (from) perPage.set(from, (perPage.get(from) || 0) + 1)
+        if (result.evidence.push(id) >= 12) break
+      }
 
       if (!exact && !history.length) {
         const enTokens = query.match(/[a-z][a-z0-9.+#-]{1,}/g) || []
@@ -471,7 +497,9 @@
       }
       return result
     }
-    return {classify, search}
+    return {classify, search, docs: docs.map(({id, title, link, kind}) => ({id, title, link, kind}))}
   }
-  return {create, compile}
+  // 낱말 뜻만 묻는 말인지 봅니다. 찾은 자료의 1위가 용어일 때만 씁니다.
+  const asksMeaning = q => q.length <= 60 && !nonDef.test(normalize(q)) && /뭐|뭔|뭘|머[임야지에]|무엇|뜻|의미|정의|무슨\s*말/.test(q)
+  return {create, compile, asksMeaning}
 })()

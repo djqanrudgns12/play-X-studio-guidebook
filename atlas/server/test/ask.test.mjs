@@ -12,7 +12,7 @@ const origin = 'https://guide.example'
 const question = '수업에 어떻게 쓰나요?'
 const device = 'browser-a-12345678'
 const ip = '192.0.2.1'
-const payload = { v: 1, kind: 'howto', effort: 'auto', question, ids: ['t:교실'], history: [] }
+const payload = { v: 1, kind: 'define', effort: 'auto', question, ids: ['t:교실'], history: [] }
 
 // D1의 바인딩과 트랜잭션을 메모리 SQLite 위에서 재현해 실제 마이그레이션과 SQL을 검사합니다.
 class FakeD1 {
@@ -50,7 +50,8 @@ class FakeD1 {
 function fixture(t, settings = {}) {
   const db = new FakeD1()
   t.after(() => db.db.close())
-  const docs = ['t:교실', 'a:game', 'e:game:0', 'q:game', 'r:0', 'v:2'].map((id, i) => ({
+  const docs = ['t:교실', 'a:game', 'e:game:0', 'q:game', 'r:0', 'v:2',
+    's:basics/plan', 'g:0', 'h:game', 'p:game', 'f:game', 't:CORS', 't:RAG'].map((id, i) => ({
     id, title: '수업 ' + i, body: '공개 원고 ' + i, state: 'current', hash: 'abcd1234567' + i,
     link: '#read/game', url: origin + '/guide'
   }))
@@ -161,24 +162,24 @@ test('공개 원고만 사용하고 텍스트만 전송하며 누적 사용량�
 test('종류별 자동 강도와 명시 강도에 따라 원문·출력 수를 제한', async t => {
   const f = fixture(t)
   for (const [kind, effort, n, max] of [
-    ['define', 'low', 3, 1024], ['general', 'low', 3, 1024], ['recommend', 'medium', 4, 2048],
-    ['compare', 'medium', 4, 2048], ['debug', 'medium', 4, 2048], ['complex', 'high', 6, 4096]
+    ['define', 'low', 5, 1536], ['howto', 'medium', 8, 3072], ['general', 'medium', 8, 3072], ['recommend', 'medium', 8, 3072],
+    ['compare', 'medium', 8, 3072], ['debug', 'medium', 8, 3072], ['complex', 'high', 12, 6144]
   ]) {
-    const res = await f.read({ kind, ids: f.docs.map(d => d.id) })
+    const res = await f.read({ kind, ids: f.docs.slice(0, 12).map(d => d.id) })
     assert.equal(res.meta.sources.length, n)
     assert.equal(f.calls.at(-1).max_tokens, max)
     assert.equal(f.calls.at(-1).output_config.effort, effort)
   }
   await f.read({ kind: 'define', effort: 'high' })
-  assert.equal(f.calls.at(-1).max_tokens, 4096)
+  assert.equal(f.calls.at(-1).max_tokens, 6144)
 })
 
 test('토큰 초과 시 자료를 줄여 다시 계수하고 그래도 초과하면 생성하지 않음', async t => {
   const f = fixture(t)
-  f.mock.count = [2600, 1800, 5000, 5000]
-  f.docs[0].body = '글'.repeat(700)
+  f.mock.count = [5100, 1800, 9000, 9000]
+  f.docs[0].body = '글'.repeat(1300)
   await f.read({ history: [{ q: '앞 질문', a: '앞 답' }] })
-  assert.equal(JSON.parse(f.calls[0].messages[0].content).sources[0].body.length, 500)
+  assert.equal(f.calls[0].messages[0].content.match(/글+/)[0].length, 1000)
   assert.equal((await f.run()).status, 413)
   assert.equal(f.calls.length, 1)
   assert.equal(f.db.spent(), 107000)
@@ -196,7 +197,7 @@ test('저장된 답은 30일 이내 같은 근거·강도·정규화한 질문�
   await f.read({ history })
   assert.equal(f.calls[1].messages.length, 1)
   assert.equal(f.calls[1].messages[0].role, 'user')
-  assert.deepEqual(JSON.parse(f.calls[1].messages[0].content).history, history)
+  assert.deepEqual(JSON.parse(f.calls[1].messages[0].content.split('\n').at(-1)).history, history)
   assert.equal(f.db.rows('chat_answers').length, 1)
   const ttl = f.db.rows('chat_answers')[0].expires - Date.now()
   assert.ok(ttl > 30 * 86400000 - 5000 && ttl <= 30 * 86400000)
@@ -250,7 +251,7 @@ test('응답 읽기 취소와 연결 해제가 SDK까지 전달되고 선점액�
     assert.equal(f.mock.signal.aborted, true)
     assert.equal(f.db.rows('chat_active').length, 0)
   }
-  assert.equal(f.db.spent(), 2 * 824500)
+  assert.equal(f.db.spent(), 2 * 1393000)
   assert.equal(f.db.rows('chat_answers').length, 0)
 })
 
@@ -264,19 +265,19 @@ test('스트림 조기 종료·시작 전 실패는 내부 오류를 숨기며 �
   assert.doesNotMatch(await failure.text(), /비공개/)
   await Promise.all(f.tasks)
   assert.equal(f.calls.length, 2)
-  assert.equal(f.db.spent(), 2 * 824500)
+  assert.equal(f.db.spent(), 2 * 1393000)
   assert.equal(f.db.rows('chat_active').length, 0)
 })
 
 test('같은 기기 동시 선점은 하나만 성공하고 다른 기기도 일·월 한도를 넘지 못함', async t => {
-  for (const settings of [{}, { CHAT_DAILY_USD: '0.001' }, { CHAT_MONTHLY_USD: '0.001' }]) {
+  for (const settings of [{}, { CHAT_DAILY_USD: '0.002' }, { CHAT_MONTHLY_USD: '0.002' }]) {
     const f = fixture(t, settings)
     f.mock.hold = true
     const other = Object.keys(settings).length ? { 'X-PX-Device': device + 'b' } : {}
     const results = await Promise.all([f.run(), f.run({}, other)])
     assert.deepEqual(results.map(r => r.status).sort(), [200, 429])
     assert.equal(f.calls.length, 1)
-    assert.equal(f.db.spent(), 824500)
+    assert.equal(f.db.spent(), 1393000)
     await results.find(r => r.ok).body.cancel()
     await Promise.all(f.tasks)
   }
@@ -318,7 +319,7 @@ test('출처·형식·크기·입력값 검사에서 SDK 호출 전에 차단', 
     ['{', {}, 400], ['한'.repeat(4097), {}, 413], [{}, { 'Content-Length': '12289' }, 413],
     [{ question: ' ' }, {}, 400], [{ question: '가'.repeat(501) }, {}, 400],
     [{ kind: 'constructor' }, {}, 400], [{ effort: 'max' }, {}, 400], [{ v: 2 }, {}, 400],
-    [{ ids: ['../../etc'] }, {}, 400], [{ ids: Array(7).fill('a:x') }, {}, 400],
+    [{ ids: ['../../etc'] }, {}, 400], [{ ids: Array(13).fill('a:x') }, {}, 400],
     [{ history: [{ q: '안녕', a: '글'.repeat(301) }] }, {}, 400],
     [{ history: Array(3).fill({ q: 'q', a: 'a' }) }, {}, 400], [{ body: '위조 근거' }, {}, 400]
   ]) {

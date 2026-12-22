@@ -30,9 +30,9 @@ if(!preview&&(terms.length<110||new Set(terms.map(t=>t.term)).size!==terms.lengt
 
 // 챗봇 지식은 화면용으로 가공하기 전 원고에서 뽑습니다. 원고를 고치면 함께 다시 만들어집니다.
 const questionsFile='site/content/chat-questions.json'
-const chat=await buildChat({assembled:data,terms,practice,fieldnotes:extra,questions:fs.existsSync(questionsFile)?json(questionsFile):undefined})
+const chat=await buildChat({assembled:data,terms,practice,fieldnotes:extra,notes:fs.existsSync('site/content/chat-notes.json')?json('site/content/chat-notes.json'):[],questions:fs.existsSync(questionsFile)?json(questionsFile):undefined})
 write('scripts/chat-index.js',chat.indexJs)
-for(const [name,text] of chat.shards)write('chat/'+name,text)
+for(const [name,text] of [...chat.shards,...chat.find])write('chat/'+name,text)
 
 const ids=new Set(data.items.map(o=>o.id))
 const refsOK=([label,url])=>label&&url.startsWith('https://')
