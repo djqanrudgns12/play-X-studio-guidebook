@@ -9,6 +9,8 @@
 /wiki/_private/
 !/.github/
 !/wrangler.toml
+!/functions/
+!/migrations/
 !/atlas/
 !/docs/
 !/prototype/
@@ -20,6 +22,7 @@
 !/atlas/edition2/
 !/atlas/media/
 !/atlas/site/
+!/atlas/server/
 
 /atlas/assets/*
 !/atlas/assets/*.webp
@@ -56,6 +59,13 @@
 !/atlas/site/build/check-public.mjs
 !/atlas/site/build/verify-design-tokens.mjs
 !/atlas/site/build/lint-wiki.mjs
+!/atlas/site/build/chat-index.mjs
+!/atlas/site/build/chat-eval.mjs
+!/atlas/site/build/chat-questions.mjs
+!/atlas/site/build/chat-answers.mjs
+!/atlas/site/build/chat-vectors.mjs
+!/atlas/site/build/chat-ai.mjs
+!/atlas/site/build/chat-find-eval.mjs
 
 /docs/*
 !/docs/evidence/

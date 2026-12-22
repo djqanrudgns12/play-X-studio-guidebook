@@ -16,6 +16,55 @@ for(let i=0;i<rawArgs.length;i++){
 if(!base.endsWith('/'))base+='/'
 const build = fs.readFileSync(path.join(dir,'index.html'),'utf8').match(/catalog\.js\?v=([a-f0-9]+)/)[1]
 const output = posArgs[0]
+// 마스코트는 OS의 동작 줄이기와 관계없이 움직이고, '가만히 있기'로만 멈춥니다.
+const mascot = async p => {
+  await p.waitForFunction(()=>PXPet.debug().live||PXPet.debug().failed)
+  const state=()=>p.evaluate(()=>{const {live,frame,y,name}=PXPet.debug();return {live,frame,y,name}})
+  const a=await state()
+  assert(a.live,'고양이 3D 모형을 표시하지 못했습니다.')
+  await p.waitForFunction(t=>PXPet.debug().frame>t+.2,a.frame)
+  await p.focus('#pet .petHit');await p.keyboard.press('Shift+F10')
+  await p.click('#petMenu [data-act=still]')
+  await p.waitForTimeout(150)
+  const b=await state();await p.waitForTimeout(400)
+  assert.equal((await state()).frame,b.frame,'가만히 있기에도 고양이가 움직입니다.')
+  assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('px-guide-chat')).petStill),true)
+  await p.focus('#pet .petHit');await p.keyboard.press('Shift+F10')
+  await p.click('#petMenu [data-act=still]')
+  await p.waitForFunction(t=>PXPet.debug().frame>t+.2,b.frame)
+}
+const conversation = async (p,asked) => {
+  // 끌기로는 열리지 않고 누르면 열립니다.
+  const at=await p.locator('#pet .petHit').boundingBox(),x=at.x+at.width/2,y=at.y+at.height/2
+  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-60,y-80,{steps:4});await p.mouse.up()
+  assert(await p.evaluate(()=>document.querySelector('#chat').hidden),'끌었는데 채팅창이 열렸습니다.')
+  await p.waitForFunction(()=>PXPet.debug().y===0)
+  await p.waitForTimeout(500)
+  await p.click('#pet .petHit')
+  await p.waitForFunction(()=>document.querySelector('[data-usage]')?.innerText.includes('10/50'))
+  await p.click('[data-effort]');await p.click('[data-level=high]')
+  const box=p.locator('#chat textarea')
+  await box.fill('유니티에서 점프가 두 번 되는 문제를 고치고 싶어요')
+  await box.dispatchEvent('keydown',{key:'Enter',isComposing:true})
+  assert.equal(asked.length,0,'한글 조합 중에 질문을 보냈습니다.')
+  await box.press('Enter')
+  await p.waitForSelector('.turnActions [data-deeper]')
+  assert.equal(asked[0].effort,'high');assert(asked[0].ids.length>0&&asked[0].ids.length<=12)
+  assert.equal(await p.locator('.replyBody img').count(),0,'답변의 HTML이 실행됐습니다.')
+  assert.equal(await p.locator('.replyBody li').count(),2)
+  assert.match(await p.innerText('[data-usage]'),/11\/50/)
+  // 삭제 되돌리기, 보관, 꺼내기
+  const menu=async act=>{await p.click('.talkRow .more');await p.click('.chatPopup ['+act+']')}
+  await menu('data-delete');await p.waitForSelector('.welcome');await p.click('[data-undo]')
+  await p.waitForSelector('.talkRow');await menu('data-keep')
+  await p.waitForFunction(()=>!document.querySelector('.talkRow'))
+  await p.click('.chatTools [data-settings]');await p.click('.setLink[data-archive]')
+  const saved=p.waitForEvent('download');await p.click('.archiveRows [data-export]');assert.match((await saved).suggestedFilename(),/\.md$/)
+  await p.click('.archiveRows [data-restore]');await p.waitForSelector('.talkRow[data-current]')
+  assert.equal(await p.locator('.mine').count(),1)
+  await p.keyboard.press('Escape')
+  assert(await p.evaluate(()=>document.querySelector('#chat').hidden&&document.activeElement.classList.contains('petHit')),'닫은 뒤 초점이 고양이로 돌아오지 않았습니다.')
+}
 const run = async (type,width,height) => {
   const name = type===chromium&&width<600?'chromium-mobile':type.name()
   const browser = await type.launch({args:type===chromium?['--enable-unsafe-swiftshader']:[]})
@@ -28,7 +77,26 @@ const run = async (type,width,height) => {
     p.on('pageerror',e=>errors.push(e.message.slice(0,160)))
     p.on('console',e=>{ if(e.type()==='error')errors.push(e.text().slice(0,160)) })
     p.on('response',r=>{ if(r.status()>=400)errors.push([r.status(),r.url()]) })
-    p.on('request',r=>{ if(r.method()!=='GET'||r.url().includes('/api/ask'))posts.push(r.method()+' '+r.url()) })
+    // 질문 API는 가짜 응답으로 대신해 실제 서버와 요금을 쓰지 않습니다.
+    let remaining=0
+    const asked=[]
+    await p.route('**/api/ask',async route=>{
+      const r=route.request()
+      if(r.method()==='GET')return route.fulfill({json:{provider:remaining?'haiku':'off',limit:remaining?50:0,remaining,resetAt:Date.now()+36e5}})
+      const body=r.postDataJSON();asked.push(body)
+      const sse=(type,data)=>'event: '+type+'\ndata: '+JSON.stringify(data)+'\n\n'
+      return route.fulfill({contentType:'text/event-stream',body:
+        sse('meta',{effort:'low',sources:[{n:1,id:body.ids[0],title:'확인용 출처',link:'#read/unity',url:''}]})+
+        sse('delta',{text:'시험 답변입니다. <img src=x onerror=alert(1)> [1]\n\n- **첫째**\n- 둘째'})+
+        sse('done',{stop:'end_turn',grounded:true,cached:false,usage:{input:900,output:80,cacheRead:0,cacheWrite:0,usd:0.0001}})})
+    })
+    // 뜻 검색도 가짜로 답합니다. 브라우저가 보낸 후보 순서를 그대로 돌려줍니다.
+    await p.route('**/api/find',route=>{
+      const body=route.request().postDataJSON(),order=body.lexical.map(r=>r[0]).slice(0,12)
+      assert(body.rev&&body.question&&order.length<=12)
+      return route.fulfill({json:{outside:false,picked:0,order,evidence:order}})
+    })
+    p.on('request',r=>{ if(r.method()!=='GET'&&!/\/api\/(ask|find)$/.test(r.url()))posts.push(r.method()+' '+r.url()) })
     const ready = async key=>{
       await p.waitForFunction(k=>window.PX_RELEASE===true&&pathNow===k&&!document.querySelector('main.lost'),key)
       await p.evaluate(()=>document.fonts.ready)
@@ -71,7 +139,10 @@ const run = async (type,width,height) => {
     await p.evaluate(()=>window.scrollTo(0,0))
     await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
     await snap('home')
+    await mascot(p)
     if(width>=600){
+      remaining=40
+      await conversation(p,asked)
       await p.click('.cover a[href="#read/station"]')
       await ready('read/station')
       await p.click('[data-do=live]')
@@ -93,14 +164,15 @@ const run = async (type,width,height) => {
       await p.locator('main .rankline a').first().click()
       await ready('read/githubpages')
       await p.click('.actions [data-ask]')
-      await p.waitForSelector('#askForm button:enabled')
-      await p.fill('#askBox','GitHub Pages에서 점수판 서버를 실행할 수 있습니까?')
-      await p.click('#askForm button')
-      await p.waitForSelector('.citation a[href="#read/githubpages"]')
-      assert.equal(await p.innerText('.turn strong'),'가이드북에서 찾은 내용')
-      await p.click('[data-reset-talk]')
-      assert.equal(await p.innerText('#askForm button'),'자료 찾기')
-      await p.click('[data-dismiss-panel]')
+      const box=p.locator('#chat textarea')
+      await box.fill('GitHub Pages에서 점수판 서버를 실행할 수 있습니까?')
+      await box.press('Enter')
+      await p.waitForSelector('.reply .sourceCard[href="#read/githubpages"]')
+      assert.equal(await p.innerText('.replyNote'),'가이드북에서 찾은 자료')
+      assert.equal(asked.length,0,'서버가 꺼져 있을 때 질문을 보내지 않습니다.')
+      assert(await p.evaluate(()=>document.querySelector('#chat').getBoundingClientRect().width===innerWidth))
+      await p.click('.chatHead [data-close]')
+      await p.waitForFunction(()=>document.querySelector('#chat').hidden&&!history.state?.chat)
       await p.click('#bar .searchbtn')
       await p.fill('#find input','타우리')
       await p.click('#results a[href="#read/tauri"]')

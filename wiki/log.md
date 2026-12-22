@@ -1,5 +1,9 @@
 # Play-X Studio Wiki 변경 기록 (append-only)
 
+## [2026-12-22] update | 떠 있는 고양이와 채팅창
+- 상단 질문 패널을 없애고 `#pet`·`#chat`으로 교체, ADR-0009와 마스코트 모션 예외 추가
+- 원고에서 챗봇 자료를 자동 생성하고 공개 검사에 등록. 뜻 검색 서버(`/api/find`), 보충 지식 192건, 답변 채점 도구 추가
+
 ## [2026-12-22] update | 오류 메시지 사전 `#errors/<slug>` 70건 · O(N) 최적화 · 전 자산 해시 · 경계/확대 E2E 완료 (ADR-0007 Phase 5 인프라)
 - `atlas/site/content/v2/errors.json`(70건: 오류 문구 56 · 화면 증상 14) 수록 및 빌드 검증(`index.mjs` · `check-public.mjs`)·지연 로드 번들(`scripts/errors.js`) 연결
 - `#errors` / `#errors/<slug>` 목록·필터·원인 판별 순서·딥네이비 AI 질문 복사 스테이지·주의/완료 카드 구현(`hybrid.js` · `components.css` · `shell.js` · `app.js`), 용어 백과 상단 2탭 전환 바(`.px-lex-switch`) 추가(사이드바 16개 상한 유지)

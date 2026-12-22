@@ -55,6 +55,7 @@ jobs:
           node atlas/site/build/check-public.mjs
           node atlas/site/build/verify-design-tokens.mjs
           node atlas/site/build/lint-wiki.mjs
+          node --test atlas/server/test/*.test.mjs
       - name: 5번째 게이트 · 8케이스 브라우저 E2E 검사 (pages-check)
         run: |
           mkdir -p /tmp/pw-ci
@@ -107,6 +108,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
+      # 질문 API(functions/)는 서버 코드와 SDK를 함께 묶어 올립니다.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --prefix atlas --omit=dev --ignore-scripts --no-audit --no-fund
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: pages-v2
