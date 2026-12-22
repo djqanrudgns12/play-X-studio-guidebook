@@ -7,7 +7,7 @@ from fontTools.ttLib.woff2 import compress
 
 root=Path(__file__).resolve().parents[3]
 out=Path(sys.argv[1]).resolve()
-raw=''.join(p.read_text() for p in out.rglob('*.js') if 'engines' not in p.parts and 'offline' not in p.parts)
+raw=''.join(p.read_text(encoding='utf-8') for p in out.rglob('*.js') if 'engines' not in p.parts and 'offline' not in p.parts)
 chars=''.join(sorted(set(unicodedata.normalize('NFC',raw)+''.join(chr(i) for i in range(32,127))+'℃₩←→×·…—‘’“”•%◀▶')))
 for index,style in enumerate(('4Regular','5Medium','6SemiBold','7Bold')):
  src=root/'prototype/assets/fonts'/('Freesentation-'+style+'.woff2')

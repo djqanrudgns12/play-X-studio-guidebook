@@ -39,8 +39,8 @@
 .definitions{margin:34px 0 24px}.definitions h2{font-size:22px;margin-bottom:12px}
 .term{border-bottom:1px solid var(--line);padding:0}.term summary{display:flex;gap:10px;align-items:center;cursor:pointer;line-height:1.36;padding:15px 0;list-style:none}
 .term summary b{font-size:18px}.term summary span{color:#51637b;font-size:16px}.term summary svg{margin-left:auto;color:#617389;flex:none}.term[open] summary svg,.fieldcase details[open] summary svg{transform:rotate(180deg)}
-.term p{max-width:40em}.term>div{display:flex;flex-wrap:wrap;gap:10px 24px;margin:9px 0 14px}
-.term>div a{display:flex;gap:5px;align-items:center;color:var(--blue);min-height:36px;font-size:16px}
+.term p{max-width:40em}.term .termLinks{display:flex;flex-wrap:wrap;gap:10px 24px;margin:9px 0 14px}
+.term .termLinks a{display:flex;gap:5px;align-items:center;color:var(--blue);min-height:36px;font-size:16px}
 .dict{display:flex;gap:12px;align-items:center;padding:0 16px;background:var(--paper);border-radius:13px;color:var(--secondary);max-width:640px}
 .dict input{color:var(--ink);border:none;flex:1;min-width:0;font:inherit;background:transparent;height:54px}
 .gloss{background:#edf4fd;padding:14px 18px;border-radius:12px;margin:7px 12px 11px;color:#204065}

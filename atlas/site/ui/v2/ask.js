@@ -70,7 +70,7 @@ async function openAsk(focus,question=''){
    const pages=await Promise.all(ids.map(PX_LOAD.article))
    if(!form.isConnected||inference!==ctrl){if(history.includes(turn))history.splice(history.indexOf(turn),1);return}
    const excerpts=pages.map(o=>[o.name,o.lead,o.fit,o.risk,o.practice?.answer,o.practice?.prompt||o.prompt||o.project?.prompt].filter(Boolean).join(' ').slice(0,440))
-   const concept=term?[term.term,term.meaning,term.example,term.contrast].join(' '):''
+   const concept=term?(f=>[f.term,f.meaning||f.short,f.example,f.contrast].filter(Boolean).join(' '))(termFull(term)):''
    const scenario=main.querySelector('.rank')?.dataset.selected
    const rank=scenario?CHOICES[scenario]:null
    const notes=rank?[rank[1],rank[2],...rank[3].slice(0,3).map(([id,why])=>item(id).name+' '+why)].join(' '):''

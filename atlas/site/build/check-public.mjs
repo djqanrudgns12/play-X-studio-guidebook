@@ -34,7 +34,7 @@ assert.match(read('_headers'), /Content-Security-Policy: .*frame-ancestors 'none
 assert.match(read('robots.txt'), /^Disallow: \/$/m)
 
 const expected = new Set(['index.html', '404.html', 'robots.txt', '_headers', 'styles/guide.css',
-  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js',
+  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/lexicon.js',
   'models/station.glb', 'models/coast.glb'])
 for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','phaser','pixi','planck','rapier','space'])
   expected.add('engines/' + engine + '.js')
@@ -46,6 +46,10 @@ for (const path of [...Object.values(ART), ...Object.values(SOURCES).flatMap(s =
   expected.add(path)
 }
 assert(DATA.items.length && DATA.terms.length && DATA.choices.length, '목차가 비었습니다.')
+const lexiconRaw = read('scripts/lexicon.js')
+assert(lexiconRaw.startsWith('window.PX_LEXICON=') && lexiconRaw.endsWith(';'), '용어 설명 파일의 형식을 확인합니다.')
+const LEXICON = JSON.parse(lexiconRaw.slice('window.PX_LEXICON='.length, -1))
+for (const t of DATA.terms) assert(LEXICON[t.term]?.[0] && LEXICON[t.term][5]?.startsWith('https://') && t.short && t.star >= 1 && t.star <= 5, '용어 설명 누락 ' + t.term)
 for (const {id} of DATA.items) {
   assert.match(id, /^[a-z][a-z0-9]+$/)
   const path = 'entries/' + id + '.js'

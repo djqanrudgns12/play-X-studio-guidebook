@@ -20,12 +20,20 @@ const target='es2020',compiler={charset:'utf8',target,minify:true,legalComments:
 const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/plates','app','v2/reading-state','v2/ask'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
 const extra=json('site/content/fieldnotes.json'),terms=JSON.parse(include('site/content/v2/terms.json',read('site/content/lexicon.json')))
 const practice=JSON.parse(include('site/content/v2/practice.json','{}'))
+const termGroups=JSON.parse(include('site/content/v2/lexicon-groups.json','[]'))
 const conceptJs=include('site/ui/v2/concepts.js','window.PX_CONCEPTS={html(){return ""}}')
 if(!preview&&(terms.length<110||new Set(terms.map(t=>t.term)).size!==terms.length||terms.some(t=>!t.group||!t.example||!t.contrast)||Object.keys(practice).length<21))throw Error('용어 또는 실무 원고를 확인합니다.')
 
 const ids=new Set(data.items.map(o=>o.id))
 const refsOK=([label,url])=>label&&url.startsWith('https://')
-for(const t of terms)if(!ids.has(t.id)||!refsOK(t.ref))throw Error('용어 연결 오류 '+t.term)
+for(const t of terms)if((t.id&&!ids.has(t.id))||!refsOK(t.ref))throw Error('용어 연결 오류 '+t.term)
+if(!preview){
+ const shelves=new Map(termGroups.map(g=>[g.name,new Set(g.subs)]))
+ for(const t of terms){
+  if(!shelves.get(t.group)?.has(t.sub))throw Error('용어 분류 오류 '+t.term+' · '+t.group+' / '+t.sub)
+  if(!(Number.isInteger(t.star)&&t.star>=1&&t.star<=5)||!['legacy','core','trend'].includes(t.era)||!t.ko||!t.short||!t.meaning||!t.say||!Array.isArray(t.aka))throw Error('용어 원고 오류 '+t.term)
+ }
+}
 for(const [k,f] of Object.entries(extra))if(!ids.has(k)||!f.refs.every(refsOK))throw Error('원고 참조 오류 '+k)
 for(const o of data.items){
  const {id,name,cat,sub,slug,lead,signals,alias,en,demo,archived}=o
@@ -46,7 +54,10 @@ for(const o of data.items){
  chapters.push({id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay})
 }
 data.items=chapters
-data.terms=terms
+// 목록과 검색에 쓰는 요약만 첫 화면에 싣고, 뜻·예시·차이·요청 문장은 용어를 펼칠 때 lexicon.js로 받습니다.
+data.terms=terms.map(({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short}))
+data.termGroups=termGroups.length?termGroups:undefined
+const lexicon=Object.fromEntries(terms.map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1]]]))
 // Ubuntu 24.04의 ImageMagick 6은 convert를 제공합니다.
 const imageCommand=process.platform==='linux'&&spawnSync('magick',['-version']).error?.code==='ENOENT'?'convert':'magick'
 const image=(key,file,max=1500,quality=88,variants=[])=>{
@@ -106,8 +117,9 @@ const optics=read('site/ui/optics.js')
 write('scripts/optics.js',transformSync(optics,compiler).code)
 write('scripts/refs.js','window.PX_REFS='+JSON.stringify(refs)+';window.PX_LICENSES='+JSON.stringify(licenses))
 write('scripts/concepts.js',transformSync(conceptJs,compiler).code)
+write('scripts/lexicon.js','window.PX_LEXICON='+JSON.stringify(lexicon)+';')
 write('scripts/reader.js',transformSync(ui+';adapt();render()',{...compiler,minifyIdentifiers:false}).code)
-const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,entries,ui,optics,conceptJs,include('site/ui/v2/concepts.css',''),read('site/ui/v2/book.css')])).digest('hex').slice(0,12)
+const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,entries,ui,optics,conceptJs,include('site/ui/v2/concepts.css',''),read('site/ui/v2/book.css')])).digest('hex').slice(0,12)
 const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
 write('scripts/catalog.js','Object.assign(window,'+JSON.stringify(index)+')')
 execFileSync('uv',['run','--with','fonttools[woff]','--with','brotli','python','site/build/fonts.py',path.resolve(root)],{stdio:'inherit'})
