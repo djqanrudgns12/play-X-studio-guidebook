@@ -61,8 +61,10 @@ assert(catalogBuf.length <= 550 * 1024, '초기 catalog.js 원본 상한(550KB) 
 assert(catalogGz <= 150 * 1024, '초기 catalog.js gzip 상한(150KB) 초과: ' + catalogGz)
 assert(initJsGz <= 230 * 1024, '초기 JS 합계 gzip 상한(230KB) 초과: ' + initJsGz)
 assert(cssGz <= 40 * 1024, 'styles/guide.css gzip 상한(40KB) 초과: ' + cssGz)
-const ALLOWED_CHAPTER_KEYS = new Set(['id','name','cat','sub','slug','lead','signals','alias','en','demo','archived','topics','deep','badge','depth','scope','obs','flags'])
+const ALLOWED_CHAPTER_KEYS = new Set(['id','name','cat','sub','slug','lead','signals','alias','en','demo','archived','topics','deep','badge','depth','scope','obs','flags','fact'])
 for (const ch of DATA.items) {
+  // 분야 첫 화면의 한 줄 판단입니다. 본문이 첫 화면 자료로 새지 않게 꼴과 길이를 묶어 둡니다.
+  if (ch.fact) assert(ch.fact.length === 2 && ['free','pick','decide'].includes(ch.fact[0]) && ch.fact[1].length > 0 && ch.fact[1].length <= 60, '한 줄 판단의 꼴이나 길이 오류: ' + ch.id)
   for (const k of Object.keys(ch)) {
     assert(ALLOWED_CHAPTER_KEYS.has(k), '초기 카탈로그에 비허용 키 유입: ' + ch.id + '.' + k)
   }

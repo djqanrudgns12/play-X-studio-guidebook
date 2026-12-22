@@ -261,10 +261,13 @@ export function assemble(){
   groups.push([label,cats.length,cats.length+fields.length,gid])
   for(const [id,name,icon,lead,subs,{steps=false}={}] of fields){
    assert(!cats.some(d=>d.id===id)&&subs.length&&new Set(subs.map(a=>a[0])).size===subs.length)
-   assert(subs.every(([slug,t,list,about,done])=>/^[a-z][a-z0-9]+$/.test(slug)&&t&&list&&about&&!!done===steps),'소분류 설명 '+id)
+   assert(subs.every(([slug,t,list,about,guide,mark])=>/^[a-z][a-z0-9]+$/.test(slug)&&t&&list&&about&&guide&&/^[a-z0-9-]+$/.test(mark||'')),'소분류 설명 '+id)
    checkPlainOnly(name,id+'.name');checkPlainOnly(lead,id+'.lead')
-   for(const [slug,t,,about,done] of subs){checkPlainOnly(t,id+'/'+slug+'.title');checkPlainOnly(about,id+'/'+slug+'.about');if(done)checkPlainOnly(done,id+'/'+slug+'.done')}
-   cats.push({id,name,icon,lead,steps,subs:subs.map(([slug,t,,about,done])=>[slug,t,about,done||''])})
+   for(const [slug,t,,about,guide] of subs){
+    checkPlainOnly(t,id+'/'+slug+'.title');checkPlainOnly(about,id+'/'+slug+'.about');checkPlainOnly(guide,id+'/'+slug+'.guide')
+    assert(!/(세요|어요|해요|까요|예요|이에요|해 줘)[.!?]/.test(about+' '+guide),'소분류 문체 '+id+'/'+slug)
+   }
+   cats.push({id,name,icon,lead,steps,subs:subs.map(([slug,t,,about,guide,mark])=>[slug,t,about,guide,mark])})
    for(const [slug,sub,list] of subs)for(const k of list.split(' '))bind(k,id,sub,slug)
    // 순서가 있는 분야는 글마다 절차를 갖춰야 합니다.
    if(steps)for(const o of items.filter(o=>o.cat===id))assert(o.howto,'절차 누락 '+o.id)
@@ -285,8 +288,19 @@ export function assemble(){
   checkMarkupBalanced(v.pickA,'versus.'+k+'.pickA');checkMarkupBalanced(v.pickB,'versus.'+k+'.pickB')
   assert(!/(세요|어요|해요|까요|예요|이에요|해 줘)[.!?]/.test(stripMarkup(v.pickA+' '+v.pickB)),'versus 문체 '+k)
  }
- for(const [catId,list] of Object.entries(stepTriage)){
+ // 증상 고르기: 바이브 코딩은 직접 쓴 문장, 나머지 분야는 [글, 함정 번호]로 글의 함정 문장을 그대로 읽습니다.
+ const triage={}
+ for(const [catId,source] of Object.entries(stepTriage)){
   assert(cats.some(c=>c.id===catId),'증상 바 대상 분야 오류 '+catId)
+  const list=triage[catId]=source.map(t=>{
+   if(!Array.isArray(t))return t
+   const [target,at]=t,o=byId.get(target)&&items.find(x=>x.id===target)
+   assert(o&&o.cat===catId,'증상 바 글과 분야 불일치 '+catId+'/'+target)
+   const own=o.extras?.traps?.[at],label=own?.symptom||o.howto?.traps?.[at]?.[0],detail=own||o.extras?.trapsDetail?.[at]
+   assert(label&&detail?.cause&&detail.fix,'증상 바 함정 번호 오류 '+target+':'+at)
+   return {label,cause:detail.cause,action:detail.fix,target,trap:at}
+  })
+  assert(new Set(list.map(t=>t.label)).size===list.length,'증상 바 중복 '+catId)
   for(const t of list){
    assert(byId.has(t.target)&&t.label&&t.cause&&t.action,'증상 바 항목 오류 '+catId)
    checkPlainOnly(t.label,catId+'.triage.label');checkMarkupBalanced(t.cause,catId+'.triage.cause');checkMarkupBalanced(t.action,catId+'.triage.action')
@@ -306,5 +320,5 @@ export function assemble(){
  const places=new Set(cats.flatMap(c=>[c.id,...c.subs.map(([slug])=>c.id+'/'+slug)]))
  for(const [id,[base,...rest]] of Object.entries(moved))for(const to of [base,...rest.map(r=>r[1])])assert(places.has(to),'옮긴 주소 '+id+' → '+to)
  for(const [id,to] of Object.entries(retired))assert(!byId.has(id)&&(to==='contents'||to.startsWith('read/')&&byId.has(to.slice(5))),'정리한 글 '+id+' → '+to)
- return {items,cats,groups,moved,retired,tracks,pairs,choices:scenarios,galleries,routes,triage:stepTriage,versus}
+ return {items,cats,groups,moved,retired,tracks,pairs,choices:scenarios,galleries,routes,triage,versus}
 }

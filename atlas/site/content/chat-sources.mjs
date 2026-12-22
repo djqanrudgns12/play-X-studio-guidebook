@@ -124,12 +124,13 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[],errors
   })
   // 분야와 단계: 할 일, 다음으로 넘어가는 기준, 그 안의 글 목록
   for (const c of cats) for (const [i,row] of c.subs.entries()) {
-    const [slug,title,lead,done] = row
+    const [slug,title,lead,guide] = row
     const inside = items.filter(o=>o.cat===c.id && o.slug===slug && !o.archived)
     add('s:'+c.id+'/'+slug,'section','',c.steps?`${c.name} · ${i+1}단계 ${title}`:c.name+' · '+title,[title],
-      [c.lead,lead,done&&'다음으로 넘어가는 기준 · '+done,inside.length&&'읽을 글 · '+inside.map(o=>o.name).join(', ')],'','#topic/'+c.id+'/'+slug)
+      [c.lead,lead,(c.steps?'다음으로 넘어가는 기준 · ':'이럴 때 봅니다 · ')+guide,inside.length&&'읽을 글 · '+inside.map(o=>o.name).join(', ')],'','#topic/'+c.id+'/'+slug)
   }
-  for (const [cat,rows] of Object.entries(triage)) rows.forEach((t,i)=>
+  // 글의 함정을 가리키는 증상(trap)은 글 조각에 이미 있으므로 한 번만 싣습니다.
+  for (const [cat,rows] of Object.entries(triage)) rows.forEach((t,i)=>t.trap==null&&
     add('d:'+cat+'/'+i,'triage',t.target,t.label,[pages.get(t.target).name],['원인 · '+t.cause,'할 일 · '+t.action],pages.get(t.target).refs[0][1]))
   for (const [key,v] of Object.entries(versus)) {
     const a = pages.get(v.a), b = pages.get(v.b)

@@ -5,7 +5,7 @@
 ## 디자인 규격 (`wiki/design/`)
 - [tokens.md](design/tokens.md) — 3계층 `--px-*` 컬러·곡률·높이·60-30-10·AA 대비 규격
 - [typography.md](design/typography.md) — 8단계 스케일·4종 굵기·입력칸 시스템 스택·서체 전략
-- [components.md](design/components.md) — 수준 게이트·Quiet Chrome 셸·하이브리드 모듈·`meta` 띠·배너 3종·`observe`·분야 진입 패널 5종
+- [components.md](design/components.md) — 수준 게이트·Quiet Chrome 셸·하이브리드 모듈·`meta` 띠·배너 3종·`observe`·9개 분야 공통 첫 화면
 - [responsive.md](design/responsive.md) — 3축 반응형(폭·높이/방향·컨테이너)·정본 치수·가로/태블릿/전자칠판·필수 8케이스
 - [motion.md](design/motion.md) — 잔상 0% GPU 단일 패널 전환 및 `prefers-reduced-motion` 규약
 - [a11y.md](design/a11y.md) — WCAG 2.2 AA 대비·320px 리플로와 200% 확대 독립 검사·표 열 이름·키보드/ARIA

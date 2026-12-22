@@ -1593,4 +1593,12 @@ export const extras = {
  }
 }
 
-export const triage = []
+// 탭 첫 화면의 증상 고르기: [글, 그 글의 함정 번호]. 문장은 글의 함정에서 읽어 한 곳에만 둡니다.
+export const triage = [
+  ['deploy', 1],
+  ['githubpages', 1],
+  ['firebasehosting', 0],
+  ['faas', 0],
+  ['render', 0],
+  ['lightsail', 0]
+]

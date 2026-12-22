@@ -83,7 +83,7 @@ code_refs:
 
 ### 구현 현황 (2026-12-22 기준)
 - **완료(코드·인프라·검증·오류 사전)**: Phase 0b(`fields/` 9개 분할·`versus.mjs`·`library.mjs` 14키/SSOT/7대 금지선·바이트 동일 리팩터), Phase 1a(P0 10건·3축 반응형·CI 5번째 게이트·`±1px` 경계·200% 확대), Phase 1b(4-`kind` 통합 렌더러·일반 분야 진입 패널·`#compare` `versus` 스트립·`#scenes` `observe[0]` 투영), Phase 5 인프라(오류 메시지 사전 `#errors/<slug>` 70건·`⌘K` 정규화 검색·`catalog.js` O(N) 색인·`relatedTerms` 빌드 사전 계산·`PX_VERSION` 전 자산 해시).
-- **순차 투입 예정(내용 보강 트랙)**: 나머지 8개 분야 원고 확장(`fields/{design,mechanics,art,engine,frontend,platform,backend,deploy}.mjs`), `versus.mjs` 33쌍 채우기, 새 글 18편, `terms.json` 보정.
+- **완료(내용 보강 트랙, 2026-12-23)**: 9개 분야 글 185편, `versus.mjs`의 비교 문장, 용어 3,149개, 9개 분야가 함께 쓰는 첫 화면([components.md](../design/components.md) 10.7)이 들어왔습니다. 분야별로 달리 만들려던 진입 패널 5종은 하나의 틀과 고르기 방법 전환으로 바꿨습니다. 같은 자리에 같은 정보가 있어야 분야를 옮겨 다녀도 찾는 법을 다시 익히지 않기 때문입니다.
 
 ## 결과
 - 내용 보강의 조사 항목이 각 칸으로 1:1 대응됩니다(대응표는 [style-guide.md](../content/style-guide.md) 5절).
