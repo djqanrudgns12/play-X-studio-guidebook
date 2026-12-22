@@ -398,5 +398,36 @@ export const howto={
    ['보이지 않는 것을 뺍니다','화면 밖이나 벽 뒤의 물체는 그리지 않습니다.'],
    ['같은 장면에서 다시 잽니다','같은 기기와 같은 위치에서 비교합니다. 숫자가 줄어도 빨라지지 않으면 원인이 다른 곳에 있습니다.']],
   done:'고치기 전과 후의 드로 콜과 프레임을 같은 기기에서 비교했습니다.',
-  traps:[['드로 콜을 줄였는데 그대로 느릴 때','반투명한 그림이 여러 겹 겹치거나, 그림이 화면보다 지나치게 크거나, 매 프레임 계산이 많은지 차례로 봅니다.']]}
+  traps:[['드로 콜을 줄였는데 그대로 느릴 때','반투명한 그림이 여러 겹 겹치거나, 그림이 화면보다 지나치게 크거나, 매 프레임 계산이 많은지 차례로 봅니다.']]},
+ // 도구와 서비스 · 처음 붙이는 순서
+ firebase:{
+  steps:[
+   ['기록을 둘 위치를 고릅니다','콘솔에서 Firestore Database를 만들 때 서울이 필요하면 `asia-northeast3`를 고릅니다. **만든 뒤에는 위치를 바꿀 수 없습니다.** 학생 접근은 아직 닫아 둡니다.'],
+   ['이름 없이 로그인하게 합니다','Authentication에서 익명 로그인을 켜고 `signInAnonymously`를 연결합니다. 학생마다 고유 번호가 생기지만 **누구인지 증명하지는 않습니다**.'],
+   ['본인 기록만 열리는지 시험합니다','`practice/{uid}` 경로는 로그인한 본인만 읽고 쓰게 정합니다. 로컬 에뮬레이터에서 다른 학생과 로그아웃한 사람이 **거부되는지** 확인한 뒤 반영합니다.']],
+  done:'본인 기록은 저장되고, 다른 학생의 기록과 전체 목록은 열리지 않습니다.',
+  traps:[
+   ['잘 되던 저장이 어느 날 전부 거부될 때','예제 규칙의 만료일이 지났는지 봅니다.'],
+   ['앞 반 학생의 계정으로 로그인되어 있을 때','로그인 유지 설정을 바꿉니다.'],
+   ['그림을 올리려는데 결제 화면이 나올 때','무료 요금제에서는 파일을 올릴 수 없습니다.']],
+  refs:[
+   ['Firebase: Cloud Firestore 사용량과 한도 (영어)','https://firebase.google.com/docs/firestore/quotas'],
+   ['Firebase: Realtime Database 한도 (영어)','https://firebase.google.com/docs/database/usage/limits'],
+   ['Firebase: Cloud Firestore 위치 (영어)','https://firebase.google.com/docs/firestore/locations'],
+   ['Firebase: 웹에서 Cloud Storage 시작하기 (영어)','https://firebase.google.com/docs/storage/web/start'],
+   ['Firebase: 로그인 상태 유지 (영어)','https://firebase.google.com/docs/auth/web/auth-state-persistence'],
+   ['Firebase: 안전하지 않은 규칙 피하기 (영어)','https://firebase.google.com/docs/rules/insecure-rules']]},
+ godot:{
+  steps:[
+   ['언어와 렌더러를 먼저 정합니다','웹에 올릴 게임이면 새 프로젝트에서 **Compatibility** 렌더러를 고르고 GDScript로 첫 장면을 만듭니다.'],
+   ['웹 내보내기를 준비합니다','Editor의 Manage Export Templates에서 지금 쓰는 판의 템플릿을 설치하고, Project의 Export에서 **Web**을 추가합니다.'],
+   ['빈 장면부터 웹으로 열어 봅니다','Thread Support와 Extensions Support를 끄고 `index.html`로 내보냅니다. 게임을 다 만들기 전에 **수업에서 쓸 기기**로 열어 봅니다.']],
+  done:'수업에서 쓸 기기의 브라우저에서 첫 장면이 열리고, 시작 버튼을 누른 뒤 소리가 납니다.',
+  traps:[
+   ['예제 코드를 붙였더니 export 오류가 날 때','Godot 3 문법이 섞였습니다.'],
+   ['웹에 올렸는데 게임이 시작되지 않을 때','함께 나온 파일이 빠졌는지 봅니다.'],
+   ['화면을 누르기 전까지 소리가 나지 않을 때','브라우저가 자동 재생을 막은 것입니다.']],
+  refs:[
+   ['Godot: 내려받기 기록 (영어)','https://godotengine.org/download/archive/'],
+   ['Godot: CharacterBody2D (영어)','https://docs.godotengine.org/en/stable/classes/class_characterbody2d.html']]}
 }
