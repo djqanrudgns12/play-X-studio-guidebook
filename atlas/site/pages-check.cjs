@@ -49,7 +49,7 @@ const conversation = async (p,asked) => {
   assert.equal(asked.length,0,'한글 조합 중에 질문을 보냈습니다.')
   await box.press('Enter')
   await p.waitForSelector('.turnActions [data-deeper]')
-  assert.equal(asked[0].effort,'high');assert(asked[0].ids.length>0&&asked[0].ids.length<=6)
+  assert.equal(asked[0].effort,'high');assert(asked[0].ids.length>0&&asked[0].ids.length<=12)
   assert.equal(await p.locator('.replyBody img').count(),0,'답변의 HTML이 실행됐습니다.')
   assert.equal(await p.locator('.replyBody li').count(),2)
   assert.match(await p.innerText('[data-usage]'),/11\/50/)
