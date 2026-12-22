@@ -1,5 +1,5 @@
 ---
-id: adr-0007-what-to-include
+id: adr-0008-what-to-include
 category: decisions
 status: accepted
 updated: 2026-12-22
@@ -10,7 +10,7 @@ code_refs:
   - atlas/site/ui/catalog.js
 ---
 
-# ADR-0007 — 넣을 것과 버릴 것의 기준
+# ADR-0008 — 넣을 것과 버릴 것의 기준
 
 ## 맥락
 글 186편과 용어 1,254개 가운데 종료가 예고된 서비스, 더 나은 대안이 있는 도구, 만드는 데 쓰이지 않는 옛 기술이 섞여 있었습니다. 반대로 관리 화면과 AI 답변에서 바로 만나는 기능 이름(Supabase Realtime, Upsert 등)은 빠져 있었습니다. 항목 수가 아니라 쓰임으로 고릅니다.

@@ -1,7 +1,7 @@
 # Play-X Studio Wiki 변경 기록 (append-only)
 
 ## [2026-12-22] update | 수록 기준을 정하고 글 19편·용어 52개를 정리
-- 기준과 목록은 [ADR-0007](decisions/ADR-0007-what-to-include.md)에 있습니다. 옛 주소는 `tree.mjs`의 `retired`로 이어집니다.
+- 기준과 목록은 [ADR-0008](decisions/ADR-0008-what-to-include.md)에 있습니다. 옛 주소는 `tree.mjs`의 `retired`로 이어집니다.
 - 빌드의 실무 원고 최소 개수는 Compose 글이 빠진 만큼 21에서 20으로 바꿨습니다.
 
 ## [2026-12-22] update | 토스×Stripe×클리닉 하이브리드 소개 개편 (ADR-0006, 1차 `바이브 코딩 6단계` 17편)
