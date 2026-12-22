@@ -125,6 +125,44 @@ if(fs.existsSync(tierDir)){
   art[key]=dest
  }
 }
+// 브랜드 마스터 아이콘 (Prism Play-X) 다규격 생성 및 Web App Manifest 출력
+const brandDir='site/media/brand'
+let brandHash=''
+if(fs.existsSync(brandDir)){
+ const lightMaster=path.join(brandDir,'master-light.png')
+ const darkMaster=path.join(brandDir,'master-dark.png')
+ const favSvg=path.join(brandDir,'favicon.svg')
+ const lightBuf=fs.readFileSync(lightMaster)
+ const darkBuf=fs.readFileSync(darkMaster)
+ const svgBuf=fs.readFileSync(favSvg)
+ const lightHash8=createHash('sha256').update(lightBuf).digest('hex').slice(0,8)
+ const darkHash8=createHash('sha256').update(darkBuf).digest('hex').slice(0,8)
+ brandHash=createHash('sha256').update(lightBuf).update(darkBuf).update(svgBuf).digest('hex').slice(0,12)
+ const markDest='images/brand-mark-'+lightHash8+'.webp'
+ const darkMarkDest='images/brand-mark-dark-'+darkHash8+'.webp'
+ execFileSync(imageCommand,[lightMaster,'-resize','144x144','-strip','-quality','88',out(markDest)])
+ execFileSync(imageCommand,[darkMaster,'-resize','144x144','-strip','-quality','88',out(darkMarkDest)])
+ art['brand-mark']=markDest
+ art['brand-mark-dark']=darkMarkDest
+ copy(favSvg,'favicon.svg')
+ execFileSync(imageCommand,[lightMaster,'-define','icon:auto-resize=48,32,16',out('favicon.ico')])
+ for(const [sz,name] of [[32,'favicon-32x32.png'],[180,'apple-touch-icon.png'],[192,'icon-192.png'],[512,'icon-512.png']]){
+  execFileSync(imageCommand,[lightMaster,'-resize',`${sz}x${sz}`,'-unsharp','0x0.5+0.4+0.02','-strip',out(name)])
+ }
+ write('site.webmanifest',JSON.stringify({
+  name:'Play-X Studio · 게임 제작 가이드북',
+  short_name:'Play-X Studio',
+  description:'School-X 교사를 위한 게임 제작 가이드북',
+  start_url:'./',
+  display:'standalone',
+  background_color:'#ffffff',
+  theme_color:'#f6f8fb',
+  icons:[
+   {src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},
+   {src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}
+  ]
+ },null,2)+'\n')
+}
 const iconNames=new Set([...data.cats.map(c=>c.icon),'users','flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files','wrench','send','shield-check','circle-x','stethoscope','terminal','refresh-cw','sliders-horizontal','file-check','life-buoy','sparkles',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
 for(const name of iconNames){
  const f='node_modules/lucide/dist/esm/icons/'+name+'.mjs'
@@ -155,7 +193,7 @@ const metaDesc='School-X 교사를 위한 게임 제작 가이드북. 장르와 
 const corpus=JSON.stringify([data,lexicon,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
 execFileSync('uv',['run','--with','fonttools[woff]==4.69.1','--with','brotli==1.2.1','python','site/build/fonts.py',path.resolve(root),'--source',FONT_SOURCE],{input:corpus,stdio:['pipe','inherit','inherit']})
 const fontHash=createHash('sha256').update(fs.readFileSync(out('fonts/ui.woff2'))).digest('hex').slice(0,12)
-const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,art,widths,icons,BRAND_ICONS,fontHash])).digest('hex').slice(0,12)
+const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,art,widths,icons,BRAND_ICONS,fontHash,brandHash])).digest('hex').slice(0,12)
 const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,BRAND_ICONS,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
 write('scripts/catalog.js','Object.assign(window,'+JSON.stringify(index)+')')
 const layerOrder='@layer reset, tokens, base, shell, components, views, demos;'
