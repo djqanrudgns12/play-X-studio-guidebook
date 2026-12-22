@@ -29,21 +29,25 @@ export const tree=[
  ['model','3D 모델','mesh uv blender glb station','모형의 면과 표면 그림을 만들고 게임에서 읽을 파일로 내보냅니다.'],
  ['generate','AI로 만들기','imageai tripo meshy higgsfield','생성한 그림과 모형, 영상을 게임에 쓰기 전에 살핍니다.'],
  ['motion','움직임과 소리','sprites rig spine easing particles stateanim audio','자세와 속도, 효과음을 장면에 맞춥니다.'],
+ ['source','무료 자료와 글꼴','kenney freesound hangulfont','이용 조건을 확인하고 그림, 효과음, 글꼴을 가져다 씁니다.'],
  ['gpu','화면에 그리는 방식','canvas webgl webgpu shader','브라우저가 그림을 그리는 방법과 표면 색을 계산하는 방법입니다.']]]]],
  ['tools','도구 고르기',[
  ['engine','엔진과 라이브러리','box','게임 전체를 만드는 엔진과 필요한 기능만 더하는 라이브러리를 나누어 고릅니다.',[
  ['studio','설치해서 쓰는 엔진','unity godot unreal unitycli','PC에 설치한 편집기에서 장면과 동작을 만듭니다.'],
- ['visual','조건표로 만드는 엔진','gdevelop construct','코드 대신 조건과 행동을 짝지어 규칙을 만듭니다.'],
- ['web2d','웹 2D','phaser excalibur pixi konva','브라우저에서 2D 게임을 실행하거나 그림을 움직입니다.'],
+ ['visual','블록과 조건표로 만들기','entry scratch makecodearcade gdevelop construct','글로 된 코드 대신 블록이나 조건표로 규칙을 만듭니다.'],
+ ['web2d','웹 2D','phaser excalibur pixi konva kaplay','브라우저에서 2D 게임을 실행하거나 그림을 움직입니다.'],
  ['web3d','웹 3D','three babylon playcanvas reactthreefiber','브라우저에서 입체 장면을 그립니다.'],
- ['compact','2D와 이야기 게임','defold cocos renpy pygame','작은 2D 게임이나 대화 중심 게임, 파이썬 수업에 맞춘 도구입니다.'],
+ ['compact','2D와 이야기 게임','defold cocos renpy pygame twine','작은 2D 게임이나 대화 중심 게임, 파이썬 수업에 맞춘 도구입니다.'],
  ['physics','물리 계산','arcade matter box2d rapier','충돌과 회전을 계산하는 기능만 따로 붙입니다.']]],
  ['frontend','화면과 UI','panels-top-left','게임 바깥의 설정, 점수표, 자료 화면을 구성합니다.',[
  ['ui','화면의 기본','webui responsive motionpref tailwind','기기 크기와 접근성을 고려해 버튼과 점수표를 놓습니다.'],
  ['library','화면 라이브러리','react vue svelte angular htmx','값이 바뀌면 화면도 바뀌게 하는 도구입니다.'],
+ ['parts','화면에 붙이는 부품','shadcn zustand motion','대화상자, 함께 쓰는 값, 움직임을 필요한 만큼만 더합니다.'],
  ['app','웹 프레임워크','astro nextjs nuxt sveltekit','여러 쪽으로 된 사이트의 주소와 자료 읽기를 함께 다룹니다.'],
+ ['check','시험과 오류 수집','vitest playwright sentry','계산 규칙과 화면 흐름을 자동으로 시험하고 공개한 뒤의 오류를 모읍니다.'],
  ['tooling','언어와 빌드','vite typescript rust','쓸 언어를 고르고, 코드를 점검해 배포할 파일로 묶습니다.']]],
  ['platform','앱 제작 도구','monitor-smartphone','웹 주소, 데스크톱 설치 파일, 모바일 앱 중 전달 형식을 정합니다.',[
+ ['builder','말로 만드는 도구','appbuilder','하고 싶은 일을 글로 적으면 화면과 서버까지 만들어 주는 웹 도구를 비교합니다.'],
  ['desktop','웹을 데스크톱 앱으로','tauri electron','만들어 둔 웹 화면을 PC에 설치하는 프로그램으로 묶습니다.'],
  ['hybrid','웹을 모바일 앱으로','pwa capacitor ionic','웹 화면을 유지하면서 휴대전화 기능을 연결합니다.'],
  ['mobile','모바일 앱 새로 만들기','flutter flame reactnative expo','Android와 iOS에서 함께 쓸 화면을 새로 만듭니다.'],
@@ -52,9 +56,9 @@ export const tree=[
  ['publish','저장과 공개',[
  ['backend','저장과 서버','database','점수를 받고 보관하거나 여러 기기의 상태를 맞춥니다.',[
  ['place','저장 위치 정하기','local serverapi baas sync','이 기기, 서버, 실시간 공유 중 필요한 범위를 정합니다.'],
- ['data','로그인과 데이터 서비스 · BaaS','supabase firebase appwrite pocketbase convex','회원 확인과 기록 보관을 맡길 서비스를 비교합니다.'],
+ ['data','로그인과 데이터 서비스 · BaaS','supabase firebase appwrite pocketbase convex appsscript d1','회원 확인과 기록 보관을 맡길 서비스를 비교합니다.'],
  ['api','요청을 처리하는 서버','api hono fastapi express fastify nestjs django','점수 검사와 AI 호출처럼 서버에서 할 일을 만듭니다.'],
- ['room','실시간 게임 서버','colyseus nakama durableobjects','같은 방의 차례와 상태를 맞춥니다.']]],
+ ['room','실시간 게임 서버','colyseus nakama durableobjects socketio','같은 방의 차례와 상태를 맞춥니다.']]],
  ['deploy','배포와 호스팅','cloud-upload','만든 파일을 주소로 공개하고, 서버가 필요하면 누가 관리할지 정합니다.',[
  ['delivery','웹 게임과 파일 올리기','deploy workersstatic netlify githubpages itch r2','완성한 파일을 올려 링크로 공유합니다.'],
  ['apps','웹 앱 올리기','vercel firebasehosting amplify azurestatic','로그인이나 서버 기능이 붙은 웹 앱을 공개합니다.'],
@@ -116,8 +120,10 @@ export const tracks=[
  ['그림을 입체 소품으로','한 장의 그림에서 출발해 모형의 뒷면과 표면 그림을 확인합니다.','imageai tripo meshy blender uv glb']
 ].map(([t,d,s])=>[t,d,s.split(' ')])
 export const pairs=[
- ['게임 엔진','unity godot unreal'],['웹 2D 게임','phaser excalibur pixi konva gdevelop construct defold cocos'],['웹 3D','three babylon playcanvas reactthreefiber'],['2D 물리','arcade matter box2d rapier'],['3D 물리','rapier babylon godot unity'],['3D 모델 생성','tripo meshy'],['이미지 형식','raster svg'],['데스크톱 앱','tauri electron winui maui'],['서비스 운영 범위','baas faas paas iaas saas'],['게임 장르','platformer shooter defense puzzle roguelike racing rhythm strategy'],['시각적 편집','construct gdevelop'],['2D 그래픽','pixi konva'],['프런트엔드 UI','react vue svelte angular htmx'],['웹 프레임워크','astro nextjs nuxt sveltekit'],['백엔드 API','hono fastapi express fastify nestjs django'],['BaaS','supabase firebase appwrite pocketbase convex'],['게임 서버','colyseus nakama durableobjects'],['서버리스 함수','cloudflareworkers lambda'],['관리형 배포','cloudrun render flyio railway'],['IaaS','lightsail ec2 ncpserver digitalocean'],
- ['웹 호스팅','workersstatic deploy githubpages netlify itch vercel firebasehosting azurestatic amplify'],['모바일 앱 개발 방식','pwa capacitor flutter expo swiftui jetpack maui'],['2D·서사·코드 중심','defold cocos renpy pygame godot unity gdevelop construct'],['네이티브 화면','jetpack swiftui winui'],['설치 방식','pwa tauri electron capacitor'],['점수판 구성','local baas serverapi sync'],['데이터 보관','local supabase firebase pocketbase'],['웹·게임 제작 방식','godot unity unreal phaser gdevelop construct'],['모바일 기본 화면','reactnative flutter maui'],['앱의 구성 관계','ionic capacitor'],['Flutter와 게임 장면','flutter flame'],['앱 개발과 실행','reactnative expo']
+ ['게임 엔진','unity godot unreal'],['웹 2D 게임','phaser excalibur pixi konva gdevelop construct defold cocos kaplay'],['웹 3D','three babylon playcanvas reactthreefiber'],['2D 물리','arcade matter box2d rapier'],['3D 물리','rapier babylon godot unity'],['3D 모델 생성','tripo meshy'],['이미지 형식','raster svg'],['데스크톱 앱','tauri electron winui maui'],['서비스 운영 범위','baas faas paas iaas saas'],['게임 장르','platformer shooter defense puzzle roguelike racing rhythm strategy'],['시각적 편집','construct gdevelop'],['2D 그래픽','pixi konva'],['프런트엔드 UI','react vue svelte angular htmx'],['웹 프레임워크','astro nextjs nuxt sveltekit'],['백엔드 API','hono fastapi express fastify nestjs django'],['BaaS','supabase firebase appwrite pocketbase convex'],['게임 서버','colyseus nakama durableobjects socketio'],['서버리스 함수','cloudflareworkers lambda'],['관리형 배포','cloudrun render flyio railway'],['IaaS','lightsail ec2 ncpserver digitalocean'],
+ ['웹 호스팅','workersstatic deploy githubpages netlify itch vercel firebasehosting azurestatic amplify'],['모바일 앱 개발 방식','pwa capacitor flutter expo swiftui jetpack maui kmp'],['2D·서사·코드 중심','defold cocos renpy pygame godot unity gdevelop construct twine'],['네이티브 화면','jetpack swiftui winui'],['설치 방식','pwa tauri electron capacitor'],['점수판 구성','local baas serverapi sync'],['데이터 보관','local supabase firebase pocketbase'],['웹·게임 제작 방식','godot unity unreal phaser gdevelop construct'],['모바일 기본 화면','reactnative flutter maui'],['앱의 구성 관계','ionic capacitor'],['Flutter와 게임 장면','flutter flame'],['앱 개발과 실행','reactnative expo'],
+ ['블록 코딩','scratch entry makecodearcade'],['이야기 게임','twine renpy'],['시험 도구','vitest playwright'],['학급 점수 모으기','appsscript supabase d1'],['그림과 소리 자료','kenney freesound'],
+ ['웹에서 그리는 방식','canvas webgl webgpu konva'],['React를 쓰는 범위','react webui nextjs reactthreefiber'],['학급 기록 서버','supabase django colyseus baas'],['서버에 맡기는 일','serverapi api sync cloudflareworkers'],['실시간 방의 서버','durableobjects sync firebase hono'],['2D와 3D 웹 게임','phaser three'],['게임 파일을 두는 곳','deploy r2']
 ].map(([title,s])=>[title,s.split(' ')])
 export const routes=[
  ['이 기기에만 저장','브라우저에서 이어 하기','오프라인으로 한 기기에서만 이어 한다면 별도 계정 없이 시작할 수 있습니다. 브라우저 데이터를 지우면 기록이 사라집니다.','webui local pwa'],
