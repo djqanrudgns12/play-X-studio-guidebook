@@ -137,7 +137,7 @@ for(const model of ['station','coast','cat']){
  if(!release)write('offline/'+model+'.js','PX_MODELS.'+model+"='"+binary.toString('base64')+"';")
 }
 for(const f of fs.readdirSync('../docs/evidence/licenses'))copy('../docs/evidence/licenses/'+f,'licenses/'+f)
-for(const [key,name] of [['petIdle','pet-idle'],['petFace','pet-face']]){art[key]='images/'+name+'.webp';copy('site/media/pet/'+name+'.webp',art[key])}
+for(const [key,name] of [['petIdle','pet-idle'],['petFace','pet-face'],['petHome','home'],['petHomeLit','home-lit'],['petHomeFront','home-front']]){art[key]='images/'+name+'.webp';copy('site/media/pet/'+name+'.webp',art[key])}
 art.billboard='images/billboard.webp'
 copy('site/media/posters/billboard.webp',art.billboard)
 for(const name of ['pixi','excalibur','konva','rapier','babylon']){

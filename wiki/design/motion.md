@@ -2,7 +2,7 @@
 id: design-motion
 category: design
 status: active
-updated: 2026-12-22
+updated: 2026-12-23
 code_refs:
   - atlas/site/ui/tokens.css
   - atlas/site/ui/app.js
@@ -25,7 +25,8 @@ code_refs:
 - `@media (prefers-reduced-motion: reduce)`에서는 모든 전환을 즉시 해제하고 평면 상태로 표시합니다.
 
 ## 마스코트 예외
-- `#pet`은 `requestAnimationFrame`으로 직접 그리며 동작 줄이기 설정을 읽지 않습니다. CSS 전환·키프레임을 쓰지 않아 전역 해제 규칙의 영향도 받지 않습니다.
+- 바이브냥(`#pet`)은 `requestAnimationFrame`으로 직접 그리며 동작 줄이기 설정을 읽지 않습니다. CSS 전환·키프레임을 쓰지 않아 전역 해제 규칙의 영향도 받지 않습니다. 집(`#petHome`)의 크기 변화만 CSS 전환을 씁니다.
+- 착지할 때 가까운 카드가 울리는 효과는 바이브냥이 아니라 본문의 움직임이므로 동작 줄이기에서 생략합니다.
 - 멈춤은 사용자가 고르는 **가만히 있기**와 **숨기기**로만 정하고 새로고침 뒤에도 유지합니다.
-- 다른 탭에서는 그리지 않고, 2분간 조작이 없으면 잠들며 1분 뒤 그리기를 멈춥니다.
+- 다른 탭에서는 그리지 않습니다. 2분 30초간 조작이 없으면 잠들고, 1분 뒤 그리기를 멈춥니다.
 - `pages-check.cjs`가 동작 줄이기를 켠 상태에서 움직임과 멈춤을 함께 검사합니다.

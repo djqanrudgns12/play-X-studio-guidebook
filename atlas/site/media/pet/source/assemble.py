@@ -1,13 +1,13 @@
 """Blender에서 몸, 부품, 뼈대를 조립해 GLB로 냅니다.
-blender -b -P assemble.py -- <body.npz> <out.glb> [렌더 폴더]"""
+blender -b -P assemble.py -- <low.npz> <무늬 폴더> <high.npz> <out.glb> [렌더 폴더]"""
 import bpy, bmesh, math, os, sys
 import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.bvhtree import BVHTree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import shape
 
 argv = sys.argv[sys.argv.index('--') + 1:]
-TRIS, TEX = 17000, 1024
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 B = lambda p: Vector((p[0], -p[1], p[2]))
@@ -52,73 +52,25 @@ def coords(o):
     return a
 
 
-# ── 몸 ──
-src = np.load(argv[0])
-V, F = src['V'].copy(), src['F']
-V[:, 1] *= -1
-body = obj('Body', V, F, material('body', (1, 1, 1), .58))
-pick(body)
-bm = bmesh.new(); bm.from_mesh(body.data)
-if sum((f.calc_center_median() - Vector((0, 0, .5))).dot(f.normal) for f in bm.faces if f.calc_center_median().z > .6) < 0:
-    bmesh.ops.reverse_faces(bm, faces=bm.faces)
-bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-bm.to_mesh(body.data); bm.free()
-d = body.modifiers.new('d', 'DECIMATE'); d.ratio = TRIS / len(F); d.use_symmetry = True; d.symmetry_axis = 'X'
-bpy.ops.object.modifier_apply(modifier='d')
-body.data.shade_smooth()
-bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.006)
-bpy.ops.object.mode_set(mode='OBJECT')
+# ── 몸: 다듬은 원본을 줄인 면에, 원본의 법선과 무늬를 입힙니다 ──
+low, high = np.load(argv[0]), np.load(argv[2])
+tree = BVHTree.FromPolygons((high['V'] * [1, -1, 1]).tolist(), high['F'].tolist())
 
 
-def bake(o):
-    """UV 삼각형마다 원래 위치를 보간해 무늬를 바로 칠합니다."""
-    me = o.data
-    me.calc_loop_triangles()
-    P, uv = coords(o), me.uv_layers.active.data
-    img = np.full((TEX, TEX, 3), np.nan)
-    pos, at = [], []
-    for t in me.loop_triangles:
-        a = np.array([uv[l].uv[:] for l in t.loops]) * TEX - .5
-        p = P[list(t.vertices)]
-        x0, y0 = np.maximum(np.floor(a.min(0)).astype(int) - 1, 0)
-        x1, y1 = np.minimum(np.ceil(a.max(0)).astype(int) + 2, TEX)
-        e1, e2 = a[1] - a[0], a[2] - a[0]
-        det = e1[0] * e2[1] - e1[1] * e2[0]
-        if abs(det) < 1e-9:
-            continue
-        X, Y = np.meshgrid(np.arange(x0, x1), np.arange(y0, y1))
-        r = np.stack([X - a[0, 0], Y - a[0, 1]], -1)
-        u = (r[..., 0] * e2[1] - r[..., 1] * e2[0]) / det
-        v = (e1[0] * r[..., 1] - e1[1] * r[..., 0]) / det
-        m = (u > -.02) & (v > -.02) & (u + v < 1.02)
-        if m.any():
-            pos.append(p[0] + u[m][:, None] * (p[1] - p[0]) + v[m][:, None] * (p[2] - p[0]))
-            at.append(np.stack([Y[m], X[m]], 1))
-    pos, at = np.concatenate(pos), np.concatenate(at)
-    img[at[:, 0], at[:, 1]] = np.concatenate([shape.paint(c) for c in np.array_split(pos, 8)])
-    for _ in range(10):
-        hole = np.isnan(img[..., 0])
-        if not hole.any():
-            break
-        for ax, s in ((0, 1), (0, -1), (1, 1), (1, -1)):
-            r = np.roll(img, s, ax)
-            fill = hole & ~np.isnan(r[..., 0])
-            img[fill] = r[fill]
-            hole &= ~fill
-    img = np.nan_to_num(img, nan=.35)
-    im = bpy.data.images.new('body', TEX, TEX)
-    im.pixels.foreach_set(np.dstack([img, np.ones((TEX, TEX))]).astype(np.float32).ravel())
-    im.pack()
-    return im
+def front(x, z):
+    """정면에서 본 (x, z)의 표면 위치와 법선. 작은 요철은 주변 다섯 점의 평균으로 넘깁니다."""
+    hit = [tree.ray_cast(Vector((x + a, -1, z + b)), Vector((0, 1, 0))) for a, b in ((0, 0), (.004, 0), (-.004, 0), (0, .004), (0, -.004))]
+    n = sum((h[1] for h in hit if h[1]), Vector()); n = n.normalized(); n = n if n.y < 0 else -n
+    p = hit[0][0]
+    return np.array((p.x, -p.y, p.z)), np.array((n.x, -n.y, n.z))
 
 
-# 면을 줄인 뒤에도 원래 곡면의 방향을 써서 음영 얼룩을 없앱니다.
-P0 = coords(body); G = np.stack([(shape.body(P0 + e) - shape.body(P0 - e)) for e in np.eye(3) * 1.5e-3], 1)
-G /= np.maximum(np.linalg.norm(G, axis=1, keepdims=True), 1e-9); G[P0[:, 2] < .003] = (0, 0, -1); G[:, 1] *= -1
-body.data.normals_split_custom_set_from_vertices([tuple(v) for v in G])
+body = obj('Body', low['V'] * [1, -1, 1], low['F'], material('body', (1, 1, 1), .5))
+layer = body.data.uv_layers.new(name='UV')
+layer.data.foreach_set('uv', low['UV'].reshape(-1).astype(np.float32))
+body.data.normals_split_custom_set_from_vertices([(v[0], -v[1], v[2]) for v in np.load(argv[1] + '/normals.npy')])
 mat = body.data.materials[0]
-tex = mat.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = bake(body)
+tex = mat.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = bpy.data.images.load(argv[1] + '/body.png'); tex.image.pack()
 mat.node_tree.links.new(tex.outputs['Color'], mat.node_tree.nodes['Principled BSDF'].inputs['Base Color'])
 
 # ── 뼈대 ──
@@ -176,10 +128,10 @@ path = shape.tail_points()
 fine = np.linspace(0, 1, 40)
 pts = np.stack([np.interp(fine, np.linspace(0, 1, 16), path[:, i]) for i in range(3)], 1)
 for _ in range(3): pts[1:-1] = (pts[:-2] + 2 * pts[1:-1] + pts[2:]) / 4
-ring, tv, tw = 16, [], []
+ring, tv, tw = 20, [], []
 tan = np.gradient(pts, axis=0); tan /= np.linalg.norm(tan, axis=1, keepdims=True)
 side = np.cross(tan[0], [0, 0, 1.]); side /= np.linalg.norm(side)
-rows = [(i, pts[i], .036 - .006 * fine[i]) for i in range(40)]
+rows = [(i, pts[i], .037 - .005 * fine[i]) for i in range(40)]
 end = rows[-1]
 rows += [(39, end[1] + tan[-1] * .030 * math.sin(a), .030 * math.cos(a)) for a in (.35, .7, 1.05, 1.35)]
 for i, c, r in rows:
@@ -191,7 +143,7 @@ for i, c, r in rows:
         q = np.zeros(5); q[lo] = 1 - u; q[min(4, lo + 1)] += u; tw.append(q)
 tf = [(r * ring + k, r * ring + (k + 1) % ring, (r + 1) * ring + (k + 1) % ring, (r + 1) * ring + k) for r in range(len(rows) - 1) for k in range(ring)]
 tf.append(tuple(range((len(rows) - 1) * ring, len(rows) * ring)))
-tail = obj('Tail', [B(p) for p in tv], tf, material('tail', (.196, .247, .353), .58))
+tail = obj('Tail', [B(p) for p in tv], tf, material('tail', (.205, .272, .400), .5))
 skin(tail, [f'Tail{i + 1}' for i in range(5)], np.array(tw))
 
 
@@ -202,8 +154,8 @@ def attach(o, bone, matrix):
     o.matrix_world = matrix
 
 
-def frame(x, z, lift=0, fn=shape.body, upright=False):
-    p, n = shape.front(x, z, fn)
+def frame(x, z, lift=0, upright=False):
+    p, n = front(x, z)
     n = B(n).normalized()
     if upright: n = Vector((n.x * .55, n.y, n.z * .3)).normalized()
     up = Vector((0, 0, 1)); up = (up - n * up.dot(n)).normalized(); right = up.cross(n)
@@ -218,17 +170,28 @@ def dome(name_, r, mat_, seg=28, rings=12):
     o = bpy.data.objects.new(name_, me); scene.collection.objects.link(o); return o
 
 
-def stroke(name_, line, r, mat_):
-    """표면에 붙는 둥근 선. line은 (x, z) 목록."""
-    cu = bpy.data.curves.new(name_, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 3; cu.use_fill_caps = True
-    mid = frame(sum(p[0] for p in line) / len(line), sum(p[1] for p in line) / len(line), 0, shape.head)
-    inv = mid.inverted()
+def stroke(name_, line, r, mat_, lift=.35):
+    """표면에 붙는 둥근 선. line은 (x, z) 목록이고 원점은 선의 가운데입니다."""
+    cu = bpy.data.curves.new(name_, 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = r; cu.bevel_resolution = 2; cu.use_fill_caps = True
+    xs, zs = [p[0] for p in line], [p[1] for p in line]
+    mid = frame((min(xs) + max(xs)) / 2, (min(zs) + max(zs)) / 2); inv = mid.inverted()
     sp = cu.splines.new('POLY'); sp.points.add(len(line) - 1)
     for q, (x, z) in zip(sp.points, line):
-        p, n = shape.front(x, z, shape.head); q.co = (*(inv @ (B(p) + B(n) * r * .35)), 1)
+        p, n = front(x, z); q.co = (*(inv @ (B(p) + B(n) * r * lift)), 1)
     o = bpy.data.objects.new(name_, cu); scene.collection.objects.link(o); pick(o); bpy.ops.object.convert(target='MESH')
-    o = bpy.context.object; o.name = name_; o.data.materials.clear(); o.data.materials.append(mat_); o.data.shade_smooth()
+    o = bpy.context.object; o.name = name_; o.data.materials.clear(); o.data.materials.append(mat_)
+    # 선 끝을 둥글게 막습니다.
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    for x, z in (line[0], line[-1]):
+        p, n = front(x, z); c = inv @ (B(p) + B(n) * r * lift)
+        bmesh.ops.create_uvsphere(bm, u_segments=8, v_segments=4, radius=r, matrix=Matrix.Translation(c))
+    bm.to_mesh(o.data); bm.free(); o.data.shade_smooth()
     attach(o, 'Head', mid); return o
+
+
+def resample(line, n):
+    p = np.array(line, float); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(p, axis=0), axis=1))]
+    t = np.linspace(0, s[-1], n); return [(np.interp(v, s, p[:, 0]), np.interp(v, s, p[:, 1])) for v in t]
 
 
 def slab(name_, outline, h, mat_, bevel):
@@ -238,56 +201,82 @@ def slab(name_, outline, h, mat_, bevel):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new(name_); bm.to_mesh(me); bm.free(); me.materials.append(mat_)
     o = bpy.data.objects.new(name_, me); scene.collection.objects.link(o); pick(o)
-    b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 3; b.limit_method = 'ANGLE'
+    b = o.modifiers.new('b', 'BEVEL'); b.width = bevel; b.segments = 2; b.limit_method = 'ANGLE'
     bpy.ops.object.modifier_apply(modifier='b'); o.data.shade_smooth()
     bpy.ops.object.shade_auto_smooth(angle=math.radians(50)) if hasattr(bpy.ops.object, 'shade_auto_smooth') else None
     for m in list(o.modifiers): bpy.ops.object.modifier_apply(modifier=m.name)
     return o
 
 
-ink, black, white = material('ink', (.150, .185, .270), .6), material('eye', (.055, .062, .085), .16), material('glint', (1, 1, 1), .3, .9)
-pink, red = material('nose', (.945, .530, .530), .45), material('tongue', (.930, .470, .480), .5)
+ink, black, white = material('ink', (.105, .125, .190), .5), material('eye', (.040, .045, .062), .08), material('glint', (1, 1, 1), .3, 1)
+pink, red, love = material('nose', (.935, .500, .510), .35), material('tongue', (.945, .455, .480), .4), material('heart', (.945, .300, .400), .3)
+lid_mat = material('lid', (.205, .272, .400), .5)
+EX, EZ, SHUT = shape.EYE[0], shape.EYE[1], .676
+RX, RZ, RD = .0370, .0400, .0240
+hearts = []
 for side, k in (('L', 1), ('R', -1)):
-    m = frame(k * shape.EYE[0], shape.EYE[1], .002, shape.head, True)
-    eye = dome('Eye' + side, (.0355, .0385, .0150), black); attach(eye, 'Head', m)
-    for i, (x, y, r) in enumerate(((-.0115, .0135, .0088), (.0105, -.0125, .0042))):
-        g = dome(f'Glint{side}{i}', (r, r, .0035), white, 14, 8); g.parent = eye
-        g.matrix_parent_inverse = Matrix(); g.location = (x, y, .0150 * math.sqrt(max(0, 1 - (x / .0355) ** 2 - (y / .0385) ** 2)) + .0008)
-    a = np.linspace(.12 * math.pi, .88 * math.pi, 13)
-    stroke('Happy' + side, [(k * (shape.EYE[0] - .004) + .031 * math.cos(t), shape.EYE[1] - .046 + .029 * math.sin(t)) for t in a], .0060, ink)
-nose = dome('Nose', (.0225, .0145, .0125), pink, 20, 10); attach(nose, 'Head', frame(*shape.NOSE, .001, shape.head))
+    m = frame(k * EX, EZ, -.002, True)
+    eye = dome('Eye' + side, (RX, RZ, RD), black, 32, 14); attach(eye, 'Head', m)
+    for i, (x, y, r) in enumerate(((-.0120, .0150, .0094), (.0125, -.0140, .0046))):
+        g = dome(f'Glint{side}{i}', (r, r * 1.06, .0030), white, 12, 6); g.parent = eye
+        g.matrix_parent_inverse = Matrix(); g.location = (x, y, RD * math.sqrt(max(0, 1 - (x / RX) ** 2 - (y / RZ) ** 2)) + .0004)
+    # 눈꺼풀: 이마 털과 같은 색이라 위에서 덮여 내려오는 것처럼 보입니다.
+    lid = dome('Lid' + side, (RX * 1.16, RZ * 1.16, RD * 1.22), lid_mat, 28, 12)
+    bm = bmesh.new(); bm.from_mesh(lid.data)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 1, 0), clear_inner=True)
+    bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary]); bm.to_mesh(lid.data); bm.free(); lid.data.shade_smooth()
+    attach(lid, 'Head', m)
+    a = np.linspace(.10 * math.pi, .90 * math.pi, 15)
+    stroke('Happy' + side, [(k * (EX - .002) + .031 * math.cos(t), SHUT - .012 + .026 * math.sin(t)) for t in a], .0064, ink)
+    stroke('Sleep' + side, [(k * (EX - .002) + .030 * math.cos(t), SHUT + .008 - .017 * math.sin(t)) for t in a], .0060, ink)
+    stroke('Squeeze' + side, resample([(k * (EX + .026), SHUT + .019), (k * (EX - .020), SHUT), (k * (EX + .026), SHUT - .019)], 15), .0064, ink)
+    s = np.linspace(.6, 4.6 * math.pi, 36)
+    stroke('Dizzy' + side, [(k * EX + k * .0021 * t * math.cos(t), SHUT + .006 + .0021 * t * math.sin(t)) for t in s], .0040, ink)
+    h = np.linspace(0, 2 * math.pi, 32, endpoint=False); hs = .0026
+    ring = [(hs * 16 * math.sin(t) ** 3, hs * (13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) + .004) for t in h[::-1]]
+    hearts.append((side, ring, m))
+nose = dome('Nose', (.0275, .0165, .0150), pink, 24, 12); attach(nose, 'Head', frame(*shape.NOSE, .000))
 for v in nose.data.vertices:
-    if v.co.y < 0: v.co.x *= 1 + v.co.y / .024
-a = np.linspace(math.pi, 2 * math.pi, 11)
-half = [(-.0235 + .0235 * math.cos(t), .640 + .0165 * math.sin(t)) for t in a]
-stroke('MouthSmile', half + [(-x, z) for x, z in half[-2::-1]], .0034, ink)
-stroke('MouthSad', [(.026 * math.cos(t), .620 + .014 * math.sin(t)) for t in a[::-1] - math.pi], .0036, ink)
-stroke('MouthLine', [(0, .657), (0, .649), (0, .641)], .0030, ink)
-hole = dome('MouthOpen', (.0215, .0225, .0070), ink, 24, 10); attach(hole, 'Head', frame(0, .621, -.0015, shape.head))
-tongue = dome('Tongue', (.0140, .0100, .0045), red, 18, 8); tongue.parent = hole; tongue.matrix_parent_inverse = Matrix(); tongue.location = (0, -.0095, .0036)
+    if v.co.y < 0: v.co.x *= 1 + v.co.y / .026
+a = np.linspace(math.pi, 2 * math.pi, 13)
+half = [(-.0310 + .0310 * math.cos(t), .6425 + .0165 * math.sin(t)) for t in a]
+stroke('MouthSmile', half + [(-x, z) for x, z in half[-2::-1]], .0036, ink)
+stroke('MouthSad', [(.028 * math.cos(t), .620 + .016 * math.sin(t)) for t in a[::-1] - math.pi], .0040, ink)
+stroke('MouthLine', [(0, .664), (0, .654), (0, .643)], .0032, ink)
+stroke('MouthWavy', [(x, .632 + .0065 * math.sin(x / .044 * 2.5 * math.pi)) for x in np.linspace(-.044, .044, 30)], .0040, ink)
+stroke('MouthFlat', [(x, .633) for x in np.linspace(-.020, .020, 7)], .0038, ink)
+hole = dome('MouthOpen', (.0270, .0255, .0080), ink, 28, 12); attach(hole, 'Head', frame(0, .621, -.0020))
+for v in hole.data.vertices:
+    if v.co.y > 0: v.co.y *= .55
+tongue = dome('Tongue', (.0170, .0115, .0050), red, 20, 8); tongue.parent = hole; tongue.matrix_parent_inverse = Matrix(); tongue.location = (0, -.0115, .0042)
+blep = dome('Blep', (.0125, .0165, .0065), red, 20, 10); attach(blep, 'Head', frame(.004, .620, .001))
 
-w, l = .0165, .0470
+w, l = .0150, .0440
 cross = [(-w, l), (-w, w), (-l, w), (-l, -w), (-w, -w), (-w, -l), (w, -l), (w, -w), (l, -w), (l, w), (w, w), (w, l)]
 pad = slab('Pad', cross, .0150, material('pad', (.106, .392, .855), .38), .0050)
-attach(pad, 'Spine1', frame(*shape.PAD, -.0045, shape.torso))
+attach(pad, 'Spine1', frame(*shape.PAD, -.0045))
 g = shape.KEY_GAP
 for n, (x, z), c in (('KeyUp', (0, g), (.945, .390, .390)), ('KeyLeft', (-g, 0), (.255, .745, .545)), ('KeyRight', (g, 0), (.975, .775, .300)), ('KeyDown', (0, -g), (.330, .690, .925))):
-    m = frame(*shape.KEYS, 0, shape.torso)
-    q, _ = shape.front(shape.KEYS[0] + x, shape.KEYS[1] + z, shape.torso)
+    m = frame(*shape.KEYS, 0)
+    q, _ = front(shape.KEYS[0] + x, shape.KEYS[1] + z)
     m.translation = B(q) - m.col[2].to_3d() * .0045
-    o = slab(n, [(.0172 * math.cos(t), .0172 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)], .0150, material(n, c, .38), .0046)
+    o = slab(n, [(.0166 * math.cos(t), .0166 * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 28, endpoint=False)], .0150, material(n, c, .38), .0046)
     attach(o, 'Spine1', m)
+
+for side, ring, m in hearts:
+    o = slab('Heart' + side, [(x * .82, y * .82) for x, y in ring], .0120, love, .0050); attach(o, 'Head', m)
 
 total = 0
 for o in scene.objects:
     if o.type == 'MESH':
         o.data.calc_loop_triangles(); total += len(o.data.loop_triangles)
 print('삼각형', total, '몸', len(body.data.loop_triangles))
-bpy.ops.export_scene.gltf(filepath=argv[1], export_format='GLB', export_animations=False, export_image_format='AUTO', export_yup=True, export_skins=True)
-print('GLB', os.path.getsize(argv[1]))
+bpy.ops.export_scene.gltf(filepath=argv[3], export_format='GLB', export_animations=False, export_image_format='AUTO', export_tangents=False, export_yup=True, export_skins=True)
+print('GLB', os.path.getsize(argv[3]))
 
-if len(argv) > 2:
-    for n in ('HappyL', 'HappyR', 'MouthSad', 'MouthOpen', 'Tongue'): bpy.data.objects[n].hide_render = True
+if len(argv) > 4:
+    for o in scene.objects:
+        if any(o.name.startswith(k) for k in ('Happy', 'Sleep', 'Squeeze', 'Dizzy', 'Heart', 'Lid', 'MouthSad', 'MouthWavy', 'MouthFlat', 'MouthOpen', 'Tongue', 'Blep')): o.hide_render = True
     scene.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in scene.render.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'
     scene.render.resolution_x = scene.render.resolution_y = 640
     scene.view_settings.view_transform = 'Standard'
@@ -300,7 +289,7 @@ if len(argv) > 2:
 
     def shot(file, deg, h=.5):
         a = math.radians(deg); c = Vector((0, 0, .5)); cam.location = c + Vector((math.sin(a) * 4, -math.cos(a) * 4, h - .5))
-        cam.rotation_euler = (c - cam.location).to_track_quat('-Z', 'Y').to_euler(); scene.render.filepath = f'{argv[2]}/{file}.png'; bpy.ops.render.render(write_still=True)
+        cam.rotation_euler = (c - cam.location).to_track_quat('-Z', 'Y').to_euler(); scene.render.filepath = f'{argv[4]}/{file}.png'; bpy.ops.render.render(write_still=True)
 
     def turn(n, axis, deg):
         b = rig.pose.bones[name(n)]; bpy.context.view_layer.update(); h = b.head.copy()

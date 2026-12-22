@@ -186,6 +186,6 @@ assert.deepEqual([...chunks.keys()].sort(), Array.from(PX_CHAT_INDEX.meta, m => 
 for (const {id} of DATA.items) assert(chunks.has('a:' + id), '챗봇 자료에 빠진 글 ' + id)
 assert.equal([...chunks.keys()].filter(id => id.startsWith('t:')).length, TERMS.length, '챗봇 자료의 용어 수가 다릅니다.')
 assert(lstatSync(join(root, 'models/cat.glb')).size <= 1.5e6, '고양이 모형 용량 초과')
-for (const k of ['petIdle', 'petFace']) assert(lstatSync(join(root, ART[k])).size <= 30720, '고양이 준비 그림 용량 초과 ' + k)
+for (const k of ['petIdle', 'petFace', 'petHome', 'petHomeLit', 'petHomeFront']) assert(lstatSync(join(root, ART[k])).size <= 30720, '고양이 준비 그림 용량 초과 ' + k)
 assert.deepEqual([...files].sort(), [...expected].sort(), '누락된 파일이나 공개 목록 밖의 파일이 있습니다.')
 console.log('공개 빌드 검사 통과', PX_VERSION, '· 원고', DATA.items.length, '· 파일', files.size)

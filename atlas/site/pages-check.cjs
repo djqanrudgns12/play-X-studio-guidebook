@@ -34,11 +34,21 @@ const mascot = async p => {
   await p.waitForFunction(t=>PXPet.debug().frame>t+.2,b.frame)
 }
 const conversation = async (p,asked) => {
-  // 끌기로는 열리지 않고 누르면 열립니다.
+  // 끌기로는 열리지 않고 놓은 자리에 머물며, 집에 넣고 꺼낼 수 있고, 누르면 열립니다.
+  const settled=()=>p.waitForFunction(()=>{const d=PXPet.debug();return !d.busy&&d.z===0})
   const at=await p.locator('#pet .petHit').boundingBox(),x=at.x+at.width/2,y=at.y+at.height/2
   await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-60,y-80,{steps:4});await p.mouse.up()
   assert(await p.evaluate(()=>document.querySelector('#chat').hidden),'끌었는데 채팅창이 열렸습니다.')
-  await p.waitForFunction(()=>PXPet.debug().y===0)
+  const mark=await p.evaluate(()=>{PXPet.hold(6e4);const {x,y}=PXPet.debug();return {x,y}})
+  await settled()
+  const rest=await p.evaluate(()=>{const {x,y}=PXPet.debug();return {x,y}})
+  assert(Math.hypot(rest.x-mark.x,rest.y-mark.y)<2,'놓은 자리에 착지하지 않았습니다.')
+  await p.evaluate(()=>PXPet.home())
+  await p.waitForFunction(()=>{const d=PXPet.debug();return d.mode==='home'&&!d.busy})
+  assert(await p.evaluate(()=>!document.querySelector('#petHomeFront').hidden&&JSON.parse(localStorage.getItem('px-guide-chat')).petHome),'집에 들어간 상태를 저장하지 못했습니다.')
+  await p.click('#pet .petHit')
+  await p.waitForFunction(()=>{const d=PXPet.debug();return d.mode==='free'&&!d.busy})
+  assert(await p.evaluate(()=>{PXPet.hold(6e4);return document.querySelector('#chat').hidden}),'집에서 나오는 누르기에 채팅창이 열렸습니다.')
   await p.waitForTimeout(500)
   await p.click('#pet .petHit')
   await p.waitForFunction(()=>document.querySelector('[data-usage]')?.innerText.includes('10/50'))
