@@ -136,7 +136,7 @@ async function render(){
   if(narrow.matches)nav.inert=true
   return
  }
- const crumb=fault||missing?'':breadcrumbHTML(key,c,o,subgroup(c,y))
+ const crumb=missing?breadcrumbHTML('lost'):breadcrumbHTML(key,c,o,subgroup(c,y))
  const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},recommend:()=>decisionPage(x),paths:()=>pageIntro('목적별 찾기','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
  main.innerHTML=crumb+(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())
  PX_FOOTER?.sync(key)
@@ -254,7 +254,7 @@ document.addEventListener('click',async e=>{
  if(save){
   if(saved.has(save))saved.delete(save);else saved.add(save)
   const persisted=saveStore('save',[...saved])
-  if(main.className==='saved'){main.innerHTML=savedPage()}
+  if(main.className==='saved'){main.innerHTML=breadcrumbHTML('saved')+savedPage()}
   else {b.outerHTML=bookmark(save,b.classList.contains('soft'));$('[data-save="'+save+'"]')?.focus({preventScroll:true})}
   $('#count').textContent=saved.size
   say((saved.has(save)?'보관함에 저장했습니다.':'보관함에서 제거했습니다.')+(persisted?'':' · 이 창에서만 유지됩니다'))

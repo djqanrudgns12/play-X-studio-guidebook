@@ -10,8 +10,9 @@
 .onpage button:hover{color:var(--blue)}
 .onpage button[aria-current]{color:var(--px-accent);font-weight:var(--px-fw-semibold);border-color:var(--blue)}
 @media(min-width:1280px){
- #main.reading{display:grid;grid-template-columns:minmax(0,870px) 147px;gap:0 clamp(30px,3vw,61px);max-width:calc(1078px + 2 * var(--pad))}
- #main.reading .onpage{display:block;position:sticky;top:calc(var(--navH) + 44px);align-self:start;margin-top:8px}
+ #main.reading{display:grid;grid-template-columns:minmax(0,870px) 147px;grid-template-rows:max-content 1fr;gap:0 clamp(30px,3vw,61px);max-width:calc(1078px + 2 * var(--pad))}
+ /* 오른쪽 목차는 경로와 본문 두 행에 걸쳐 배치합니다. */
+ #main.reading .onpage{display:block;grid-column:2;grid-row:1 / span 2;position:sticky;top:calc(var(--navH) + var(--px-page-pad) + var(--px-raw-space-2));align-self:start;margin-top:var(--px-raw-space-2);max-height:calc(100dvh - 145px);overflow:auto}
  #main.reading .copyurl{display:none}
 }
 .tally{position:absolute;z-index:2;right:12px;top:14px;color:var(--px-surface-stage-deep);padding:7px 13px;background:var(--px-surface-white-glass);border-radius:22px;font-size:15px;font-weight:600;line-height:1.4}
@@ -65,7 +66,6 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
 @media print{#bar,#nav,.actions,.tabs,.onpage,.copyurl,.train button,.start,.playtools,.skip,footer{display:none!important}#main,#work,#main.reading{display:block;margin:0;max-width:none;padding:0}figure,.term,.fieldcase{break-inside:avoid}body{font:12pt/1.6 var(--px-font-ui)}}
 
-@media(min-width:1280px){#main.reading .onpage{grid-column:2;grid-row:1;max-height:calc(100dvh - 145px);overflow:auto}}
 .exhibit figcaption a{justify-content:flex-start}.exhibit figcaption small{color:var(--px-text-muted)}
 .navlinks>section:last-child{padding-bottom:20px}
 @media(min-width:768px){.casejump{margin-top:24px}.casejump img{width:110px}}

@@ -117,7 +117,6 @@ function closeLevelPopover(returnFocus=false){
 }
 
 function breadcrumbHTML(key,c,o,sub){
- if(key==='home')return ''
  const parts=[['home','홈']]
  if(o){
   if(o.id==='legacy'||o.archived){
@@ -130,28 +129,17 @@ function breadcrumbHTML(key,c,o,sub){
   }
  }else if(c){
   parts.push(['topic/'+c.id,c.name])
-  if(sub){
-   const s=c.subs[sub-1]
-   if(s){parts[parts.length-1]=['topic/'+c.id,c.name];parts.push(['',s[1]])}
-  }else{
-   parts[parts.length-1]=['',c.name]
-  }
+  const section=c.subs[sub-1]
+  if(section)parts.push(['',section[1]])
  }else if(key==='compare'){
   const n=Number((location.hash.split('/')[1])||0)
   const fam=PAIRS[n]||PAIRS[0]
   parts.push(['compare','도구 비교'],['',fam[0]])
- }else if(key==='lexicon'){
-  parts.push(['','용어 백과'])
  }else if(key==='recommend'){
-  const n=Number((location.hash.split('/')[1])||0)
-  const ch=CHOICES[n]
-  parts.push(['recommend/0','상황별 추천'])
-  if(ch)parts.push(['',ch[0]])
-  else parts[parts.length-1]=['','상황별 추천']
- }else if(shell[key]){
-  parts.push(['',shell[key]])
- }else{
-  parts.push(['','찾을 수 없는 페이지'])
+  const ch=CHOICES[rankIndex(location.hash.split('/')[1])]
+  parts.push(['recommend/0',shell.recommend],['',ch[0]])
+ }else if(key!=='home'){
+  parts.push(['',shell[key]||'찾을 수 없는 페이지'])
  }
  const total=parts.length
  const itemsHTML=parts.map(([to,label],i)=>{

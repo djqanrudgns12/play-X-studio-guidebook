@@ -33,6 +33,14 @@ const run = async (type,width,height) => {
       await p.waitForFunction(k=>window.PX_RELEASE===true&&pathNow===k&&!document.querySelector('main.lost'),key)
       await p.evaluate(()=>document.fonts.ready)
       assert(await p.isVisible('main h1'))
+      const current=p.locator('main > nav[aria-label="현재 위치"] [aria-current="page"]')
+      assert.equal(await current.count(),1,key+' 현재 위치 중복 또는 누락')
+      assert(await current.isVisible(),key+' 현재 위치 숨김')
+      if(key.startsWith('read/')){
+        const gap=await p.evaluate(()=>document.querySelector('main h1').getBoundingClientRect().top-
+          document.querySelector('main > .px-crumb').getBoundingClientRect().bottom)
+        assert(gap>=0 && gap<=24,key+' 경로와 제목 사이 간격 '+gap+'px')
+      }
       assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
       routes.push(key)
     }
@@ -100,6 +108,20 @@ const run = async (type,width,height) => {
       await p.goBack()
       await ready('read/githubpages')
     }
+    await p.evaluate(()=>{location.hash='read/vibe'})
+    await ready('read/vibe')
+    const crumb=p.locator('main > .px-crumb')
+    assert.deepEqual(await crumb.locator('li').allTextContents(),['홈','바이브 코딩','기획과 검증','바이브 코딩'])
+    await p.click('main .actions [data-save="vibe"]')
+    await crumb.locator('a[href="#topic/basics/design"]').click()
+    await ready('topic/basics/design')
+    for(const route of ['paths','compare','scenes','lexicon','contents','sources','saved']){
+      await p.evaluate(route=>{location.hash=route},route)
+      await ready(route)
+    }
+    await p.click('main [data-save="vibe"]')
+    assert.equal(await crumb.locator('[aria-current="page"]').innerText(),'보관함')
+    assert(await p.isVisible('main .empty'))
     assert.deepEqual(posts,[])
     assert.deepEqual(errors,[])
     console.log(JSON.stringify({name,build,width,height,routes,errors,posts}))

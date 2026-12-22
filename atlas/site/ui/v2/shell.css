@@ -63,7 +63,12 @@ body.gate-open #main {
   width: 100%;
   flex: 1 0 auto;
   min-height: 0;
+  padding-top: var(--px-page-pad);
   padding-bottom: var(--px-raw-space-12);
+}
+
+#main .pageintro {
+  margin-top: 0;
 }
 
 body.closeNav #work,

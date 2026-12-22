@@ -382,13 +382,14 @@
 
 /* ── 3. 전 라우트 브레드크럼 (PC 4단 / 태블릿 3단 / 모바일 2단 CSS 절삭) ── */
 .px-crumb {
-  margin-bottom: var(--px-raw-space-3);
+  margin-bottom: var(--px-raw-space-1);
   min-width: 0;
 }
 
 .px-crumb ol {
   display: flex;
   align-items: center;
+  min-height: var(--px-touch-min);
   flex-wrap: nowrap;
   gap: var(--px-raw-space-1);
   list-style: none;
@@ -415,12 +416,13 @@
 
 .px-crumb a {
   display: block;
+  min-width: 0;
+  line-height: var(--px-touch-min);
   max-width: var(--px-crumb-max);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   color: var(--px-text-muted);
-  padding: var(--px-raw-space-1) 0;
 }
 
 .px-crumb a:hover {
