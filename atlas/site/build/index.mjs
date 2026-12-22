@@ -1,7 +1,7 @@
 import {compactCoast} from './coast.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
-import {fileURLToPath} from 'node:url'
+import {fileURLToPath,pathToFileURL} from 'node:url'
 import {execFileSync,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {build,transformSync} from 'esbuild'
@@ -93,7 +93,7 @@ const licenses=fs.readdirSync(out('licenses')).map(n=>[n,'licenses/'+n])
 const iconNames=new Set([...data.cats.map(c=>c.icon),'flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
 for(const name of iconNames){
  const f='node_modules/lucide/dist/esm/icons/'+name+'.mjs'
- const list=(await import(path.resolve(f))).default
+ const list=(await import(pathToFileURL(path.resolve(f)).href)).default
  icons[name]=list.map(([tag,props])=>'<'+tag+' '+Object.entries(props).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>').join('')
 }
 for(const mod of ['matter','planck','drawing','space','arcade','pixi','excalibur','konva','rapier','babylon','billboard']){
