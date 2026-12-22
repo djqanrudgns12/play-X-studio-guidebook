@@ -23112,7 +23112,8 @@
     "short": "게임을 한 번 계산해 화면에 그려 내는 정지 화면 단위",
     "example": "캐릭터가 벽에 닿는 순간 3 Frame 동안 흰색으로 깜박이게 만듭니다.",
     "contrast": "Frame은 화면 한 장 단위이고, FPS는 1초 동안 화면이 몇 Frame 바뀌는지 세는 속도입니다.",
-    "say": "공격 판정이 5 Frame 동안만 유지되도록 타이머를 맞춰 주세요."
+    "say": "공격 판정이 5 Frame 동안만 유지되도록 타이머를 맞춰 주세요.",
+    "seen": "브라우저 개발자 도구의 Performance 프레임 타임라인"
   },
   {
     "term": "Game Engine",
@@ -23134,7 +23135,8 @@
     "short": "렌더링·물리·입력·소리를 묶어 제공하는 게임 제작 도구",
     "example": "2D 학급 퀴즈 게임을 만들 때 Godot나 Unity 같은 Game Engine을 고릅니다.",
     "contrast": "라이브러리는 필요한 기능만 골라 붙이지만, 엔진은 장면 편집기와 실행 구조 전체를 제공합니다.",
-    "say": "초등학생용 2D 플랫폼 게임에 맞는 가벼운 Game Engine을 추천해 주세요."
+    "say": "초등학생용 2D 플랫폼 게임에 맞는 가벼운 Game Engine을 추천해 주세요.",
+    "seen": "새 프로젝트 시작 시 고르는 Godot·Unity·Phaser 도구"
   },
   {
     "term": "Game Object",
@@ -23151,25 +23153,26 @@
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "장면 안에 배치되어 위치와 기능을 담는 기본 개체",
     "example": "점프 게임에서 주인공 캐릭터와 코인 하나하나가 각각 Game Object로 배치됩니다.",
     "contrast": "Prefab은 재사용할 원본 설계도이고, Game Object는 장면에 실제로 놓인 개체입니다.",
-    "say": "코인마다 회전과 충돌 기능을 가진 Game Object를 생성해 주세요."
+    "say": "코인마다 회전과 충돌 기능을 가진 Game Object를 생성해 주세요.",
+    "seen": "Unity Hierarchy 창에 배치된 GameObject 항목"
   },
   {
     "term": "Godot",
     "ko": "고도 엔진",
-    "meaning": "MIT 라이선스로 로열티 없이 쓸 수 있는 가벼운 멀티플랫폼 게임 엔진입니다. 모든 요소를 노드(Node)와 씬(Scene)으로 조립하며 GDScript와 C#을 지원합니다.",
+    "meaning": "MIT 라이선스로 로열티 없이 쓸 수 있는 가벼운 멀티플랫폼 게임 엔진입니다. 모든 요소를 노드(Node)와 씬(Scene)으로 조립하며 GDScript와 C#을 지원하지만, Godot 4에서 C# 프로젝트는 현재 웹(HTML5) 내보내기가 지원되지 않아 브라우저 링크로 공유할 수업용 게임은 GDScript를 골라야 합니다.",
     "id": "godot",
     "aka": [
       "Godot Engine",
       "고도"
     ],
     "ref": [
-      "Godot 공식 문서",
-      "https://docs.godotengine.org/"
+      "Godot Engine · Introduction (영어)",
+      "https://docs.godotengine.org/en/stable/about/introduction.html"
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
@@ -23178,20 +23181,21 @@
     "short": "노드와 씬 트리 구조의 무료 오픈소스 2D·3D 게임 엔진",
     "example": "저사양 학교 노트북에서도 가볍게 돌아가는 2D RPG 실습 프로젝트로 Godot을 씁니다.",
     "contrast": "Unity는 컴포넌트 부착 방식이고, Godot은 기능별 노드를 트리 계층으로 중첩해 구성합니다.",
-    "say": "Godot 4 GDScript로 CharacterBody2D 이동과 점프 코드를 작성해 주세요."
+    "say": "Godot 4 GDScript로 CharacterBody2D 이동과 점프 코드를 작성해 주세요.",
+    "seen": "Godot 에디터의 Scene 독과 .tscn 프로젝트 파일"
   },
   {
     "term": "Phaser",
     "ko": "페이저",
-    "meaning": "Canvas와 WebGL 렌더링, 씬 관리, 스프라이트 애니메이션, Arcade·Matter 물리, 입력·오디오 시스템을 통합 제공하는 JavaScript/TypeScript 2D 게임 프레임워크입니다.",
+    "meaning": "Canvas와 WebGL 렌더링, 씬 관리, 스프라이트 애니메이션, Arcade·Matter 물리, 입력·오디오 시스템을 통합 제공하는 JavaScript·TypeScript 2D 게임 프레임워크입니다. 기존 Phaser 3과 최신 Phaser 4 계열이 함께 쓰입니다.",
     "id": "phaser",
     "aka": [
       "Phaser 3",
       "웹 2D 게임 엔진"
     ],
     "ref": [
-      "Phaser 공식 사이트",
-      "https://phaser.io/"
+      "Phaser Guide · What is Phaser? (영어)",
+      "https://phaser.io/oss/docs/phaser/getting-started/what-is-phaser"
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
@@ -23200,12 +23204,13 @@
     "short": "브라우저에서 실행되는 대표 HTML5 2D 웹 게임 프레임워크",
     "example": "설치 없이 링크만으로 교실에서 바로 여는 2D 플랫포머 게임을 Phaser로 제작합니다.",
     "contrast": "Unity는 별도 에디터와 빌드가 필요하지만, Phaser는 웹 코드만으로 브라우저 게임을 바로 만듭니다.",
-    "say": "Phaser 3와 Arcade Physics로 좌우 이동과 점프가 되는 기본 씬을 만들어 주세요."
+    "say": "Phaser와 Arcade Physics로 좌우 이동과 점프가 되는 기본 씬을 만들어 주세요.",
+    "seen": "웹 게임 코드의 new Phaser.Game(config) 설정"
   },
   {
     "term": "Unity",
     "ko": "유니티",
-    "meaning": "GameObject와 Component 기반 구조, 물리·애니메이션·UI 에디터를 갖추고 PC·모바일·웹(WebGL)·XR로 빌드할 수 있는 대표적인 상용 게임 엔진입니다.",
+    "meaning": "GameObject와 Component 기반 구조, 물리·애니메이션·UI 에디터를 갖추고 PC·모바일·웹·XR로 빌드할 수 있는 상용 게임 엔진입니다. Unity 6부터 웹 빌드 대상 이름은 'Web'이며 Build Profiles 창으로 빌드합니다. 웹 빌드는 초기 용량과 브라우저 메모리 제한을 고려해야 합니다.",
     "id": "unity",
     "aka": [
       "유니티 엔진",
@@ -23220,14 +23225,15 @@
     "star": 5,
     "era": "core",
     "short": "C#과 시각적 에디터로 2D·3D 멀티플랫폼 게임을 만드는 엔진",
-    "example": "3D 미니 게임과 인터랙티브 교구를 Unity로 만들어 WebGL과 Windows 앱으로 내보냅니다.",
+    "example": "3D 미니 게임과 인터랙티브 교구를 Unity로 만들어 Windows 앱이나 웹(Web) 빌드로 내보냅니다. 학교 크롬북에서 열 때는 메모리 사용량과 용량을 줄여 배포합니다.",
     "contrast": "Godot은 가벼운 오픈소스 노드 구조이고, Unity는 방대한 에셋 스토어와 C# 생태계를 갖춥니다.",
-    "say": "Unity에서 플레이어가 코인에 닿으면 점수가 오르는 C# 스크립트를 작성해 주세요."
+    "say": "Unity에서 플레이어가 코인에 닿으면 점수가 오르는 C# 스크립트를 작성해 주세요.",
+    "seen": "Unity Hub 프로젝트 목록과 Build Profiles 창"
   },
   {
     "term": "Update / Fixed Update",
     "ko": "업데이트 / 고정 업데이트",
-    "meaning": "Update는 화면을 그릴 때마다 실행되어 입력과 연출을 처리하고, Fixed Update는 정해진 시간 간격으로 실행되어 일관된 물리 연산을 맡습니다.",
+    "meaning": "Update는 화면을 그릴 때마다 실행되어 입력과 연출을 처리하고, Fixed Update는 정해진 시간 간격(Unity 기본 0.02초·50Hz, Godot 기본 60Hz)으로 실행되어 일관된 물리 연산을 맡습니다.",
     "id": "step",
     "aka": [
       "_process / _physics_process",
@@ -23239,12 +23245,13 @@
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "매 프레임 실행 함수와 일정 간격으로 도는 물리 실행 함수",
     "example": "컴퓨터 성능이 달라도 점프 높이가 같도록 중력 계산은 Fixed Update에 넣습니다.",
-    "contrast": "Update는 프레임 속도에 따라 호출 주기가 변하고, Fixed Update는 물리 틱 간격이 일정합니다.",
-    "say": "키 입력은 Update에, 이동 물리 계산은 Fixed Update에 나눠 작성해 주세요."
+    "contrast": "Update는 프레임 속도에 따라 호출 주기가 변하고 Fixed Update는 물리 틱 간격이 일정합니다. 일회성 키 입력(GetKeyDown 등)을 Fixed Update에 넣으면 프레임과 물리 틱이 어긋나 입력이 누락될 수 있으므로 입력 감지는 Update에서 처리합니다.",
+    "say": "키 입력은 Update에, 이동 물리 계산은 Fixed Update에 나눠 작성해 주세요.",
+    "seen": "Unity 스크립트의 Update()와 FixedUpdate() 메서드"
   },
   {
     "term": "Component",
@@ -23268,7 +23275,8 @@
     "short": "오브젝트에 개별 기능을 조립해 붙이는 부품",
     "example": "빈 상자 오브젝트에 Box Collider와 Rigidbody 컴포넌트를 붙이면 바닥에 떨어져 쌓이는 물리 상자가 됩니다.",
     "contrast": "모든 동작을 긴 스크립트 한 파일에 몰아넣으면 발판 하나만 수정해도 다른 물체의 동작까지 함께 꼬입니다.",
-    "say": "적 캐릭터의 체력 관리만 별도 Component로 분리해 주세요."
+    "say": "적 캐릭터의 체력 관리만 별도 Component로 분리해 주세요.",
+    "seen": "Unity Inspector의 Add Component 버튼"
   },
   {
     "term": "Delta Time",
@@ -23291,8 +23299,9 @@
     "era": "core",
     "short": "직전 프레임부터 이번 프레임까지 흐른 시간 간격",
     "example": "매 프레임 x에 5를 더하는 대신 초속 300px에 델타 타임을 곱하면 어떤 주사율 모니터에서도 1초에 300px만 이동합니다.",
-    "contrast": "브라우저 탭을 잠시 다른 곳으로 옮겼다가 돌아오면 델타 타임이 몇 초 단위로 커져 캐릭터가 벽 밖으로 튀어 나가므로 상한값(예: 0.05초)을 제한해야 합니다.",
-    "say": "기기 주사율이 달라도 이동 속도가 같게 Delta Time을 곱해 주세요."
+    "contrast": "브라우저 탭을 옮겼다 돌아오면 델타 타임이 커져 캐릭터가 벽 밖으로 튈 수 있으므로 상한값(예: 0.05초)을 둡니다. 또한 Unity·Godot·Three.js는 초(약 0.0167)를, Phaser의 update(time, delta)는 밀리초(약 16.67)를 넘기므로 단위를 섞지 않도록 주의합니다.",
+    "say": "기기 주사율이 달라도 이동 속도가 같게 Delta Time을 곱해 주세요.",
+    "seen": "Godot _process(delta)와 Phaser update(time, delta)"
   },
   {
     "term": "Entity",
@@ -23304,17 +23313,18 @@
       "ECS 엔티티"
     ],
     "ref": [
-      "Bevy 공식 문서 · Learn",
-      "https://bevyengine.org/learn/"
+      "Unity Entities · Entity component system introduction (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/concepts-ecs.html"
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
-    "star": 4,
+    "star": 2,
     "era": "core",
     "short": "ECS 구조에서 고유 식별자만 가지는 최소 게임 개체",
     "example": "탄막 슈팅에서 총알 수천 발을 위치와 속도 컴포넌트가 붙은 Entity로 관리합니다.",
     "contrast": "Game Object는 객체 안에 메서드와 필드를 함께 묶지만, Entity는 식별 번호 역할에 집중합니다.",
-    "say": "총알과 적을 위치·속도 컴포넌트가 붙은 Entity로 관리하도록 바꿔 주세요."
+    "say": "총알과 적을 위치·속도 컴포넌트가 붙은 Entity로 관리하도록 바꿔 주세요.",
+    "seen": "Unity Entities 패키지의 Entity ID와 컴포넌트 조합"
   },
   {
     "term": "Event / Signal",
@@ -23337,7 +23347,8 @@
     "short": "직접 연결 없이 변화 발생을 방송해 알리는 통신 구조",
     "example": "플레이어가 동전에 닿으면 'coin_collected' 신호만 보내고, 점수판 UI와 효과음 재생기가 각자 이 신호를 받아 자기 할 일을 처리합니다.",
     "contrast": "씬을 떠날 때 등록해 둔 이벤트 리스너를 해제하지 않으면 새 판을 시작할 때마다 점수가 2배, 3배로 중복 올라가는 누수 버그가 발생합니다.",
-    "say": "점수 갱신을 직접 호출하지 말고 Event / Signal 방식으로 연결해 주세요."
+    "say": "점수 갱신을 직접 호출하지 말고 Event / Signal 방식으로 연결해 주세요.",
+    "seen": "Godot Node 독의 Signals 탭과 emit_signal()"
   },
   {
     "term": "Game Loop",
@@ -23360,7 +23371,8 @@
     "short": "입력·계산·그리기를 매 프레임 반복하는 핵심 순환",
     "example": "플레이어가 키를 누르지 않아도 게임 루프가 매 프레임 중력과 이동을 계산해 열차가 선로를 따라 계속 앞으로 굴러갑니다.",
     "contrast": "규칙의 재미 순환인 핵심 플레이 루프(Core Loop)와 이름이 비슷하지만, 게임 루프는 컴퓨터가 매 프레임 화면을 갱신하는 기술 실행 순환을 뜻합니다.",
-    "say": "일시정지 중에는 Game Loop의 위치 계산만 멈추고 화면은 유지해 주세요."
+    "say": "일시정지 중에는 Game Loop의 위치 계산만 멈추고 화면은 유지해 주세요.",
+    "seen": "엔진 내부에서 매 프레임 도는 입력·갱신·렌더 순환"
   },
   {
     "term": "Prefab",
@@ -23384,7 +23396,8 @@
     "short": "여러 번 복제해 배치하는 오브젝트 원본 설계도",
     "example": "코인 프리팹의 획득 효과음을 바꾸면 맵 3곳에 흩어져 놓인 코인 40개가 모두 새 효과음으로 바뀝니다.",
     "contrast": "씬 안에서 일반 복사(Ctrl+D)만 반복하면 나중에 충돌 크기를 수정할 때 물체 40개를 일일이 열어야 합니다.",
-    "say": "코인을 Prefab으로 만들어 스테이지에 열 개 배치해 주세요."
+    "say": "코인을 Prefab으로 만들어 스테이지에 열 개 배치해 주세요.",
+    "seen": "Unity Project 창의 파란 상자 .prefab 자산"
   },
   {
     "term": "Scene",
@@ -23408,7 +23421,8 @@
     "short": "화면이나 스테이지 단위로 물체를 묶은 공간",
     "example": "제목 화면 씬에서 시작 버튼을 누르면 교실 퀴즈 스테이지 씬으로 전환되고, 제한 시간이 끝나면 결과표 씬으로 넘어갑니다.",
     "contrast": "모든 화면과 팝업을 한 씬에 겹쳐 숨김 처리만 하면 이전 판의 타이머나 충돌체가 남아 오류가 생기기 쉽습니다.",
-    "say": "타이틀 화면과 1스테이지를 별도 Scene으로 분리해 전환해 주세요."
+    "say": "타이틀 화면과 1스테이지를 별도 Scene으로 분리해 전환해 주세요.",
+    "seen": "Godot의 .tscn 파일과 Phaser의 Phaser.Scene 클래스"
   },
   {
     "term": "Scene Tree",
@@ -23425,12 +23439,13 @@
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "현재 장면의 모든 노드를 나무 구조로 관리하는 실행 계층",
     "example": "Godot에서 일시정지할 때 Scene Tree의 게임 월드 노드만 멈추고 UI 노드는 살려 둡니다.",
     "contrast": "Scene은 저장된 구성 파일 단위이고, Scene Tree는 실행 중 메모리에 펼쳐진 전체 노드 계층입니다.",
-    "say": "일시정지 메뉴만 동작하도록 Scene Tree의 노드 처리 모드를 나눠 주세요."
+    "say": "일시정지 메뉴만 동작하도록 Scene Tree의 노드 처리 모드를 나눠 주세요.",
+    "seen": "Godot 왼쪽 Scene 독에 펼쳐진 부모·자식 노드 트리"
   },
   {
     "term": "Tick",
@@ -23448,12 +23463,13 @@
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "게임 규칙이나 시뮬레이션을 한 단계 전진시키는 시간 단위",
     "example": "타워 디펜스에서 0.1초마다 한 Tick씩 진행하며 적 이동과 공격을 계산합니다.",
     "contrast": "Frame은 화면을 그리는 주기이고, Tick은 내부 규칙과 시뮬레이션을 갱신하는 주기입니다.",
-    "say": "자원 생산과 적 이동을 1초에 20 Tick 주기로 계산하게 분리해 주세요."
+    "say": "자원 생산과 적 이동을 1초에 20 Tick 주기로 계산하게 분리해 주세요.",
+    "seen": "Unreal Event Tick과 서버 시뮬레이션 갱신 단계"
   },
   {
     "term": "Transform Hierarchy",
@@ -23470,34 +23486,36 @@
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "부모의 위치·회전·크기가 자식에게 이어지는 계층 체계",
     "example": "캐릭터 손에 칼을 자식으로 묶으면 팔을 휘두를 때 칼이 자동으로 따라 움직입니다.",
     "contrast": "월드 좌표는 장면 원점 기준이고, Transform Hierarchy의 로컬 좌표는 부모 기준입니다.",
-    "say": "방패를 캐릭터 오른손 아래 Transform Hierarchy 자식으로 붙여 주세요."
+    "say": "방패를 캐릭터 오른손 아래 Transform Hierarchy 자식으로 붙여 주세요.",
+    "seen": "Unity Hierarchy에서 부모 오브젝트 아래 접힌 자식 목록"
   },
   {
     "term": "Unreal Engine",
     "ko": "언리얼 엔진",
-    "meaning": "Epic Games가 개발한 3D 게임·시뮬레이션 엔진으로, C++과 비주얼 스크립팅(블루프린트), 고품질 실시간 조명·렌더링 기능을 제공합니다.",
+    "meaning": "Epic Games가 개발한 3D 게임·시뮬레이션 엔진으로, C++과 비주얼 스크립팅(블루프린트), 실시간 조명·렌더링 기능을 제공합니다. Unreal Engine 5는 공식 HTML5 웹 내보내기를 지원하지 않아 브라우저로 전달하려면 별도 서버에서 렌더링해 송출하는 Pixel Streaming이 필요합니다.",
     "id": "unreal",
     "aka": [
       "UE5",
       "언리얼"
     ],
     "ref": [
-      "Unreal Engine 공식 문서",
-      "https://dev.epicgames.com/documentation/en-us/unreal-engine/"
+      "Unreal Engine · Understanding the Basics (영어)",
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/understanding-the-basics-of-unreal-engine"
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "사실적인 3D 그래픽과 블루프린트를 갖춘 고성능 게임 엔진",
     "example": "가상 박물관 전시나 고품질 3D 시뮬레이션 콘텐츠를 Unreal Engine으로 제작합니다.",
-    "contrast": "Phaser·Godot은 가벼운 웹·2D 제작에 유리하고, Unreal Engine은 고사양 사실적 3D 표현에 강합니다.",
-    "say": "Unreal Engine 블루프린트로 문 근처에 다가가면 열리는 트리거 흐름을 설명해 주세요."
+    "contrast": "Phaser·Godot은 웹 링크 한 줄로 학생 크롬북에 바로 공유할 수 있지만, Unreal Engine은 설치형 PC·콘솔·모바일 중심이라 웹으로 즉시 배포하는 수업용 미니 게임에는 맞지 않습니다.",
+    "say": "Unreal Engine 블루프린트로 플레이어가 문 앞 Trigger Box에 들어가면 문이 열리도록 노드 구성을 작성해 주세요.",
+    "seen": "Unreal Editor의 블루프린트 그래프와 .uproject 파일"
   },
   {
     "term": "Autoload / Singleton",
@@ -23519,7 +23537,8 @@
     "short": "장면 전환 뒤에도 유지되며 어디서나 접근하는 전역 관리자",
     "example": "스테이지 1에서 2로 넘어가도 누적 점수와 배경음이 끊기지 않게 Autoload에 둡니다.",
     "contrast": "일반 Scene 노드는 장면 교체 시 사라지지만, Autoload / Singleton은 실행 내내 유지됩니다.",
-    "say": "점수와 설정을 유지하는 관리자를 Autoload / Singleton으로 등록해 주세요."
+    "say": "점수와 설정을 유지하는 관리자를 Autoload / Singleton으로 등록해 주세요.",
+    "seen": "Godot Project Settings의 Globals → Autoload 탭"
   },
   {
     "term": "Node",
@@ -23542,7 +23561,8 @@
     "short": "한 가지 역할을 맡아 트리로 조립하는 게임 부품",
     "example": "플레이어 이동 노드 아래에 스프라이트 노드와 충돌체 노드를 자식으로 붙이면 캐릭터가 걸을 때 그림과 판정 상자가 같이 이동합니다.",
     "contrast": "빈 물체 하나에 기능을 여러 개 붙이는 Unity의 컴포넌트 방식과 달리, Godot은 기능마다 별도 노드를 계층으로 쌓습니다.",
-    "say": "Godot 플레이어 아래에 충돌용 Node와 스프라이트를 붙여 주세요."
+    "say": "Godot 플레이어 아래에 충돌용 Node와 스프라이트를 붙여 주세요.",
+    "seen": "Godot Scene 독의 Add Child Node(+) 창"
   },
   {
     "term": "ECS",
@@ -23556,8 +23576,8 @@
       "Bevy ECS"
     ],
     "ref": [
-      "Bevy · ECS 입문 안내",
-      "https://bevy.org/learn/quick-start/getting-started/ecs/"
+      "Unity Entities · Entity component system introduction (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.entities@1.3/manual/concepts-ecs.html"
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
@@ -23565,30 +23585,9 @@
     "era": "core",
     "short": "식별자·데이터·처리 규칙을 분리한 고성능 게임 구조",
     "example": "위치와 속도 데이터를 가진 모든 엔티티만 이동 시스템이 한 번에 순회해 적 1,000마리의 좌표를 빠르게 갱신합니다.",
-    "contrast": "객체 안에 데이터와 동작을 함께 넣는 일반 객체지향(OOP)이나 Unity MonoBehaviour와 다르며, 소형 퀴즈 게임에 무리하게 도입하면 구조만 복잡해집니다.",
-    "say": "적 수천 마리를 동시에 처리할 수 있게 이동 로직을 ECS 구조로 설계해 주세요."
-  },
-  {
-    "term": "Frame-based Movement",
-    "ko": "프레임 기반 이동",
-    "meaning": "Delta Time을 곱하지 않고 매 프레임 고정 픽셀만큼 좌표를 옮기는 방식입니다. 60Hz와 144Hz 모니터에서 게임 속도가 달라지는 문제가 생깁니다.",
-    "id": "step",
-    "aka": [
-      "프레임 종속 이동",
-      "비정규화 이동"
-    ],
-    "ref": [
-      "MDN · Anatomy of a video game",
-      "https://developer.mozilla.org/en-US/docs/Games/Anatomy"
-    ],
-    "group": "게임 개발",
-    "sub": "엔진 구조",
-    "star": 1,
-    "era": "legacy",
-    "short": "경과 시간 대신 프레임 횟수에 기대어 이동 속도를 정하는 옛 방식",
-    "example": "옛 브라우저 게임을 고주사율 모니터에서 켰더니 캐릭터가 두 배 빠르게 움직입니다.",
-    "contrast": "Delta Time 기반 이동은 기기 성능과 무관하게 속도가 같지만, Frame-based Movement는 주사율에 끌려갑니다.",
-    "say": "Frame-based Movement로 짜인 이동 코드를 Delta Time 기준으로 고쳐 주세요."
+    "contrast": "객체 안에 데이터와 동작을 함께 넣는 일반 객체지향(OOP)이나 Unity MonoBehaviour와 달리, Unity DOTS(Entities) 같은 ECS는 데이터와 처리 시스템을 분리합니다. 소형 퀴즈 게임에 무리하게 도입하면 구조만 복잡해집니다.",
+    "say": "적 수천 마리를 동시에 처리할 수 있게 이동 로직을 ECS 구조로 설계해 주세요.",
+    "seen": "Unity Entities(DOTS) 패키지의 System과 IComponentData"
   },
   {
     "term": "Gravity",
@@ -23605,12 +23604,13 @@
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "물체를 일정 방향으로 계속 가속해 떨어뜨리는 물리 힘",
     "example": "점프 뒤 내려올 때 Gravity를 1.5배 키워 묵직하고 경쾌한 착지감을 만듭니다.",
     "contrast": "속도는 현재 움직이는 빠르기이고, Gravity는 매초 속도를 변화시키는 가속도입니다.",
-    "say": "캐릭터가 내려올 때만 Gravity를 1.4배로 높여 점프감을 다듬어 주세요."
+    "say": "캐릭터가 내려올 때만 Gravity를 1.4배로 높여 점프감을 다듬어 주세요.",
+    "seen": "Godot Project Settings → Physics → Default Gravity"
   },
   {
     "term": "Collider",
@@ -23634,12 +23634,13 @@
     "short": "물체끼리 닿았는지 판정하는 보이지 않는 경계",
     "example": "고양이 캐릭터 그림의 뾰족한 귀와 꼬리를 빼고 몸통 크기보다 살짝 작은 둥근 사각형 충돌체를 씌웁니다.",
     "contrast": "화면에 보이는 그림(스프라이트·메시)과 충돌체는 별개여서, 투명 여백이 넓은 그림 크기에 맞춰 충돌체를 자동 생성하면 장애물에 닿기 전 허공에서 패배합니다.",
-    "say": "캐릭터 발 크기에 맞게 박스 Collider 범위를 좁혀 주세요."
+    "say": "캐릭터 발 크기에 맞게 박스 Collider 범위를 좁혀 주세요.",
+    "seen": "Unity의 BoxCollider2D와 Godot의 CollisionShape2D"
   },
   {
     "term": "Collision Layer / Mask",
     "ko": "충돌 레이어 / 마스크",
-    "meaning": "Layer는 자신이 속한 분류 번호이고, Mask는 자신이 부딪힐 대상 분류를 지정하는 비트 필터입니다. 불필요한 충돌을 깔끔하게 걸러 냅니다.",
+    "meaning": "Layer는 '내가 속한 충돌 층'이고, Mask는 '내가 충돌을 감지할 대상 층'을 지정하는 필터입니다. 두 설정을 분리해 필요한 대상끼리만 충돌 검사를 수행합니다.",
     "id": "collision",
     "aka": [
       "충돌 매트릭스",
@@ -23651,12 +23652,13 @@
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "물체 간 충돌 검사 대상과 무시 대상을 구분하는 필터 규칙",
     "example": "플레이어가 쏜 총알이 아군은 통과하고 적과 벽에만 맞도록 Layer와 Mask를 나눕니다.",
-    "contrast": "Trigger는 충돌 시 물리 반발을 끄는 설정이고, Collision Layer / Mask는 검사 자체를 걸러 냅니다.",
-    "say": "아군 총알이 서로 부딪히지 않게 Collision Layer / Mask를 분리해 주세요."
+    "contrast": "Trigger는 물리 반발만 끄는 설정이고 Collision Layer / Mask는 검사 대상 자체를 걸러 냅니다. Layer와 Mask를 거꾸로 체크하면 감지 영역이 전혀 반응하지 않으므로 내가 속한 층과 스캔할 층을 나눠 확인합니다.",
+    "say": "아군 총알이 서로 부딪히지 않게 Collision Layer / Mask를 분리해 주세요.",
+    "seen": "Godot Inspector의 Collision → Layer와 Mask 격자"
   },
   {
     "term": "Friction",
@@ -23673,12 +23675,13 @@
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "맞닿은 두 표면이 미끄러지지 않게 저항하는 물리 계수",
     "example": "얼음 스테이지 바닥의 Friction을 낮춰 캐릭터가 멈출 때 살짝 미끄러지게 합니다.",
     "contrast": "감쇠(Damping)는 공중에서도 속도를 줄이지만, Friction은 다른 표면과 닿을 때만 작용합니다.",
-    "say": "얼음 발판의 Friction 값을 0.05로 낮춰 미끄러지는 느낌을 만들어 주세요."
+    "say": "얼음 발판의 Friction 값을 0.05로 낮춰 미끄러지는 느낌을 만들어 주세요.",
+    "seen": "Physics Material의 Friction 슬라이더와 Box2D friction"
   },
   {
     "term": "Hitbox / Hurtbox",
@@ -23697,17 +23700,18 @@
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "공격 판정 영역과 피해 판정 몸체를 분리한 상자",
     "example": "슈팅 게임에서 주인공 비행기의 허트박스는 기체 중심의 작은 점으로 줄이고, 적을 맞히는 탄환 히트박스는 그림보다 살짝 넓게 잡습니다.",
     "contrast": "몸체 충돌체 하나만 공유하면 공격 검을 휘두를 때 검이 적 탄환에 맞아 주인공이 피해를 입는 엉뚱한 판정이 생깁니다.",
-    "say": "검 휘두르기의 Hitbox / Hurtbox 크기를 조정해 판정을 공정하게 해 주세요."
+    "say": "검 휘두르기의 Hitbox / Hurtbox 크기를 조정해 판정을 공정하게 해 주세요.",
+    "seen": "공격 Area2D와 피격 Area2D를 나눈 전투 충돌 노드"
   },
   {
     "term": "Kinematic Body",
     "ko": "키네마틱 바디",
-    "meaning": "중력이나 외부 충격에 자동으로 밀리지 않고 개발자가 속도와 이동량을 직접 제어하면서도 벽과 바닥 충돌은 감지하는 물체 유형입니다.",
+    "meaning": "중력이나 외부 충격에 자동으로 밀리지 않고 코드가 속도와 이동량을 직접 제어하면서도 벽과 바닥 충돌을 처리하는 물체 유형입니다. Unity는 Rigidbody의 Kinematic 모드를 쓰고, Godot 4에서는 캐릭터용 CharacterBody2D와 이동 발판용 AnimatableBody2D로 역할을 나눕니다.",
     "id": "body",
     "aka": [
       "CharacterBody",
@@ -23719,12 +23723,13 @@
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "물리 힘 대신 코드로 직접 움직이면서 충돌을 처리하는 물체",
-    "example": "플랫포머 주인공이나 좌우로 왕복하는 움직이는 발판을 Kinematic Body로 만듭니다.",
+    "example": "Unity에서 좌우로 왕복하는 이동 발판을 Kinematic Rigidbody2D로 만들고, Godot 4에서는 캐릭터에 CharacterBody2D, 이동 발판에 AnimatableBody2D를 씁니다.",
     "contrast": "Rigid Body는 힘과 질량으로 물리 엔진이 굴리지만, Kinematic Body는 코드가 이동을 직접 지시합니다.",
-    "say": "좌우로 오가는 움직이는 발판을 Kinematic Body로 구현해 주세요."
+    "say": "좌우로 오가는 움직이는 발판을 Kinematic Body로 구현해 주세요.",
+    "seen": "Unity Rigidbody2D의 Body Type → Kinematic"
   },
   {
     "term": "Raycast",
@@ -23747,8 +23752,9 @@
     "era": "core",
     "short": "보이지 않는 광선을 쏴 처음 맞는 대상을 찾는 기법",
     "example": "경비 로봇의 눈에서 플레이어 방향으로 레이캐스트를 쏘아 중간에 교실 벽이 먼저 맞으면 들키지 않은 것으로 처리합니다.",
-    "contrast": "실제로 날아가는 투사체 물체와 달리 레이캐스트는 0초 만에 직선 교차만 검사하므로, 피할 수 있는 탄환이 아니라 즉발 시선·거리 측정에 씁니다.",
-    "say": "발밑으로 Raycast를 쏴서 바닥에 닿았을 때만 점프되게 해 주세요."
+    "contrast": "실제로 날아가는 투사체 물체와 달리 레이캐스트는 현재 프레임에서 즉시 직선 교차를 계산해 시선·거리 측정에 씁니다. 다만 Godot의 RayCast2D 노드는 물리 프레임마다 결과를 갱신하므로 같은 틱 안에서 여러 번 확인하려면 force_raycast_update()를 호출해야 합니다.",
+    "say": "발밑으로 Raycast를 쏴서 바닥에 닿았을 때만 점프되게 해 주세요.",
+    "seen": "Godot RayCast2D 노드와 Unity Physics2D.Raycast()"
   },
   {
     "term": "Rigid Body",
@@ -23762,8 +23768,8 @@
       "상자를 쌓았는데 중력과 무게에 따라 쓰러지지 않아요"
     ],
     "ref": [
-      "Matter.js · 2D 강체 물리",
-      "https://brm.io/matter-js/"
+      "Matter.js API · Matter.Body (영어)",
+      "https://brm.io/matter-js/docs/classes/Body.html"
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
@@ -23772,7 +23778,8 @@
     "short": "중력·마찰·반발력에 따라 움직이는 물리 물체",
     "example": "도미노 블록을 강체로 설정하고 첫 블록을 밀면 무게와 회전 관성에 따라 뒤 블록들이 차례로 넘어집니다.",
     "contrast": "충돌체(Collider)만 있고 강체가 없으면 벽처럼 제자리에 고정될 뿐 떨어지거나 굴러가지 않으며, 강체의 좌표를 코드로 직접 순간이동시키면 물리 계산이 튀어 오릅니다.",
-    "say": "공에 Rigid Body를 붙여 중력과 바닥 튕김을 적용해 주세요."
+    "say": "공에 Rigid Body를 붙여 중력과 바닥 튕김을 적용해 주세요.",
+    "seen": "Unity Rigidbody2D와 Godot RigidBody2D 노드"
   },
   {
     "term": "Static Body",
@@ -23784,17 +23791,18 @@
       "고정 충돌체"
     ],
     "ref": [
-      "Box2D 공식 문서",
-      "https://box2d.org/documentation/"
+      "Box2D · Simulation (Body types) (영어)",
+      "https://box2d.org/documentation/md_simulation.html"
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "움직이지 않고 다른 물체를 막아 주는 고정 충돌체",
     "example": "미로 게임의 모든 벽 타일을 Static Body로 배치해 연산 부담을 줄입니다.",
-    "contrast": "Kinematic Body는 코드로 움직일 수 있지만, Static Body는 제자리에 고정해 최적화합니다.",
-    "say": "미로의 벽과 바닥은 모두 Static Body로 설정해 물리 부하를 줄여 주세요."
+    "contrast": "Static Body는 제자리에 고정해 최적화하는 물체입니다. 좌표를 매 프레임 코드로 옮기면 충돌 마찰과 물리 최적화가 깨지므로 움직이는 발판에는 Kinematic Body나 Godot의 AnimatableBody2D를 씁니다.",
+    "say": "미로의 벽과 바닥은 모두 Static Body로 설정해 물리 부하를 줄여 주세요.",
+    "seen": "Godot StaticBody2D와 Matter.js isStatic: true"
   },
   {
     "term": "Trigger",
@@ -23818,7 +23826,8 @@
     "short": "막지 않고 진입·이탈 순간만 알리는 감지 영역",
     "example": "열차 승강장에 트리거 구역을 두면 열차가 벽에 막히지 않고 그대로 지나가며 진입과 이탈 신호만 발생시킵니다.",
     "contrast": "일반 단단한 충돌체와 달리 통과를 허용하지만, 진입 신호만으로는 열차가 멈췄는지 알 수 없어 정지 상태 검사를 따로 붙여야 합니다.",
-    "say": "결승선 영역을 Trigger로 설정해 통과 시 클리어를 띄워 주세요."
+    "say": "결승선 영역을 Trigger로 설정해 통과 시 클리어를 띄워 주세요.",
+    "seen": "Unity Collider의 Is Trigger 체크 상자"
   },
   {
     "term": "AABB",
@@ -23842,7 +23851,8 @@
     "short": "축에 맞춘 상자로 빠르게 겹침을 판정하는 충돌법",
     "example": "네모난 캐릭터 상자와 발판 상자의 좌우·상하 좌표만 비교해 발이 발판 위에 닿았는지 즉시 판별합니다.",
     "contrast": "경사진 대각선 막대나 회전하는 시소처럼 기울어진 물체에 AABB를 쓰면, 그림은 비어 있는 모서리 허공에서도 충돌이 발생합니다.",
-    "say": "2D 코인 먹기 판정은 가벼운 AABB 충돌 검사로 구현해 주세요."
+    "say": "2D 코인 먹기 판정은 가벼운 AABB 충돌 검사로 구현해 주세요.",
+    "seen": "Phaser Arcade Physics의 사각형 경계 충돌 검사"
   },
   {
     "term": "Matter.js",
@@ -23853,8 +23863,8 @@
       "매터 물리 엔진"
     ],
     "ref": [
-      "Matter.js 공식 사이트",
-      "https://brm.io/matter-js/"
+      "Matter.js · API Docs (영어)",
+      "https://brm.io/matter-js/docs/"
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
@@ -23862,21 +23872,22 @@
     "era": "core",
     "short": "회전·마찰·관절을 지원하는 JavaScript 2D 강체 물리 엔진",
     "example": "과일 합치기(수박 게임)나 도형 쌓기 물리 퍼즐을 Matter.js로 구현합니다.",
-    "contrast": "Arcade Physics는 회전 없는 직사각형 충돌만 다루고, Matter.js는 경사면·회전·다각형 물리를 지원합니다.",
-    "say": "Matter.js로 원형 블록들이 떨어져 쌓이고 굴러가는 물리 캔버스를 만들어 주세요."
+    "contrast": "Phaser의 Arcade Physics는 회전 없는 사각형·원형 충돌만 다루고, Matter.js는 경사면·회전·다각형 물리와 관절을 지원합니다.",
+    "say": "Matter.js로 원형 블록들이 떨어져 쌓이고 굴러가는 물리 캔버스를 만들어 주세요.",
+    "seen": "웹 물리 코드의 Matter.Engine.create() 호출"
   },
   {
     "term": "Physics Material",
     "ko": "물리 재질",
-    "meaning": "얼음, 고무, 진흙처럼 표면의 물리적 반응을 정의하는 설정 파일입니다. 여러 충돌체에 같은 물리 재질을 연결해 한 번에 조정합니다.",
+    "meaning": "얼음, 고무, 진흙처럼 충돌체 표면의 마찰력과 반발력을 묶어 재사용하는 설정 자산입니다. Unity 6부터는 3D 자산 이름도 구형 'Physic Material'에서 'Physics Material'로 통일되었습니다.",
     "id": "body",
     "aka": [
       "Physic Material",
       "표면 물리 설정"
     ],
     "ref": [
-      "Unity 매뉴얼 · Physics",
-      "https://docs.unity3d.com/Manual/PhysicsSection.html"
+      "Unity 6 Manual · Physics Material asset reference (영어)",
+      "https://docs.unity.com/en-us/engine/6000.0/manual/physics-section/physics-overview/collision-section/collider-surfaces/class-physics-material"
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
@@ -23885,7 +23896,8 @@
     "short": "마찰력과 반발 계수 같은 표면 물리 성질을 묶어 재사용하는 자산",
     "example": "고무공과 트램펄린에 같은 탄성 Physics Material을 적용해 일관되게 튕기게 합니다.",
     "contrast": "렌더링 Material은 겉모습과 색상을 정하고, Physics Material은 부딪혔을 때의 물리 반응을 정합니다.",
-    "say": "얼음 바닥용 Physics Material을 따로 만들어 스테이지 2 타일에 적용해 주세요."
+    "say": "얼음 바닥용 Physics Material을 따로 만들어 스테이지 2 타일에 적용해 주세요.",
+    "seen": "Unity Assets → Create → Physics Material 메뉴"
   },
   {
     "term": "Restitution",
@@ -23907,29 +23919,8 @@
     "short": "물체가 부딪힌 뒤 얼마나 탄성 있게 튕겨 나가는지 정하는 값",
     "example": "벽돌 깨기 공의 Restitution을 1로 두어 벽에 닿아도 속력이 줄지 않게 합니다.",
     "contrast": "Friction은 표면을 따라 미끄러지는 움직임을 막고, Restitution은 수직 방향으로 튕겨내는 힘을 정합니다.",
-    "say": "트램펄린 발판의 Restitution을 0.9로 높여 높이 튀어 오르게 해 주세요."
-  },
-  {
-    "term": "Broad Phase",
-    "ko": "광역 충돌 단계",
-    "meaning": "모든 물체를 일일이 비교하지 않고 공간 분할이나 단순 경계 상자로 멀리 떨어진 쌍을 미리 제외해 연산량을 크게 줄이는 단계입니다.",
-    "id": "collision",
-    "aka": [
-      "브로드 페이즈",
-      "1차 충돌 필터"
-    ],
-    "ref": [
-      "Wikipedia · Collision detection",
-      "https://en.wikipedia.org/wiki/Collision_detection"
-    ],
-    "group": "게임 개발",
-    "sub": "물리와 충돌",
-    "star": 2,
-    "era": "core",
-    "short": "충돌 가능성이 있는 물체 쌍만 빠르게 걸러 내는 1단계 검사",
-    "example": "화면의 적 500명 중 서로 가까운 15쌍만 Broad Phase에서 추려 다음 단계로 넘깁니다.",
-    "contrast": "Broad Phase는 대략적인 후보만 빠르게 찾고, Narrow Phase는 정확한 접촉 지점을 계산합니다.",
-    "say": "적이 많아져도 느려지지 않게 격자 기반 Broad Phase 검사를 적용해 주세요."
+    "say": "트램펄린 발판의 Restitution을 0.9로 높여 높이 튀어 오르게 해 주세요.",
+    "seen": "Matter.js의 restitution 옵션과 Unity Bounciness"
   },
   {
     "term": "CCD",
@@ -23953,7 +23944,8 @@
     "short": "이동 경로 전체를 훑어 얇은 벽 관통을 막는 충돌 검출",
     "example": "핀볼 게임의 쇠구슬에만 CCD를 켜 두면 구슬이 최고 속도로 튕겨 나가도 얇은 플리퍼 막대를 뚫지 않고 정확히 반사됩니다.",
     "contrast": "일반 이산 충돌 검사보다 CPU 계산량이 훨씬 크므로 느리게 움직이는 배경 상자까지 전부 켜면 프레임이 떨어지며, 빠른 핵심 물체에만 선별 적용합니다.",
-    "say": "빠른 총알이 벽을 뚫지 않게 강체에 CCD 옵션을 켜 주세요."
+    "say": "빠른 총알이 벽을 뚫지 않게 강체에 CCD 옵션을 켜 주세요.",
+    "seen": "Unity Rigidbody의 Collision Detection → Continuous"
   },
   {
     "term": "Deterministic Physics",
@@ -23965,8 +23957,8 @@
       "고정 결과 물리"
     ],
     "ref": [
-      "Rapier 공식 문서",
-      "https://rapier.rs/docs/"
+      "Rapier JavaScript Guide · Determinism (영어)",
+      "https://rapier.rs/docs/user_guides/javascript/determinism/"
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
@@ -23975,7 +23967,8 @@
     "short": "같은 입력과 초기값이면 어느 기기에서도 결과가 동일한 물리 연산",
     "example": "리플레이 파일에 좌표 대신 키 입력만 저장해도 Deterministic Physics로 장면을 그대로 재현합니다.",
     "contrast": "일반 물리 엔진은 CPU나 브라우저마다 미세하게 궤적이 달라질 수 있지만, 결정론적 물리는 오차를 막습니다.",
-    "say": "입력 리플레이가 어긋나지 않도록 Rapier의 Deterministic Physics 옵션을 켜 주세요."
+    "say": "입력 리플레이가 어긋나지 않도록 Rapier의 Deterministic Physics 옵션을 켜 주세요.",
+    "seen": "Rapier JS 가이드의 Cross-platform determinism 설정"
   },
   {
     "term": "Fixed Timestep",
@@ -23999,7 +23992,8 @@
     "short": "물리 계산만 일정한 시간 간격으로 고정하는 방식",
     "example": "144Hz 모니터에서도 물리 계산은 고정 60Hz 간격으로만 실행해, 모든 학생이 같은 타이밍으로 발판에 착지하도록 맞춥니다.",
     "contrast": "가변적인 Delta Time만으로 중력과 점프를 누적 계산하면 프레임이 살짝 떨어질 때 점프 최고 높이가 달라져 건널 수 없던 틈이 생깁니다.",
-    "say": "점프 높이가 일정하게 Fixed Timestep으로 물리 갱신을 묶어 주세요."
+    "say": "점프 높이가 일정하게 Fixed Timestep으로 물리 갱신을 묶어 주세요.",
+    "seen": "Unity Project Settings → Time → Fixed Timestep"
   },
   {
     "term": "Joint",
@@ -24023,29 +24017,8 @@
     "short": "두 강체를 경첩·스프링·줄로 연결하는 물리 관절",
     "example": "수레 몸체와 두 바퀴를 회전 관절(Revolute Joint)로 이으면 비탈길에서 바퀴가 굴러가며 차체를 앞으로 끌어 내립니다.",
     "contrast": "애니메이션용 뼈대 관절(Rigging)은 정해진 자세를 재생할 뿐이지만, 물리 관절은 중력과 충격에 따라 실시간으로 흔들리며 질량 차이가 너무 크면 관절이 늘어져 떨립니다.",
-    "say": "그네 줄과 발판을 물리 Joint로 연결해 자연스럽게 흔들리게 해 주세요."
-  },
-  {
-    "term": "Narrow Phase",
-    "ko": "정밀 충돌 단계",
-    "meaning": "Broad Phase를 통과한 소수의 물체 쌍에 대해 다각형, 원, 캡슐 등 실제 충돌 모양을 정밀 계산해 접촉 법선과 밀어낼 거리를 구합니다.",
-    "id": "collision",
-    "aka": [
-      "내로 페이즈",
-      "정밀 충돌 판정"
-    ],
-    "ref": [
-      "Wikipedia · Collision detection",
-      "https://en.wikipedia.org/wiki/Collision_detection"
-    ],
-    "group": "게임 개발",
-    "sub": "물리와 충돌",
-    "star": 2,
-    "era": "core",
-    "short": "후보 물체 쌍의 정확한 접촉점과 겹침 깊이를 계산하는 2단계 검사",
-    "example": "경사진 언덕 타일과 캐릭터 발이 닿는 정확한 각도를 Narrow Phase에서 계산합니다.",
-    "contrast": "Broad Phase가 빠른 거르기를 맡는다면, Narrow Phase는 느리지만 정확한 기하 판정을 맡습니다.",
-    "say": "회전하는 사각형 장애물까지 정확히 닿도록 Narrow Phase에 SAT 검사를 넣어 주세요."
+    "say": "그네 줄과 발판을 물리 Joint로 연결해 자연스럽게 흔들리게 해 주세요.",
+    "seen": "Unity HingeJoint2D와 Box2D revolute joint"
   },
   {
     "term": "Tunneling",
@@ -24068,29 +24041,8 @@
     "short": "빠른 물체가 얇은 벽을 충돌 없이 뚫고 지나가는 현상",
     "example": "벽돌 깨기 게임에서 공 속도가 빨라지자 두께 4px짜리 패들을 맞지 않고 그대로 통과해 바닥으로 떨어집니다.",
     "contrast": "충돌체가 빠진 단순 설정 실수가 아니라 이산 시간 간격의 한계이므로, 벽 두께를 늘리거나 연속 충돌 검출(CCD)을 켜야 해결됩니다.",
-    "say": "빠른 공이 벽을 뚫는 Tunneling 현상을 막도록 수정해 주세요."
-  },
-  {
-    "term": "Pixel-perfect Collision",
-    "ko": "픽셀 단위 충돌",
-    "meaning": "단순한 사각형이나 원 대신 두 이미지의 투명하지 않은 픽셀을 비트마스크로 일일이 대조해 겹침을 판정하는 방식입니다. 연산이 무겁고 판정이 지나치게 까다로울 수 있습니다.",
-    "id": "collision",
-    "aka": [
-      "비트마스크 충돌",
-      "픽셀 충돌"
-    ],
-    "ref": [
-      "Wikipedia · Collision detection",
-      "https://en.wikipedia.org/wiki/Collision_detection"
-    ],
-    "group": "게임 개발",
-    "sub": "물리와 충돌",
-    "star": 1,
-    "era": "legacy",
-    "short": "두 스프라이트의 불투명 픽셀이 직접 겹치는지 비교하던 옛 충돌 검사",
-    "example": "탄막 슈팅에서 날개 끝 픽셀에 스쳐 바로 죽는 불편함 때문에 Pixel-perfect Collision 대신 작은 원 히트박스를 씁니다.",
-    "contrast": "Hitbox는 의도적으로 작고 단순한 도형을 쓰지만, Pixel-perfect Collision은 보이는 이미지 외곽을 그대로 씁니다.",
-    "say": "옛 Pixel-perfect Collision 코드를 가벼운 원형 충돌체 판정으로 바꿔 주세요."
+    "say": "빠른 공이 벽을 뚫는 Tunneling 현상을 막도록 수정해 주세요.",
+    "seen": "빠른 공이 얇은 벽을 통과할 때 진단하는 터널링 오류"
   },
   {
     "term": "Game Feel",
@@ -24107,12 +24059,13 @@
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
-    "star": 5,
+    "star": 3,
     "era": "core",
     "short": "조작 반응·시각 연출·효과음이 맞물려 플레이어가 느끼는 손맛",
     "example": "블록을 깰 때 짧은 화면 흔들림과 파편, 경쾌한 소리를 더해 Game Feel을 살립니다.",
     "contrast": "게임 규칙이 승패의 논리를 정한다면, Game Feel은 매 순간 조작하며 느끼는 감각적 반응을 다룹니다.",
-    "say": "점프와 착지에 먼지 효과와 짧은 찌그러짐을 넣어 Game Feel을 높여 주세요."
+    "say": "점프와 착지에 먼지 효과와 짧은 찌그러짐을 넣어 Game Feel을 높여 주세요.",
+    "seen": "타격·점프 조작감을 다듬는 연출·가속 설계 문서"
   },
   {
     "term": "Input Mapping",
@@ -24129,12 +24082,13 @@
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "물리 키와 버튼을 점프 같은 논리 동작 이름으로 연결하는 설정",
     "example": "교실 태블릿과 노트북 모두에서 동작하도록 방향키, WASD, 터치 버튼을 하나의 Input Mapping에 연결합니다.",
     "contrast": "하드코딩 키 검사는 특정 키 코드에 묶이지만, Input Mapping은 동작 이름으로 입력을 분리합니다.",
-    "say": "WASD와 방향키를 이동 동작으로 묶는 Input Mapping을 만들어 주세요."
+    "say": "WASD와 방향키를 이동 동작으로 묶는 Input Mapping을 만들어 주세요.",
+    "seen": "Godot Project Settings → Input Map 액션 목록"
   },
   {
     "term": "Camera Follow",
@@ -24151,12 +24105,13 @@
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "플레이어 움직임에 맞춰 시점이 부드럽게 따라가는 카메라 제어",
     "example": "횡스크롤 게임에서 캐릭터가 오른쪽으로 달릴 때 Camera Follow가 앞쪽 시야를 더 넓게 비춥니다.",
     "contrast": "고정 카메라는 방 전체를 한 화면에 담고, Camera Follow는 캐릭터를 따라 넓은 맵을 비춥니다.",
-    "say": "캐릭터가 빠르게 움직여도 부드럽게 따라오도록 감쇠를 넣은 Camera Follow를 붙여 주세요."
+    "say": "캐릭터가 빠르게 움직여도 부드럽게 따라오도록 감쇠를 넣은 Camera Follow를 붙여 주세요.",
+    "seen": "Phaser의 this.cameras.main.startFollow(player)"
   },
   {
     "term": "Variable Jump Height",
@@ -24173,12 +24128,13 @@
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "버튼을 누르는 길이에 따라 점프 높이가 달라지는 조작 설계",
     "example": "가시 천장이 낮은 구간에서는 버튼을 짧게 눌러 Variable Jump Height로 낮게 점프합니다.",
     "contrast": "고정 점프는 누르는 시간과 무관하게 항상 같은 높이를 뛰지만, 가변 점프는 공중에서 높이를 조절합니다.",
-    "say": "점프 키를 일찍 떼면 상승 속도를 절반으로 줄이는 Variable Jump Height를 넣어 주세요."
+    "say": "점프 키를 일찍 떼면 상승 속도를 절반으로 줄이는 Variable Jump Height를 넣어 주세요.",
+    "seen": "점프 키 해제 시 y 속도를 줄이는 플랫포머 코드"
   },
   {
     "term": "Aim Assist",
@@ -24200,7 +24156,8 @@
     "short": "조준점이 적 근처에 갈 때 감속하거나 살짝 이끌어 주는 보조 기능",
     "example": "태블릿 슈팅 게임에서 학생이 터치로 적을 맞추기 쉽게 약한 Aim Assist를 켭니다.",
     "contrast": "자동 조준(Auto-Aim)은 표적에 완전히 고정하지만, Aim Assist는 플레이어 조작을 유지하며 보정합니다.",
-    "say": "터치 조작에서만 적 근처 조준이 살짝 따라붙는 Aim Assist를 옵션으로 넣어 주세요."
+    "say": "터치 조작에서만 적 근처 조준이 살짝 따라붙는 Aim Assist를 옵션으로 넣어 주세요.",
+    "seen": "게임패드·터치 설정의 Aim Assist Strength 옵션"
   },
   {
     "term": "Assist Mode",
@@ -24222,7 +24179,8 @@
     "short": "속도 조절·무적·자동 보조 등 난이도 장벽을 낮춰 주는 접근성 옵션",
     "example": "저학년 학생도 클리어할 수 있게 게임 속도를 70%로 낮추는 Assist Mode를 설정에 넣습니다.",
     "contrast": "단순 쉬움 난이도는 고정 수치만 바꾸지만, Assist Mode는 필요한 보조 항목만 골라 켤 수 있습니다.",
-    "say": "설정 창에 게임 속도 70%와 무적 토글이 들어간 Assist Mode를 추가해 주세요."
+    "say": "설정 창에 게임 속도 70%와 무적 토글이 들어간 Assist Mode를 추가해 주세요.",
+    "seen": "게임 설정 화면의 속도 조절·무적 Assist Mode 토글"
   },
   {
     "term": "Coyote Time",
@@ -24245,7 +24203,8 @@
     "short": "발판 끝을 벗어난 직후 잠시 점프를 허용하는 보정",
     "example": "절벽 끝에서 0.08초 늦게 스페이스바를 눌러도 캐릭터가 떨어지지 않고 정상적으로 점프해 다음 발판으로 건넙니다.",
     "contrast": "착지 직전 미리 누른 점프를 기억하는 입력 버퍼(Input Buffer)와 짝을 이루며, 유예 시간을 0.3초 넘게 잡으면 허공을 밟고 뛰는 어색한 버그처럼 보입니다.",
-    "say": "절벽 끝에서 점프가 씹히지 않게 Coyote Time을 0.1초 넣어 주세요."
+    "say": "절벽 끝에서 점프가 씹히지 않게 Coyote Time을 0.1초 넣어 주세요.",
+    "seen": "플랫포머 점프 코드의 coyoteTimer 유예 변수"
   },
   {
     "term": "Dead Zone",
@@ -24267,7 +24226,8 @@
     "short": "아날로그 스틱의 미세한 흔들림을 무시하는 중앙 무반응 구간",
     "example": "스틱 입력 크기가 0.15 미만이면 Dead Zone으로 간주해 캐릭터를 제자리에 세워 둡니다.",
     "contrast": "감도(Sensitivity)는 입력을 얼마나 크게 증폭할지 정하고, Dead Zone은 어디까지 입력을 무시할지 정합니다.",
-    "say": "게임패드 스틱에 0.15 반경의 원형 Dead Zone을 적용해 드리프트를 막아 주세요."
+    "say": "게임패드 스틱에 0.15 반경의 원형 Dead Zone을 적용해 드리프트를 막아 주세요.",
+    "seen": "Godot Input Map의 Deadzone 슬라이더 설정"
   },
   {
     "term": "Input Buffer",
@@ -24291,7 +24251,8 @@
     "short": "착지 직전 누른 키를 잠시 기억해 즉시 실행하는 보정",
     "example": "발판에 닿기 0.08초 전에 점프 키를 눌러도 입력 버퍼가 이를 저장해 두어 발이 닿자마자 곧바로 다음 점프로 이어집니다.",
     "contrast": "발판을 떠난 뒤 늦게 누른 입력을 봐주는 코요테 타임(Coyote Time)과 반대 방향의 보정이며, 버퍼 시간을 너무 길게 두면 의도치 않은 자동 점프가 나갑니다.",
-    "say": "착지 직전 누른 점프가 바로 나가게 Input Buffer를 0.1초 넣어 주세요."
+    "say": "착지 직전 누른 점프가 바로 나가게 Input Buffer를 0.1초 넣어 주세요.",
+    "seen": "점프 키 선입력을 저장하는 jumpBufferTimer 코드"
   },
   {
     "term": "Telegraphing",
@@ -24304,8 +24265,8 @@
       "장판 표시"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "Unity Blog · How enemy AI works in video games (영어)",
+      "https://unity.com/blog/how-enemy-ai-works-video-games"
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
@@ -24314,7 +24275,8 @@
     "short": "적의 공격 직전 시각·청각 신호로 위험을 미리 알려 주는 설계",
     "example": "보스가 레이저를 쏘기 0.8초 전에 바닥에 빨간 경고선을 띄워 피할 수 있게 합니다.",
     "contrast": "Anticipation은 동작의 자연스러움을 위한 애니메이션 원리이고, Telegraphing은 플레이어 대응을 돕는 규칙 신호입니다.",
-    "say": "적이 돌진하기 0.6초 전에 빨간 경고 화살표로 Telegraphing을 보여 주세요."
+    "say": "적이 돌진하기 0.6초 전에 빨간 경고 화살표로 Telegraphing을 보여 주세요.",
+    "seen": "적 돌진 직전 바닥에 표시하는 빨간 경고 범위 UI"
   },
   {
     "term": "Virtual Joystick",
@@ -24336,7 +24298,8 @@
     "short": "모바일 터치 화면 위에 띄워 방향 입력을 받는 온스크린 패드",
     "example": "웹 게임을 학교 태블릿에서 열었을 때만 화면 왼쪽 아래에 Virtual Joystick이 나타납니다.",
     "contrast": "화면 스와이프는 순간 방향만 주지만, Virtual Joystick은 지속적인 이동 방향과 세기를 입력합니다.",
-    "say": "터치 기기에서만 왼쪽 하단에 반투명 Virtual Joystick이 표시되게 만들어 주세요."
+    "say": "터치 기기에서만 왼쪽 하단에 반투명 Virtual Joystick이 표시되게 만들어 주세요.",
+    "seen": "모바일 터치 화면 왼쪽 아래의 온스크린 방향 패드"
   },
   {
     "term": "Health / Damage System",
@@ -24353,12 +24316,13 @@
     ],
     "group": "게임 개발",
     "sub": "게임 규칙과 AI",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "체력 수치와 공격·방어·회복·사망 판정을 처리하는 전투 규칙",
     "example": "퀴즈를 틀릴 때마다 플레이어 하트가 1칸 줄어드는 Health / Damage System을 붙입니다.",
     "contrast": "Hitbox / Hurtbox가 맞았는지 판정한다면, Health / Damage System은 맞은 뒤 체력 변화를 계산합니다.",
-    "say": "플레이어와 적 모두 재사용할 수 있는 Health / Damage System 컴포넌트를 만들어 주세요."
+    "say": "플레이어와 적 모두 재사용할 수 있는 Health / Damage System 컴포넌트를 만들어 주세요.",
+    "seen": "플레이어 hp 변수와 takeDamage() 체력 처리 함수"
   },
   {
     "term": "Cooldown",
@@ -24380,7 +24344,8 @@
     "short": "기술이나 아이템을 쓴 뒤 다시 쓰기까지 기다려야 하는 시간",
     "example": "대시 기술에 1.5초 Cooldown을 두고 버튼 위에 남은 시간이 차오르게 표시합니다.",
     "contrast": "캐스팅 시간은 기술이 발동되기 전 기다리는 시간이고, Cooldown은 발동 후 다시 쓰기까지 기다리는 시간입니다.",
-    "say": "대시 스킬에 2초 Cooldown을 넣고 HUD 아이콘에 원형 게이지로 표시해 주세요."
+    "say": "대시 스킬에 2초 Cooldown을 넣고 HUD 아이콘에 원형 게이지로 표시해 주세요.",
+    "seen": "스킬 재사용 대기 시간을 재는 cooldownTimer 변수"
   },
   {
     "term": "FSM",
@@ -24404,7 +24369,8 @@
     "short": "한 번에 하나의 상태와 전환 조건을 나누는 설계",
     "example": "퀴즈 게임을 준비, 문제 출제, 채점, 결과 네 상태로 나누면 채점 상태에서는 학생의 중복 답안 클릭을 자연스럽게 차단합니다.",
     "contrast": "isJumping, isHurt, isPaused 같은 참·거짓 변수를 여럿 늘어놓으면 두 변수가 동시에 참이 되는 예외 조합이 기하급수적으로 늘어나 버그가 터집니다.",
-    "say": "적 AI의 순찰·추격·공격 전환을 FSM 구조로 깔끔하게 짜 주세요."
+    "say": "적 AI의 순찰·추격·공격 전환을 FSM 구조로 깔끔하게 짜 주세요.",
+    "seen": "캐릭터 state 변수와 switch 기반 상태 전환 코드"
   },
   {
     "term": "Inventory System",
@@ -24426,7 +24392,8 @@
     "short": "획득한 아이템을 보관·중첩·장착·사용하는 게임 가방 기능",
     "example": "방 탈출 교육 게임에서 주운 단서와 열쇠를 하단 Inventory System 슬롯에 모아 사용합니다.",
     "contrast": "Loot Table은 무엇이 떨어질지 확률을 정하고, Inventory System은 주운 뒤 보관과 사용을 담당합니다.",
-    "say": "최대 6칸짜리 Inventory System을 만들고 아이템 클릭 시 사용되게 해 주세요."
+    "say": "최대 6칸짜리 Inventory System을 만들고 아이템 클릭 시 사용되게 해 주세요.",
+    "seen": "획득 아이템 배열과 슬롯 UI의 Inventory 목록"
   },
   {
     "term": "Pathfinding",
@@ -24448,7 +24415,8 @@
     "short": "장애물을 피해 출발점에서 목표 지점까지 이동 경로를 계산하는 기법",
     "example": "타워 디펜스에서 플레이어가 길을 막는 타워를 세우면 적의 Pathfinding 경로가 즉시 다시 계산됩니다.",
     "contrast": "Pathfinding은 전체 목적지까지의 큰 경로를 찾고, Steering Behavior는 눈앞의 부드러운 회피와 조향을 맡습니다.",
-    "say": "타워를 배치할 때마다 적들의 Pathfinding 경로를 다시 계산하고 막히면 배치를 막아 주세요."
+    "say": "타워를 배치할 때마다 적들의 Pathfinding 경로를 다시 계산하고 막히면 배치를 막아 주세요.",
+    "seen": "장애물을 피해 목표 좌표를 찾는 findPath() 함수"
   },
   {
     "term": "RNG",
@@ -24471,7 +24439,8 @@
     "short": "치명타·아이템 드롭·맵 배치를 무작위로 뽑는 난수 생성 장치",
     "example": "문제 은행을 섞거나 치명타 20% 확률을 판정할 때 RNG를 호출합니다.",
     "contrast": "Seed는 난수 순서를 결정하는 시작값이고, RNG는 그 값으로 무작위 숫자를 계속 뽑는 장치입니다.",
-    "say": "치명타와 아이템 드롭이 시드로 재현되도록 별도 RNG 함수를 만들어 주세요."
+    "say": "치명타와 아이템 드롭이 시드로 재현되도록 별도 RNG 함수를 만들어 주세요.",
+    "seen": "Godot RandomNumberGenerator와 Math.random() 호출"
   },
   {
     "term": "Spawn",
@@ -24493,7 +24462,8 @@
     "short": "캐릭터·적·아이템을 정해진 위치와 시점에 장면에 등장시키는 동작",
     "example": "화면 바깥 가장자리 4곳에서 2초마다 적이 무작위로 Spawn 되도록 만듭니다.",
     "contrast": "Spawn은 개체를 장면에 등장시키는 동작이고, Object Pool은 등장 시 메모리 생성을 재활용하는 기술입니다.",
-    "say": "적이 플레이어와 너무 가까운 곳에서 Spawn 되지 않도록 안전 거리를 두어 주세요."
+    "say": "적이 플레이어와 너무 가까운 곳에서 Spawn 되지 않도록 안전 거리를 두어 주세요.",
+    "seen": "Unity Instantiate()와 적 생성기 spawnEnemy() 함수"
   },
   {
     "term": "Wave",
@@ -24515,12 +24485,13 @@
     "short": "적 무리가 정해진 구성과 간격으로 차례차례 몰려오는 단계 단위",
     "example": "3번째 Wave부터 빠른 적과 체력이 높은 보스 적이 섞여 등장하도록 표로 정의합니다.",
     "contrast": "스테이지는 맵과 배경이 바뀌는 큰 단위이고, Wave는 같은 맵 안에서 반복되는 공세 단위입니다.",
-    "say": "총 5개 Wave의 적 종류와 스폰 간격을 JSON 배열로 관리하게 만들어 주세요."
+    "say": "총 5개 Wave의 적 종류와 스폰 간격을 JSON 배열로 관리하게 만들어 주세요.",
+    "seen": "타워 디펜스의 waves.json 공세 단계 설정 배열"
   },
   {
     "term": "A*",
     "ko": "에이스타 경로 탐색",
-    "meaning": "출발지에서 지금까지 온 거리와 목적지까지의 예상 남은 거리를 더해 가장 빠른 길을 효율적으로 찾아내는 대표 길 찾기 알고리즘입니다. 타워 디펜스의 적 행군이나 미로 자동 풀이에 널리 씁니다.",
+    "meaning": "출발지에서 지금까지 온 거리와 목적지까지의 예상 남은 거리를 더해 최단 경로를 찾아내는 길 찾기 알고리즘입니다. 타워 디펜스의 적 행군이나 미로 풀이에 씁니다.",
     "id": "astar",
     "aka": [
       "A-Star Search Algorithm",
@@ -24539,7 +24510,8 @@
     "short": "비용과 예상 거리를 더해 최단 경로를 찾는 알고리즘",
     "example": "학생이 미로 중간에 벽 타일을 놓자마자 A* 탐색이 막힌 길을 버리고 열린 통로 중 최단 경로를 새로 계산해 적을 우회시킵니다.",
     "contrast": "사방으로 고르게 퍼져 탐색하는 BFS·다익스트라보다 훨씬 적은 칸만 검사하지만, 추정 거리(휴리스틱)를 실제보다 과대 계산하면 최단 경로를 놓칩니다.",
-    "say": "미로에서 적이 장애물을 피해 오도록 A* 길 찾기 알고리즘을 붙여 주세요."
+    "say": "미로에서 적이 장애물을 피해 오도록 A* 길 찾기 알고리즘을 붙여 주세요.",
+    "seen": "격자 최단 경로를 계산하는 A* 길 찾기 함수"
   },
   {
     "term": "AI NPC",
@@ -24561,7 +24533,8 @@
     "short": "대형 언어 모델을 연결해 상황과 대화에 맞춰 반응하는 비플레이어 캐릭터",
     "example": "역사 수업 탐험 게임에서 학생이 직접 질문하면 조선 시대 상인 AI NPC가 당시 배경에 맞게 답합니다.",
     "contrast": "기존 스크립트 NPC는 정해진 대사 분기만 출력하지만, AI NPC는 입력에 따라 즉석에서 응답을 생성합니다.",
-    "say": "교실 역사 퀴즈 게임에 힌트만 주고 정답은 감추는 AI NPC 대화창을 붙여 주세요."
+    "say": "교실 역사 퀴즈 게임에 힌트만 주고 정답은 감추는 AI NPC 대화창을 붙여 주세요.",
+    "seen": "LLM API를 연결한 NPC 자유 대화 입력창 코드"
   },
   {
     "term": "Behavior Tree",
@@ -24583,7 +24556,8 @@
     "short": "조건과 행동을 나무 구조로 연결해 NPC 판단을 설계하는 AI 기법",
     "example": "경비 NPC가 플레이어를 보면 추격하고, 놓치면 마지막 위치를 수색한 뒤 순찰로 돌아가게 Behavior Tree로 짭니다.",
     "contrast": "FSM은 상태 간 화살표가 많아지면 복잡해지지만, Behavior Tree는 우선순위 나무 구조로 확장이 쉽습니다.",
-    "say": "보스 AI를 근접 공격·원거리 사격·후퇴로 나눈 Behavior Tree로 구성해 주세요."
+    "say": "보스 AI를 근접 공격·원거리 사격·후퇴로 나눈 Behavior Tree로 구성해 주세요.",
+    "seen": "Unreal Behavior Tree 에디터와 LimboAI BTPlayer"
   },
   {
     "term": "I-frames",
@@ -24595,8 +24569,8 @@
       "Invincibility Frames"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "Godot Engine · Coding the player (영어)",
+      "https://docs.godotengine.org/en/stable/getting_started/first_2d_game/03.coding_the_player.html"
     ],
     "group": "게임 개발",
     "sub": "게임 규칙과 AI",
@@ -24605,7 +24579,8 @@
     "short": "피격이나 회피 직후 짧은 시간 동안 피해를 받지 않는 무적 구간",
     "example": "가시에 닿아 피해를 입으면 1초간 캐릭터가 반투명하게 깜박이며 I-frames가 적용됩니다.",
     "contrast": "Hitbox가 공격 영역이라면, I-frames는 일정 시간 동안 Hurtbox 판정을 잠시 꺼 두는 상태입니다.",
-    "say": "피격 직후 0.8초 동안 깜박이면서 추가 피해를 막는 I-frames를 넣어 주세요."
+    "say": "피격 직후 0.8초 동안 깜박이면서 추가 피해를 막는 I-frames를 넣어 주세요.",
+    "seen": "피격 직후 깜박이며 피해를 무시하는 invincibilityTimer"
   },
   {
     "term": "Loot Table",
@@ -24627,7 +24602,8 @@
     "short": "적 처치나 상자 개봉 시 나올 아이템과 가중치 확률을 정리한 표",
     "example": "보물 상자를 열 때 동전 70%, 회복약 25%, 희귀 열쇠 5%가 나오도록 Loot Table을 짭니다.",
     "contrast": "RNG가 무작위 숫자를 뽑는 도구라면, Loot Table은 그 숫자를 어떤 아이템으로 바꿀지 정하는 규칙표입니다.",
-    "say": "적 등급별 보상 확률을 코드 밖 JSON Loot Table로 분리해 주세요."
+    "say": "적 등급별 보상 확률을 코드 밖 JSON Loot Table로 분리해 주세요.",
+    "seen": "아이템별 가중치 확률을 적은 lootTable JSON 표"
   },
   {
     "term": "NavMesh",
@@ -24651,51 +24627,8 @@
     "short": "캐릭터가 걸을 수 있는 바닥만 미리 구운 길 찾기 지도",
     "example": "학교 복도 3D 모델에서 책상과 벽을 제외한 바닥만 NavMesh로 구우면 안내 캐릭터가 책상 모서리를 부드럽게 돌아 목적지로 걸어갑니다.",
     "contrast": "바둑판 칸 위를 이동하는 그리드 기반 길 찾기와 달리 자유로운 각도로 이동하지만, 문이 열리거나 장애물이 새로 생기면 NavMesh를 다시 갱신해야 길을 알아챕니다.",
-    "say": "NPC가 책상을 피해 걷도록 교실 바닥에 NavMesh를 구워 주세요."
-  },
-  {
-    "term": "Steering Behavior",
-    "ko": "조향 행동",
-    "meaning": "목표로 향하기(Seek), 장애물 피하기(Avoid), 동료와 간격 유지하기(Separation) 같은 간단한 힘 벡터를 더해 자연스러운 움직임을 만드는 기법입니다.",
-    "id": "astar",
-    "aka": [
-      "스티어링 AI",
-      "보이드(Boids)"
-    ],
-    "ref": [
-      "Wikipedia · Artificial intelligence in video games",
-      "https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games"
-    ],
-    "group": "게임 개발",
-    "sub": "게임 규칙과 AI",
-    "star": 2,
-    "era": "core",
-    "short": "추격·회피·무리 짓기 같은 이동 힘을 조합하는 자율 이동 AI 기법",
-    "example": "좀비 무리가 한 점에 겹치지 않고 서로 밀어내며 플레이어를 포위하도록 Steering Behavior를 씁니다.",
-    "contrast": "Pathfinding은 지도의 꺾이는 경로점을 계산하고, Steering Behavior는 그 길을 따라 부드럽게 움직이는 힘을 계산합니다.",
-    "say": "적들이 서로 겹치지 않게 분리(Separation) Steering Behavior를 추가해 주세요."
-  },
-  {
-    "term": "Utility AI",
-    "ko": "유틸리티 AI",
-    "meaning": "체력, 거리, 탄약 같은 현재 변수를 곡선 함수에 넣어 행동별 점수를 매기고 최고점 행동을 실행하는 방식입니다. 상황 변화에 유연하게 반응합니다.",
-    "id": "strategy",
-    "aka": [
-      "효용 기반 AI",
-      "점수제 AI"
-    ],
-    "ref": [
-      "Wikipedia · Artificial intelligence in video games",
-      "https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games"
-    ],
-    "group": "게임 개발",
-    "sub": "게임 규칙과 AI",
-    "star": 2,
-    "era": "core",
-    "short": "가능한 행동마다 효용 점수를 계산해 가장 유리한 선택을 고르는 AI",
-    "example": "체력이 30% 아래로 떨어지면 회복 행동의 점수가 공격 점수를 넘도록 Utility AI를 설계합니다.",
-    "contrast": "Behavior Tree는 정해진 우선순위 분기를 따르지만, Utility AI는 연속적인 점수 계산으로 행동을 고릅니다.",
-    "say": "체력과 거리에 따라 공격·회복·엄폐 점수를 계산하는 간단한 Utility AI를 짜 주세요."
+    "say": "NPC가 책상을 피해 걷도록 교실 바닥에 NavMesh를 구워 주세요.",
+    "seen": "Godot NavigationRegion3D의 Bake NavMesh 버튼"
   },
   {
     "term": "Level Design",
@@ -24712,12 +24645,13 @@
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "공간 배치와 장애물·보상 흐름으로 플레이 경험을 설계하는 작업",
     "example": "첫 스테이지에서 떨어져도 죽지 않는 구간에 첫 점프를 배치해 Level Design으로 조작을 가르칩니다.",
     "contrast": "아트 작업이 배경을 꾸미는 일이라면, Level Design은 동선과 도전 리듬 자체를 설계하는 일입니다.",
-    "say": "1단계에서 점프와 코인 먹기를 자연스럽게 익히도록 Level Design 배치를 다듬어 주세요."
+    "say": "1단계에서 점프와 코인 먹기를 자연스럽게 익히도록 Level Design 배치를 다듬어 주세요.",
+    "seen": "스테이지 발판·적·보상 배치를 잡는 맵 설계 작업"
   },
   {
     "term": "Save / Load",
@@ -24734,12 +24668,13 @@
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "플레이 진행 상태를 저장소에 기록하고 나중에 복원하는 기능",
     "example": "학생이 쉬는 시간에 닫았다가 다음 교시에 이어서 풀 수 있게 Save / Load를 localStorage로 붙입니다.",
     "contrast": "Checkpoint는 한 판 안의 임시 부활 지점이고, Save / Load는 게임을 껐다 켜도 남는 영구 기록입니다.",
-    "say": "스테이지 진행과 획득 배지를 localStorage로 Save / Load 하게 구현해 주세요."
+    "say": "스테이지 진행과 획득 배지를 localStorage로 Save / Load 하게 구현해 주세요.",
+    "seen": "localStorage.setItem()과 Godot FileAccess 저장 코드"
   },
   {
     "term": "Checkpoint",
@@ -24761,7 +24696,8 @@
     "short": "실패했을 때 처음이 아닌 중간 지점부터 다시 시작하는 기록 지점",
     "example": "어려운 점프 구간 직전에 깃발 Checkpoint를 두어 떨어져도 바로 앞에서 재도전하게 합니다.",
     "contrast": "Save / Load는 전체 진행 데이터를 디스크에 남기고, Checkpoint는 스테이지 내 부활 위치를 갱신합니다.",
-    "say": "깃발을 지나면 색이 바뀌며 부활 위치가 갱신되는 Checkpoint를 추가해 주세요."
+    "say": "깃발을 지나면 색이 바뀌며 부활 위치가 갱신되는 Checkpoint를 추가해 주세요.",
+    "seen": "중간 깃발 통과 시 respawnPoint를 갱신하는 코드"
   },
   {
     "term": "Difficulty Curve",
@@ -24773,17 +24709,18 @@
       "도전 곡선"
     ],
     "ref": [
-      "Wikipedia · Level design",
-      "https://en.wikipedia.org/wiki/Level_design"
+      "Unity Blog · Difficulty and balancing in video games (영어)",
+      "https://unity.com/blog/difficulty-and-balancing-in-video-games"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "진행에 따라 도전 강도가 올라가고 쉬어 가는 리듬의 변화 곡선",
     "example": "1~2라운드는 연산 1종만 내고 3라운드부터 혼합 문제를 내도록 Difficulty Curve를 완만하게 짭니다.",
     "contrast": "Game Balance는 각 요소 간 수치 균형을 맞추는 작업이고, Difficulty Curve는 시간 흐름에 따른 난이도 변화입니다.",
-    "say": "라운드가 올라갈수록 적 속도와 수가 완만히 늘도록 Difficulty Curve를 조정해 주세요."
+    "say": "라운드가 올라갈수록 적 속도와 수가 완만히 늘도록 Difficulty Curve를 조정해 주세요.",
+    "seen": "스테이지별 속도·적 수를 늘리는 난이도 설정 표"
   },
   {
     "term": "Game Balance",
@@ -24795,22 +24732,23 @@
       "수치 균형"
     ],
     "ref": [
-      "Wikipedia · Game balance",
-      "https://en.wikipedia.org/wiki/Game_balance"
+      "Unity Blog · Difficulty and balancing in video games (영어)",
+      "https://unity.com/blog/difficulty-and-balancing-in-video-games"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "능력치·비용·보상을 조율해 공정하고 흥미로운 선택을 유지하는 작업",
     "example": "타워 디펜스에서 가장 싼 포탑만 도배해도 깨지지 않도록 공격력과 비용의 Game Balance를 맞춥니다.",
     "contrast": "Difficulty Curve가 플레이어 대비 난이도 흐름이라면, Game Balance는 선택지와 규칙 간의 상대적 균형입니다.",
-    "say": "세 종류 타워의 가격 대비 초당 피해량이 비슷하도록 Game Balance 수치를 조정해 주세요."
+    "say": "세 종류 타워의 가격 대비 초당 피해량이 비슷하도록 Game Balance 수치를 조정해 주세요.",
+    "seen": "무기 공격력·가격·체력 수치를 맞추는 밸런스 표"
   },
   {
     "term": "Tilemap",
     "ko": "타일맵",
-    "meaning": "잔디, 벽돌, 물, 계단 같은 작은 정사각형 타일 그림을 격자 칸에 도장 찍듯 배치해 넓은 2D 스테이지를 만드는 방식입니다. 그림 한 장을 통째로 그리는 것보다 메모리 사용이 훨씬 적고 충돌 구역도 한꺼번에 설정됩니다.",
+    "meaning": "잔디, 벽돌, 물, 계단 같은 작은 정사각형 타일 그림을 격자 칸에 배치해 2D 스테이지를 만드는 지도 구조입니다. 타일 그림과 충돌 사전은 Tileset이고, 이를 격자에 놓아 맵으로 엮은 것이 Tilemap입니다. Godot 4.3부터는 구형 TileMap 노드가 지원 중단되어 계층별 TileMapLayer 노드를 씁니다.",
     "id": "platformer",
     "aka": [
       "타일맵",
@@ -24828,8 +24766,9 @@
     "era": "core",
     "short": "작은 그림 타일을 격자에 배치해 2D 맵을 만드는 방식",
     "example": "32×32 픽셀 바닥 타일 8종만으로 교실, 복도, 운동장이 이어진 넓은 탐험 지도를 격자 위에 빠르게 조립합니다.",
-    "contrast": "배경 한 장을 큰 PNG로 불러오는 방식보다 가볍지만, 타일 경계에 1px 미세한 틈(심 라인)이 보이지 않도록 텍스처 여백과 정수 픽셀 배치를 맞춰야 합니다.",
-    "say": "바닥과 벽 레이어를 나눈 Tilemap으로 1스테이지 지도를 구성해 주세요."
+    "contrast": "Tileset은 타일 조각 그림과 충돌 모양을 모아 둔 사전이고 Tilemap은 그 타일을 칸에 배치한 지도입니다. 배경 한 장을 큰 PNG로 불러오는 방식보다 가볍지만, 타일 경계 틈이 보이지 않도록 텍스처 여백과 정수 픽셀 배치를 맞춰야 합니다.",
+    "say": "바닥과 벽 레이어를 나눈 Tilemap으로 1스테이지 지도를 구성해 주세요.",
+    "seen": "Godot TileMapLayer와 Phaser make.tilemap() 호출"
   },
   {
     "term": "Achievement",
@@ -24851,7 +24790,8 @@
     "short": "특정 조건을 달성했을 때 배지나 기록을 해금해 동기를 주는 보상 체계",
     "example": "수학 퍼즐에서 5연속 정답을 맞히면 '암산왕' Achievement 배지 팝업이 뜹니다.",
     "contrast": "Quest는 진행을 위해 반드시 깨야 하는 임무이고, Achievement는 선택적으로 도전해 모으는 기록입니다.",
-    "say": "노데미지 클리어와 코인 50개 수집 Achievement 2종과 해금 토스트를 추가해 주세요."
+    "say": "노데미지 클리어와 코인 50개 수집 Achievement 2종과 해금 토스트를 추가해 주세요.",
+    "seen": "조건 달성 시 해금 배지를 띄우는 achievements 목록"
   },
   {
     "term": "Chunk",
@@ -24873,7 +24813,8 @@
     "short": "넓은 맵을 일정 크기 구역으로 나눠 필요한 부분만 읽고 해제하는 단위",
     "example": "끝없이 펼쳐지는 2D 채굴 게임에서 화면 주변 9개 Chunk만 유지하고 지난 구역은 해제합니다.",
     "contrast": "Scene은 독립된 화면이나 스테이지 단위이고, Chunk는 하나의 넓은 월드를 끊김 없이 나누는 구역 단위입니다.",
-    "say": "무한 러너 맵을 800픽셀 폭의 Chunk 단위로 생성하고 지나간 뒤 삭제해 주세요."
+    "say": "무한 러너 맵을 800픽셀 폭의 Chunk 단위로 생성하고 지나간 뒤 삭제해 주세요.",
+    "seen": "무한 맵을 구역 단위로 생성·해제하는 chunkSize 설정"
   },
   {
     "term": "Dialogue System",
@@ -24886,8 +24827,8 @@
       "비주얼 노벨 대화"
     ],
     "ref": [
-      "Ren'Py 공식 문서",
-      "https://www.renpy.org/doc/html/"
+      "Ren'Py Documentation · Dialogue and Narration (영어)",
+      "https://www.renpy.org/doc/html/dialogue.html"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24896,29 +24837,8 @@
     "short": "NPC 대사·초상화·선택지·분기를 순서대로 진행하는 UI 구조",
     "example": "역사 탐방 게임에서 인물에게 말을 걸면 Dialogue System 창이 열리고 퀴즈 선택지가 뜹니다.",
     "contrast": "HTML dialog 태그는 일반 팝업 창이고, Dialogue System은 게임 스토리 대사와 분기 흐름을 관리합니다.",
-    "say": "JSON 대본을 읽어 타자기 효과와 선택지 분기를 처리하는 Dialogue System을 만들어 주세요."
-  },
-  {
-    "term": "Dungeon Generation",
-    "ko": "던전 생성",
-    "meaning": "공간 분할(BSP), 랜덤 워크, 방 배치 후 최소 신장 트리 연결 같은 알고리즘으로 시작 방, 전투 방, 보스 방이 끊기지 않게 이어진 맵을 만듭니다.",
-    "id": "roguelike",
-    "aka": [
-      "자동 맵 생성",
-      "로그라이크 맵 생성"
-    ],
-    "ref": [
-      "Wikipedia · Procedural generation",
-      "https://en.wikipedia.org/wiki/Procedural_generation"
-    ],
-    "group": "게임 개발",
-    "sub": "레벨과 콘텐츠",
-    "star": 3,
-    "era": "core",
-    "short": "방과 복도를 규칙에 따라 자동 배치해 매 판 새로운 맵을 만드는 기법",
-    "example": "로그라이크 퀴즈 미궁에서 매 판 방 8개와 복도가 자동 연결되도록 Dungeon Generation을 구현합니다.",
-    "contrast": "Perlin Noise는 자연 지형 높낮이에 강하고, Dungeon Generation은 방과 문이 연결된 실내 구조에 쓰입니다.",
-    "say": "방 6개가 겹치지 않고 복도로 모두 연결되는 간단한 Dungeon Generation을 짜 주세요."
+    "say": "JSON 대본을 읽어 타자기 효과와 선택지 분기를 처리하는 Dialogue System을 만들어 주세요.",
+    "seen": "JSON 대본과 선택지 분기를 출력하는 대화창 모듈"
   },
   {
     "term": "Game Jam",
@@ -24940,7 +24860,8 @@
     "short": "짧은 제한 시간 안에 정해진 주제로 게임을 완성하는 집중 제작 행사",
     "example": "동아리 학생들과 주말 48시간 Game Jam을 열어 itch.io에 미니게임 3편을 올립니다.",
     "contrast": "정식 개발은 장기 완성도를 목표로 하지만, Game Jam은 핵심 재미 하나를 빠르게 검증해 배포합니다.",
-    "say": "48시간 Game Jam 범위로 3분 안에 한 판 끝나는 미니게임 기획을 잡아 주세요."
+    "say": "48시간 Game Jam 범위로 3분 안에 한 판 끝나는 미니게임 기획을 잡아 주세요.",
+    "seen": "itch.io의 Game Jams 행사 페이지와 제한 시간 제출"
   },
   {
     "term": "Leaderboard",
@@ -24952,8 +24873,8 @@
       "랭킹 보드"
     ],
     "ref": [
-      "Nakama 공식 문서",
-      "https://heroiclabs.com/docs/nakama/"
+      "Heroic Labs Nakama · Leaderboards (영어)",
+      "https://heroiclabs.com/docs/nakama/concepts/leaderboards/"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24962,7 +24883,8 @@
     "short": "플레이어의 최고 점수와 기록을 순위대로 모아 보여 주는 게시판",
     "example": "학급 타자 연습 게임이 끝나면 닉네임과 최고 타수를 Supabase 기반 Leaderboard에 올립니다.",
     "contrast": "Achievement는 개인의 목표 달성 기록이고, Leaderboard는 여러 플레이어의 점수를 비교해 줄 세웁니다.",
-    "say": "게임 종료 화면에 상위 10명 기록을 보여 주는 Leaderboard를 연결해 주세요."
+    "say": "게임 종료 화면에 상위 10명 기록을 보여 주는 Leaderboard를 연결해 주세요.",
+    "seen": "게임 종료 화면의 상위 점수 순위표와 ORDER BY score"
   },
   {
     "term": "Perlin Noise",
@@ -24984,7 +24906,8 @@
     "short": "지형 높이나 구름처럼 부드럽게 이어지는 무작위 패턴을 만드는 함수",
     "example": "2D 횡스크롤 섬 지형의 언덕 높이를 Perlin Noise로 계산해 매 판 자연스러운 산맥을 만듭니다.",
     "contrast": "일반 RNG는 옆 칸과 완전히 딴판인 값을 주지만, Perlin Noise는 인접 칸이 완만하게 이어집니다.",
-    "say": "시드 값과 1차원 Perlin Noise로 부드러운 언덕 지형을 생성해 주세요."
+    "say": "시드 값과 1차원 Perlin Noise로 부드러운 언덕 지형을 생성해 주세요.",
+    "seen": "p5.js noise()와 Godot FastNoiseLite 지형 생성"
   },
   {
     "term": "Procedural Generation",
@@ -24995,7 +24918,9 @@
       "PCG",
       "Procedural Content Generation",
       "절차적 콘텐츠 생성",
-      "자동 맵 생성"
+      "자동 맵 생성",
+      "Dungeon Generation",
+      "던전 생성"
     ],
     "ref": [
       "Godot · 난수 생성과 시드",
@@ -25008,7 +24933,8 @@
     "short": "규칙과 난수로 매 판 새 지형·문제를 자동 생성함",
     "example": "방 6개를 무작위로 배치하되 '모든 방은 복도로 연결되고 출구까지 반드시 갈 수 있다'는 규칙을 걸어 매 판 새 미로를 만듭니다.",
     "contrast": "아무 제약 없는 단순 무작위 배치와 달리, 생성 직후 도달 가능성(클리어 가능 여부)을 자동 검증하지 않으면 벽에 갇혀 깰 수 없는 판이 나옵니다.",
-    "say": "매 판 새로운 던전이 열리게 Procedural Generation 로직을 넣어 주세요."
+    "say": "매 판 새로운 던전이 열리게 Procedural Generation 로직을 넣어 주세요.",
+    "seen": "규칙과 시드로 매 판 새 미로를 뽑는 맵 생성 함수"
   },
   {
     "term": "Seed",
@@ -25032,7 +24958,8 @@
     "short": "같은 무작위 결과를 재현하게 하는 난수 출발값",
     "example": "학급 활동에서 시드 번호 2026을 입력하면 30명 학생의 태블릿에 모두 똑같은 무작위 보물 지도가 생성됩니다.",
     "contrast": "JavaScript의 기본 Math.random()은 시드를 지정할 수 없어, 버그가 난 무작위 판을 교사가 똑같이 다시 열어 검증하기 어렵습니다.",
-    "say": "같은 Seed를 입력하면 모든 학생에게 같은 미로가 나오게 해 주세요."
+    "say": "같은 Seed를 입력하면 모든 학생에게 같은 미로가 나오게 해 주세요.",
+    "seen": "Godot rng.seed 설정과 시드 입력 미로 재현 칸"
   },
   {
     "term": "Tiled",
@@ -25044,8 +24971,8 @@
       "타일맵 에디터"
     ],
     "ref": [
-      "Tiled 공식 사이트",
-      "https://www.mapeditor.org/"
+      "Tiled Documentation · Introduction (영어)",
+      "https://doc.mapeditor.org/en/stable/manual/introduction/"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -25054,56 +24981,13 @@
     "short": "2D 게임 타일맵과 충돌 레이어를 시각적으로 편집하는 무료 도구",
     "example": "Tiled로 만든 학교 복도 맵 JSON을 Phaser와 Godot에서 바로 불러와 스테이지로 씁니다.",
     "contrast": "Tilemap은 게임 안의 맵 데이터 구조이고, Tiled는 그 맵을 마우스로 그려 내보내는 외부 편집기입니다.",
-    "say": "Tiled에서 내보낸 JSON 맵의 collision 레이어를 벽 충돌체로 등록해 주세요."
-  },
-  {
-    "term": "Wave Function Collapse",
-    "ko": "파동 함수 붕괴 알고리즘",
-    "meaning": "각 칸에 놓일 수 있는 타일 후보 중 가장 경우의 수가 적은 칸부터 하나를 확정하고, 인접 규칙에 맞지 않는 이웃 후보를 연쇄 제거해 맵을 완성합니다.",
-    "id": "seed",
-    "aka": [
-      "WFC",
-      "제약 기반 타일 생성"
-    ],
-    "ref": [
-      "mxgmn · WaveFunctionCollapse",
-      "https://github.com/mxgmn/WaveFunctionCollapse"
-    ],
-    "group": "게임 개발",
-    "sub": "레벨과 콘텐츠",
-    "star": 2,
-    "era": "trend",
-    "short": "타일 인접 규칙을 제약으로 풀어 자연스러운 맵을 자동 생성하는 기법",
-    "example": "길·강·다리 타일이 어색하게 끊기지 않도록 Wave Function Collapse로 마을 지도를 생성합니다.",
-    "contrast": "단순 무작위 타일 배치는 길과 벽이 어긋나지만, Wave Function Collapse는 인접 연결 규칙을 지킵니다.",
-    "say": "도로와 잔디 타일 6종으로 끊김 없는 맵을 뽑는 Wave Function Collapse 함수를 만들어 주세요."
-  },
-  {
-    "term": "Password Save",
-    "ko": "암호 저장 방식",
-    "meaning": "배터리 백업이나 파일 저장이 어려웠던 과거 콘솔·웹 게임에서 스테이지와 보유 상태를 짧은 문자열로 인코딩해 보여 주고, 다음 실행 시 입력해 이어 하던 방식입니다.",
-    "id": "local",
-    "aka": [
-      "패스워드 세이브",
-      "이어하기 암호"
-    ],
-    "ref": [
-      "Wikipedia · Password (video games)",
-      "https://en.wikipedia.org/wiki/Password_(video_games)"
-    ],
-    "group": "게임 개발",
-    "sub": "레벨과 콘텐츠",
-    "star": 1,
-    "era": "legacy",
-    "short": "저장 메모리가 없던 시절 암호 문자열을 적어 두고 진행을 복원하던 방식",
-    "example": "별도 서버 없이도 다른 기기에서 이어 하게 간단한 6자리 Password Save 코드를 발급합니다.",
-    "contrast": "Save / Load는 기기 저장소나 클라우드에 자동 기록하지만, Password Save는 사용자가 코드를 직접 옮깁니다.",
-    "say": "계정 없이 다른 컴퓨터에서 이어 할 수 있게 짧은 Password Save 코드를 생성해 주세요."
+    "say": "Tiled에서 내보낸 JSON 맵의 collision 레이어를 벽 충돌체로 등록해 주세요.",
+    "seen": "Tiled 맵 에디터의 .tmx 파일과 JSON 내보내기"
   },
   {
     "term": "Latency",
     "ko": "통신 지연 시간",
-    "meaning": "학생 기기에서 버튼을 눌러 서버로 요청을 보낸 뒤 응답이 다시 화면에 돌아오기까지 걸리는 시간(밀리초, ms)입니다. 지연 시간이 커지면 실시간 공동 플레이에서 내 캐릭터가 뒤늦게 반응하거나 남의 위치가 순간이동해 보입니다.",
+    "meaning": "데이터 패킷이 출발지에서 목적지까지 이동하는 데 걸리는 시간(ms)입니다. 요청을 보내고 응답이 돌아오기까지의 왕복 시간(RTT), 화면에 다시 그려지기까지의 체감 지연은 서로 구분해 봅니다. 지연이 커지면 공동 플레이에서 내 조작이 늦게 반영되거나 다른 캐릭터가 끊겨 보입니다.",
     "id": "sync",
     "aka": [
       "Ping",
@@ -25120,32 +25004,34 @@
     "sub": "멀티플레이와 네트워크",
     "star": 4,
     "era": "core",
-    "short": "요청을 보낸 뒤 응답이 화면에 돌아오기까지 걸리는 시간",
-    "example": "서버를 미국 서부 대신 서울 리전으로 옮기자 학급 실시간 퀴즈의 왕복 지연 시간이 180ms에서 20ms 수준으로 줄어듭니다.",
+    "short": "데이터 패킷이 출발지에서 목적지까지 도달하는 데 걸리는 지연 시간",
+    "example": "교실 와이파이와 서버 리전별로 브라우저 개발자 도구 Network 탭과 핑 측정으로 실제 왕복 지연(ms)을 재어 보고 가까운 리전을 고릅니다.",
     "contrast": "인터넷 회선 속도(대역폭, Mbps)가 빨라도 서버가 물리적으로 멀거나 학교 와이파이 혼잡이 심하면 지연 시간(ms)이 커져 실시간 게임이 답답해집니다.",
-    "say": "네트워크 Latency가 높을 때도 버튼이 두 번 눌리지 않게 막아 주세요."
+    "say": "네트워크 Latency가 높을 때도 버튼이 두 번 눌리지 않게 막아 주세요.",
+    "seen": "개발자 도구 Network 탭의 요청 왕복 시간(ms)"
   },
   {
     "term": "Lobby",
     "ko": "로비",
-    "meaning": "방 생성, 초대 코드 입력, 참가자 목록 확인, 팀 배정, 준비 완료 확인을 거쳐 모든 인원이 모였을 때 본 경기를 시작하게 해 주는 대기실 시스템입니다.",
+    "meaning": "공개된 방 목록을 실시간으로 보여 주는 대기 공간(예: Colyseus LobbyRoom)과, 참가자들이 모여 준비 상태를 맞추는 경기 방은 구분합니다. 로비 목록에서 방을 숨기는 것만으로는 입장을 막을 수 없으므로, 초대받은 학급 학생인지 서버 인증(onAuth)에서 확인해야 합니다.",
     "id": "colyseus",
     "aka": [
       "대기실",
       "게임 방"
     ],
     "ref": [
-      "Colyseus 공식 문서",
-      "https://docs.colyseus.io/"
+      "Colyseus Docs · Lobby Room (영어)",
+      "https://docs.colyseus.io/matchmaker/lobby"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "게임 시작 전 참가자들이 모여 방을 만들고 준비 상태를 맞추는 대기 공간",
-    "example": "교사가 6자리 방 코드를 띄우면 학생들이 닉네임을 입력해 Lobby에 입장합니다.",
+    "example": "교사가 비공개 방을 만들고 6자리 초대 코드를 띄우면, 학생들이 코드를 입력해 요청하고 서버의 onAuth가 초대 코드를 검증한 뒤 대기 방에 입장시킵니다.",
     "contrast": "Matchmaking이 조건에 맞는 상대를 자동으로 찾아 준다면, Lobby는 모인 인원이 시작 전 대기하고 설정하는 공간입니다.",
-    "say": "6자리 초대 코드로 방을 만들고 준비 완료를 확인하는 Lobby 화면을 만들어 주세요."
+    "say": "6자리 초대 코드로 방을 만들고 준비 완료를 확인하는 Lobby 화면을 만들어 주세요.",
+    "seen": "방 코드 입력 대기 화면과 Colyseus LobbyRoom"
   },
   {
     "term": "Netcode",
@@ -25162,17 +25048,18 @@
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "멀티플레이 게임에서 입력과 상태를 주고받으며 지연을 다루는 통신 코드",
     "example": "실시간 2인 대전 게임에서 핑이 80ms여도 조작이 답답하지 않게 Netcode를 다듬습니다.",
-    "contrast": "일반 웹 API 통신은 요청과 응답을 한 번 주고받지만, Netcode는 초당 수십 번 실시간 상태를 맞춥니다.",
-    "say": "2인 실시간 퀴즈 대결에 맞는 WebSocket 기반 Netcode 구조를 설계해 주세요."
+    "contrast": "일반 웹 API는 단발 요청과 응답을 주고받지만, Netcode는 게임 장르에 맞춰 실시간 이동에서는 입력 전송·지연 보정을, 턴제 게임에서는 차례 검증과 중복 제출 방지를 책임집니다.",
+    "say": "2인 실시간 퀴즈 대결에 맞는 WebSocket 기반 Netcode 구조를 설계해 주세요.",
+    "seen": "Unity Netcode for GameObjects와 멀티 동기화 코드"
   },
   {
     "term": "State Synchronization",
     "ko": "상태 동기화",
-    "meaning": "서버나 호스트가 관리하는 최신 게임 데이터(좌표, 체력, 라운드 점수)를 주기적으로 전송해 모든 플레이어가 같은 세계를 보게 유지하는 과정입니다.",
+    "meaning": "서버나 호스트가 관리하는 게임 데이터(좌표, 체력, 라운드 점수)를 모든 참가자 화면에 일치시키는 과정입니다. Colyseus에서는 참가자가 방에 들어올 때 허용된 전체 상태를 먼저 받고, 이후 바뀐 속성만 주기적으로 반영합니다.",
     "id": "sync",
     "aka": [
       "상태 복제",
@@ -25180,17 +25067,18 @@
       "State Sync"
     ],
     "ref": [
-      "Colyseus 공식 문서",
-      "https://docs.colyseus.io/"
+      "Colyseus Docs · State Synchronization (영어)",
+      "https://docs.colyseus.io/state"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "캐릭터 위치와 점수 같은 게임 상태를 모든 참가자 화면에 맞추는 작업",
     "example": "교실 30명 퀴즈 방에서 남은 시간과 실시간 점수판이 어긋나지 않게 State Synchronization을 맞춥니다.",
-    "contrast": "이벤트 전송은 버튼 클릭 같은 일회성 사건만 보내고, State Synchronization은 현재 전체 상태를 일치시킵니다.",
-    "say": "모든 참가자 화면의 위치와 점수가 일치하도록 Colyseus State Synchronization을 연결해 주세요."
+    "contrast": "일회성 이벤트 메시지는 지나간 알림을 놓치기 쉽지만 State Synchronization은 현재 전체 상태를 유지합니다. 도중 참가나 재접속 시 일회성 알림을 못 받아도 현재 점수·라운드가 맞는지 확인합니다.",
+    "say": "모든 참가자 화면의 위치와 점수가 일치하도록 Colyseus State Synchronization을 연결해 주세요.",
+    "seen": "Colyseus Room state 스키마와 상태 변경 콜백"
   },
   {
     "term": "Authoritative Server",
@@ -25214,13 +25102,14 @@
     "era": "core",
     "short": "중앙 서버가 입력만 받아 승패와 판정을 직접 결정하는 구조",
     "example": "학생 브라우저가 '점수 9999점'을 보내도 권위 서버는 제출된 정답 선택지만 직접 채점해 실제 점수 80점만 순위표에 반영합니다.",
-    "contrast": "학생 기기끼리 결과를 믿고 공유하는 클라이언트 권위(P2P) 방식보다 공정하지만, 서버가 게임 규칙을 직접 실행해야 하므로 서버 코드와 운영 비용이 늘어납니다.",
-    "say": "점수 조작을 막게 Authoritative Server 구조로 채점을 서버에서 해 주세요."
+    "contrast": "최종 판정 주체(권위)와 통신 연결 구조는 별개입니다. 중앙 서버 대신 P2P로 연결하더라도 참가자 한 명이 호스트로 판정을 맡을 수 있으며, 서버 권위 방식은 별도 서버가 규칙을 직접 실행하므로 서버 코드와 운영 비용이 늘어납니다.",
+    "say": "점수 조작을 막게 Authoritative Server 구조로 채점을 서버에서 해 주세요.",
+    "seen": "클라이언트 입력만 받아 서버에서 채점·판정하는 코드"
   },
   {
     "term": "Dedicated Server",
     "ko": "전용 서버",
-    "meaning": "클라이언트 중 한 명이 방장을 맡지 않고, 화면 렌더링이 없는 별도 서버 프로그램이 모든 판정과 상태 관리를 전담해 공정성과 안정성을 높이는 구조입니다.",
+    "meaning": "플레이어 기기 중 한 명이 방장을 맡지 않고, 화면 렌더링이 없는 별도의 중앙 서버 프로그램이 경기 세션을 운영하는 구조입니다. 서버를 따로 둔다고 공정성이 자동 보장되지는 않으며, 최종 판정을 서버가 수행하는지(권위 설계)는 별도로 구현해야 합니다.",
     "id": "colyseus",
     "aka": [
       "데디케이티드 서버",
@@ -25236,13 +25125,14 @@
     "era": "core",
     "short": "플레이어 기기가 아닌 별도 중앙 서버에서 게임 세계를 운영하는 구조",
     "example": "방장 학생의 태블릿이 꺼져도 수업 퀴즈 방이 끊기지 않게 Dedicated Server로 운영합니다.",
-    "contrast": "Peer-to-Peer는 참가자 기기끼리 직접 연결하지만, Dedicated Server는 중립 서버가 경기를 주관합니다.",
-    "say": "방장이 나가도 경기가 유지되도록 Colyseus 기반 Dedicated Server로 구성해 주세요."
+    "contrast": "Peer-to-Peer는 참가자 기기끼리 통신을 나누고, Dedicated Server는 참가자와 분리된 서버가 경기를 돌립니다. 판정 권한을 서버에 두는 Authoritative Server 설계와 함께 쓸 때 조작 방지 효과가 납니다.",
+    "say": "방장이 나가도 경기가 유지되도록 Colyseus 기반 Dedicated Server로 구성해 주세요.",
+    "seen": "화면 없이 중앙에서 경기를 돌리는 전용 게임 서버"
   },
   {
     "term": "Matchmaking",
     "ko": "매치메이킹",
-    "meaning": "대기열에 들어온 플레이어들의 실력 점수, 지연 시간, 희망 모드를 비교해 공정한 경기가 되도록 자동으로 팀과 방을 배정하는 서버 기능입니다.",
+    "meaning": "실력·인원·모드 조건에 맞춰 대기열의 플레이어를 묶거나, 조건에 맞는 기존 방을 찾아 연결하고 없으면 새 방을 만들어 주는 서버 기능입니다. 매치메이커의 자리 예약(seat reservation)과 실제 방 접속 완료는 별개 단계입니다.",
     "id": "nakama",
     "aka": [
       "자동 매칭",
@@ -25258,13 +25148,14 @@
     "era": "core",
     "short": "실력이나 인원 조건이 비슷한 플레이어끼리 자동으로 방을 묶는 시스템",
     "example": "대기 버튼만 누르면 실력이 비슷한 4명이 자동으로 한 방에 모이도록 Matchmaking을 붙입니다.",
-    "contrast": "방 목록 선택은 사용자가 직접 방을 고르지만, Matchmaking은 조건에 맞춰 서버가 자동으로 짝을 짓습니다.",
-    "say": "대기열에 2명이 모이면 자동으로 새 경기 방으로 보내는 간단한 Matchmaking을 짜 주세요."
+    "contrast": "방 목록 선택은 사용자가 방을 직접 고르고, Matchmaking은 서버가 조건에 맞는 방을 찾아 자리를 예약해 줍니다. 예약 응답을 받은 뒤 클라이언트가 실제로 방에 접속해야 참가가 완료됩니다.",
+    "say": "대기열에 2명이 모이면 자동으로 새 경기 방으로 보내는 간단한 Matchmaking을 짜 주세요.",
+    "seen": "Colyseus matchMaker.joinOrCreate() 방 배정 호출"
   },
   {
     "term": "Peer-to-Peer",
     "ko": "P2P(개별 기기 직접 연결)",
-    "meaning": "참가자들의 기기가 서로 직접 연결해 입력과 상태를 교환하는 구조입니다. 서버 유지 비용이 적지만 방화벽 통과 문제와 호스트 이탈, 치트 방어에 취약합니다.",
+    "meaning": "중앙 게임 서버 없이 참가자 기기끼리 데이터를 주고받는 통신 구조입니다. WebRTC로 연결할 때도 초기 접속 정보를 교환하는 시그널링 서버가 필요하며, 학교 방화벽이나 대칭 NAT 환경에서는 직접 연결이 막혀 중계용 TURN 서버와 비용이 들 수 있습니다.",
     "id": "sync",
     "aka": [
       "P2P"
@@ -25278,14 +25169,15 @@
     "star": 3,
     "era": "core",
     "short": "중앙 게임 서버 없이 참가자 기기끼리 데이터를 직접 주고받는 방식",
-    "example": "둘이 하는 협동 퍼즐에서 두 태블릿이 WebRTC로 직접 신호를 주고받습니다. 학교 망에서 직접 연결이 막히면 중계 서버가 필요하고 그때는 비용이 생길 수 있습니다.",
-    "contrast": "Dedicated Server는 중앙 서버가 판정을 독점하지만, Peer-to-Peer는 참가자 기기가 통신을 분담합니다.",
-    "say": "서버 부담을 줄이기 위해 2인 대전 모드는 Peer-to-Peer 연결로 설계해 주세요."
+    "example": "둘이 하는 협동 퍼즐에서 시그널링 서버로 연결 정보를 교환한 뒤 두 태블릿이 WebRTC로 통신합니다. 학교망에서 직접 연결(host·srflx)이 막히면 TURN 중계(relay) 후보가 선택되며 중계 서버 비용이 생길 수 있습니다.",
+    "contrast": "Dedicated Server는 중앙 서버가 경기를 호스팅하고, Peer-to-Peer는 참가자 기기 간 직접 연결을 기본으로 합니다. 다만 실제 학교망에서는 직접 연결인지 TURN 중계 연결인지 후보 유형을 확인해야 합니다.",
+    "say": "서버 부담을 줄이기 위해 2인 대전 모드는 Peer-to-Peer 연결로 설계해 주세요.",
+    "seen": "WebRTC RTCPeerConnection과 ICE 후보 유형 로그"
   },
   {
     "term": "Tick Rate",
     "ko": "틱 레이트",
-    "meaning": "서버가 입력을 수집해 물리·규칙을 갱신하고 결과를 전송하는 초당 횟수(Hz)입니다. 높을수록 반응이 정밀하지만 서버 CPU와 대역폭 부담이 커집니다.",
+    "meaning": "멀티플레이 서버가 1초에 게임 규칙과 물리 상태를 계산하는 횟수(Hz)입니다. 상태 패킷 전송 빈도(patchRate)와 각 기기의 화면 그리기 빈도(FPS)는 서버 계산 빈도와 따로 설정할 수 있습니다.",
     "id": "sync",
     "aka": [
       "서버 틱 속도",
@@ -25293,22 +25185,23 @@
       "Server Tick Rate"
     ],
     "ref": [
-      "Valve 개발자 위키 · Source Multiplayer Networking",
-      "https://developer.valvesoftware.com/wiki/Source_Multiplayer_Networking"
+      "Colyseus Docs · Server Input & Fixed Timestep (영어)",
+      "https://docs.colyseus.io/netcode/server-input"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
     "star": 3,
     "era": "core",
     "short": "멀티플레이 서버가 1초에 게임 상태를 계산하고 갱신하는 빈도",
-    "example": "간단한 웹 멀티 보드게임은 10Hz, 실시간 액션 게임은 20~60Hz Tick Rate로 설정합니다.",
+    "example": "실시간 이동 게임에서 서버 CPU 계산 부하와 캐릭터 움직임의 매끄러움을 비교해 고정 틱 속도를 정하고, 상태 전송 간격은 별도로 조절합니다.",
     "contrast": "FPS는 각 기기 화면의 그리기 속도이고, Tick Rate는 서버가 게임 세계를 갱신하는 속도입니다.",
-    "say": "실시간 이동 동기화 서버의 Tick Rate를 20Hz로 설정하고 클라이언트는 보간해 주세요."
+    "say": "실시간 이동 동기화 서버의 Tick Rate를 20Hz로 설정하고 클라이언트는 보간해 주세요.",
+    "seen": "Colyseus setFixedTimestep()의 서버 초당 갱신 횟수"
   },
   {
     "term": "Client-side Prediction",
     "ko": "클라이언트 측 예측",
-    "meaning": "플레이어가 키를 누르면 서버의 확정을 기다리지 않고 클라이언트에서 즉시 이동을 계산해 보여 준 뒤, 나중에 서버 결과와 다르면 부드럽게 보정합니다.",
+    "meaning": "플레이어가 키를 누르면 서버 판정을 기다리지 않고 내 화면에서 먼저 이동을 계산해 그리는 예측 단계입니다. 이후 서버 상태가 도착하면 서버가 처리한 마지막 입력을 기준으로 남은 미확인 입력만 다시 적용하는 보정(Reconciliation) 단계로 오차를 맞춥니다.",
     "id": "sync",
     "aka": [
       "클라이언트 예측",
@@ -25316,8 +25209,8 @@
       "Client Prediction"
     ],
     "ref": [
-      "Wikipedia · Client-side prediction",
-      "https://en.wikipedia.org/wiki/Client-side_prediction"
+      "Colyseus Docs · Client Prediction & Reconciliation (영어)",
+      "https://docs.colyseus.io/netcode/client-prediction"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
@@ -25325,35 +25218,37 @@
     "era": "core",
     "short": "서버 응답을 기다리지 않고 내 화면에서 먼저 움직여 지연을 감추는 기법",
     "example": "핑이 100ms인 환경에서도 방향키를 누르자마자 캐릭터가 바로 움직이도록 Client-side Prediction을 적용합니다.",
-    "contrast": "Entity Interpolation은 다른 플레이어의 움직임을 부드럽게 잇고, Client-side Prediction은 내 조작 지연을 숨깁니다.",
-    "say": "내 캐릭터 이동이 먹먹하지 않게 Client-side Prediction과 서버 보정 로직을 넣어 주세요."
+    "contrast": "Client-side Prediction은 서버 응답 전 내 입력을 바로 화면에 그리는 예측이고, Reconciliation은 서버 확정 상태와 어긋날 때 남은 입력만 재실행해 고치는 보정입니다. 다른 플레이어 움직임을 잇는 보간(Interpolation)과도 구분합니다.",
+    "say": "내 캐릭터 이동이 먹먹하지 않게 Client-side Prediction과 서버 보정 로직을 넣어 주세요.",
+    "seen": "Colyseus Predict.get()과 로컬 입력 선반영 코드"
   },
   {
     "term": "Lag Compensation",
     "ko": "지연 보상",
-    "meaning": "플레이어가 화면에서 보고 쏜 시점과 서버가 패킷을 받은 시점 사이의 지연(Latency)을 계산해, 서버가 적 위치를 과거로 잠시 되감아 히트 판정을 내립니다.",
+    "meaning": "통신 지연과 클라이언트의 보간 지연 때문에 발사자가 본 상대 위치와 서버의 현재 위치가 어긋나는 문제를 줄이는 서버 기법입니다. 핑 전체를 끝없이 되감지 않고 서버가 정한 최대 허용 시간(예: maxRewindMs) 안에서 발사자가 본 시점의 기록 위치를 조회해 판정합니다.",
     "id": "sync",
     "aka": [
       "래그 보상",
       "시점 되감기 판정"
     ],
     "ref": [
-      "Valve 개발자 위키 · Lag Compensation",
-      "https://developer.valvesoftware.com/wiki/Lag_Compensation"
+      "Colyseus Docs · Lag Compensation (영어)",
+      "https://docs.colyseus.io/netcode/lag-compensation"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
     "star": 2,
     "era": "core",
-    "short": "통신 지연만큼 과거 시점을 되감아 명중 여부를 판정하는 서버 기법",
+    "short": "허용 범위 안에서 발사 시점의 과거 상태를 조회해 명중을 판정하는 서버 기법",
     "example": "슈팅 게임에서 내가 분명 적을 맞혔는데 핑 때문에 빗나가는 억울함을 Lag Compensation으로 줄입니다.",
     "contrast": "Client-side Prediction은 내 화면의 즉각 반응을 만들고, Lag Compensation은 서버의 명중 판정 공정성을 맞춥니다.",
-    "say": "슈팅 명중 판정 시 플레이어 핑만큼 위치를 되감아 검사하는 Lag Compensation을 넣어 주세요."
+    "say": "슈팅 명중 판정 시 최대 허용 시간 범위 안에서 지연과 보간 시점을 고려해 과거 위치를 조회하는 Lag Compensation을 넣어 주세요.",
+    "seen": "Colyseus allowRewindState()의 되감기 명중 판정"
   },
   {
     "term": "Rollback Netcode",
     "ko": "롤백 넷코드",
-    "meaning": "상대 입력이 늦게 도착해도 기다리지 않고 직전 입력이 유지된다고 가정해 진행한 뒤, 실제 입력이 다르면 그 프레임으로 되감아 순식간에 다시 계산합니다.",
+    "meaning": "상대 입력이 늦게 도착할 때 직전 입력 반복 같은 방식으로 먼저 예측해 진행하고, 실제 입력이 다르면 저장해 둔 과거 상태 스냅샷으로 되돌려 다시 계산하는 기법입니다. 네트워크 지연 자체를 없애는 것은 아니며, 재계산 도중 효과음이나 보상이 중복 실행되지 않게 분리해야 합니다.",
     "id": "sync",
     "aka": [
       "롤백 동기화",
@@ -25361,22 +25256,23 @@
       "Rollback Networking"
     ],
     "ref": [
-      "Wikipedia · GGPO",
-      "https://en.wikipedia.org/wiki/GGPO"
+      "GGPO · Official Repository (영어)",
+      "https://github.com/pond3r/ggpo"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
     "star": 2,
     "era": "trend",
     "short": "상대 입력을 예측해 진행하다가 다르면 과거로 되돌려 재계산하는 기법",
-    "example": "2인 실시간 격투 게임에서 네트워크 지연을 거의 느끼지 못하게 Rollback Netcode를 적용합니다.",
+    "example": "2인 실시간 격투 게임에서 상대 입력이 늦어져도 조작이 끊기지 않도록 스냅샷을 저장해 두고, 예측이 틀릴 때만 상태를 되돌려 재계산하되 타격음은 한 번만 재생합니다.",
     "contrast": "Lockstep은 상대 입력이 올 때까지 화면을 멈추지만, Rollback Netcode는 먼저 진행하고 틀릴 때만 되감습니다.",
-    "say": "2인 액션 게임에서 입력 지연을 없애도록 상태 스냅샷 기반 Rollback Netcode를 구현해 주세요."
+    "say": "2인 액션 게임에서 상태 스냅샷 기반 Rollback Netcode를 구현하고, 되감기 재계산 중 효과음과 점수 지급이 중복 실행되지 않게 분리해 주세요.",
+    "seen": "Colyseus unreliable 롤백 설정과 GGPO 상태 스냅샷"
   },
   {
     "term": "WebRTC DataChannel",
     "ko": "웹RTC 데이터 채널",
-    "meaning": "별도 플러그인 없이 브라우저 간 직접 연결을 열어 UDP처럼 순서 보장을 끈 비신뢰(Unordered/Unreliable) 저지연 패킷 전송까지 지원하는 웹 표준 API입니다.",
+    "meaning": "별도 플러그인 없이 브라우저 간 데이터 채널을 열어 저지연 패킷을 주고받는 웹 표준 API입니다. ordered는 도착 순서 보장을, maxRetransmits나 maxPacketLifeTime은 재전송 제한을 각각 따로 설정합니다. 직접 연결이 막힌 망에서는 TURN 중계 서버를 거쳐 통신할 수도 있습니다.",
     "id": "sync",
     "aka": [
       "RTCDataChannel",
@@ -25394,29 +25290,8 @@
     "short": "브라우저끼리 저지연으로 게임 패킷을 직접 주고받는 웹 통신 통로",
     "example": "웹 액션 멀티플레이에서 오래된 위치 패킷을 기다리지 않게 WebRTC DataChannel 비신뢰 모드를 씁니다.",
     "contrast": "WebSocket은 TCP 기반이라 패킷 하나가 늦으면 뒤가 밀리지만, WebRTC DataChannel은 지연 누적을 피할 수 있습니다.",
-    "say": "실시간 위치 전송은 재전송을 끈 WebRTC DataChannel로 보내도록 구성해 주세요."
-  },
-  {
-    "term": "Deterministic Lockstep",
-    "ko": "결정론적 락스텝",
-    "meaning": "유닛 좌표 대신 키 입력만 교환하고 모든 참가자의 입력이 도착해야 다음 틱으로 넘어가는 동기화 방식입니다. 대역폭은 적지만 한 명만 느려도 모두가 멈춥니다.",
-    "id": "sync",
-    "aka": [
-      "락스텝 동기화",
-      "Lockstep"
-    ],
-    "ref": [
-      "Wikipedia · Lockstep protocol",
-      "https://en.wikipedia.org/wiki/Lockstep_protocol"
-    ],
-    "group": "게임 개발",
-    "sub": "멀티플레이와 네트워크",
-    "star": 1,
-    "era": "legacy",
-    "short": "모든 기기가 서로의 입력을 기다렸다가 같은 틱을 동시에 실행하던 옛 방식",
-    "example": "수백 유닛이 등장하던 옛 RTS 멀티플레이에서 Deterministic Lockstep 때문에 한 명의 핑이 튀면 전체가 끊겼습니다.",
-    "contrast": "Rollback Netcode는 지연 시 예측 실행 후 되감지만, Deterministic Lockstep은 모든 입력이 올 때까지 대기합니다.",
-    "say": "옛 RTS 예제에 쓰인 Deterministic Lockstep 대신 서버 권위형 상태 동기화로 바꿔 주세요."
+    "say": "실시간 위치 패킷은 ordered: false와 maxRetransmits: 0을 함께 지정한 WebRTC DataChannel로 보내도록 구성해 주세요.",
+    "seen": "WebRTC의 pc.createDataChannel()과 ordered 옵션"
   },
   {
     "term": "BGM",
@@ -25433,12 +25308,13 @@
     ],
     "group": "게임 개발",
     "sub": "게임 사운드",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "게임의 분위기와 긴장감을 유지하도록 반복 재생되는 배경 곡",
     "example": "타이틀에서는 잔잔한 BGM을 틀고 제한 시간이 10초 남으면 빠른 곡으로 전환합니다.",
     "contrast": "SFX는 순간 동작에 반응하는 짧은 소리이고, BGM은 장면 전체에 길게 깔리는 음악입니다.",
-    "say": "설정 창에서 BGM 음량만 따로 줄이거나 음소거할 수 있게 슬라이더를 붙여 주세요."
+    "say": "설정 창에서 BGM 음량만 따로 줄이거나 음소거할 수 있게 슬라이더를 붙여 주세요.",
+    "seen": "게임 설정 창의 배경음 음량 슬라이더와 AudioStreamPlayer"
   },
   {
     "term": "SFX",
@@ -25455,17 +25331,18 @@
     ],
     "group": "게임 개발",
     "sub": "게임 사운드",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "점프·충돌·정답 같은 사건에 맞춰 짧게 재생되는 피드백 소리",
     "example": "퀴즈 정답을 누를 때 맑은 종소리 SFX를 재생해 즉각 성취감을 줍니다.",
     "contrast": "BGM은 스트리밍으로 길게 반복하지만, SFX는 메모리에 미리 불러와 즉시 여러 개를 겹쳐 틉니다.",
-    "say": "점프, 코인 획득, 피격 상황에 맞는 짧은 SFX를 Web Audio로 재생해 주세요."
+    "say": "점프, 코인 획득, 피격 상황에 맞는 짧은 SFX를 Web Audio로 재생해 주세요.",
+    "seen": "Phaser this.sound.play()와 짧은 타격·정답 효과음"
   },
   {
     "term": "Audio Mixer",
     "ko": "오디오 믹서",
-    "meaning": "여러 소리를 마스터, BGM, SFX 같은 버스(채널)로 묶어 볼륨 균형, 음소거, 잔향이나 로우패스 필터 같은 효과를 일괄 적용하는 오디오 관리 체계입니다.",
+    "meaning": "여러 소리를 마스터, BGM, SFX 같은 채널(버스)로 묶어 볼륨 균형, 음소거, 잔향이나 로우패스 필터 효과를 한곳에서 조절하는 관리 체계입니다. 설정 창의 0~1 선형 슬라이더 값을 그대로 dB 채널에 넣으면 음량 변화가 부자연스러우므로 linear_to_db 같은 로그 변환을 거쳐 적용합니다.",
     "id": "audio",
     "aka": [
       "오디오 버스",
@@ -25477,17 +25354,18 @@
     ],
     "group": "게임 개발",
     "sub": "게임 사운드",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "배경음·효과음·음성 채널의 음량과 필터를 한곳에서 조절하는 장치",
     "example": "일시정지 메뉴를 열면 Audio Mixer의 BGM 버스에 먹먹한 로우패스 필터를 걸어 둡니다.",
     "contrast": "개별 오디오 재생기는 소리 하나만 제어하지만, Audio Mixer는 채널 그룹 전체의 음량과 효과를 통제합니다.",
-    "say": "마스터·BGM·SFX 세 채널을 독립 조절하는 Audio Mixer 구조를 만들어 주세요."
+    "say": "마스터·BGM·SFX 세 채널을 독립 조절하는 Audio Mixer 구조를 만들어 주세요.",
+    "seen": "Godot 하단 Audio 탭의 Master·BGM·SFX 버스"
   },
   {
     "term": "Autoplay Policy",
     "ko": "자동 재생 정책",
-    "meaning": "웹 페이지가 열리자마자 원치 않는 소리가 쏟아지는 것을 막기 위해, 첫 클릭이나 키 입력이 있기 전까지 오디오 재생과 AudioContext 시작을 차단하는 브라우저 정책입니다.",
+    "meaning": "웹 페이지가 열리자마자 소리가 갑자기 나오지 않도록, 사용자의 명시적 상호작용(클릭·터치·키 입력)이 있기 전까지 오디오 재생과 AudioContext 시작을 막는 브라우저 규칙입니다. mousemove나 scroll은 사용자 제스처로 인정되지 않습니다.",
     "id": "audio",
     "aka": [
       "오디오 잠금 해제",
@@ -25503,8 +25381,9 @@
     "era": "core",
     "short": "사용자 클릭 전까지 브라우저가 소리 자동 재생을 막는 규칙",
     "example": "웹 게임을 열었는데 BGM이 안 나와 첫 시작 버튼 클릭 시 오디오를 잠금 해제합니다.",
-    "contrast": "음소거 옵션은 사용자가 끄는 설정이고, Autoplay Policy는 브라우저가 초기 재생 자체를 막는 규칙입니다.",
-    "say": "브라우저 Autoplay Policy에 막히지 않게 시작 버튼 클릭 시 AudioContext를 resume해 주세요."
+    "contrast": "음소거 옵션은 사용자가 끄는 설정이고, Autoplay Policy는 브라우저가 초기 재생을 잠그는 정책입니다. iOS Safari 등에서는 AudioContext.resume()을 await 뒤 비동기 흐름이 아니라 클릭·터치 이벤트 핸들러 안에서 바로 호출해야 소리가 정상적으로 풀립니다.",
+    "say": "브라우저 Autoplay Policy에 막히지 않게 시작 버튼 클릭 시 AudioContext를 resume해 주세요.",
+    "seen": "브라우저 콘솔의 AudioContext was not allowed to start"
   },
   {
     "term": "Audio Sprite",
@@ -25526,7 +25405,8 @@
     "short": "여러 효과음을 파일 하나에 이어 붙이고 시간 구간으로 잘라 트는 기법",
     "example": "웹 게임의 버튼·점프·점수 효과음 12개를 Audio Sprite 한 파일로 합쳐 로딩 속도를 높입니다.",
     "contrast": "Sprite Sheet가 여러 이미지를 한 장에 묶는다면, Audio Sprite는 여러 효과음을 오디오 파일 하나에 묶습니다.",
-    "say": "효과음 8개를 하나의 Audio Sprite 파일과 구간 JSON으로 묶어 재생하게 해 주세요."
+    "say": "효과음 8개를 하나의 Audio Sprite 파일과 구간 JSON으로 묶어 재생하게 해 주세요.",
+    "seen": "Howler.js의 sprite 구간 JSON과 효과음 묶음 파일"
   },
   {
     "term": "Loop Point",
@@ -25548,12 +25428,13 @@
     "short": "배경 음악이 끝난 뒤 끊김 없이 되돌아가 반복을 시작할 정확한 지점",
     "example": "보스전 곡의 4초 도입부는 한 번만 나오고 이후 4초 Loop Point부터 끝까지 끊김 없이 반복됩니다.",
     "contrast": "단순 전체 반복은 매번 도입부부터 다시 틀지만, Loop Point를 쓰면 자연스러운 무한 반복이 됩니다.",
-    "say": "배경 음악이 3.2초 지점의 Loop Point부터 끊김 없이 반복되도록 설정해 주세요."
+    "say": "배경 음악이 3.2초 지점의 Loop Point부터 끊김 없이 반복되도록 설정해 주세요.",
+    "seen": "Godot AudioStreamOggVorbis의 Loop Offset 설정"
   },
   {
     "term": "Spatial Audio",
     "ko": "공간 음향",
-    "meaning": "청취자(카메라·플레이어)와 음원 사이의 거리·방향을 계산해 소리가 멀면 작아지고 오른쪽에서 나면 오른쪽 스피커에서 크게 들리게 처리하는 기법입니다.",
+    "meaning": "청취자(카메라·플레이어)와 음원 사이의 거리와 방향을 계산해 소리가 멀면 작아지고 오른쪽에서 나면 오른쪽 스피커에서 크게 들리게 처리하는 입체 음향 기법입니다. 3D 위치 패닝과 거리 감쇠가 정상 작동하려면 음원 파일이 스테레오가 아니라 모노(Mono)여야 합니다.",
     "id": "audio",
     "aka": [
       "3D 사운드",
@@ -25569,8 +25450,9 @@
     "era": "core",
     "short": "소리가 나는 위치와 거리에 따라 좌우 균형과 크기를 바꾸는 입체 음향",
     "example": "화면 오른쪽 바깥에서 다가오는 보스의 발소리가 오른쪽에서 점점 크게 들리게 Spatial Audio를 켭니다.",
-    "contrast": "일반 2D 오디오는 위치와 무관하게 일정하게 들리지만, Spatial Audio는 좌표에 따라 방향감과 거리 감쇠를 줍니다.",
-    "say": "적의 위치에 따라 좌우 패닝과 거리 감쇠가 적용되도록 Spatial Audio를 붙여 주세요."
+    "contrast": "일반 2D 오디오는 위치와 무관하게 일정하게 들리지만, Spatial Audio는 좌표에 따라 방향감과 거리 감쇠를 줍니다. 스테레오 음원을 그대로 쓰면 위치 패닝이 제대로 안 먹히므로 Unity의 Force To Mono나 Godot의 Force Mono로 모노 변환합니다.",
+    "say": "적의 위치에 따라 좌우 패닝과 거리 감쇠가 적용되도록 Spatial Audio를 붙여 주세요.",
+    "seen": "Godot AudioStreamPlayer3D와 Web Audio PannerNode"
   },
   {
     "term": "Adaptive Music",
@@ -25582,8 +25464,8 @@
       "인터랙티브 사운드트랙"
     ],
     "ref": [
-      "Wikipedia · Adaptive music",
-      "https://en.wikipedia.org/wiki/Adaptive_music"
+      "Godot Engine · AudioStreamInteractive (영어)",
+      "https://docs.godotengine.org/en/stable/classes/class_audiostreaminteractive.html"
     ],
     "group": "게임 개발",
     "sub": "게임 사운드",
@@ -25592,7 +25474,8 @@
     "short": "전투·위기·탐험 같은 게임 상태에 맞춰 실시간으로 변하는 배경 음악",
     "example": "제한 시간이 15초 남으면 박자에 맞춰 드럼 트랙이 켜지도록 Adaptive Music을 구성합니다.",
     "contrast": "일반 BGM 전환은 곡을 끊고 새 곡을 틀지만, Adaptive Music은 박자와 화성을 유지하며 악기를 섞습니다.",
-    "say": "적과 가까워지면 드럼 트랙 음량이 서서히 올라가는 Adaptive Music을 구현해 주세요."
+    "say": "적과 가까워지면 드럼 트랙 음량이 서서히 올라가는 Adaptive Music을 구현해 주세요.",
+    "seen": "Godot AudioStreamInteractive의 Transition Table"
   },
   {
     "term": "Sample Rate",
@@ -25604,39 +25487,41 @@
       "샘플링 레이트"
     ],
     "ref": [
-      "Wikipedia · Sampling (signal processing)",
-      "https://en.wikipedia.org/wiki/Sampling_(signal_processing)"
+      "MDN · BaseAudioContext.sampleRate (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/API/BaseAudioContext/sampleRate"
     ],
     "group": "게임 개발",
     "sub": "게임 사운드",
     "star": 2,
     "era": "core",
     "short": "아날로그 소리를 1초에 몇 번 디지털 수치로 기록하는지 나타내는 빈도",
-    "example": "웹 게임 용량을 줄이기 위해 단순 버튼 효과음의 Sample Rate를 48kHz에서 22.05kHz로 낮춥니다.",
+    "example": "Web Audio API는 오디오를 디코딩할 때 기기의 AudioContext 샘플레이트(44.1kHz·48kHz)로 다시 변환해 재생하므로, 웹 게임 용량을 줄일 때는 22.05kHz로 낮추기보다 모노 변환과 OGG·MP3 비트레이트 압축을 우선합니다.",
     "contrast": "비트레이트는 초당 저장 데이터양이고, Sample Rate는 1초 동안 소리를 몇 번 잘게 쪼개 기록하는지입니다.",
-    "say": "웹 배포 용량이 크니 모든 효과음의 Sample Rate를 44.1kHz 모노 기준으로 정리해 주세요."
+    "say": "효과음 파일을 44.1kHz 모노로 통일하고 OGG·MP3 비트레이트를 줄여 웹 게임 용량을 가볍게 만들어 주세요.",
+    "seen": "Web Audio의 audioCtx.sampleRate(44100·48000Hz)"
   },
   {
     "term": "MIDI",
     "ko": "미디(음표 명령 음악 규격)",
-    "meaning": "실제 소리 파형을 담지 않고 어떤 악기가 언제 어떤 음을 누를지 명령만 기록한 경량 규격입니다. 용량이 극도로 작아 90년대 PC 게임 배경음의 표준이었습니다.",
+    "meaning": "녹음된 소리 파형이 아니라 어떤 음을 언제 얼마나 세게 연주할지 명령 데이터로 기록·전송하는 디지털 음악 규격입니다. 지금도 DAW 작곡, 전자 건반 연결, 리듬 게임 채보 데이터, 브라우저의 Web MIDI API에서 현역으로 쓰입니다.",
     "id": "audio",
     "aka": [
       "미디 파일",
       "SMF"
     ],
     "ref": [
-      "Wikipedia · MIDI",
-      "https://en.wikipedia.org/wiki/MIDI"
+      "MDN · Web MIDI API (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Web_MIDI_API"
     ],
     "group": "게임 개발",
     "sub": "게임 사운드",
-    "star": 1,
+    "star": 2,
     "era": "legacy",
-    "short": "녹음 파형 대신 음표·박자·악기 명령을 저장해 연주하던 옛 오디오 규격",
-    "example": "고전 RPG 감성을 살리거나 용량을 아끼기 위해 MIDI 악보 데이터를 웹 신시사이저로 연주합니다.",
+    "short": "소리 파형 대신 음표·박자·세기·악기 연주 명령을 주고받는 음악 규격",
+    "example": "음악 수업 웹 앱에서 전자 건반을 USB로 연결해 Web MIDI API로 학생이 누른 음표 이벤트를 받아 화면 악보에 표시합니다.",
     "contrast": "MP3·OGG는 녹음된 소리 파형을 압축해 저장하고, MIDI는 연주할 악보 명령만 저장합니다.",
-    "say": "옛 MIDI 풍 칩튠 배경음을 Web Audio 오실레이터로 가볍게 재생하게 만들어 주세요."
+    "say": "리듬 게임의 노트 타이밍을 MIDI 파일에서 읽어와 채보 JSON으로 변환하는 스크립트를 짜 주세요.",
+    "seen": "Web MIDI API의 navigator.requestMIDIAccess() 호출"
   },
   {
     "term": "Frame Drop",
@@ -25653,12 +25538,13 @@
     ],
     "group": "게임 개발",
     "sub": "게임 최적화",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "연산량이 예산을 넘어 초당 프레임 수가 떨어지며 화면이 끊기는 현상",
     "example": "폭발 파티클이 동시에 300개 터질 때 저사양 크롬북에서 Frame Drop이 발생합니다.",
     "contrast": "Latency는 네트워크 왕복 지연이고, Frame Drop은 기기 내부의 계산·그리기 지연으로 화면이 밀리는 현상입니다.",
-    "say": "파티클이 몰려도 Frame Drop이 나지 않도록 최대 입자 수를 100개로 제한해 주세요."
+    "say": "파티클이 몰려도 Frame Drop이 나지 않도록 최대 입자 수를 100개로 제한해 주세요.",
+    "seen": "Chrome Performance 패널의 빨간 Long Frame 경고"
   },
   {
     "term": "Profiler",
@@ -25675,12 +25561,13 @@
     ],
     "group": "게임 개발",
     "sub": "게임 최적화",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "CPU·GPU·메모리 중 어디서 성능이 새는지 측정하는 분석 도구",
     "example": "화면이 끊길 때 브라우저 개발자 도구의 Profiler로 측정해 충돌 검사 함수가 60%를 쓰는 것을 찾습니다.",
     "contrast": "디버거는 논리 오류와 변수 값을 추적하고, Profiler는 실행 시간과 메모리 병목을 계측합니다.",
-    "say": "프레임이 떨어지는 원인을 찾도록 루프별 실행 시간을 재는 간단한 Profiler 오버레이를 넣어 주세요."
+    "say": "프레임이 떨어지는 원인을 찾도록 루프별 실행 시간을 재는 간단한 Profiler 오버레이를 넣어 주세요.",
+    "seen": "Unity Window → Analysis → Profiler 성능 그래프"
   },
   {
     "term": "Asset Bundle",
@@ -25701,30 +25588,32 @@
     "era": "core",
     "short": "이미지·소리·장면 자산을 묶어 필요할 때 내려받거나 불러오는 패키지",
     "example": "첫 로딩이 2초 안에 끝나도록 스테이지 2 이후 배경과 음악은 별도 Asset Bundle로 나눠 나중에 받습니다.",
-    "contrast": "빌드 파일은 실행 코드 전체를 포함하고, Asset Bundle은 필요 시 추가로 불러오는 리소스 묶음입니다.",
-    "say": "스테이지별 이미지와 오디오를 진입 시점에 불러오는 Asset Bundle 구조로 나눠 주세요."
+    "contrast": "빌드 파일은 실행 코드 전체를 담고, Asset Bundle은 필요할 때 추가로 불러오는 저수준 리소스 묶음입니다. Unity에서는 의존성과 메모리 참조 계수를 자동 관리하는 고수준 Addressables 패키지를 공식 권장하며, 원시 AssetBundle은 직접 의존성과 해제를 관리해야 합니다.",
+    "say": "스테이지별 이미지와 오디오를 진입 시점에 불러오는 Asset Bundle 구조로 나눠 주세요.",
+    "seen": "Unity Addressables Groups 창과 원격 에셋 묶음"
   },
   {
     "term": "Build Target",
     "ko": "빌드 타깃(출력 대상)",
-    "meaning": "하나의 게임 프로젝트에서 WebGL, Windows 실행 파일, 안드로이드 APK처럼 배포할 운영체제와 플랫폼 규격을 지정해 패키징하는 설정입니다.",
+    "meaning": "하나의 게임 프로젝트에서 웹, Windows 실행 파일, 안드로이드 APK처럼 배포할 운영체제와 플랫폼 규격을 지정해 내보내는 설정입니다. Unity 6에서는 Build Profiles 창에서 Web·Windows 등 플랫폼별 프로필을 관리하고, Godot에서는 Export Presets로 출력 대상을 추가합니다.",
     "id": "unity",
     "aka": [
       "내보내기 대상",
       "Export Preset"
     ],
     "ref": [
-      "Godot 공식 문서 · Performance",
-      "https://docs.godotengine.org/en/stable/tutorials/performance/index.html"
+      "Unity 6 Manual · Build Profiles (영어)",
+      "https://docs.unity.com/en-us/engine/6000.0/manual/building-and-publishing/build-settings/build-profiles"
     ],
     "group": "게임 개발",
     "sub": "게임 최적화",
     "star": 3,
     "era": "core",
     "short": "같은 게임을 웹·Windows·모바일 중 어디로 낼지 정한 대상",
-    "example": "교실 PC와 태블릿에서 설치 없이 열리도록 게임 엔진의 Build Target을 WebGL로 선택합니다.",
+    "example": "교실 PC와 크롬북에서 설치 없이 열리도록 Unity 6의 Build Profiles에서 Web 플랫폼 프로필을, Godot에서는 Export Presets에서 Web 프리셋을 선택해 내보냅니다.",
     "contrast": "개발 환경은 게임을 만드는 작업 기기이고, Build Target은 완성본이 실제로 실행될 최종 플랫폼입니다.",
-    "say": "이 프로젝트의 Build Target을 웹 브라우저용 정적 파일로 내보내게 설정해 주세요."
+    "say": "이 프로젝트의 Build Target을 웹 브라우저용 정적 파일로 내보내게 설정해 주세요.",
+    "seen": "Unity Build Profiles 창과 Godot Export Presets"
   },
   {
     "term": "Garbage Collection Spike",
@@ -25746,7 +25635,8 @@
     "short": "쓰지 않는 메모리를 한꺼번에 회수할 때 화면이 순간 멈추는 현상",
     "example": "총알 배열을 매 프레임 새로 만들었더니 3초마다 Garbage Collection Spike로 화면이 움찔합니다.",
     "contrast": "메모리 누수는 사용량이 계속 늘어 앱이 죽는 문제이고, GC Spike는 메모리 정리 순간에 생기는 주기적 멈춤입니다.",
-    "say": "업데이트 루프 안의 임시 객체 생성을 없애 Garbage Collection Spike를 줄여 주세요."
+    "say": "업데이트 루프 안의 임시 객체 생성을 없애 Garbage Collection Spike를 줄여 주세요.",
+    "seen": "DevTools Performance의 Minor·Major GC 막대"
   },
   {
     "term": "Object Pool",
@@ -25770,29 +25660,8 @@
     "short": "자주 쓰이는 물체를 미리 만들어 재사용하는 최적화",
     "example": "탄환 객체 100개를 게임 시작 때 미리 만들어 비활성화해 두고, 발사할 때 꺼내 쓴 뒤 화면 밖으로 나가면 숨겨서 풀로 되돌립니다.",
     "contrast": "풀에서 꺼내 재사용할 때 직전 판의 속도, 체력, 회전값을 깨끗이 초기화하지 않으면 새 총알이 엉뚱한 방향으로 날아가는 잔여 상태 버그가 생깁니다.",
-    "say": "총알이 많이 나와도 끊기지 않게 Object Pool 방식으로 바꿔 주세요."
-  },
-  {
-    "term": "Data-Oriented Design",
-    "ko": "데이터 지향 설계",
-    "meaning": "객체 단위로 기능을 묶는 대신 실제로 한꺼번에 처리할 데이터(위치 배열, 속도 배열)를 연속된 메모리에 배치해 CPU 캐시 미스를 줄이고 대규모 개체를 빠르게 처리합니다.",
-    "id": "",
-    "aka": [
-      "DOD",
-      "데이터 중심 설계"
-    ],
-    "ref": [
-      "Wikipedia · Data-oriented design",
-      "https://en.wikipedia.org/wiki/Data-oriented_design"
-    ],
-    "group": "게임 개발",
-    "sub": "게임 최적화",
-    "star": 2,
-    "era": "trend",
-    "short": "같은 종류 데이터를 나란히 두어 CPU 캐시를 살리는 설계",
-    "example": "수만 개 파티클과 적을 동시에 처리하기 위해 객체 배열 대신 Data-Oriented Design의 구조체 배열로 바꿉니다.",
-    "contrast": "객체지향 설계는 사람의 개념 모델에 맞추고, Data-Oriented Design은 CPU가 메모리를 읽는 흐름에 맞춥니다.",
-    "say": "탄환 수천 개 이동 연산을 Float32Array 기반 Data-Oriented Design 구조로 최적화해 주세요."
+    "say": "총알이 많이 나와도 끊기지 않게 Object Pool 방식으로 바꿔 주세요.",
+    "seen": "총알·파티클을 재사용하는 bulletPool 배열 관리 코드"
   },
   {
     "term": "Frame Pacing",
@@ -25814,7 +25683,8 @@
     "short": "프레임 출력 간격을 일정하게 맞춰 미세한 끊김을 줄이는 주기 제어",
     "example": "평균 60fps가 나오는데도 스크롤이 덜덜 떨려서 Frame Pacing을 맞춰 균일한 16.6ms 간격으로 교정합니다.",
     "contrast": "FPS가 1초 평균 프레임 개수라면, Frame Pacing은 프레임과 프레임 사이의 시간 간격이 고른지를 다룹니다.",
-    "say": "화면 스크롤이 들쭉날쭉하지 않도록 requestAnimationFrame 기준 Frame Pacing을 안정화해 주세요."
+    "say": "화면 스크롤이 들쭉날쭉하지 않도록 requestAnimationFrame 기준 Frame Pacing을 안정화해 주세요.",
+    "seen": "Android Frame Pacing 설정과 프레임 간격 그래프"
   },
   {
     "term": "Memory Budget",
@@ -25836,7 +25706,8 @@
     "short": "목표 기기 사양에 맞춰 텍스처·오디오·코드가 쓸 최대 메모리 한도 계획",
     "example": "교실 태블릿 웹 게임의 전체 Memory Budget을 150MB 이하로 잡고 이미지 해상도를 제한합니다.",
     "contrast": "프레임 예산은 1프레임당 시간 한도(16.6ms)이고, Memory Budget은 기기 메모리의 용량 한도입니다.",
-    "say": "학교 크롬북에서도 튕기지 않게 텍스처와 오디오의 Memory Budget 점검표를 짜 주세요."
+    "say": "학교 크롬북에서도 튕기지 않게 텍스처와 오디오의 Memory Budget 점검표를 짜 주세요.",
+    "seen": "Chrome Memory 탭의 JS Heap 크기와 텍스처 한도"
   },
   {
     "term": "Texture Compression",
@@ -25858,7 +25729,8 @@
     "short": "GPU가 바로 읽는 형식으로 줄여 비디오 메모리를 아끼는 기법",
     "example": "모바일 브라우저에서 고해상도 3D 배경을 올릴 때 메모리 부족을 막기 위해 KTX2 Texture Compression을 씁니다.",
     "contrast": "PNG·WebP는 디스크와 전송 용량만 줄이지만, Texture Compression은 GPU 메모리 점유량까지 직접 줄입니다.",
-    "say": "3D 모델 텍스처의 GPU 메모리를 줄이도록 KTX2 기반 Texture Compression을 적용해 주세요."
+    "say": "3D 모델 텍스처의 GPU 메모리를 줄이도록 KTX2 기반 Texture Compression을 적용해 주세요.",
+    "seen": "gltf-transform KTX2 압축과 Unity Compression 설정"
   },
   {
     "term": "MVP",
@@ -25882,7 +25754,8 @@
     "short": "핵심 가치를 검증할 수 있는 가장 작은 완성판",
     "example": "역사 연표 맞추기 게임의 MVP는 문제 5개, 카드 끌어 놓기, 점수 표시, 다시 하기 버튼 네 가지만 넣어 한 학급에 먼저 배포합니다.",
     "contrast": "아이디어만 시험하고 버릴 수도 있는 프로토타입(Prototype)과 달리 MVP는 학생이 오류 없이 완주하고 다음 개선 근거를 얻는 최소 실사용 판입니다.",
-    "say": "상점과 랭킹은 빼고 한 판 플레이되는 MVP 범위부터 구현해 주세요."
+    "say": "상점과 랭킹은 빼고 한 판 플레이되는 MVP 범위부터 구현해 주세요.",
+    "seen": "핵심 규칙만 먼저 배포하는 첫 수업용 최소 완성판 계획"
   },
   {
     "term": "PRD",
@@ -25907,7 +25780,8 @@
     "short": "무엇을 만들고 뺄지 정리하는 제품 요구 문서",
     "example": "단어 퀴즈 게임 PRD에 '한 판 10문항, 오답 시 재도전, 로그인 제외' 세 줄을 적어 두고 AI에 구현을 요청합니다.",
     "contrast": "화면 색상과 배치까지 세세히 적는 디자인 시안과 달리 PRD는 동작 규칙과 제외 범위를 고정하며, 제외 항목을 빠뜨리면 작업이 끝없이 불어납니다.",
-    "say": "코드를 짜기 전에 기능 범위와 제외 항목을 담은 PRD를 먼저 써 주세요."
+    "say": "코드를 짜기 전에 기능 범위와 제외 항목을 담은 PRD를 먼저 써 주세요.",
+    "seen": "프로젝트 시작 전 저장소에 두는 docs/PRD.md 요구 문서"
   },
   {
     "term": "Requirements",
@@ -25925,12 +25799,13 @@
     ],
     "group": "기획·디자인",
     "sub": "제품 기획",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "앱이나 게임이 반드시 충족해야 할 기능과 조건",
     "example": "학급 자리 바꾸기 앱에 남녀 짝 지정과 저장 기능을 요구사항으로 적습니다.",
     "contrast": "요구사항은 무엇을 만들지 정하고, 구현 설계는 어떻게 만들지 정합니다.",
-    "say": "학급 출석 앱의 Requirements를 기능별로 목록화해 주세요."
+    "say": "학급 출석 앱의 Requirements를 기능별로 목록화해 주세요.",
+    "seen": "기획 문서의 기능 요구사항·제약 조건 체크 목록"
   },
   {
     "term": "User Flow",
@@ -25943,17 +25818,18 @@
       "사용자 동선"
     ],
     "ref": [
-      "Nielsen Norman Group",
-      "https://www.nngroup.com/"
+      "NN/g · User Journeys vs. User Flows (영어)",
+      "https://www.nngroup.com/articles/user-journeys-vs-user-flows/"
     ],
     "group": "기획·디자인",
     "sub": "제품 기획",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "사용자가 목표를 달성하기까지 거치는 화면 이동 경로",
     "example": "퀴즈 앱에서 학번 입력, 문제 풀이, 점수 제출까지의 이동 순서를 그립니다.",
     "contrast": "User Flow는 작업 순서를 보여 주고, 사이트맵은 메뉴의 계층 구조를 보여 줍니다.",
-    "say": "퀴즈 시작부터 점수 저장까지 User Flow를 단계별로 그려 주세요."
+    "say": "퀴즈 시작부터 점수 저장까지 User Flow를 단계별로 그려 주세요.",
+    "seen": "시작→풀이→제출 화면 이동을 화살표로 그린 동선도"
   },
   {
     "term": "Acceptance Criteria",
@@ -25977,7 +25853,8 @@
     "short": "기능 완료 여부를 객관적으로 가르는 통과 조건",
     "example": "'제한 시간 0초가 되면 입력을 잠그고 최종 점수를 표시하며, 다시 시작을 누르면 점수와 타이머가 0·60초로 초기화된다'를 완료 기준으로 적습니다.",
     "contrast": "'재미있게', '깔끔하게' 같은 희망 사항은 완료 기준이 아니며, 실패 조건(예: 0점 이하 금지)을 빠뜨리면 버그가 통과로 처리됩니다.",
-    "say": "구현 전에 통과 여부를 확인할 Acceptance Criteria를 다섯 줄로 적어 주세요."
+    "say": "구현 전에 통과 여부를 확인할 Acceptance Criteria를 다섯 줄로 적어 주세요.",
+    "seen": "이슈·기획서의 통과 여부 확인 조건(AC) 체크리스트"
   },
   {
     "term": "AI Prototyping",
@@ -25989,8 +25866,8 @@
       "바이브 프로토타이핑"
     ],
     "ref": [
-      "Nielsen Norman Group",
-      "https://www.nngroup.com/"
+      "NN/g · AI Prototyping in Real Design Contexts (영어)",
+      "https://www.nngroup.com/articles/ai-prototyping/"
     ],
     "group": "기획·디자인",
     "sub": "제품 기획",
@@ -25999,7 +25876,8 @@
     "short": "자연어 지시로 바로 작동하는 시제품을 빠르게 만드는 과정",
     "example": "학급 투표 아이디어를 AI로 10분 만에 웹 화면으로 뽑아 동료 교사와 눌러 봅니다.",
     "contrast": "AI Prototyping은 바로 작동하는 코드를 뽑고, Wireframe은 정적인 선으로 뼈대만 그립니다.",
-    "say": "기획 초안으로 AI Prototyping용 클릭 가능한 HTML 시제품을 만들어 주세요."
+    "say": "기획 초안으로 AI Prototyping용 클릭 가능한 HTML 시제품을 만들어 주세요.",
+    "seen": "프롬프트로 바로 눌러 보는 HTML 시제품 생성 단계"
   },
   {
     "term": "Feature Prioritization",
@@ -26021,7 +25899,8 @@
     "short": "제한된 시간에 어떤 기능부터 만들지 순서를 매기는 일",
     "example": "수업 타이머에서 소리 알림을 먼저 만들고 배경 테마 변경은 뒤로 미룹니다.",
     "contrast": "Feature Prioritization은 순서 결정이고, Roadmap은 그 순서를 시간축에 배치합니다.",
-    "say": "이 10개 기능을 구현 난이도와 효과로 Feature Prioritization해 주세요."
+    "say": "이 10개 기능을 구현 난이도와 효과로 Feature Prioritization해 주세요.",
+    "seen": "기능 후보를 난이도·효과로 줄 세운 우선순위 표"
   },
   {
     "term": "Prototype",
@@ -26046,7 +25925,8 @@
     "short": "임시 도형으로 규칙과 조작감을 먼저 검증하는 시험판",
     "example": "캐릭터 그림 대신 파란 네모와 회색 발판만으로 점프 거리와 중력을 먼저 조정해 건널 수 있는 난이도인지 확인합니다.",
     "contrast": "프로토타입 단계에서 배경 그림과 효과음에 시간을 쏟으면 규칙 자체가 재미없을 때 전체 작업을 버려야 하는 매몰 비용이 커집니다.",
-    "say": "에셋 없이 네모 도형만으로 동작하는 Prototype을 먼저 만들어 주세요."
+    "say": "에셋 없이 네모 도형만으로 동작하는 Prototype을 먼저 만들어 주세요.",
+    "seen": "도형 상자로 점프·규칙을 먼저 시험하는 임시 HTML 판"
   },
   {
     "term": "Scope Creep",
@@ -26069,7 +25949,8 @@
     "short": "제작 도중 처음 계획에 없던 기능이 끝없이 늘어나는 현상",
     "example": "단어 암기 앱을 만들다가 채팅방과 상점까지 붙이려다 완성을 못 합니다.",
     "contrast": "Scope Creep은 통제 없는 기능 추가이고, 버전 업그레이드는 출시 후 계획된 확장입니다.",
-    "say": "Scope Creep을 막도록 이번 주 핵심 기능 3개만 남기고 정리해 주세요."
+    "say": "Scope Creep을 막도록 이번 주 핵심 기능 3개만 남기고 정리해 주세요.",
+    "seen": "개발 중 추가 기능이 붙어 일정이 밀리는 범위 초과 경고"
   },
   {
     "term": "User Story",
@@ -26091,7 +25972,8 @@
     "short": "누가 무엇을 왜 원하는지 한 문장으로 쓴 기능 요구",
     "example": "교사로서 학생별 제출 여부를 한눈에 보고 싶다고 적어 기능을 정의합니다.",
     "contrast": "User Story는 짧은 목적 문장이고, Use Case는 예외까지 포함한 상세 절차입니다.",
-    "say": "알림장 앱의 핵심 기능을 User Story 5개 형식으로 써 주세요."
+    "say": "알림장 앱의 핵심 기능을 User Story 5개 형식으로 써 주세요.",
+    "seen": "기획서의 '교사로서 ~하고 싶다' 형식 요구 문장"
   },
   {
     "term": "MoSCoW",
@@ -26113,7 +25995,8 @@
     "short": "기능을 필수·권장·선택·제외 네 등급으로 나누는 방법",
     "example": "점수 계산은 Must, 다크 모드는 Could, 멀티플레이는 Won't로 나눕니다.",
     "contrast": "MoSCoW는 네 칸으로 딱 잘라 분류하고, 점수제는 항목마다 숫자로 가중치를 계산합니다.",
-    "say": "지금 기능 목록을 MoSCoW 기준으로 필수와 선택으로 나눠 주세요."
+    "say": "지금 기능 목록을 MoSCoW 기준으로 필수와 선택으로 나눠 주세요.",
+    "seen": "기능 목록을 Must·Should·Could·Won't로 나눈 분류표"
   },
   {
     "term": "Persona",
@@ -26135,7 +26018,8 @@
     "short": "목표 사용자를 대표하도록 설정한 가상 인물 프로필",
     "example": "태블릿으로 처음 타자 게임을 해 보는 초등 3학년 학생을 페르소나로 정합니다.",
     "contrast": "Persona는 누가 쓰는지 인물상을 그리고, User Story는 그 인물이 원하는 행동을 적습니다.",
-    "say": "초등 저학년과 담임 교사 기준으로 Persona 2명을 정리해 주세요."
+    "say": "초등 저학년과 담임 교사 기준으로 Persona 2명을 정리해 주세요.",
+    "seen": "초등 3학년 태블릿 사용자처럼 적어 둔 대상 인물 프로필"
   },
   {
     "term": "Roadmap",
@@ -26157,29 +26041,8 @@
     "short": "앞으로 만들 기능과 목표를 시간 흐름으로 정리한 계획표",
     "example": "1학기엔 출석부, 여름방학엔 과제 관리, 2학기엔 학부모 공유를 넣는 로드맵을 짭니다.",
     "contrast": "Roadmap은 큰 방향과 시기 계획이고, 작업 목록은 당장 처리할 세부 할 일입니다.",
-    "say": "4주 안에 학급 보드게임 웹앱을 완성할 주별 Roadmap을 짜 주세요."
-  },
-  {
-    "term": "Use Case",
-    "ko": "유스케이스(사용 시나리오)",
-    "meaning": "특정 목표를 달성하기 위해 사용자가 입력하는 행동과 시스템의 응답, 오류 발생 시 대체 흐름까지 단계별로 기술한 문서입니다.",
-    "id": "prd",
-    "aka": [
-      "사용 사례",
-      "유즈케이스"
-    ],
-    "ref": [
-      "Wikipedia · Use case",
-      "https://en.wikipedia.org/wiki/Use_case"
-    ],
-    "group": "기획·디자인",
-    "sub": "제품 기획",
-    "star": 2,
-    "era": "core",
-    "short": "사용자와 시스템이 주고받는 상호작용 절차를 적은 명세",
-    "example": "학생이 잘못된 참여 코드를 입력했을 때 재입력 안내를 띄우는 예외 흐름을 적습니다.",
-    "contrast": "Use Case는 정상·예외 절차를 모두 적고, User Story는 핵심 의도 한 줄만 적습니다.",
-    "say": "과제 파일 제출 기능의 정상 흐름과 예외를 Use Case로 정리해 주세요."
+    "say": "4주 안에 학급 보드게임 웹앱을 완성할 주별 Roadmap을 짜 주세요.",
+    "seen": "주차별·학기별 기능 출시 순서를 정리한 일정 계획표"
   },
   {
     "term": "CTA",
@@ -26197,12 +26060,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "사용자가 지금 눌러야 할 가장 핵심적인 행동 버튼이나 문구",
     "example": "첫 화면 가운데 파란색 '오늘의 퀴즈 시작하기' 버튼을 주 CTA로 하나만 둡니다.",
     "contrast": "CTA는 최우선 행동을 이끄는 주 버튼이고, 보조 버튼은 취소나 닫기 같은 부차 행동입니다.",
-    "say": "화면당 채워진 주 CTA 버튼을 '게임 시작' 하나만 남기고 정리해 주세요."
+    "say": "화면당 채워진 주 CTA 버튼을 '게임 시작' 하나만 남기고 정리해 주세요.",
+    "seen": "첫 화면의 채워진 파란 주 버튼('퀴즈 시작하기')"
   },
   {
     "term": "Onboarding",
@@ -26219,12 +26083,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "처음 들어온 사용자가 헤매지 않게 첫 경험을 돕는 흐름",
     "example": "앱을 처음 켠 학생에게 별명 입력과 3줄 사용법 카드를 보여 주고 바로 시작하게 합니다.",
     "contrast": "Onboarding은 서비스 전체의 첫 진입 안내이고, Tutorial Design은 게임 규칙 학습에 초점을 둡니다.",
-    "say": "처음 접속한 학생을 위해 3단계 카드형 Onboarding 화면을 추가해 주세요."
+    "say": "처음 접속한 학생을 위해 3단계 카드형 Onboarding 화면을 추가해 주세요.",
+    "seen": "첫 접속 시 뜨는 별명 입력·3단계 안내 카드 흐름"
   },
   {
     "term": "Visual Hierarchy",
@@ -26242,12 +26107,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "크기·색·배치로 먼저 읽을 정보 순서를 정하는 설계 원리",
     "example": "타이머 남은 시간은 크게 굵게 두고, 초기화 버튼은 작고 옅은 색으로 낮춥니다.",
     "contrast": "Visual Hierarchy는 한 화면 안의 시선 순서이고, Information Architecture는 전체 메뉴 구조입니다.",
-    "say": "제목과 핵심 버튼이 먼저 보이게 Visual Hierarchy를 강화해 주세요."
+    "say": "제목과 핵심 버튼이 먼저 보이게 Visual Hierarchy를 강화해 주세요.",
+    "seen": "제목·본문·보조 문구의 글자 크기와 색 대비 위계"
   },
   {
     "term": "Wireframe",
@@ -26265,12 +26131,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "색과 꾸밈을 빼고 요소 배치만 선으로 그린 화면 초안",
     "example": "퀴즈 화면에 문제 상자, 보기 버튼 4개, 타이머 위치만 회색 박스로 먼저 잡습니다.",
     "contrast": "Wireframe은 흑백 배치 뼈대이고, Mockup은 실제 색상과 글꼴을 입힌 완성 시안입니다.",
-    "say": "학급 게시판 메인 화면을 단순 회색 박스 Wireframe으로 먼저 만들어 주세요."
+    "say": "학급 게시판 메인 화면을 단순 회색 박스 Wireframe으로 먼저 만들어 주세요.",
+    "seen": "색을 빼고 회색 상자와 선으로 그린 화면 배치 초안"
   },
   {
     "term": "Accordion",
@@ -26287,12 +26154,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "제목을 누르면 본문이 펼쳐지고 다시 누르면 접히는 목록 부품",
     "example": "게임 도움말 화면의 규칙 항목들을 Accordion으로 접어 두어 필요한 설명만 펼쳐 봅니다.",
     "contrast": "Tab은 한 번에 한 패널을 가로로 전환하고, Accordion은 세로 목록 안에서 제자리에 펼칩니다.",
-    "say": "자주 묻는 질문 목록을 한 번에 하나씩만 열리는 Accordion으로 만들어 주세요."
+    "say": "자주 묻는 질문 목록을 한 번에 하나씩만 열리는 Accordion으로 만들어 주세요.",
+    "seen": "FAQ 제목을 누르면 본문이 접히고 펼쳐지는 목록 UI"
   },
   {
     "term": "Component Library",
@@ -26304,17 +26172,18 @@
       "부품 라이브러리"
     ],
     "ref": [
-      "Material Design 3",
-      "https://m3.material.io/"
+      "Carbon Design System · Components overview (영어)",
+      "https://www.carbondesignsystem.com/building-blocks/core/components/overview/components"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "바로 가져다 쓸 수 있게 코드로 구현한 재사용 UI 부품 모음",
     "example": "매번 새 다이얼로그를 짜지 않고 컴포넌트 라이브러리의 공통 모달을 불러와 씁니다.",
     "contrast": "Component Library는 실제 동작하는 코드 부품이고, UI Kit은 디자인 도구의 그림 부품입니다.",
-    "say": "버튼과 모달을 재사용할 수 있게 공통 Component Library 파일로 분리해 주세요."
+    "say": "버튼과 모달을 재사용할 수 있게 공통 Component Library 파일로 분리해 주세요.",
+    "seen": "버튼·모달을 공통 코드로 모은 ui/components 폴더"
   },
   {
     "term": "Design System",
@@ -26326,17 +26195,18 @@
       "DS"
     ],
     "ref": [
-      "Material Design 3",
-      "https://m3.material.io/"
+      "NN/g · Design Systems 101 (영어)",
+      "https://www.nngroup.com/articles/design-systems-101/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "색상·글꼴·부품·규칙을 하나로 묶어 일관성을 지키는 기준 체계",
     "example": "학교 포털의 모든 미니 앱이 같은 버튼 모양과 간격 규칙을 쓰도록 디자인 시스템을 둡니다.",
     "contrast": "Design System은 원칙과 문서까지 포함한 전체 체계이고, UI Kit은 그래픽 부품 모음입니다.",
-    "say": "버튼·카드·입력칸이 통일되도록 간단한 Design System 규칙 파일을 만들어 주세요."
+    "say": "버튼·카드·입력칸이 통일되도록 간단한 Design System 규칙 파일을 만들어 주세요.",
+    "seen": "토큰·타이포·부품 규칙을 함께 정리한 design.md 문서"
   },
   {
     "term": "Design Token",
@@ -26354,12 +26224,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "trend",
     "short": "색상·간격·글꼴 같은 디자인 값을 이름 붙인 변수로 저장한 단위",
     "example": "다크 모드를 추가할 때 배경 토큰 값만 바꿔서 모든 화면 색상을 한 번에 전환합니다.",
     "contrast": "Design Token은 색상·간격의 최소 값 변수이고, Component Library는 이를 조합한 버튼·카드입니다.",
-    "say": "하드코딩된 색상 코드를 모두 CSS Design Token 변수로 정리해 주세요."
+    "say": "하드코딩된 색상 코드를 모두 CSS Design Token 변수로 정리해 주세요.",
+    "seen": "tokens.css의 --px-accent 같은 CSS 사용자 정의 변수"
   },
   {
     "term": "Drawer",
@@ -26377,12 +26248,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "화면 가장자리에서 미끄러져 열리고 닫히는 보조 패널",
     "example": "모바일 화면에서 햄버거 버튼을 누르면 왼쪽에서 목차 Drawer가 부드럽게 열립니다.",
     "contrast": "Modal은 화면 한가운데 떠서 주의를 집중시키고, Drawer는 가장자리에서 보조 도구처럼 열립니다.",
-    "say": "모바일 해상도에서는 왼쪽 목차가 버튼 클릭 시 열리는 Drawer로 바뀌게 해 주세요."
+    "say": "모바일 해상도에서는 왼쪽 목차가 버튼 클릭 시 열리는 Drawer로 바뀌게 해 주세요.",
+    "seen": "모바일 햄버거 버튼을 누르면 옆에서 열리는 서랍 메뉴"
   },
   {
     "term": "Dropdown",
@@ -26400,12 +26272,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "누르면 선택 항목 목록이 아래로 펼쳐지는 메뉴·선택 부품",
     "example": "학년과 반을 고르는 상단 필터를 Dropdown 메뉴로 배치해 화면을 깔끔하게 유지합니다.",
     "contrast": "라디오 버튼은 모든 선택지를 한눈에 펼쳐 두고, Dropdown은 선택지가 많을 때 접어 둡니다.",
-    "say": "과목 선택 영역을 라디오 버튼 대신 검색 가능한 Dropdown으로 바꿔 주세요."
+    "say": "과목 선택 영역을 라디오 버튼 대신 검색 가능한 Dropdown으로 바꿔 주세요.",
+    "seen": "학년·반 필터를 눌러 목록을 펼치는 select·콤보박스"
   },
   {
     "term": "Empty State",
@@ -26418,17 +26291,18 @@
       "데이터 없음 화면"
     ],
     "ref": [
-      "Material Design 3",
-      "https://m3.material.io/"
+      "Carbon Design System · Empty states (영어)",
+      "https://www.carbondesignsystem.com/building-blocks/core/patterns/empty-states"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "보여 줄 데이터가 아직 없을 때 안내와 다음 행동을 제시하는 화면",
     "example": "오답 노트가 아직 비어 있을 때 '틀린 문제가 없어요' 문구와 퀴즈 시작 버튼을 띄웁니다.",
     "contrast": "Empty State는 데이터가 0건인 정상 상태이고, 에러 상태는 통신 실패 등 장애 상황입니다.",
-    "say": "제출한 과제가 0건일 때 안내 문구와 버튼이 나오는 Empty State를 만들어 주세요."
+    "say": "제출한 과제가 0건일 때 안내 문구와 버튼이 나오는 Empty State를 만들어 주세요.",
+    "seen": "목록이 0건일 때 안내 문구와 첫 추가 버튼을 띄우는 화면"
   },
   {
     "term": "Figma",
@@ -26439,17 +26313,18 @@
       "피그마"
     ],
     "ref": [
-      "Figma 공식 문서",
-      "https://help.figma.com/hc/en-us"
+      "Figma · Collaborative UI Design (영어)",
+      "https://www.figma.com/design/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "웹 브라우저에서 화면을 설계하고 실시간 협업하는 UI 도구",
     "example": "교사와 학생이 Figma 링크를 열어 같은 화면 시안에 댓글을 달며 버튼 위치를 고칩니다.",
     "contrast": "Figma는 화면을 설계·협업하는 도구이고, Design System은 그 안에서 관리하는 규칙 집합입니다.",
-    "say": "Figma에서 복사한 간격과 색상 값을 CSS 변수로 옮겨 주세요."
+    "say": "Figma에서 복사한 간격과 색상 값을 CSS 변수로 옮겨 주세요.",
+    "seen": "브라우저에서 화면 시안을 공유·검토하는 Figma 링크"
   },
   {
     "term": "Grid System",
@@ -26466,12 +26341,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "화면을 일정한 열과 간격으로 나누어 요소를 정렬하는 틀",
     "example": "학습 카드 목록을 PC에서는 3열, 태블릿에서는 2열, 모바일에서는 1열 격자로 정렬합니다.",
     "contrast": "Grid System은 화면 전체의 열·여백 설계 원리이고, CSS Grid는 이를 구현하는 코드 기술입니다.",
-    "say": "카드 목록이 화면 폭에 맞게 정렬되도록 12칸 Grid System을 적용해 주세요."
+    "say": "카드 목록이 화면 폭에 맞게 정렬되도록 12칸 Grid System을 적용해 주세요.",
+    "seen": "PC 3열·모바일 1열로 카드를 정렬하는 12컬럼 격자 틀"
   },
   {
     "term": "HUD",
@@ -26495,7 +26371,8 @@
     "short": "게임 화면 위에 점수·시간·목숨을 띄우는 UI 층",
     "example": "상단 모서리에 현재 스테이지, 남은 시간 45초, 획득 점수 120점을 반투명 띠로 띄워 게임 진행과 겹쳐 표시합니다.",
     "contrast": "HUD 바깥 투명 컨테이너에 CSS pointer-events: none을 지정하지 않으면 빈 투명 영역이 캔버스 클릭과 터치를 가로막아 게임 조작이 먹통이 됩니다.",
-    "say": "상단 HUD에 남은 시간과 점수를 배치하고 화면을 가리지 않게 해 주세요."
+    "say": "상단 HUD에 남은 시간과 점수를 배치하고 화면을 가리지 않게 해 주세요.",
+    "seen": "게임 화면 위 점수·시간 오버레이와 pointer-events: none"
   },
   {
     "term": "Infinite Scroll",
@@ -26512,12 +26389,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "화면 하단에 닿으면 다음 목록을 자동으로 이어 불러오는 패턴",
     "example": "작품 갤러리에서 아래로 내릴 때마다 학생 작품 카드가 Infinite Scroll로 계속 나타납니다.",
     "contrast": "Pagination은 페이지 번호로 위치를 찾기 쉽고, Infinite Scroll은 끊김 없는 탐색에 유리합니다.",
-    "say": "작품 목록에 Intersection Observer 기반 Infinite Scroll을 붙이고 로딩 표시를 넣어 주세요."
+    "say": "작품 목록에 Intersection Observer 기반 Infinite Scroll을 붙이고 로딩 표시를 넣어 주세요.",
+    "seen": "Intersection Observer 기반 목록 자동 이어 불러오기 코드"
   },
   {
     "term": "Mockup",
@@ -26535,12 +26413,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "실제 색상·글꼴·이미지를 입혀 완성 모습을 보여 주는 정적 시안",
     "example": "코드를 짜기 전에 퀴즈 결과 카드의 최종 색상과 아이콘 배치를 목업으로 확정합니다.",
     "contrast": "Mockup은 눌러서 동작하지 않는 완성 그림이고, Prototype은 실제로 클릭해 움직입니다.",
-    "say": "최종 색상과 글꼴을 입힌 결과 화면 Mockup을 HTML로 먼저 보여 주세요."
+    "say": "최종 색상과 글꼴을 입힌 결과 화면 Mockup을 HTML로 먼저 보여 주세요.",
+    "seen": "색상·글꼴을 입힌 Figma 정적 화면 시안 파일"
   },
   {
     "term": "Sidebar",
@@ -26557,12 +26436,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "화면 좌우에 세로로 고정되어 목차나 도구를 담는 영역",
     "example": "가이드북 왼쪽 Sidebar에 장별 목차를 고정해 본문을 읽으면서 바로 다른 글로 이동합니다.",
     "contrast": "Sidebar는 넓은 화면에 계속 열려 있고, Drawer는 좁은 화면에서 필요할 때만 열어 씁니다.",
-    "say": "데스크톱에서는 260px 너비의 고정 Sidebar를 왼쪽에 두고 접기 버튼을 넣어 주세요."
+    "say": "데스크톱에서는 260px 너비의 고정 Sidebar를 왼쪽에 두고 접기 버튼을 넣어 주세요.",
+    "seen": "데스크톱 왼쪽에 고정된 목차 <aside> 패널"
   },
   {
     "term": "Tab",
@@ -26579,12 +26459,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "한 화면 안에서 여러 콘텐츠 구역을 전환해 보는 탐색 부품",
     "example": "수업 도구 화면에서 단어장·퀴즈·오답노트 세 구역을 상단 Tab으로 전환합니다.",
     "contrast": "페이지 라우팅은 URL과 전체 화면을 바꾸고, Tab은 한 화면 안의 영역만 빠르게 전환합니다.",
-    "say": "설정 화면을 일반·소리·단축키 세 개 Tab으로 나눠 구성해 주세요."
+    "say": "설정 화면을 일반·소리·단축키 세 개 Tab으로 나눠 구성해 주세요.",
+    "seen": "WAI-ARIA role=\"tablist\"과 설정 창 상단 탭 전환"
   },
   {
     "term": "Toggle Switch",
@@ -26601,12 +26482,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "켜기와 끄기 두 상태를 즉시 전환하는 스위치 입력 부품",
     "example": "환경 설정 창에서 배경음 켜기·끄기와 다크 모드를 Toggle Switch로 제어합니다.",
     "contrast": "Checkbox는 여러 항목을 고른 뒤 제출할 때 쓰고, Toggle Switch는 설정을 즉시 켜고 끌 때 씁니다.",
-    "say": "효과음과 다크 모드 옵션을 체크박스 대신 Toggle Switch로 바꿔 주세요."
+    "say": "효과음과 다크 모드 옵션을 체크박스 대신 Toggle Switch로 바꿔 주세요.",
+    "seen": "설정 창의 role=\"switch\" 켜기·끄기 스위치 버튼"
   },
   {
     "term": "Tooltip",
@@ -26623,12 +26505,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "아이콘이나 항목에 마우스를 올리면 뜨는 짧은 설명 말풍선",
     "example": "편집기 툴바의 아이콘 버튼에 마우스를 올리면 단축키와 기능 이름이 Tooltip으로 뜹니다.",
     "contrast": "Toast는 작업 결과 알림을 잠시 띄우고, Tooltip은 특정 요소의 의미를 설명합니다.",
-    "say": "아이콘 전용 버튼마다 기능과 단축키를 알려 주는 Tooltip을 달아 주세요."
+    "say": "아이콘 전용 버튼마다 기능과 단축키를 알려 주는 Tooltip을 달아 주세요.",
+    "seen": "아이콘 버튼 호버 시 뜨는 role=\"tooltip\" 설명 말풍선"
   },
   {
     "term": "Typography",
@@ -26645,12 +26528,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "글꼴·크기·굵기·줄간격을 조합해 읽기 쉽게 만드는 설계",
     "example": "모바일 읽기 화면의 본문 글자를 16px, 줄간격을 1.6으로 맞춰 눈의 피로를 줄입니다.",
     "contrast": "Typography는 글자의 전체 시각 설계이고, Font는 특정 글꼴 파일 자체를 뜻합니다.",
-    "say": "본문 가독성이 좋아지도록 제목과 문단의 Typography 크기·행간을 조정해 주세요."
+    "say": "본문 가독성이 좋아지도록 제목과 문단의 Typography 크기·행간을 조정해 주세요.",
+    "seen": "tokens.css의 글자 크기·굵기·행간 타이포 단계"
   },
   {
     "term": "White Space",
@@ -26668,12 +26552,13 @@
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "요소와 요소 사이를 의도적으로 비워 시선과 호흡을 주는 공간",
     "example": "문제 카드 안팎의 여백을 넉넉히 띄워 학생들이 보기 문항을 헷갈리지 않게 합니다.",
     "contrast": "White Space는 요소 사이를 비우는 시각 설계이고, 패딩·마진은 이를 구현하는 CSS 속성입니다.",
-    "say": "요소가 너무 빽빽하니 카드 안팎의 White Space를 24px 이상 넓혀 주세요."
+    "say": "요소가 너무 빽빽하니 카드 안팎의 White Space를 24px 이상 넓혀 주세요.",
+    "seen": "카드 안팎의 gap·padding으로 확보한 화면 여백"
   },
   {
     "term": "Affordance",
@@ -26696,7 +26581,8 @@
     "short": "생김새만 보고 누르거나 끌 수 있음을 직관적으로 알 수 있는 성질",
     "example": "순서를 바꿀 수 있는 카드 왼쪽에 점 6개 손잡이 아이콘을 넣어 드래그 가능함을 알립니다.",
     "contrast": "Affordance는 조작 가능성을 암시하는 외형 단서이고, Feedback은 조작 직후 돌아오는 반응입니다.",
-    "say": "카드 순서를 끌어서 바꿀 수 있게 Affordance가 느껴지는 손잡이 아이콘을 달아 주세요."
+    "say": "카드 순서를 끌어서 바꿀 수 있게 Affordance가 느껴지는 손잡이 아이콘을 달아 주세요.",
+    "seen": "드래그 손잡이 아이콘·버튼 음영 같은 조작 단서 UI"
   },
   {
     "term": "Bento Grid",
@@ -26718,7 +26604,8 @@
     "short": "크기가 다른 직사각형 카드를 도시락 칸처럼 맞물려 배치하는 레이아웃",
     "example": "학급 대시보드에 출석률 큰 카드 하나와 오늘의 급식·일정 작은 카드 둘을 맞물려 둡니다.",
     "contrast": "Bento Grid는 카드 크기를 다르게 조합하고, 일반 카드 그리드는 모든 칸을 같은 크기로 둡니다.",
-    "say": "대시보드 통계를 4칸짜리 Bento Grid 레이아웃으로 배치해 주세요."
+    "say": "대시보드 통계를 4칸짜리 Bento Grid 레이아웃으로 배치해 주세요.",
+    "seen": "대시보드 카드 크기를 달리 맞물린 CSS Grid 레이아웃"
   },
   {
     "term": "Design Handoff",
@@ -26730,8 +26617,8 @@
       "개발 핸드오프"
     ],
     "ref": [
-      "Figma 공식 문서",
-      "https://help.figma.com/hc/en-us"
+      "Figma · Dev Mode (영어)",
+      "https://www.figma.com/dev-mode/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26740,7 +26627,8 @@
     "short": "완성된 화면 시안과 수치·에셋을 개발 단계로 넘기는 과정",
     "example": "Figma 시안의 여백 수치와 SVG 아이콘을 정리해 개발용 명세로 넘깁니다.",
     "contrast": "Design Handoff는 시안을 코드 제작으로 넘기는 단계이고, QA는 구현물이 시안과 맞는지 검사합니다.",
-    "say": "이 화면을 구현할 때 빠뜨리지 않게 Design Handoff 체크리스트를 뽑아 주세요."
+    "say": "이 화면을 구현할 때 빠뜨리지 않게 Design Handoff 체크리스트를 뽑아 주세요.",
+    "seen": "Figma Dev Mode에서 간격·CSS·SVG를 넘기는 단계"
   },
   {
     "term": "Hero Section",
@@ -26763,7 +26651,8 @@
     "short": "웹페이지 최상단에서 핵심 가치와 주 버튼을 보여 주는 첫 화면",
     "example": "앱 소개 사이트의 Hero Section에 한 줄 소개와 바로 체험하기 버튼을 크게 배치합니다.",
     "contrast": "일반 콘텐츠 섹션은 세부 기능을 설명하고, Hero Section은 첫 3초 안에 서비스 핵심을 전달합니다.",
-    "say": "랜딩 페이지 Hero Section의 제목을 더 간결하게 줄이고 체험 CTA 버튼을 강조해 주세요."
+    "say": "랜딩 페이지 Hero Section의 제목을 더 간결하게 줄이고 체험 CTA 버튼을 강조해 주세요.",
+    "seen": "랜딩 페이지 최상단의 제목·핵심 CTA 첫 화면 영역"
   },
   {
     "term": "Information Architecture",
@@ -26786,7 +26675,8 @@
     "short": "콘텐츠와 메뉴를 찾기 쉽게 분류하고 계층화하는 설계",
     "example": "학급 사이트 메뉴를 공지, 과제, 자료실, 일정 네 영역으로 겹치지 않게 분류합니다.",
     "contrast": "Information Architecture는 전체 정보의 분류·목차이고, UI 디자인은 각 화면의 시각 표현입니다.",
-    "say": "메뉴가 너무 복잡하니 4개 상위 탭으로 Information Architecture를 정리해 주세요."
+    "say": "메뉴가 너무 복잡하니 4개 상위 탭으로 Information Architecture를 정리해 주세요.",
+    "seen": "상단 메뉴와 사이드바 분류를 잡은 사이트 구조도"
   },
   {
     "term": "Microcopy",
@@ -26799,8 +26689,8 @@
       "인터페이스 문구"
     ],
     "ref": [
-      "Nielsen Norman Group",
-      "https://www.nngroup.com/"
+      "NN/g · Microcontent: A Few Small Words Have a Mega Impact (영어)",
+      "https://www.nngroup.com/articles/microcontent-how-to-write-headlines-page-titles-and-subject-lines/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26809,7 +26699,8 @@
     "short": "버튼·입력 안내·오류 메시지에 쓰는 짧고 명확한 안내 문구",
     "example": "'확인' 대신 '과제 제출하기'로 버튼 문구를 바꿔 누를 때의 불안감을 줄입니다.",
     "contrast": "Microcopy는 조작을 돕는 짧은 인터페이스 문구이고, 마케팅 카피는 제품 홍보용 문장입니다.",
-    "say": "오류 메시지와 버튼 문구를 초등학생도 바로 이해할 Microcopy로 다듬어 주세요."
+    "say": "오류 메시지와 버튼 문구를 초등학생도 바로 이해할 Microcopy로 다듬어 주세요.",
+    "seen": "버튼 라벨·입력 힌트·오류 안내 같은 짧은 UI 문구"
   },
   {
     "term": "UI Kit",
@@ -26821,8 +26712,8 @@
       "디자인 키트"
     ],
     "ref": [
-      "Figma 공식 문서",
-      "https://help.figma.com/hc/en-us"
+      "Apple Developer · Apple Design Resources (영어)",
+      "https://developer.apple.com/design/resources/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26831,7 +26722,8 @@
     "short": "디자인 도구에서 바로 복사해 쓰는 버튼·아이콘·창 그래픽 모음",
     "example": "게임 상점 화면을 급히 스케치할 때 무료 픽셀 아트 UI 키트에서 창틀과 버튼을 가져옵니다.",
     "contrast": "UI Kit은 디자인 시안용 그래픽 모음이고, Design System은 사용 규칙과 코드까지 포함합니다.",
-    "say": "모바일 퀴즈 앱에 어울리는 버튼·카드·배지 세트를 UI Kit처럼 한 화면에 모아 주세요."
+    "say": "모바일 퀴즈 앱에 어울리는 버튼·카드·배지 세트를 UI Kit처럼 한 화면에 모아 주세요.",
+    "seen": "Figma·Apple Design Resources의 버튼·창 UI 부품 키트"
   },
   {
     "term": "Dark Pattern",
@@ -26844,8 +26736,8 @@
       "눈속임 UI"
     ],
     "ref": [
-      "Wikipedia · Dark pattern",
-      "https://en.wikipedia.org/wiki/Dark_pattern"
+      "NN/g · Deceptive Patterns in UX (영어)",
+      "https://www.nngroup.com/articles/deceptive-patterns/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26854,29 +26746,8 @@
     "short": "사용자를 교묘하게 속여 원치 않는 선택을 유도하는 기만적 UI",
     "example": "무료 체험 종료 전 해지 버튼을 5단계 아래에 숨겨 두는 것은 대표적인 다크 패턴입니다.",
     "contrast": "Dark Pattern은 사용자 이익에 반해 속이는 설계이고, CTA 강조는 원하는 행동을 정직하게 돕습니다.",
-    "say": "우리 앱의 알림 동의 화면에 Dark Pattern으로 오해받을 요소가 없는지 점검해 주세요."
-  },
-  {
-    "term": "Skeuomorphism",
-    "ko": "스큐어모피즘(실물 모방 디자인)",
-    "meaning": "초기 스마트폰 시절 사용자가 디지털 화면에 익숙해지도록 실제 책장, 가죽 수첩, 물리 다이얼의 질감과 그림자를 사실적으로 흉내 내던 디자인 양식입니다.",
-    "id": "",
-    "aka": [
-      "실물 모방 UI",
-      "스큐어모픽"
-    ],
-    "ref": [
-      "Wikipedia · Skeuomorph",
-      "https://en.wikipedia.org/wiki/Skeuomorph"
-    ],
-    "group": "기획·디자인",
-    "sub": "UX·UI 디자인",
-    "star": 1,
-    "era": "legacy",
-    "short": "가죽·종이·금속 등 현실 물건의 질감과 모양을 그대로 본뜬 UI",
-    "example": "초기 아이폰 메모장의 노란 줄노트와 찢어진 종이 테두리가 대표적인 스큐어모피즘입니다.",
-    "contrast": "Skeuomorphism은 현실 물건 질감을 모방하고, 플랫 디자인은 단순한 면과 색으로 표현합니다.",
-    "say": "추억의 메모장처럼 가죽 질감의 Skeuomorphism 스타일을 적용해 주세요."
+    "say": "우리 앱의 알림 동의 화면에 Dark Pattern으로 오해받을 요소가 없는지 점검해 주세요.",
+    "seen": "알림·해지 동의 화면 점검 시 피하는 기만적 UX 패턴"
   },
   {
     "term": "Core Loop",
@@ -26900,7 +26771,8 @@
     "short": "목표·행동·보상·재시도가 이어지는 게임의 핵심 순환",
     "example": "분수 비교 게임에서 '카드 두 장 확인 → 큰 쪽 선택 → 즉시 정답음과 점수 상승 → 다음 문제 등장'이 5초마다 반복됩니다.",
     "contrast": "배경 줄거리(스토리)나 메뉴 구성과 다르며, 화려한 시작 화면을 먼저 만들어도 핵심 플레이 루프가 흐리면 학생이 30초 만에 창을 닫습니다.",
-    "say": "30초 안에 재미를 느낄 수 있게 게임의 Core Loop를 단순화해 주세요."
+    "say": "30초 안에 재미를 느낄 수 있게 게임의 Core Loop를 단순화해 주세요.",
+    "seen": "기획서의 목표→행동→결과→재시도 핵심 플레이 순환"
   },
   {
     "term": "Game Design Document",
@@ -26917,12 +26789,13 @@
     ],
     "group": "기획·디자인",
     "sub": "게임 기획",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "게임의 규칙·조작·진행·아트 방향을 한데 정리한 설계 문서",
     "example": "교실용 수학 디펜스 게임의 탑 종류, 몬스터 체력, 승리 조건을 GDD 한 문서에 정리합니다.",
     "contrast": "Game Design Document는 게임 규칙과 재미 중심 문서이고, PRD는 일반 앱·서비스 기획서입니다.",
-    "say": "분수 카드 게임의 규칙과 승패 조건을 1쪽짜리 Game Design Document로 써 주세요."
+    "say": "분수 카드 게임의 규칙과 승패 조건을 1쪽짜리 Game Design Document로 써 주세요.",
+    "seen": "게임 규칙·승패·조작을 1쪽으로 정리한 GDD 기획 문서"
   },
   {
     "term": "Progression",
@@ -26935,22 +26808,23 @@
       "프로그레션"
     ],
     "ref": [
-      "Wikipedia · Game design",
-      "https://en.wikipedia.org/wiki/Game_design"
+      "Unity Blog · Rules, states, and win conditions in video games (영어)",
+      "https://unity.com/blog/video-game-rules-states-win-conditions"
     ],
     "group": "기획·디자인",
     "sub": "게임 기획",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "플레이할수록 캐릭터·스테이지·기능이 단계적으로 확장되는 체계",
     "example": "단어 10개를 맞힐 때마다 새 캐릭터 모자가 열리고 다음 섬으로 이동하게 합니다.",
     "contrast": "Progression은 장기적인 성장·해금 구조이고, Core Loop는 매 순간 반복하는 기본 행동입니다.",
-    "say": "경험치에 따라 레벨과 새 무기가 열리는 Progression 시스템을 추가해 주세요."
+    "say": "경험치에 따라 레벨과 새 무기가 열리는 Progression 시스템을 추가해 주세요.",
+    "seen": "스테이지 해금·경험치·레벨업 성장 규칙 설계 표"
   },
   {
     "term": "Retention",
     "ko": "잔존율(재방문율)",
-    "meaning": "첫 방문 뒤 1일차(D1), 7일차(D7)에 사용자가 앱이나 게임에 다시 접속하는 비율로, 일회성 흥미를 넘어 지속적인 재미나 효용이 있는지 재는 지표입니다.",
+    "meaning": "처음 이용한 사용자가 일정 기간 뒤 다시 돌아오는 비율입니다. 상용 앱에서는 1일차(D1)·7일차(D7) 재접속률로 보지만, 학교 수업 앱에서는 억지 일일 출석 유도보다 다음 차시 복습이나 오답 재도전으로 자연스럽게 다시 찾는 비율로 해석합니다.",
     "id": "loop",
     "aka": [
       "리텐션",
@@ -26966,9 +26840,10 @@
     "star": 3,
     "era": "core",
     "short": "처음 이용한 사용자가 며칠 뒤 다시 돌아오는 비율",
-    "example": "매일 바뀌는 오늘의 퀴즈 기능을 넣은 뒤 다음 날 다시 접속하는 학생 비율을 봅니다.",
+    "example": "단원 복습 퀴즈를 배포한 뒤 다음 차시 수업에서 학생들이 오답 노트를 다시 열어 재도전하는 비율을 확인합니다.",
     "contrast": "Retention은 사용자가 다시 돌아오는 비율이고, Conversion Rate는 특정 목표 행동 달성 비율입니다.",
-    "say": "학생들의 Retention을 높이도록 매일 바뀌는 일일 도전 과제를 추가해 주세요."
+    "say": "다음 차시 복습에서 학생이 지난 오답 문제만 바로 다시 풀어 볼 수 있도록 이어 풀기 진입 버튼을 만들어 Retention을 높여 주세요.",
+    "seen": "GA4 Retention 개요 보고서와 다음 차시 복습 재접속률"
   },
   {
     "term": "Reward Loop",
@@ -26980,8 +26855,8 @@
       "보상 구조"
     ],
     "ref": [
-      "Wikipedia · Compulsion loop",
-      "https://en.wikipedia.org/wiki/Compulsion_loop"
+      "Unity Blog · How to find your core game loop (영어)",
+      "https://unity.com/blog/find-your-core-game-loop"
     ],
     "group": "기획·디자인",
     "sub": "게임 기획",
@@ -26990,7 +26865,8 @@
     "short": "도전 후 보상을 얻고 그 보상으로 다음 도전에 나서는 순환 구조",
     "example": "문제를 맞혀 별을 모으고, 그 별로 힌트 아이템을 사서 더 어려운 보스에 도전합니다.",
     "contrast": "Reward Loop는 동기 부여를 위한 보상 순환이고, Core Loop는 조작·판정의 기본 플레이 주기입니다.",
-    "say": "연속 정답 시 콤보 점수와 뱃지를 주는 Reward Loop를 넣어 주세요."
+    "say": "연속 정답 시 콤보 점수와 뱃지를 주는 Reward Loop를 넣어 주세요.",
+    "seen": "정답 보상·콤보·다음 도전으로 이어지는 보상 순환 설계"
   },
   {
     "term": "Tutorial Design",
@@ -27002,8 +26878,8 @@
       "학습 스테이지"
     ],
     "ref": [
-      "Wikipedia · Tutorial",
-      "https://en.wikipedia.org/wiki/Tutorial"
+      "Unity Blog · Level design basics (영어)",
+      "https://unity.com/blog/level-design-basics"
     ],
     "group": "기획·디자인",
     "sub": "게임 기획",
@@ -27012,79 +26888,13 @@
     "short": "플레이어가 직접 조작하며 게임 규칙을 자연스럽게 배우는 단계 설계",
     "example": "첫 방에서는 가시 없이 점프만 해 보게 하고, 다음 방에서 코인 먹기를 익히게 합니다.",
     "contrast": "Tutorial Design은 게임 조작·규칙 학습이고, Onboarding은 일반 앱의 초기 설정과 안내입니다.",
-    "say": "긴 설명창 대신 첫 판에서 직접 눌러 익히는 Tutorial Design으로 바꿔 주세요."
-  },
-  {
-    "term": "Game Economy",
-    "ko": "게임 경제",
-    "meaning": "코인, 에너지, 재료 같은 자원이 어디서 얼마나 생기고(수급) 어디에 쓰이는지(소모) 설계해 재화가 너무 남거나 부족해지지 않게 조절하는 시스템입니다.",
-    "id": "loop",
-    "aka": [
-      "인게임 경제",
-      "재화 밸런스"
-    ],
-    "ref": [
-      "Wikipedia · Virtual economy",
-      "https://en.wikipedia.org/wiki/Virtual_economy"
-    ],
-    "group": "기획·디자인",
-    "sub": "게임 기획",
-    "star": 2,
-    "era": "core",
-    "short": "게임 안 재화·점수·아이템의 획득과 소비 균형을 맞추는 구조",
-    "example": "쉬운 스테이지 보상이 너무 커서 상점 아이템을 금방 다 사 버리지 않게 가격을 조절합니다.",
-    "contrast": "Game Economy는 자원 수급·소모의 균형이고, Progression은 플레이어의 단계별 성장입니다.",
-    "say": "코인 획득량과 상점 가격이 어긋나지 않게 Game Economy 표를 짜 주세요."
-  },
-  {
-    "term": "MDA Framework",
-    "ko": "MDA 프레임워크",
-    "meaning": "Mechanics(규칙·데이터), Dynamics(실행 중 생기는 양상), Aesthetics(플레이어가 느끼는 재미) 세 단계로 게임 설계와 플레이 경험을 연결해 분석하는 이론입니다.",
-    "id": "loop",
-    "aka": [
-      "MDA 모델",
-      "역학-동학-미학"
-    ],
-    "ref": [
-      "Wikipedia · MDA framework",
-      "https://en.wikipedia.org/wiki/MDA_framework"
-    ],
-    "group": "기획·디자인",
-    "sub": "게임 기획",
-    "star": 2,
-    "era": "core",
-    "short": "게임을 규칙(M)·상호작용(D)·감정 경험(A) 세 층위로 분석하는 틀",
-    "example": "시간 제한 규칙(M)이 긴박한 경쟁(D)을 만들고 짜릿한 긴장감(A)을 낳는지 점검합니다.",
-    "contrast": "MDA Framework는 재미의 원인을 분석하는 이론이고, GDD는 제작을 위해 쓰는 실무 문서입니다.",
-    "say": "이 퍼즐 게임을 MDA Framework 관점에서 규칙·역학·재미로 분석해 주세요."
-  },
-  {
-    "term": "Meta Game",
-    "ko": "메타 게임(외부 성장·전략 층)",
-    "meaning": "개별 라운드나 전투가 끝난 뒤에도 남아 있는 덱 구성, 영구 업그레이드, 도감 수집, 시즌 랭킹처럼 판과 판 사이를 이어 주는 상위 게임 구조입니다.",
-    "id": "loop",
-    "aka": [
-      "메타",
-      "아웃게임",
-      "외부 성장"
-    ],
-    "ref": [
-      "Wikipedia · Metagame",
-      "https://en.wikipedia.org/wiki/Metagame"
-    ],
-    "group": "기획·디자인",
-    "sub": "게임 기획",
-    "star": 2,
-    "era": "core",
-    "short": "한 판의 플레이 바깥에서 이어지는 장기 성장·수집·전략 요소",
-    "example": "로그라이크 한 판이 끝나면 모은 코인으로 다음 판 시작 체력을 영구 강화합니다.",
-    "contrast": "Meta Game은 판 바깥의 장기 전략·성장이고, Core Loop는 한 판 안의 순간 플레이입니다.",
-    "say": "한 판이 끝난 뒤 모은 별을 쓰는 영구 강화 Meta Game 화면을 추가해 주세요."
+    "say": "긴 설명창 대신 첫 판에서 직접 눌러 익히는 Tutorial Design으로 바꿔 주세요.",
+    "seen": "첫 스테이지 안전 구간에서 조작을 익히는 튜토리얼 설계"
   },
   {
     "term": "Lives System",
     "ko": "잔기 시스템(목숨 횟수 제한)",
-    "meaning": "오락실 아케이드 게임에서 동전 투입을 유도하기 위해 3개 안팎의 목숨(잔기)을 주고 모두 소진하면 게임 오버가 되던 전통적인 실패 처리 방식입니다.",
+    "meaning": "플레이어에게 3개 안팎의 목숨(잔기)을 주고 모두 잃으면 게임 오버가 되는 고전 규칙입니다. 목숨 소진 시 1스테이지로 초기화하면 수업 환경에서 느린 학습자가 좌절하기 쉬우므로, 연습 모드나 직전 체크포인트 복귀와 함께 검토합니다.",
     "id": "loop",
     "aka": [
       "목숨 시스템",
@@ -27092,17 +26902,18 @@
       "아케이드 목숨"
     ],
     "ref": [
-      "Wikipedia · Life (gaming)",
-      "https://en.wikipedia.org/wiki/Life_(gaming)"
+      "Unity Blog · Rules, states, and win conditions in video games (영어)",
+      "https://unity.com/blog/video-game-rules-states-win-conditions"
     ],
     "group": "기획·디자인",
     "sub": "게임 기획",
-    "star": 1,
+    "star": 2,
     "era": "legacy",
     "short": "정해진 목숨을 다 잃으면 처음부터 다시 시작하는 고전 게임 규칙",
-    "example": "하트 3개를 다 잃으면 1스테이지로 돌아가는 고전 플랫포머 규칙을 구현합니다.",
+    "example": "하트 3개 Lives System을 쓰되, 목숨을 다 잃었을 때 1스테이지로 되돌리는 대신 현재 스테이지 체크포인트에서 바로 재도전하거나 연습 모드로 전환할 수 있게 합니다.",
     "contrast": "Lives System은 목숨 소진 시 처음부터 재시작하고, 현대 체크포인트는 직전 구간에서 바로 재도전합니다.",
-    "say": "클래식 느낌으로 하트 3개짜리 Lives System을 상단에 넣어 주세요."
+    "say": "상단에 하트 3개 Lives System을 넣되, 목숨이 0이 되면 체크포인트 재도전과 무제한 연습 모드를 고를 수 있게 해 주세요.",
+    "seen": "HUD 상단 하트 3개 표시와 lives 변수 차감 코드"
   },
   {
     "term": "Playtest",
@@ -27126,7 +26937,8 @@
     "short": "설명 없이 실제 사용자가 직접 해 보며 막힘을 찾는 검증",
     "example": "동료 교사 두 명에게 아무 안내 없이 링크만 건네고, 첫 1분 동안 마우스가 어느 버튼을 헤매는지 말없이 기록합니다.",
     "contrast": "만든 사람이 키보드 조작법을 옆에서 구두로 알려 주며 시험하면 실제 교실에서 혼자 화면을 마주한 학생이 겪을 막힘을 놓칩니다.",
-    "say": "학생 Playtest 중 막히는 구간을 기록할 체크리스트를 만들어 주세요."
+    "say": "학생 Playtest 중 막히는 구간을 기록할 체크리스트를 만들어 주세요.",
+    "seen": "설명 없이 동료·학생이 게임을 직접 눌러 보는 시연 점검"
   },
   {
     "term": "User Testing",
@@ -27144,12 +26956,13 @@
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "실제 사용자가 직접 써 보는 모습을 관찰해 불편한 점을 찾는 검증",
     "example": "동료 교사 3명에게 설명 없이 자리 바꾸기 앱을 써 보게 하며 막히는 버튼을 적습니다.",
     "contrast": "User Testing은 일반 앱·웹의 사용성 관찰이고, Playtest는 게임의 재미와 밸런스 검증입니다.",
-    "say": "동료 교사 대상 15분짜리 User Testing 시나리오와 관찰표를 만들어 주세요."
+    "say": "동료 교사 대상 15분짜리 User Testing 시나리오와 관찰표를 만들어 주세요.",
+    "seen": "사용자에게 과제를 맡기고 막히는 화면을 기록하는 관찰 표"
   },
   {
     "term": "Feedback Loop",
@@ -27171,7 +26984,8 @@
     "short": "사용 반응과 데이터를 모아 제품을 고치고 다시 검증하는 반복 주기",
     "example": "수업 중 학생 불편 사항을 메모해 방과 후 고치고 다음 날 수업에서 다시 확인합니다.",
     "contrast": "Feedback Loop는 사용자 반응을 받아 제품을 고치는 개발 주기이고, Reward Loop는 게임 안 보상 순환입니다.",
-    "say": "앱 하단에 의견 보내기 버튼을 붙여 간단한 Feedback Loop를 만들어 주세요."
+    "say": "앱 하단에 의견 보내기 버튼을 붙여 간단한 Feedback Loop를 만들어 주세요.",
+    "seen": "수업 피드백 수집→수정→재확인으로 이어지는 개선 주기"
   },
   {
     "term": "KPI",
@@ -27188,12 +27002,13 @@
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "제품이나 프로젝트의 성공 여부를 숫자로 판단하는 핵심 지표",
     "example": "학급 독서 기록 앱의 핵심 성과 지표로 주 3회 이상 기록한 학생 비율을 설정합니다.",
     "contrast": "KPI는 목표 달성 여부를 재는 최우선 지표이고, 일반 지표는 참고용으로 함께 보는 모든 수치입니다.",
-    "say": "학급 퀴즈 웹앱이 잘 쓰이는지 확인할 KPI 3가지를 제안해 주세요."
+    "say": "학급 퀴즈 웹앱이 잘 쓰이는지 확인할 KPI 3가지를 제안해 주세요.",
+    "seen": "프로젝트 목표 달성 여부를 재는 퀴즈 완료율 등 핵심 지표"
   },
   {
     "term": "Session Replay",
@@ -27205,62 +27020,18 @@
       "사용자 행동 재생"
     ],
     "ref": [
-      "Microsoft Clarity",
-      "https://clarity.microsoft.com/"
+      "Microsoft Clarity · About Clarity (영어)",
+      "https://learn.microsoft.com/en-us/clarity/setup-and-installation/about-clarity"
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
-    "star": 3,
+    "star": 2,
     "era": "trend",
     "short": "사용자의 클릭·스크롤·화면 전환 과정을 영상처럼 재현해 보는 분석",
     "example": "제출 버튼이 안 눌린다는 제보를 받고 세션 리플레이로 클릭 직전 입력 상태를 확인합니다.",
     "contrast": "Session Replay는 한 사용자의 전체 흐름을 시간순 재생하고, Heatmap은 여러 사람의 클릭을 겹쳐 봅니다.",
-    "say": "사용 흐름을 보되 개인정보는 가리는 Session Replay 설정을 알려 주세요."
-  },
-  {
-    "term": "A/B Test",
-    "ko": "A/B 테스트(비교 실험)",
-    "meaning": "버튼 색이나 문구처럼 한 요소만 다르게 만든 A안과 B안을 무작위로 나누어 노출한 뒤, 클릭률이나 완료율 같은 실제 데이터로 승자를 가리는 검증 기법입니다.",
-    "id": "",
-    "aka": [
-      "분할 테스트",
-      "스플릿 테스트",
-      "AB 테스트"
-    ],
-    "ref": [
-      "Wikipedia · A/B testing",
-      "https://en.wikipedia.org/wiki/A/B_testing"
-    ],
-    "group": "기획·디자인",
-    "sub": "검증과 데이터",
-    "star": 2,
-    "era": "core",
-    "short": "두 가지 안을 사용자에게 나눠 보여 주고 더 나은 쪽을 고르는 실험",
-    "example": "'시작하기' 버튼과 '3분 퀴즈 도전' 버튼 중 어느 쪽 클릭률이 높은지 A/B 테스트로 비교합니다.",
-    "contrast": "A/B Test는 다수 데이터로 두 안을 비교하고, User Testing은 소수 사용자의 이유를 깊이 듣습니다.",
-    "say": "두 가지 안내 문구의 클릭 수를 비교할 간단한 A/B Test 분기 코드를 짜 주세요."
-  },
-  {
-    "term": "Conversion Rate",
-    "ko": "전환율",
-    "meaning": "전체 방문자나 특정 화면에 도달한 사람 가운데 가입, 퀴즈 제출, 다운로드 등 미리 정한 목표 행동을 실제로 마친 사용자의 백분율입니다.",
-    "id": "",
-    "aka": [
-      "전환 비율",
-      "CVR"
-    ],
-    "ref": [
-      "Wikipedia · Conversion marketing",
-      "https://en.wikipedia.org/wiki/Conversion_marketing"
-    ],
-    "group": "기획·디자인",
-    "sub": "검증과 데이터",
-    "star": 2,
-    "era": "core",
-    "short": "방문자 중 원하는 목표 행동을 완료한 비율",
-    "example": "랜딩 페이지 방문 교사 100명 중 25명이 샘플 체험 버튼을 눌렀다면 전환율은 25%입니다.",
-    "contrast": "Conversion Rate는 목표 행동 달성 비율이고, Retention은 일정 기간 뒤 다시 돌아오는 비율입니다.",
-    "say": "방문 대비 체험 버튼 클릭을 재는 Conversion Rate 계산식을 넣어 주세요."
+    "say": "학생 이름과 입력칸 텍스트를 마스킹 처리한 Microsoft Clarity Session Replay 연동 코드를 작성해 주세요.",
+    "seen": "Microsoft Clarity의 Recordings 메뉴와 개인정보 마스킹"
   },
   {
     "term": "Funnel",
@@ -27272,8 +27043,8 @@
       "단계별 이탈 분석"
     ],
     "ref": [
-      "Wikipedia · Purchase funnel",
-      "https://en.wikipedia.org/wiki/Purchase_funnel"
+      "Google Analytics Help · [GA4] Funnel exploration (영어)",
+      "https://support.google.com/analytics/answer/9327974?hl=en"
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
@@ -27282,7 +27053,8 @@
     "short": "여러 단계를 거치며 사용자가 얼마나 남고 이탈하는지 보는 분석 틀",
     "example": "퀴즈 접속 100명 중 시작은 90명, 제출은 40명이라면 풀이 도중 이탈 원인을 조사합니다.",
     "contrast": "Funnel은 단계별 이탈 숫자를 분석하고, User Flow는 화면 간 이동 경로 자체를 설계합니다.",
-    "say": "접속·시작·완료 3단계 통과율을 계산하는 간단한 Funnel 집계를 넣어 주세요."
+    "say": "접속·시작·완료 3단계 통과율을 계산하는 간단한 Funnel 집계를 넣어 주세요.",
+    "seen": "GA4 Funnel exploration의 접속→시작→제출 단계별 이탈표"
   },
   {
     "term": "Heatmap",
@@ -27295,8 +27067,8 @@
       "스크롤 맵"
     ],
     "ref": [
-      "Wikipedia · Heat map",
-      "https://en.wikipedia.org/wiki/Heat_map"
+      "Microsoft Clarity · Heatmaps overview (영어)",
+      "https://learn.microsoft.com/en-us/clarity/heatmaps/heatmaps-overview"
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
@@ -27305,7 +27077,8 @@
     "short": "클릭·터치·스크롤이 몰리는 위치를 색의 진하기로 보여 주는 지도",
     "example": "버튼이 아닌 제목 그림을 학생들이 자꾸 누르는 현상을 클릭 히트맵으로 발견합니다.",
     "contrast": "Heatmap은 여러 사용자의 클릭 밀도를 한 화면에 겹치고, Session Replay는 한 명씩 재생합니다.",
-    "say": "학생들이 가장 많이 클릭한 좌표를 점으로 찍어 보는 Heatmap 디버그 모드를 만들어 주세요."
+    "say": "학생들의 클릭 좌표를 밀도 색상으로 겹쳐 보여 주는 Heatmap 디버그 오버레이를 만들어 주세요.",
+    "seen": "Microsoft Clarity의 Heatmaps 클릭·스크롤 밀도 지도"
   },
   {
     "term": "Bug",
@@ -27328,7 +27101,8 @@
     "short": "프로그램이 의도한 대로 동작하지 않거나 멈추는 결함",
     "example": "정답을 맞혔는데도 점수가 0점으로 표시되거나 다음 문제로 안 넘어가는 버그가 납니다.",
     "contrast": "Bug는 원래 의도와 다른 결함이고, 기능 개선 요청은 의도 자체를 더 좋게 바꾸자는 제안입니다.",
-    "say": "마지막 문제 제출 시 점수가 0으로 초기화되는 Bug 원인을 찾아 고쳐 주세요."
+    "say": "마지막 문제 제출 시 점수가 0으로 초기화되는 Bug 원인을 찾아 고쳐 주세요.",
+    "seen": "GitHub Issues의 bug 라벨과 콘솔 오류 제보"
   },
   {
     "term": "QA",
@@ -27346,12 +27120,13 @@
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "배포 전에 기능이 제대로 동작하고 결함이 없는지 체계적으로 검사하는 활동",
     "example": "수업에 쓰기 전 크롬, 사파리, 학급 태블릿에서 퀴즈 전 과정을 눌러 보며 QA를 마칩니다.",
     "contrast": "QA는 품질을 확인하고 문제를 찾는 과정이고, 디버깅은 찾은 버그의 원인을 고치는 작업입니다.",
-    "say": "배포 전에 점검할 모바일·PC 공통 QA 체크리스트 10개를 만들어 주세요."
+    "say": "배포 전에 점검할 모바일·PC 공통 QA 체크리스트 10개를 만들어 주세요.",
+    "seen": "배포 전 크롬·태블릿에서 눌러 보는 품질 점검 체크리스트"
   },
   {
     "term": "Regression",
@@ -27374,7 +27149,8 @@
     "short": "수정 뒤에 멀쩡하던 기존 기능이 다시 고장 나는 오류",
     "example": "효과음 음소거 버튼을 추가했더니 어제까지 잘 되던 점프 키보드 입력이 갑자기 반응하지 않는 회귀 오류가 발생합니다.",
     "contrast": "처음부터 안 되던 신규 결함과 다르며, 핵심 규칙(정차 판정, 점수 합산)을 자동 검사로 고정하고 Git diff를 확인해야 회귀를 바로 잡을 수 있습니다.",
-    "say": "점수판 수정 뒤 로그인에 Regression이 없도록 테스트를 추가해 주세요."
+    "say": "점수판 수정 뒤 로그인에 Regression이 없도록 테스트를 추가해 주세요.",
+    "seen": "기능 수정 뒤 기존 통과 테스트가 깨지는 회귀 오류"
   },
   {
     "term": "Repro",
@@ -27399,7 +27175,8 @@
     "short": "오류를 똑같이 재현하는 가장 짧은 단계와 조건",
     "example": "'1) 시드 42로 시작, 2) 두 번째 발판 끝에서 오른쪽+스페이스 동시 입력, 3) 캐릭터가 바닥 아래로 빠짐'처럼 세 단계로 기록합니다.",
     "contrast": "결과 스크린샷 한 장만 보여 주는 것보다 재현 절차가 원인을 좁히는 데 훨씬 직접적인 단서이며, 재현이 안 되는 상태에서 코드를 고치면 버그가 정말 사라졌는지 확인할 길이 없습니다.",
-    "say": "이 버그를 바로 고칠 수 있게 세 줄짜리 Repro 절차를 먼저 정리해 주세요."
+    "say": "이 버그를 바로 고칠 수 있게 세 줄짜리 Repro 절차를 먼저 정리해 주세요.",
+    "seen": "이슈 제보의 Steps to Reproduce 최소 재현 절차"
   },
   {
     "term": "Bug Report Template",
@@ -27411,8 +27188,8 @@
       "이슈 템플릿"
     ],
     "ref": [
-      "GitHub Docs · Issues",
-      "https://docs.github.com/en/issues"
+      "GitHub Docs · Configuring issue templates for your repository (영어)",
+      "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
@@ -27421,7 +27198,8 @@
     "short": "오류를 빠짐없이 전달하도록 재현 순서·기대 결과·환경을 적는 틀",
     "example": "'안 돼요' 대신 기기, 브라우저, 클릭 순서, 오류 화면을 양식에 채워 AI에게 넘깁니다.",
     "contrast": "Bug Report Template은 문제를 기록하는 틀이고, Repro는 그 안의 핵심인 재현 절차입니다.",
-    "say": "AI에게 오류를 정확히 전달할 한국어 Bug Report Template을 만들어 주세요."
+    "say": "AI에게 오류를 정확히 전달할 한국어 Bug Report Template을 만들어 주세요.",
+    "seen": "GitHub 저장소의 .github/ISSUE_TEMPLATE/bug_report.yml"
   },
   {
     "term": "Hotfix",
@@ -27443,7 +27221,8 @@
     "short": "운영 중인 서비스의 치명적 오류를 최우선으로 즉시 고쳐 내보내는 패치",
     "example": "수업 중 제출 버튼이 먹통이 되어 해당 조건문 한 줄만 고쳐 바로 핫픽스 배포합니다.",
     "contrast": "Hotfix는 장애 해결용 긴급 최소 배포이고, 정규 릴리스는 계획된 기능과 개선을 묶어 냅니다.",
-    "say": "다른 기능은 건드리지 말고 제출 오류만 고치는 Hotfix 패치를 만들어 주세요."
+    "say": "다른 기능은 건드리지 말고 제출 오류만 고치는 Hotfix 패치를 만들어 주세요.",
+    "seen": "운영 오류를 즉시 고치는 hotfix/ 긴급 수정 브랜치"
   },
   {
     "term": "Release Notes",
@@ -27466,7 +27245,8 @@
     "short": "새 버전에 추가된 기능·개선·오류 수정을 사용자에게 알리는 요약문",
     "example": "v1.2 업데이트에 오답 다시 풀기 추가와 아이패드 스크롤 오류 수정을 적어 공지합니다.",
     "contrast": "Release Notes는 사용자 대상 쉬운 요약이고, 커밋 로그는 개발자 대상 세부 코드 기록입니다.",
-    "say": "이번 수정 내역을 교사와 학생이 읽기 쉬운 Release Notes로 정리해 주세요."
+    "say": "이번 수정 내역을 교사와 학생이 읽기 쉬운 Release Notes로 정리해 주세요.",
+    "seen": "GitHub Releases 작성 화면의 Generate release notes 버튼"
   },
   {
     "term": "Severity / Priority",
@@ -27483,12 +27263,13 @@
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "버그가 주는 피해 크기(심각도)와 고칠 순서(우선순위)의 구분",
     "example": "오타는 심각도가 낮지만 첫 화면 제목에 있다면 수업 직전이라 우선순위가 높습니다.",
     "contrast": "Severity는 기술적 피해 크기이고, Priority는 비즈니스·수업 일정상의 수정 시급성입니다.",
-    "say": "이 버그 5개의 Severity / Priority를 표로 정리해 주세요."
+    "say": "이 버그 5개의 Severity / Priority를 표로 정리해 주세요.",
+    "seen": "이슈 트래커의 Severity(피해 크기)·Priority(수정 순서) 칸"
   },
   {
     "term": "Known Issue",
@@ -27501,8 +27282,8 @@
       "미해결 이슈"
     ],
     "ref": [
-      "Wikipedia · Software bug",
-      "https://en.wikipedia.org/wiki/Software_bug"
+      "Microsoft Learn · Windows release health known issues (영어)",
+      "https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-24h2"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
@@ -27511,7 +27292,8 @@
     "short": "이미 파악했지만 이번 버전에서는 아직 고치지 못한 결함 안내",
     "example": "구형 브라우저에서 효과음이 지연되는 현상을 알려진 문제와 우회법으로 안내합니다.",
     "contrast": "Known Issue는 이미 파악해 공지한 결함이고, 신규 버그는 새로 발견되어 조사가 필요한 결함입니다.",
-    "say": "릴리스 노트 하단에 우회 방법을 포함한 Known Issue 섹션을 추가해 주세요."
+    "say": "릴리스 노트 하단에 우회 방법을 포함한 Known Issue 섹션을 추가해 주세요.",
+    "seen": "릴리스 노트 하단의 Known Issues 미해결 오류·우회 안내"
   },
   {
     "term": "Smoke Test",
@@ -27524,8 +27306,8 @@
       "BVT"
     ],
     "ref": [
-      "Wikipedia · Smoke testing (software)",
-      "https://en.wikipedia.org/wiki/Smoke_testing_(software)"
+      "Google SRE Book · Testing for Reliability (영어)",
+      "https://sre.google/sre-book/testing-reliability/"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
@@ -27534,7 +27316,8 @@
     "short": "빌드 직후 핵심 기능이 켜지고 굴러가는지만 빠르게 훑는 1차 검사",
     "example": "코드를 고친 뒤 퀴즈 화면 열기, 1번 문제 풀기, 점수 표시만 먼저 눌러 스모크 테스트합니다.",
     "contrast": "Smoke Test는 핵심 기능의 빠른 1차 확인이고, 회귀 테스트는 기존 전체 기능의 깨짐을 점검합니다.",
-    "say": "수정 후 2분 안에 돌려 볼 핵심 기능 Smoke Test 목록 5개를 뽑아 주세요."
+    "say": "수정 후 2분 안에 돌려 볼 핵심 기능 Smoke Test 목록 5개를 뽑아 주세요.",
+    "seen": "배포 직후 로그인·첫 화면만 빠르게 확인하는 기본 동작 검사"
   },
   {
     "term": "Soft Lock",
@@ -27546,8 +27329,8 @@
       "끼임 버그"
     ],
     "ref": [
-      "Wikipedia · Softlock",
-      "https://en.wikipedia.org/wiki/Softlock"
+      "Unity Blog · How to playtest your first video game (영어)",
+      "https://unity.com/blog/how-to-playtest-your-first-video-game"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
@@ -27556,7 +27339,8 @@
     "short": "앱은 살아 있지만 조건이 꼬여 더 이상 진행할 수 없는 상태",
     "example": "열쇠를 쓰지 않고 문을 잠가 버려 방에서 나올 수 없는 Soft Lock 버그를 플레이테스트에서 발견합니다.",
     "contrast": "Crash는 앱이 강제 종료되는 오류이고, Soft Lock은 조작은 되지만 진행 경로가 막힌 논리 버그입니다.",
-    "say": "블록이 구석에 밀려 Soft Lock이 되지 않도록 현재 스테이지 되돌리기 버튼을 추가해 주세요."
+    "say": "블록이 구석에 밀려 Soft Lock이 되지 않도록 현재 스테이지 되돌리기 버튼을 추가해 주세요.",
+    "seen": "열쇠 소실·벽 끼임으로 진행이 막히는 논리 버그 진단"
   },
   {
     "term": "SELECT",
