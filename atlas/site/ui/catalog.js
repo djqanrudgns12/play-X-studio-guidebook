@@ -4,7 +4,9 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const stripMarkup=x=>String(x??'').replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/`([^`\n]+)`/g,'$1')
 const rich=x=>esc(x??'').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+)`/g,'<code>$1</code>')
 const icon=window.icon=(name,size=19)=>`<svg class="icon" aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`
-const mark=`<svg aria-hidden="true" viewBox="0 0 44 44" width="40" height="40"><defs><linearGradient id="blue" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#54c5ff"/><stop offset="1" stop-color="#1265ea"/></linearGradient></defs><path d="M4 7.5Q4 2 9 4L37 19Q42 22 37 25L9 40Q4 42 4 36Z" fill="url(#blue)"/><path d="M4 33V17L15 23.2 32 16.3 37 19Q42 22 37 25L9 40Q4 42 4 36Z" fill="#1743d0"/><path d="M4 7.5Q4 2 9 4L29 14.7 19 20 4 12Z" fill="#67daff"/><path d="m12 13 16 9-16 9z" fill="white"/></svg>`
+const markSvg=`<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64" width="40" height="40"><defs><linearGradient id="pxm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e5ebf3"/><stop offset="50%" stop-color="#b9c4d3"/><stop offset="100%" stop-color="#8b98ab"/></linearGradient><linearGradient id="pxp" x1="0.1" y1="0.05" x2="0.9" y2="0.95"><stop offset="0%" stop-color="#5cc4ff"/><stop offset="45%" stop-color="#2b7df5"/><stop offset="100%" stop-color="#154cc2"/></linearGradient></defs><path d="M29.8 32 L42.4 13.8 C43 13 43.8 12.6 44.8 12.6 H51.2 C52.4 12.6 53 13.9 52.3 14.9 L40.3 32 L52.3 49.1 C53 50.1 52.4 51.4 51.2 51.4 H44.8 C43.8 51.4 43 51 42.4 50.2 Z" fill="url(#pxm)"/><path fill-rule="evenodd" d="M13 15.2 C13 13 15.4 11.7 17.3 12.8 L44.3 29.6 C46 30.7 46 33.3 44.3 34.4 L17.3 51.2 C15.4 52.3 13 51 13 48.8 Z M20.5 23.4 V40.6 L34.6 32 Z" fill="url(#pxp)"/></svg>`
+const mark=ART['brand-mark']?`<span class="px-brand-mark"><img src="${ART['brand-mark']}" width="40" height="40" decoding="async" alt=""></span>`:`<span class="px-brand-mark">${markSvg}</span>`
+const markSmall=ART['brand-mark']?`<span class="px-brand-mark px-brand-mark-sm"><img src="${ART['brand-mark']}" width="24" height="24" decoding="async" alt=""></span>`:`<span class="px-brand-mark px-brand-mark-sm">${markSvg}</span>`
 const image=(name,alt='',className='')=>{
  const source=SOURCES[name]&&!['arrival','platform','coast'].includes(name)?' srcset="'+SOURCES[name]+'" sizes="'+(name==='station'?'(max-width:640px) 96vw, 810px':(['cradle','server'].includes(name)?'300px':'(max-width:820px) 92vw, 870px'))+'"':''
  return `<img class="${className}" decoding="async" alt="${esc(alt)}"${source} src="${ART[name]}"${name==='station'?' fetchpriority="high"':''}>`
@@ -55,11 +57,61 @@ const extendedMedia={
 const liveKind={billboard:'billboard',babylon:'babylon',rapier:'rapier',excalibur:'excalibur',konva:'konva',pixi:'pixi',iso:'island',projection:'island',three:'island',blender:'island',mesh:'island',glb:'island',webgl:'island',topdown:'island',arcade:'arcade',phaser:'arcade',matter:'matter',body:'matter',box2d:'planck',joint:'planck',easing:'easing',parallax:'parallax',jump:'platformer'}
 const aliases={godot:'고도엔진 고도엔진4 GDScript 고도닷',three:'쓰리제이에스 쓰리js 스리제이에스 3js threejs',projection:'원근 직교 투영 카메라 거리 평행',body:'충돌 박스 안 닿았는데 충돌 히트박스',arcade:'판정 안 돌아감',jump:'점프가 안 돼요 점프가 안돼요',unitycli:'터미널 cli 유니티cli',topdown:'옆에서 위에서 사이드뷰',meshy:'메시 메쉬 메시AI 메쉬AI',glb:'블렌더 파일 gltf 3D 가져오기',deploy:'링크 주소 만들기 배포 페이지스 cloudflarepages',r2:'용량 제한 25MiB',flutter:'플러터',baas:'기기 간 기록 공유 로그인',platformer:'점프 액션',defense:'타워디펜스 타워디펜스게임',motionpref:'윈도우 재생 안 됨 애니메이션 끄기',depth:'2.5 차원 앞뒤 순서 가려짐',parallax:'시차 스크롤 배경',phaser:'페이져 페이저 2D',tauri:'타우리 타우 리 설치',responsive:'태블릿 아이폰 안드로이드 폴드 화면 잘림'}
 const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[\s_.·/]+/g,'')
+const termsByArticle=new Map()
+const termByName=new Map()
+for(const t of DATA.terms){
+ termByName.set(t.term,t)
+ if(t.id){
+  let arr=termsByArticle.get(t.id)
+  if(!arr){arr=[];termsByArticle.set(t.id,arr)}
+  arr.push(t)
+ }
+}
 for(const o of items){
  o.demo=o.demo||liveKind[o.id]||extendedMedia[o.id]?.[0]
- o.search=[o.name,[o.alias,aliases[o.id],o.signals.join(' '),...DATA.terms.filter(t=>t.id===o.id).flatMap(t=>[t.term,t.ko,...t.aka])].join(' '),o.sub+' '+cat(o.cat).name,stripMarkup([o.lead,...o.topics].join(' '))].map(normalize)
+ o.search=[o.name,[o.alias,aliases[o.id],o.signals.join(' '),...(termsByArticle.get(o.id)||[]).flatMap(t=>[t.term,t.ko,...t.aka])].join(' '),o.sub+' '+cat(o.cat).name,stripMarkup([o.lead,...o.topics].join(' '))].map(normalize)
 }
 const indexTerms=DATA.terms.map(t=>({...t,exact:[t.term,t.ko,...t.aka].map(normalize)}))
+const ERROR_TOOLS={browser:'브라우저·콘솔',deploy:'배포·네트워크',terminal:'터미널·설치',vite:'Vite',react:'React',next:'Next.js',supabase:'Supabase',firebase:'Firebase',git:'Git·GitHub',phaser:'Phaser',godot:'Godot',unity:'Unity',three:'Three.js',ai:'AI 도구'}
+function normalizeErrorText(raw){
+ return String(raw??'').toLowerCase().normalize('NFKC')
+  .replace(/(^|[\s:(=\[])(['"`])[^'"`]*\2/g,'$1 ')
+  .replace(/(?:[a-z]:)?(?:\/|\\)[\w.@/~-]+/g,' ')
+  .replace(/:\d+(?::\d+)?/g,' ')
+  .replace(/\b(?!4\d\d\b|5\d\d\b)\d+\b/g,' ')
+  .replace(/[^a-z0-9가-힣]+/g,' ')
+  .trim()
+}
+const indexErrors=(DATA.errorIndex||[]).map(e=>{
+ const normMsg=normalizeErrorText(e.message)
+ const normVars=(e.variants||[]).map(normalizeErrorText).filter(Boolean)
+ const tokenPool=new Set([normMsg,...normVars].join(' ').split(' ').filter(w=>w.length>=2))
+ const normAll=normalize([e.id,e.tool,ERROR_TOOLS[e.tool]||'',e.message,...(e.variants||[]),e.meaning].join(' '))
+ return {...e,normMsg,normVars,tokenPool,normAll}
+})
+function matchErrors(rawQuery,limit=4){
+ const trimmed=String(rawQuery??'').trim()
+ if(!trimmed)return []
+ const nq=normalizeErrorText(trimmed)
+ const qFlat=normalize(trimmed)
+ const qTokens=[...new Set(nq.split(' ').filter(w=>w.length>=2))]
+ const scored=[]
+ for(const e of indexErrors){
+  let s=0
+  if(nq&&(e.normMsg===nq||e.normVars.includes(nq)))s=220
+  else if(nq.length>=6&&(nq.includes(e.normMsg)||e.normVars.some(v=>v.length>=6&&nq.includes(v))))s=185
+  else if(nq.length>=4&&(e.normMsg.includes(nq)||e.normVars.some(v=>v.includes(nq))))s=145
+  else if(qTokens.length>=2){
+   let hit=0
+   for(const w of qTokens)if(e.tokenPool.has(w))hit++
+   const ratio=hit/Math.max(2,Math.min(qTokens.length,e.tokenPool.size||2))
+   if(hit>=2&&ratio>=0.5)s=Math.round(90+ratio*45)
+  }
+  if(!s&&qFlat.length>=2&&e.normAll.includes(qFlat))s=75
+  if(s>0)scored.push({...e,_score:s})
+ }
+ return scored.sort((a,b)=>b._score-a._score||a.id.localeCompare(b.id)).slice(0,limit)
+}
 function score(o,q){
  if(o.signals.some(s=>normalize(s)===q))return 205+(o.id==='mesh'?1:0)
  let [name,tags,area,rest]=o.search

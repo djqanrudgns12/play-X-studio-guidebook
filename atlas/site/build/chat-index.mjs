@@ -23,15 +23,15 @@ export function localSources() {
   let notes = []
   try { notes = json('chat-notes') }
   catch (e) { if (e.code !== 'ENOENT') throw e }
-  return {notes,assembled:assemble(),terms:json('v2/terms'),practice:json('v2/practice'),fieldnotes:json('fieldnotes'),questions}
+  return {notes,assembled:assemble(),terms:json('v2/terms'),errors:json('v2/errors'),practice:json('v2/practice'),fieldnotes:json('fieldnotes'),questions}
 }
 
 export function searchEngine() {
   return runInNewContext(read('../ui/v2/chat-search.js')+'\nPXChatSearch')
 }
 
-export async function buildChat({assembled,terms,practice,fieldnotes,notes=[],questions={}}) {
-  const docs = chatSources({assembled,terms,practice,fieldnotes,notes})
+export async function buildChat({assembled,terms,practice,fieldnotes,notes=[],errors=[],questions={}}) {
+  const docs = chatSources({assembled,terms,practice,fieldnotes,notes,errors})
   const groups = Array.from({length:64},()=>Object.create(null))
   const stats = {count:docs.length,kinds:{},stale:0,questions:0}
   const accepted = new Map()
@@ -95,7 +95,7 @@ export async function buildChat({assembled,terms,practice,fieldnotes,notes=[],qu
   }
 
   const engine = searchEngine()
-  const limit = 480000
+  const limit = 540000
   let indexJs
   for (const scale of [1,.75,.5,.25,.125]) {
     const index = engine.compile(docs,derived,scale)

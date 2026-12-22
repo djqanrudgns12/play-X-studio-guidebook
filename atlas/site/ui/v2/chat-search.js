@@ -226,7 +226,7 @@
     }
 
     const docs = meta.map(([id, title, page, aliases, archived], i) => {
-      const kind = ({a:'article',e:'essay',h:'howto',p:'case',t:'term',q:'practice',f:'field',r:'recommend',v:'compare',s:'section',g:'track',n:'note',d:'triage',x:'clinic'})[id[0]]
+      const kind = ({a:'article',e:'essay',h:'howto',p:'case',t:'term',q:'practice',f:'field',r:'recommend',v:'compare',s:'section',g:'track',n:'note',d:'triage',x:'clinic',m:'error'})[id[0]]
       if (kind === 'article') {
         articleByPage.set(page, i)
         const ck = key(title)
@@ -261,7 +261,7 @@
           addMap(idx === 0 ? tier1 : tier2, idx === 0 ? pTier1 : pTier2, a, i)
         })
       }
-      const link = kind === 'term' ? '#lexicon/' + encodeURIComponent(title) :
+      const link = kind === 'error' ? '#errors/' + id.split(':')[1] : id.startsWith('v:x:') ? '#read/' + page : kind === 'term' ? '#lexicon/' + encodeURIComponent(title) :
         ['recommend','compare'].includes(kind) ? '#' + kind + '/' + id.split(':')[1] :
         kind === 'section' ? '#topic/' + id.slice(2) : kind === 'track' ? '#paths' : '#read/' + page
       return {id, title, page, kind, link, archived, aliases}
@@ -453,7 +453,7 @@
         let weight = d.archived ? .55 : 1
         if (d.kind === 'section' || d.kind === 'track') weight *= .7
         if (d.kind === 'term') weight *= effectiveKind === 'define' ? 1.25 : .72
-        if (effectiveKind === 'debug' && ['field','practice','howto','note','triage'].includes(d.kind)) weight *= 1.55
+        if (effectiveKind === 'debug' && ['field','practice','howto','note','triage','error'].includes(d.kind)) weight *= 1.55
         if (effectiveKind === 'recommend' && d.kind === 'recommend') weight *= 1.15
         if (effectiveKind === 'compare' && d.kind === 'compare') weight *= 1.25
         if (compared.has(i)) weight *= 2

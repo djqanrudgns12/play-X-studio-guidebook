@@ -3,7 +3,7 @@ import {readdirSync} from 'node:fs'
 
 // 이전 용어집, 분류·크레딧, 평가·예상 질문은 답변 근거에서 제외한다.
 const files = new Set([
-  'records.json','fieldnotes.json','v2/terms.json','v2/practice.json','v2/cases.json','v2/hosts.json',
+  'records.json','fieldnotes.json','v2/terms.json','v2/practice.json','v2/cases.json','v2/hosts.json','v2/errors.json',
   'lexicon.json','v2/creators.json','v2/lexicon-groups.json','chat-eval.json','chat-questions.json','chat-synonyms.json','chat-notes.json','chat-vectors.json'
 ])
 const fields = {
@@ -15,6 +15,7 @@ const fields = {
   q: 'question answer check prompt ref',
   f: 'title problem decision test refs',
   n: 'id page title body url',
+  m: 'id kind tool message variants where meaning causes ask dont done link refs',
   t: 'term ko meaning id aka ref group sub star era short example contrast say'
 }
 function check(kind, record) {
@@ -30,7 +31,7 @@ function tuple(row, size) {
   return row
 }
 
-export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
+export function chatSources({assembled,terms,practice,fieldnotes,notes=[],errors=[]}) {
   for (const path of readdirSync(new URL('.', import.meta.url),{recursive:true})) {
     const name = path.replaceAll('\\','/')
     if (name.endsWith('.json') && !files.has(name)) throw Error('미등록 원고 ' + name)
@@ -141,6 +142,13 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
     const page = pages.has(n.page) ? n.page : retired[n.page]?.replace('read/','')
     if (!pages.has(page)) throw Error('보충 지식의 글 없음 '+n.id+' → '+n.page)
     add('n:'+n.id,'note',page,n.title,[pages.get(page).name],[n.body],n.url)
+  }
+  // 오류 메시지 사전: 문구와 다른 표기를 별칭으로 넣어 붙여 넣은 오류로도 찾습니다.
+  for (const e of errors) {
+    check('m',e)
+    const page = pages.has(e.link) ? e.link : retired[e.link]?.replace('read/','')
+    add('m:'+e.id,'error',page,e.message,e.variants || [],['뜻 · '+e.meaning,'나타나는 곳 · '+e.where,
+      ...e.causes.map((c,i)=>`원인 ${i+1} · ${c.cause} 구별 · ${c.tell} 해결 · ${c.fix}`),'하지 말 것 · '+e.dont,'끝난 상태 · '+e.done],e.refs[0]?.[1],'#errors/'+e.id)
   }
   tracks.forEach((row,i)=>{
     const [title,lead,keys] = tuple(row,3)

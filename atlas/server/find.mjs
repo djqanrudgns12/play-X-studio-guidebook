@@ -23,7 +23,7 @@ export function parseFind(data) {
 
 // 같은 글의 조각을 하나로 봅니다. 용어와 보충 지식은 저마다 다른 문제를 다루므로 따로 셉니다.
 export function groupOf(id, page) {
-  if (page && !'tn'.includes(id[0])) return page
+  if (page && !'tnm'.includes(id[0])) return page
   return /^[rv]:\d+/.exec(id)?.[0] ?? id
 }
 

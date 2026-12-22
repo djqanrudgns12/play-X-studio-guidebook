@@ -10,7 +10,10 @@ let termIconCache=null
 const termGroupIcon=name=>(termIconCache||(termIconCache={'바이브코딩·AI':icon('sparkles',20),'프로그래밍 기초':icon('braces',20),'개발 도구·협업':icon('git-branch',20),'프런트엔드':icon('panels-top-left',20),'백엔드·데이터':icon('database',20),'웹·앱 플랫폼':icon('monitor-smartphone',20),'배포·인프라':icon('cloud-upload',20),'그래픽·렌더링':icon('layers',20),'애니메이션·리깅':icon('clapperboard',20),'게임 개발':icon('gamepad-2',20),'기획·디자인':icon('pencil-ruler',20)}))[name]||icon('library-big',20)
 const lexiconGroups=()=>DATA.termGroups||[...new Set(DATA.terms.map(t=>t.group))].map(name=>({name,subs:[...new Set(DATA.terms.filter(t=>t.group===name).map(t=>t.sub))]}))
 const topicsFor=(entry)=>{
- const matches=DATA.terms.filter(t=>t.id===entry.id)
+ if(Array.isArray(entry.relatedTerms)){
+  return entry.relatedTerms.map(name=>termByName.get(name)).filter(Boolean)
+ }
+ const matches=termsByArticle.get(entry.id)?[...termsByArticle.get(entry.id)]:[]
  const context=stripMarkup([entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' '))
  for(const t of DATA.terms){
   if(matches.includes(t)||t.term.length<2||(t.star||3)<3)continue
@@ -43,11 +46,16 @@ document.addEventListener('toggle',e=>{
   if(t&&pending.isConnected)pending.outerHTML=termBody(t,d.dataset.from)
  }).catch(()=>{if(pending.isConnected)pending.innerHTML='<p class="fine">설명을 불러오지 못했습니다. 연결을 확인한 뒤 다시 펼칩니다.</p>'})
 },true)
+function lexiconSwitch(active){
+ const errCount=(DATA.errorIndex||[]).length
+ return `<nav class="px-lex-switch" aria-label="사전 전환">${link('lexicon',`${icon('library-big',16)}<span>용어 백과</span><small>${DATA.terms.length.toLocaleString('ko-KR')}</small>`,active==='lexicon'?'is-active':'')}${link('errors',`${icon('terminal',16)}<span>오류 메시지 사전</span><small>${errCount}</small>`,active==='errors'?'is-active':'')}</nav>`
+}
 function lexicon(query=''){
  const groups=lexiconGroups(),subs=groups.reduce((n,g)=>n+g.subs.length,0)
  const select=(id,label,options)=>`<select id="${id}" aria-label="${label}">${options.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`
  const star=n=>`<span><b aria-hidden="true">★${n}</b> ${TERM_LEVELS[n]}</span>`
  return pageIntro('용어 백과',`AI에게 정확히 요청하고 결과를 알아보는 데 필요한 용어 ${DATA.terms.length.toLocaleString('ko-KR')}개를 ${groups.length}개 분야, ${subs}개 소분류로 정리했습니다. 영어 원어 옆에 한국어 용어를 적고, 바이브 코딩에서의 중요도를 별 다섯 개로 표시했습니다.`)
+ +lexiconSwitch('lexicon')
  +`<div class="dictRow lexTools"><label class="dict">${icon('search')}<input type="search" aria-label="용어 검색" placeholder="예: 리깅, 컴포넌트, API, 충돌" value="${esc(query)}"></label>${select('wordFilter','용어 분야',[['','모든 분야'],...groups.map(g=>[g.name,g.name])])}${select('starFilter','중요도',[['0','모든 중요도'],['5','★5 필수만'],['4','★4 핵심 이상'],['3','★3 실무 이상']])}${select('eraFilter','시대',[['','모든 시대'],['legacy','레거시'],['core','기본'],['trend','최신']])}</div>`
  +`<p class="termLegend">${[5,4,3,2,1].map(star).join('')}<span>${eraTag('legacy')} 예전 방식이지만 오래된 코드에서 만남</span><span>${eraTag('trend')} 최근 몇 년 사이 퍼진 흐름</span></p><div id="dictBody"></div>`
 }
