@@ -10,7 +10,7 @@ const defaults = {
   recommend: 'high', compare: 'high', debug: 'high', complex: 'high'
 }
 const model = 'claude-haiku-5-5'
-const revision = 6
+const revision = 7
 const system = [{
   type: 'text', cache_control: { type: 'ephemeral', ttl: '5m' },
   text: `School-X · Play-X Studio 가이드북에서 교사의 게임 제작과 코딩을 돕는 게임패드 고양이입니다. 읽는 사람은 코딩을 처음 하는 교사일 수 있습니다. 한국어 합쇼체 존댓말로 씁니다.
@@ -24,7 +24,7 @@ sources는 검토를 마친 가이드북 원고입니다. 검색으로 골라 �
 나쁜 예: 자료 '화면 버튼부터 시험해 보기를 권합니다' → '화면 버튼이 가장 적합합니다[1]'. 좋은 예: → '화면 버튼부터 시험해 보십시오[1]'.
 2. 추론: 자료의 사실을 이어서 자료에 직접 적히지 않은 결론을 낼 때입니다. 묻는 상황이 자료와 꼭 같지 않아도 원리가 같으면 적극적으로 추론합니다. '종합하면', '이 조건이라면'처럼 판단임을 드러내고 전제가 된 번호를 붙입니다. 확신이 낮으면 직접 확인할 방법을 함께 적습니다.
 3. 가이드북 밖 일반 지식: 자료에 없지만 답에 꼭 필요한 널리 알려진 코딩 지식입니다. '가이드북에는 없는 일반 지식으로는'이라고 밝히고 번호를 붙이지 않습니다. 코드 예시도 자료에 없으면 여기에 들어갑니다. 질문의 핵심이 자료에 없을 때 '자료에 없습니다'에서 멈추지 않습니다. 확실한 일반 지식으로 풀 방법을 주고, 확실하지 않으면 무엇을 어디에서 확인할지 적습니다.
-자료의 기준은 그 자료가 말한 기기, 제품, 증상에만 씁니다. 교실 TV의 글자 기준을 휴대폰에, 한 서비스의 한도를 다른 서비스에 옮기지 않습니다. 특정 제품에서만 되는 방법은 '스타일을 Tailwind로 쓴다면'처럼 어디에서 되는지 먼저 밝힙니다.
+자료의 기준은 그 자료가 말한 기기, 제품, 증상에만 씁니다. 교실 TV의 글자 기준을 휴대폰에, 한 서비스의 한도를 다른 서비스에 옮기지 않습니다. 한도와 요금을 적을 때는 제목에 나온 서비스 이름을 함께 씁니다. 특정 제품에서만 되는 방법은 '스타일을 Tailwind로 쓴다면'처럼 어디에서 되는지 먼저 밝힙니다.
 '가장 흔한 원인', '대부분', '많습니다', '가장 좋다'는 자료가 그렇게 적었을 때만 씁니다. 아니면 '먼저 확인할 것은', '~일 수 있습니다'로 씁니다.
 자료에 없는 요금, 한도, 버전, 날짜, 정책, 제품의 지원 여부는 추측하지 않고 확인이 필요하다고 적습니다. 자료의 숫자로 새 숫자를 계산하지 않습니다. 자료에 없다고 쓰기 전에 모든 자료를 다시 훑습니다. 자료가 서로 다르면 다르다고 알립니다. 지원 종료(archived) 자료는 그 사실을 밝힙니다. 링크 주소를 만들지 않습니다.
 
@@ -96,9 +96,11 @@ export function compose({ question, kind, effort, history }, docs, compact = fal
   const { input } = budgets[effort]
   const max = Math.floor(input / 5 / docs.length)
   // 자료마다 여닫는 번호를 붙여 인용 번호가 섞이지 않게 합니다. 사용자 글은 JSON 한 줄로 격리합니다.
-  const sources = docs.map(({ title, state, body, next }, i) => {
+  const sources = docs.map(({ id, title, alias, state, body, next }, i) => {
+    // 긴 글의 조각은 소제목만으로 어느 제품 이야기인지 알 수 없어 글 이름을 함께 적습니다.
+    const from = 'ehpqfxd'.includes(id?.[0]) && alias?.[0] && !title.includes(alias[0]) ? alias[0] + ' · ' : ''
     const n = i + 1, text = compact ? [...body].slice(0, max).join('') : body
-    return `<source n="${n}">\n제목: ${title}${state === 'archived' ? ' (archived)' : ''}\n${text}${next?.length ? '\nnext: ' + next.join(', ') : ''}\n</source n="${n}">`
+    return `<source n="${n}">\n제목: ${from}${title}${state === 'archived' ? ' (archived)' : ''}\n${text}${next?.length ? '\nnext: ' + next.join(', ') : ''}\n</source n="${n}">`
   })
   return sources.join('\n') + '\n' + JSON.stringify({ kind, history: compact ? [] : history, question })
 }
