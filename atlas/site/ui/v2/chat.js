@@ -50,7 +50,8 @@ const guideChat=(()=>{
  }
  async function drawList(){
   const box=q('.chatList');if(!box)return
-  const all=await S.list(),rows=all.filter(c=>c.id!==undo?.c.id&&(!listQuery||normalize(c.title+c.messages.map(m=>m.text).join(' ')).includes(normalize(listQuery))))
+  const all=await S.list();if(!box.isConnected)return
+  const rows=all.filter(c=>c.id!==undo?.c.id&&(!listQuery||normalize(c.title+c.messages.map(m=>m.text).join(' ')).includes(normalize(listQuery))))
   if(!q('.chatList .newTalk'))box.innerHTML=`<div class="listTop"><button class="ghost only-overlay" data-list aria-label="대화로 돌아가기">${icon('arrow-left',20)}</button><button class="newTalk" data-new>${icon('plus',17)}새 대화</button></div><label class="listFind">${icon('search',16)}<input type="search" placeholder="대화 찾기" aria-label="지난 대화 찾기"></label><div class="listRows"></div><button class="listArchive" data-archive>${icon('archive',17)}보관된 대화</button>`
   const now=new Date();now.setHours(0,0,0,0);const groupOf=c=>c.updatedAt>=+now?'오늘':c.updatedAt>=now-6*864e5?'지난 7일':'이전'
   let g='';q('.listRows').innerHTML=rows.map(c=>{const n=groupOf(c),h=n===g?'':`<h2>${g=n}</h2>`;return h+`<div class="talkRow"${talk?.id===c.id&&view==='talk'?' data-current':''}><button data-open-talk="${c.id}"${talk?.id===c.id?' aria-current="true"':''}>${esc(c.title)}</button><button class="more" data-more="${c.id}" aria-haspopup="menu" aria-label="${esc(c.title)} 관리">${icon('ellipsis',18)}</button></div>`}).join('')||`<p class="listEmpty">${listQuery?'맞는 대화가 없습니다.':'대화를 시작하면 여기에 모입니다.'}</p>`

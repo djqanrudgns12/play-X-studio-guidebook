@@ -125,7 +125,7 @@ window.PXPet=(()=>{
  }
  hit.addEventListener('pointerup',release);hit.addEventListener('pointercancel',release)
  hit.addEventListener('click',()=>{
-  if(hit._skip&&now()-hit._skip<350)return;stir();closeTip();clicks=clicks.filter(t=>now()-t<2200);clicks.push(now());haltWalk()
+  if(hit._skip&&now()-hit._skip<350||name()==='dizzy')return;stir();closeTip();clicks=clicks.filter(t=>now()-t<2200);clicks.push(now());haltWalk()
   if(clicks.length>=5){clicks=[];force('dizzy');return}
   if(guideChat.isOpen()){const n=Math.random()*3|0;n===0?force('wave'):force('tapped',{key:Math.random()*5|0});return}
   force('surprise');guideChat.open()

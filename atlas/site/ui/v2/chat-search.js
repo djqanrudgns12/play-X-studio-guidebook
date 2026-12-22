@@ -370,15 +370,13 @@
       }
 
       const tokens = new Map()
-      const exactWords = new Set()
-      function expand(s, w, markExact = false) {
+      function expand(s, w) {
         for (const [t, f] of tokenize(s)) {
           const val = w * f
           if (!tokens.has(t) || tokens.get(t) < val) tokens.set(t, val)
-          if (markExact && f === 1) exactWords.add(t)
         }
       }
-      expand(effectiveKind === 'define' && subInfo ? subInfo.subject : query, 1, true)
+      expand(effectiveKind === 'define' && subInfo ? subInfo.subject : query, 1)
 
       const mentioned = findProductsIn(query)
       const compared = new Set(effectiveKind === 'compare' || mentioned.size >= 2 ? mentioned : [])
@@ -408,12 +406,10 @@
 
       // 색인에 없는 한글 오타 단어는 음운 정규화로 한 번 더 조회한다.
       const scores = new Map()
-      let exactMatchScore = 0
       for (const [t, w] of tokens) {
         const list = Object.hasOwn(postings, t) ? postings[t] : null
         if (!list) continue
         const idf = w * Math.log((docs.length + 1) / (list.length + .5))
-        if (exactWords.has(t) && list.length < docs.length * .25) exactMatchScore += idf
         for (const packed of list) {
           const i = packed >>> 5
           scores.set(i, (scores.get(i) || 0) + idf * (packed & 31) / 31)
@@ -469,7 +465,7 @@
         const enTokens = query.match(/[a-z][a-z0-9.+#-]{1,}/g) || []
         const hasTechEn = techEnRe.test(query) || enTokens.some(t => termTechKeys.has(t))
         const hasDomain = mentioned.size > 0 || domainKoRe.test(query) || hasTechEn
-        if (!hasDomain && (unrelatedRe.test(query) || !ranked.length || exactMatchScore < 8 || (ranked[0]?.score || 0) < 12)) {
+        if (!hasDomain && (unrelatedRe.test(query) || !ranked.length)) {
           return {...result, hits: [], route: 'outside'}
         }
       }
