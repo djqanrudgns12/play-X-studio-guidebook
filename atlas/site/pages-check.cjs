@@ -37,7 +37,9 @@ const conversation = async (p,asked) => {
   // 끌기로는 열리지 않고 놓은 자리에 머물며, 집에 넣고 꺼낼 수 있고, 누르면 열립니다.
   const settled=()=>p.waitForFunction(()=>{const d=PXPet.debug();return !d.busy&&d.z===0})
   const at=await p.locator('#pet .petHit').boundingBox(),x=at.x+at.width/2,y=at.y+at.height/2
-  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-60,y-80,{steps:4});await p.mouse.up()
+  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-60,y-80,{steps:4})
+  // 움직이던 중에 바로 놓으면 던지기로 받아들여 멀리 날아갑니다. 잠깐 멈췄다가 놓습니다.
+  await p.waitForTimeout(250);await p.mouse.up()
   assert(await p.evaluate(()=>document.querySelector('#chat').hidden),'끌었는데 채팅창이 열렸습니다.')
   const mark=await p.evaluate(()=>{PXPet.hold(6e4);const {x,y}=PXPet.debug();return {x,y}})
   await settled()
@@ -82,8 +84,9 @@ const conversation = async (p,asked) => {
   await p.keyboard.press('Escape')
   assert(await p.evaluate(()=>document.querySelector('#chat').hidden&&document.activeElement.classList.contains('petHit')),'닫은 뒤 초점이 고양이로 돌아오지 않았습니다.')
 }
-const run = async (type,width,height) => {
-  const name = type===chromium&&width<600?'chromium-mobile':type.name()
+// 그래픽 카드가 없는 기계에서는 고양이와 모형을 CPU로 그려 오래 걸립니다. 서로 독립인 마스코트·대화(pet)와 글·목록(read)을 새 브라우저에서 따로 확인합니다.
+const run = async (type,width,height,part) => {
+  const name = (type===chromium&&width<600?'chromium-mobile':type.name())+(part?'-'+part:'')
   const browser = await type.launch({args:type===chromium?['--enable-unsafe-swiftshader']:[]})
   const limit = setTimeout(()=>{console.error(name,'브라우저 응답 시간 초과');process.exitCode=1;browser.close().catch(()=>{})},55000)
   const errors = [], posts = [], routes = []
@@ -156,10 +159,13 @@ const run = async (type,width,height) => {
     await p.evaluate(()=>window.scrollTo(0,0))
     await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
     await snap('home')
-    await mascot(p)
+    if(part!=='read')await mascot(p)
     if(width>=600){
       remaining=40
-      await conversation(p,asked)
+      if(part!=='read')await conversation(p,asked)
+    }
+    if(part!=='pet'){
+    if(width>=600){
       await p.click('.cover a[href="#read/station"]')
       await ready('read/station')
       await p.click('[data-do=live]')
@@ -211,6 +217,7 @@ const run = async (type,width,height) => {
     await p.click('main [data-save="vibe"]')
     assert.equal(await crumb.locator('[aria-current="page"]').innerText(),'보관함')
     assert(await p.isVisible('main .empty'))
+    }
     assert.deepEqual(posts,[])
     assert.deepEqual(errors,[])
     console.log(JSON.stringify({name,build,width,height,routes,errors,posts}))
@@ -475,7 +482,8 @@ const runResponsiveMatrix = async (engine, list) => {
   const browsers=posArgs.slice(1)
   assert(browsers.every(n=>['chromium','chromium-mobile','webkit'].includes(n)),'검사 대상 브라우저가 올바르지 않습니다.')
   if(!browsers.length||browsers.includes('chromium')){
-    await run(chromium,1440,900)
+    await run(chromium,1440,900,'pet')
+    await run(chromium,1440,900,'read')
     await runFreshGate()
     await runBoundaryAndZoom()
     await runResponsiveMatrix(chromium,[
@@ -485,7 +493,10 @@ const runResponsiveMatrix = async (engine, list) => {
       {width:1280,height:720,mode:'board1280'}
     ])
   }
-  if(!browsers.length||browsers.includes('chromium-mobile'))await run(chromium,360,740)
+  if(!browsers.length||browsers.includes('chromium-mobile')){
+    await run(chromium,360,740,'pet')
+    await run(chromium,360,740,'read')
+  }
   if(!browsers.length||browsers.includes('webkit')){
     await run(webkit,390,844)
     await runResponsiveMatrix(webkit,[{width:844,height:390,mode:'land844'}])
