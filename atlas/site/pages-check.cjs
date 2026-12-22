@@ -49,6 +49,13 @@ const conversation = async (p,asked) => {
   await p.click('#pet .petHit')
   await p.waitForFunction(()=>{const d=PXPet.debug();return d.mode==='free'&&!d.busy})
   assert(await p.evaluate(()=>{PXPet.hold(6e4);return document.querySelector('#chat').hidden}),'집에서 나오는 누르기에 채팅창이 열렸습니다.')
+  // 집도 끌어서 옮깁니다. 끈 뒤에 집에 들어가거나 나오지 않습니다.
+  await p.waitForFunction(()=>PXPet.debug().hut.k<.62)
+  const door=await p.locator('#petHome button').boundingBox(),hx=door.x+door.width/2,hy=door.y+door.height*.3
+  await p.mouse.move(hx,hy);await p.mouse.down();await p.mouse.move(hx-50,hy-90,{steps:5});await p.waitForTimeout(250);await p.mouse.up()
+  await p.waitForFunction(()=>{const d=PXPet.debug();return !d.hut.busy&&!d.busy})
+  assert(await p.evaluate(()=>{PXPet.hold(6e4);const d=PXPet.debug();return d.hut.z===0&&Math.abs(JSON.parse(localStorage.getItem('px-guide-chat')).petHomePos[0]-d.hut.x/innerWidth)<.01}),'집을 놓은 자리가 저장되지 않았습니다.')
+  if(await p.evaluate(()=>PXPet.debug().mode==='home')){await p.evaluate(()=>PXPet.out());await p.waitForFunction(()=>{const d=PXPet.debug();return d.mode==='free'&&!d.busy});await p.evaluate(()=>PXPet.hold(6e4))}
   await p.waitForTimeout(500)
   await p.click('#pet .petHit')
   await p.waitForFunction(()=>document.querySelector('[data-usage]')?.innerText.includes('10/50'))

@@ -136,24 +136,21 @@ def paint(high, low, ao, out):
 
 
 def home(src, out):
-    """집 렌더에 바닥 그림자를 깔고, 고양이 앞을 가릴 앞벽 덮개를 오려 냅니다."""
+    """집 렌더를 줄이고, 고양이 앞을 가릴 앞벽 덮개를 오려 냅니다. 그림자는 집을 들 수 있게 화면에서 따로 그립니다."""
     from PIL import Image
     from scipy.ndimage import binary_dilation, gaussian_filter, label
     read = lambda k: np.asarray(Image.open(f'{src}/{k}.png').convert('RGBA'), float) / 255
     full, lit, mask = read('home'), read('home-lit'), read('home-mask')[..., 3]
-    n = len(mask); y, x = np.mgrid[:n, :n] / n
+    n = len(mask)
     hole = np.clip(full[..., 3] - mask, 0, 1); ids, k = label(hole > .5); big = ids == np.argmax(np.bincount(ids.ravel())[1:]) + 1
     big |= binary_dilation(big, iterations=round(n * .014)) & (full[..., 2] - full[..., 0] > .10) & (full[..., 2] > .5)  # 턱에 남은 방석 조각
     hole = shape.smooth(.16, .42, gaussian_filter(big.astype(float), n * .0042))
-    d = np.sqrt(((x - .5) / .47) ** 2 + ((y - .925) / .070) ** 2)
-    shade = .34 * np.clip(1 - d, 0, 1) ** 1.3
 
-    def save(c, alpha, name, ground=True):
-        a = alpha + (shade * (1 - alpha) if ground else 0)
-        rgb = np.where(a[..., None] > 1e-4, (c * alpha[..., None] + np.array([.10, .13, .20]) * (a - alpha)[..., None]) / np.maximum(a, 1e-4)[..., None], 0)
-        Image.fromarray((np.dstack([rgb, a]).clip(0, 1) * 255 + .5).astype(np.uint8)).save(f'{out}/{name}.webp', quality=88, alpha_quality=92, method=6)
+    def save(c, alpha, name):
+        rgb = np.where(alpha[..., None] > 1e-4, c, 0)
+        Image.fromarray((np.dstack([rgb, alpha]).clip(0, 1) * 255 + .5).astype(np.uint8)).save(f'{out}/{name}.webp', quality=88, alpha_quality=92, method=6)
         print(name, os.path.getsize(f'{out}/{name}.webp'))
-    save(full[..., :3], full[..., 3], 'home'); save(lit[..., :3], lit[..., 3], 'home-lit'); save(full[..., :3], full[..., 3] * (1 - hole), 'home-front', False)
+    save(full[..., :3], full[..., 3], 'home'); save(lit[..., :3], lit[..., 3], 'home-lit'); save(full[..., :3], full[..., 3] * (1 - hole), 'home-front')
 
 
 if __name__ == '__main__':

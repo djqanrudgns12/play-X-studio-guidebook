@@ -1,7 +1,7 @@
 'use strict'
 // 대화는 IndexedDB에, 설정과 사용량은 px-guide-chat에 둡니다. 저장이 막히면 이 창에서만 유지합니다.
 const chatStore=(()=>{
- const LIMIT=100,defaults={effort:'auto',petSize:'m',petSide:'right',petStill:false,petHidden:false,petHouse:true,petHome:false,petPos:null,walk:true,listOpen:true,saveHistory:true,greeted:false,windowPos:null,device:'',usage:{}}
+ const LIMIT=100,defaults={effort:'auto',petSize:'m',petSide:'right',petStill:false,petHidden:false,petHouse:true,petHome:false,petPos:null,petHomePos:null,walk:true,listOpen:true,saveHistory:true,greeted:false,windowPos:null,device:'',usage:{}}
  const stored=readStore('chat',{})
  const settings={...defaults,...(stored&&typeof stored==='object'&&!Array.isArray(stored)?stored:{})}
  const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('')

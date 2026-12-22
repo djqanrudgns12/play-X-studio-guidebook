@@ -48,8 +48,8 @@ export function createFx(canvas, color) {
     breath(x, y, H, s = 1) {for (let i = 0; i < 6; i++) add('dust', x, y, {vx: s * H * between(-.4, .4), vy: H * between(.3, 1.1), drag: 3, r: H * between(.03, .06), life: between(.3, .5)})},
     resize(cw, ch, ratio) {if (w === cw && h === ch && canvas._r === ratio) return; w = cw; h = ch; canvas._r = ratio; canvas.width = Math.round(cw * ratio); canvas.height = Math.round(ch * ratio); canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px'},
     /** 캔버스의 왼쪽 위를 (x, y)에 두고 그립니다. */
-    draw(dt, x, y, extra) {
-      const dx = x - ox, dy = y - oy; ox = x; oy = y
+    draw(dt, x, y, extra, jumped) {
+      const dx = jumped ? 0 : x - ox, dy = jumped ? 0 : y - oy; ox = x; oy = y
       if (!list.length && !extra) {if (!clean) {g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); clean = true} return false}
       const r = canvas._r || 1; clean = false; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height)
       for (let i = list.length; i--;) {

@@ -429,6 +429,16 @@ export const ACTIONS = {
   }},
   nestyawn: {rest: 1, sec: 2.6, fn(p, t, s, f) {const w = win(t, .1, .8, 1.6, 2.2); sitting(p, 1, s); p[I.nrx] -= .20 * w; p[I.srx] -= .08 * w; p[I.open] = w; shift(p, 1, .055, .590, .215, w); p[I.cl] += .3 * w; ears(p, -.35 * w); if (w > .4) f.eyes = 'sleep'; else if (t > 1.8) p[I.lid] = .35}},
   nestdoze: {rest: 1, sec: 9, fn(p, t, s, f) {const w = win(t, .4, 1.6, 8.0, 8.8), jerk = hump(t, 4.2, 4.7) * .2, b = sin(s.breath * .8); sitting(p, 1, s); p[I.nrx] += (.24 + .03 * b - jerk) * w; p[I.nrz] += .20 * w * (s.seed > .5 ? 1 : -1); p[I.srx] += .06 * w; ears(p, -.28 * w); p[I.squash] += .012 * b * w; if (w > .6 && !(t > 4.25 && t < 4.6)) f.eyes = 'sleep'; else p[I.lid] = .5 * w}},
+  nestsway: {rest: 1, fn(p, t, s, f) {
+    // 집째 들려 흔들립니다. 문턱을 붙잡고 반대쪽으로 버팁니다.
+    const w = smooth(0, .16, t), g = clamp((s.swing || 0) * 2.2, -1, 1), hard = smooth(.25, .75, abs(g)); sitting(p, w, s); both(p, .245, .300, .185, w); p[I.srz] += g * .26 * w; p[I.hrz] += g * .10 * w; p[I.nrz] += g * .26 * w; p[I.nry] -= g * .30 * w; p[I.hx] -= g * .035 * w
+    p[I.big] += .16 * w; p[I.open] = .65 * hard * w; f.mouth = 'wavy'; if (hard > .7 || t % 2.9 > 2.3) f.eyes = 'squeeze'; ears(p, -.40 * w - .15 * hard); p[I.squash] += .012 * sin(t * 21) * w; p[I.tailX] -= g * .9 * w; p[I.tailY] += .5 * w
+  }},
+  nestbump: {rest: 1, sec: 1.7, snap: .7, fn(p, t, s, f) {
+    // 집이 바닥을 찍으면 안에서 통통 튀고 잠깐 어질어질합니다.
+    const a = abs(sin(t * 7.4)) * exp(-3 * t), q = ring(t, 0, 5, 18), e = exp(-2.4 * t); sitting(p, 1, s); p[I.up] += .10 * a; p[I.squash] -= .17 * q; both(p, .270, .350 + .10 * a, .130, e); p[I.nrz] += .20 * sin(t * 9) * e; p[I.srz] -= .08 * sin(t * 9 - .6) * e; ears(p, -.55 * q)
+    f.eyes = t < .5 ? 'squeeze' : t < 1.3 ? 'dizzy' : 'open'; f.mouth = 'wavy'
+  }},
   nestwave: {rest: 1, sec: 1.9, fn(p, t, s, f) {const w = beat(t, .1, .28, .95, .42), m = sin(TAU * 2 * (t - .36)) * win(t, .3, .5, 1.3, 1.6); sitting(p, 1, s); shift(p, 1, .285 + .03 * m, .600, .110, w); p[I.cl] += .55 * w; p[I.nrz] += .14 * w; if (t > .3 && t < 1.5) f.eyes = 'happy'; p[I.open] = .7 * max(0, w)}},
 }
 const LEVEL = {dizzy: 5, sad: 5, happy: 5, tumble: 7, plunge: 7, slam: 6, splat: 6, hero: 6, skid: 6, land: 6, leap: 6, crouch: 5, pounce: 5, think: 3, explain: 3, search: 3, listen: 2, idle: 0, glance: 0, earflick: 0, tailcurl: 0, tilt: 0, lookaround: 0}

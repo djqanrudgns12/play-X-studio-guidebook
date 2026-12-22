@@ -11,7 +11,7 @@
   user-select: none;
   -webkit-user-select: none;
 }
-#pet[hidden], #petMenu[hidden], #petHome[hidden], #petHomeFront[hidden], #petFx[hidden], #petMew[hidden], #chat[hidden] { display: none; }
+#pet[hidden], #petMenu[hidden], #petHome[hidden], #petHomeFront[hidden], #petHomeShade[hidden], #petFx[hidden], #petMew[hidden], #chat[hidden] { display: none; }
 body.chatOpen #pet:not(.docked) { z-index: 46; }
 #pet.held { z-index: 47; }
 #pet canvas, #pet .petStill { position: absolute; inset: 0; display: block; max-width: none; }
@@ -37,21 +37,26 @@ body.chatOpen #pet:not(.docked) { z-index: 46; }
 }
 #pet.held .petHit { cursor: grabbing; }
 
-/* 집: 뒤판(29) → 고양이(30) → 앞벽(31). 비었을 때는 작게 접어 본문을 덜 가립니다. */
-#petHome, #petHomeFront {
+/* 집: 그림자(28) → 뒤판(29) → 고양이(30) → 앞벽(31). 크기와 기울기는 pet.js가 스프링으로 그립니다. */
+#petHome, #petHomeFront, #petHomeShade {
   position: fixed;
+  left: 0;
+  top: 0;
   z-index: 29;
   pointer-events: none;
-  transform: scale(0.6);
-  transition: transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  transform-origin: 50% 95%;
 }
 #petHomeFront { z-index: 31; }
-#petHome[data-big="true"], #petHomeFront[data-big="true"] { transform: none; }
-#petHome.over { transform: scale(1.07); }
-#petHome img, #petHomeFront img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; transform-origin: 50% 95%; }
-body.chatOpen #petHome, body.chatOpen #petHomeFront { visibility: hidden; }
+#petHomeShade {
+  z-index: 28;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--px-pet-shade) 46%, transparent), color-mix(in srgb, var(--px-pet-shade) 20%, transparent) 62%, transparent);
+  transform-origin: 50% 50%;
+}
+#petHome img, #petHomeFront img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; user-select: none; -webkit-user-select: none; }
+body.chatOpen #petHome, body.chatOpen #petHomeFront, body.chatOpen #petHomeShade { visibility: hidden; }
 #petHome .lit { opacity: 0; transition: opacity 180ms linear; }
-#petHome.over .lit, #petHome:has(button:hover) .lit { opacity: 1; }
+#petHome.lit .lit, #petHome:has(button:hover) .lit { opacity: 1; }
 #petHome button {
   position: absolute;
   inset: 12% 8% 5%;
@@ -62,8 +67,12 @@ body.chatOpen #petHome, body.chatOpen #petHomeFront { visibility: hidden; }
   border-radius: 40% 40% var(--px-radius-xl) var(--px-radius-xl);
   background: none;
   pointer-events: auto;
-  cursor: pointer;
+  cursor: grab;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
 }
+#petHome.held button { cursor: grabbing; }
 #petHome button:focus-visible { outline: 3px solid var(--px-accent-bright); outline-offset: 2px; }
 #petFx, #petMew { position: fixed; left: 0; top: 0; z-index: 32; pointer-events: none; }
 body.chatOpen #petFx, body.chatOpen #petMew { z-index: 48; }
@@ -80,7 +89,7 @@ body.chatOpen #petFx, body.chatOpen #petMew { z-index: 48; }
 }
 #pet .petHit:focus-visible { outline: 3px solid var(--px-accent-bright); outline-offset: 2px; }
 #pet.held .petHit:focus-visible { outline: none; }
-#pet .srOnly, #chatSay {
+#pet .srOnly, #petHome .srOnly, #chatSay {
   position: absolute;
   width: 1px;
   height: 1px;
