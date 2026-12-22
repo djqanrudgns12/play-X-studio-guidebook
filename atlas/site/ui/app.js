@@ -131,7 +131,6 @@ async function render(){
    if(cycle===revision&&(x&&!PAIRS[Number(x)]||y&&!ids.includes(y)||z&&(!ids.includes(z)||z===y)))saveVisit(history.state,'#compare/'+PAIRS.indexOf(family)+'/'+idsA+'/'+idsB)
   }
   if(key==='sources')await Promise.all([PX_LOAD.script('scripts/refs.js'),lexiconReady().catch(()=>null)])
-  if(key==='lexicon')await lexiconReady().catch(()=>null)
  }catch(err){fault=true}
  if(cycle!==revision)return
  main.removeAttribute('aria-busy')

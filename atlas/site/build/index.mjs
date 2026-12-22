@@ -35,7 +35,7 @@ if(!preview){
  const shelves=new Map(termGroups.map(g=>[g.name,new Set(g.subs)]))
  for(const t of terms){
   if(!shelves.get(t.group)?.has(t.sub))throw Error('용어 분류 오류 '+t.term+' · '+t.group+' / '+t.sub)
-  if(!(Number.isInteger(t.star)&&t.star>=1&&t.star<=5)||!['legacy','core','trend'].includes(t.era)||!t.ko||!t.short||!t.meaning||!t.say||!Array.isArray(t.aka))throw Error('용어 원고 오류 '+t.term)
+  if(!(Number.isInteger(t.star)&&t.star>=1&&t.star<=5)||!['legacy','core','trend'].includes(t.era)||!t.ko||!t.short||!t.meaning||!t.say||!Array.isArray(t.aka)||(t.code||'').length>240||(t.checked&&!/^\d{4}\.\d{2}\.\d{2}$/.test(t.checked)))throw Error('용어 원고 오류 '+t.term)
  }
 }
 for(const [k,f] of Object.entries(extra))if(!ids.has(k)||!f.refs.every(refsOK))throw Error('원고 참조 오류 '+k)
@@ -58,11 +58,11 @@ for(const o of data.items){
  chapters.push({id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay,badge:o.extras?.badge||''})
 }
 data.items=chapters
-// 목록과 검색에 쓰는 요약만 첫 화면에 싣고, 뜻·예시·차이·요청 문장은 용어를 펼칠 때 lexicon.js로 받습니다.
+// 목록과 검색에 쓰는 요약만 첫 화면에 싣고, 뜻·예시·차이·요청 문장은 용어를 펼칠 때 분야별 파일(lexicon-0.js부터)로 받습니다.
 data.terms=terms.map(({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short}))
 data.termGroups=termGroups.length?termGroups:undefined
 data.creators=creators
-const lexicon=Object.fromEntries(terms.map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1]]]))
+const lexicon=termGroups.map(g=>Object.fromEntries(terms.filter(t=>t.group===g.name).map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1],...(t.seen||t.code||t.checked?[t.seen||'',t.code||'',t.checked||'']:[])]])))
 // Ubuntu 24.04의 ImageMagick 6은 convert를 제공합니다.
 const imageCommand=process.platform==='linux'&&spawnSync('magick',['-version']).error?.code==='ENOENT'?'convert':'magick'
 const image=(key,file,max=1500,quality=88,variants=[])=>{
@@ -134,7 +134,7 @@ const optics=read('site/ui/optics.js')
 write('scripts/optics.js',transformSync(optics,compiler).code)
 write('scripts/refs.js','window.PX_REFS='+JSON.stringify(refs)+';window.PX_LICENSES='+JSON.stringify(licenses))
 write('scripts/concepts.js',transformSync(conceptJs,compiler).code)
-write('scripts/lexicon.js','window.PX_LEXICON='+JSON.stringify(lexicon)+';')
+lexicon.forEach((part,i)=>write('scripts/lexicon-'+i+'.js','Object.assign(window.PX_LEXICON=window.PX_LEXICON||{},'+JSON.stringify(part)+');'))
 write('scripts/reader.js',transformSync(ui+';adapt();render()',{...compiler,minifyIdentifiers:false}).code)
 const tokensCss=read('site/ui/tokens.css')
 const baseCss=['style','edition','reading'].map(f=>read('site/ui/'+f+'.css')).join('\n')+'\n'+read('site/ui/v2/book.css')

@@ -17,6 +17,11 @@ code_refs:
 - `check-public.mjs`는 산출물 디렉터리와 허용 목록을 `deepEqual`로 검증합니다.
 - 내부 전용 교정 페이지(`atlas/site/ui/design-lab.html`)와 `wiki/` 마크다운은 절대 `pages-v2/`에 복사하지 않습니다.
 
+## 용어 백과 전달 방식
+- 첫 화면의 `catalog.js`에는 이름·분류·한 줄 뜻만 싣습니다. 뜻·예시·차이·요청 문장은 분야별 파일 `scripts/lexicon-<번호>.js`에 나눕니다. 번호는 `lexicon-groups.json`의 분야 순서입니다.
+- 글에서 용어를 펼치면 그 분야 파일 하나만 받습니다. 백과에서 검색을 시작하거나 출처 목록을 열 때만 전체를 한 파일씩 차례로 받습니다(`lexiconReady()`, `reading.js`).
+- 용어에는 보는 곳(`seen`), 짧은 코드(`code`, 240자까지), 수치 확인일(`checked`, `2026.12.22` 형식)을 더 적을 수 있습니다.
+
 ## 보안 헤더 (CSP)
 - `default-src 'self'` · `script-src 'self' 'wasm-unsafe-eval'` · `style-src 'self' 'unsafe-inline'` · `font-src 'self'` · `connect-src 'self'` · `frame-ancestors 'none'` · `form-action 'none'`
 - 외부 LLM API 호출과 SNS 임베드 스크립트는 차단되어 있습니다.

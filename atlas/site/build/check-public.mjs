@@ -49,7 +49,7 @@ const uiFontSize = lstatSync(join(root, 'fonts/ui.woff2')).size
 assert(uiFontSize <= 360000, 'fonts/ui.woff2 크기 상한 초과: ' + uiFontSize)
 
 const expected = new Set(['index.html', '404.html', 'robots.txt', '_headers', 'styles/guide.css',
-  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/lexicon.js',
+  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js',
   'models/station.glb', 'models/coast.glb'])
 for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','phaser','pixi','planck','rapier','space'])
   expected.add('engines/' + engine + '.js')
@@ -95,10 +95,15 @@ for (const path of [...Object.values(ART), ...Object.values(SOURCES).flatMap(s =
   expected.add(path)
 }
 assert(DATA.items.length && DATA.terms.length && DATA.choices.length, '목차가 비었습니다.')
-const lexiconRaw = read('scripts/lexicon.js')
-assert(lexiconRaw.startsWith('window.PX_LEXICON=') && lexiconRaw.endsWith(';'), '용어 설명 파일의 형식을 확인합니다.')
-const LEXICON = JSON.parse(lexiconRaw.slice('window.PX_LEXICON='.length, -1))
-for (const t of DATA.terms) assert(LEXICON[t.term]?.[0] && LEXICON[t.term][5]?.startsWith('https://') && t.short && t.star >= 1 && t.star <= 5, '용어 설명 누락 ' + t.term)
+// 용어 설명은 분야마다 한 파일입니다. 용어는 자기 분야의 파일에 있어야 펼칠 때 찾을 수 있습니다.
+const lexiconHead = 'Object.assign(window.PX_LEXICON=window.PX_LEXICON||{},'
+const LEXICON = Object.fromEntries(DATA.termGroups.map((g, i) => {
+  const path = 'scripts/lexicon-' + i + '.js', raw = read(path)
+  expected.add(path)
+  assert(raw.startsWith(lexiconHead) && raw.endsWith(');'), '용어 설명 파일의 형식을 확인합니다. ' + path)
+  return [g.name, JSON.parse(raw.slice(lexiconHead.length, -2))]
+}))
+for (const t of DATA.terms) assert(LEXICON[t.group]?.[t.term]?.[0] && LEXICON[t.group][t.term][5]?.startsWith('https://') && t.short && t.star >= 1 && t.star <= 5, '용어 설명 누락 ' + t.term)
 for (const {id} of DATA.items) {
   assert.match(id, /^[a-z][a-z0-9]+$/)
   const path = 'entries/' + id + '.js'
