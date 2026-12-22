@@ -15,28 +15,35 @@ function side(key,c,o,sub){
  nav.innerHTML=`<div class="brand"><a href="#/" data-home>${mark}<span><b>Play-X Studio</b><small>School-X</small></span></a><button aria-label="목차 닫기" data-action="menu">${icon('x')}</button></div><nav aria-label="분야 탐색" class="navlinks"><div class="primary">${entry('home','house','가이드 홈',key==='home')}</div>${groups.slice(0,-1).map(([name,a,b,gid])=>navSection(gid,name,(extra[gid]?.before||'')+cats.slice(a,b).map(d=>{
   const active=c?.id===d.id
   return `<a href="#topic/${d.id}" ${active?'aria-current="page"':''}>${groupIcon(d)}<span>${d.name}</span></a>${active?`<div class="subnav${d.steps?' is-steps':''}">${allSubs(d.id).map((t,i)=>link(route(d,i),(d.steps?`<i>${i+1}</i>`:'')+`<span>${t}</span>`,t===o?.sub||sub===i+1?'current':'')).join('')}</div>`:''}`
- }).join('')+(extra[gid]?.after||''))).join('')}${navSection('shelf','자료실',entry('lexicon','library-big','용어 백과',key==='lexicon')+entry('scenes','circle-play','시연 모아 보기',key==='scenes')+entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>'))}</nav><div class="px-side-foot"><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-pet-call${chatStore.settings.petHidden?'':' hidden'}>${icon('cat',18)}<span>도우미 보이기</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
+ }).join('')+(extra[gid]?.after||''))).join('')}${navSection('shelf','자료실',entry('lexicon','library-big','용어 백과',key==='lexicon')+entry('scenes','circle-play','시연 모아 보기',key==='scenes')+entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>'))}</nav><div class="px-side-foot"><a href="#contents" class="px-side-creators px-side-contents">${icon('list-tree',18)}<span>전체 목차</span></a><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-pet-call${chatStore.settings.petHidden?'':' hidden'}>${icon('cat',18)}<span>도우미 보이기</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
  const sc=nav.querySelector('nav');sc.scrollTop=navPos
  const current=sc.querySelector('a[aria-current]')
  if(current){const rect=current.getBoundingClientRect();if(rect.bottom>sc.getBoundingClientRect().bottom||rect.top<sc.getBoundingClientRect().top)sc.scrollTop+=rect.top-sc.getBoundingClientRect().top-85}
- bar.innerHTML=`<button class="bare" data-action="menu" aria-label="목차 열기 또는 접기" aria-controls="nav">${icon('panel-left',20)}</button><div class="crumb">${link('home','Play-X Studio','smallbrand')}</div>${levelSwitcherHTML()}<button class="searchbtn" aria-haspopup="dialog" data-action="search" aria-keyshortcuts="Control+K Meta+K">${icon('search',16)}<span>개념과 도구 검색</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><button class="bare mapBtn" data-map aria-label="빠른 이동과 최근 글">${icon('list-tree',20)}</button>`
+ bar.innerHTML=`<button class="bare" data-action="menu" aria-label="목차 열기 또는 접기" aria-controls="nav">${icon('panel-left',20)}</button><div class="crumb">${link('home','<span class="px-brand-full">Play-X Studio</span><span class="px-brand-short" aria-hidden="true">Play-X</span>','smallbrand')}</div>${levelSwitcherHTML()}<button class="searchbtn" aria-label="가이드북 검색" aria-haspopup="dialog" data-action="search" aria-keyshortcuts="Control+K Meta+K">${icon('search',16)}<span>개념과 도구 검색</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><button class="bare mapBtn" data-map aria-label="빠른 이동과 최근 글">${icon('list-tree',20)}</button>`
 }
 function article(o){
  const e=o.essay,group=cat(o.cat),next=o.next.map(item)
  const pair=PAIRS.findIndex(([,ids])=>ids.includes(o.id))
- const hasHybrid=!!(o.extras&&typeof renderHybridArticleHead==='function')
+ const hasHybrid=!!(o.extras&&typeof renderHybridTop==='function')
+ const effKind=hasHybrid?resolveArticleKind(o):''
+ const isConceptFirst=hasHybrid&&effKind==='concept'
  const media=o.id==='vibe'?'':conceptIds.includes(o.id)?window.PX_CONCEPTS?.html(o.id)||visualFallback(o):nativeStage(o)|| (o.id==='serverapi'?flow():galleries[o.id]?galleryHTML(o.id):o.id==='station'?trainHTML():stageHTML(o))
- const hybridHead=hasHybrid?renderHybridArticleHead(o):''
- const hybridPromptHide=hasHybrid&&(o.extras.clinic||o.extras.builder)
- return `<article${hasHybrid?' class="px-hybrid-article"':''}>
+ const mediaBlock=media&&!['tauri','flutter','deploy'].includes(o.id)?`<div data-rail="시각 자료">${media}${sharedNote(o)}</div>`:''
+ const hybridTop=hasHybrid?renderHybridTop(o):''
+ const hybridPanels=hasHybrid?renderHybridPanels(o):''
+ const observeBlock=hasHybrid&&typeof renderObservePanel==='function'?renderObservePanel(o):''
+ const standaloneExtras=hasHybrid&&!o.howto&&typeof renderHybridStandalone==='function'?renderHybridStandalone(o):''
+ const hideTwopoints=hasHybrid&&(group?.steps||o.extras.hideTwopoints)
+ const hybridPromptHide=hasHybrid&&((o.extras.clinic&&(o.extras.clinic.mode||'request')==='request')||o.extras.builder)
+ return `<article${hasHybrid?` class="px-hybrid-article px-kind-${esc(effKind)}"`:''}>
  
  ${pageIntro(o.name,o.lead)}${shortTerms(o)}
  <div class="actions">${e?`<button data-action="deepen" class="soft bright">${icon('book-open-text',17)}심화 읽기</button>`:''}${pair<0?'':link('compare/'+pair+'/'+o.id,icon('columns-2',17)+'비교하기','soft')}${bookmark(o.id,true)}${askChip(o)}<button class="soft copyurl" aria-label="글 주소 복사" data-articlelink>${icon("link",17)}</button></div>
  ${o.archived?'<p class="warning">지원 종료 · 신규 사용 비추천</p>':''}
- ${hybridHead}
- ${media&&!['tauri','flutter','deploy'].includes(o.id)?`<div data-rail="시각 자료">${media}${sharedNote(o)}</div>`:""}
+ ${hybridTop}
+ ${isConceptFirst?mediaBlock+observeBlock+hybridPanels:hybridPanels+mediaBlock+observeBlock}
  ${!hasHybrid&&o.id==='vibe'?lessonBlock():''}${appDelivery(o)}${deliveryTool(o)}${o.id==='introgenre'?`<div class="genrestrip">${genreItems.map(v=>link('read/'+v.id,image(v.id)+v.name)).join('')}</div>${textAction('topic/design/genres','장르별 장면')}`:''}
- <div class="prose">${howtoBlock(o)}${hasHybrid?'':`<div class="twopoints" data-rail="적용과 제약"><div><h2>${icon('circle-check',19)} ${o.en?'장면 해설':pair>=0?'선택 기준':'적용 사례'}</h2><p>${esc(o.fit)}</p></div><div><h2>${icon('info',19)} ${o.en?'설계할 때 주의점':'제약과 주의점'}</h2><p>${esc(o.risk)}</p></div></div>`}
+ <div class="prose">${howtoBlock(o)}${hideTwopoints?'':`<div class="twopoints${hasHybrid?' px-twopoints':''}" data-rail="적용과 제약"><div><h2>${icon('circle-check',19)} ${o.en?'장면 해설':pair>=0?'선택 기준':'적용 사례'}</h2><p>${esc(o.fit)}</p></div><div><h2>${icon('info',19)} ${o.en?'설계할 때 주의점':'제약과 주의점'}</h2><p>${esc(o.risk)}</p></div></div>`}${standaloneExtras}
  ${galleries[o.id]?link('read/station',image('arrival')+'<span><b>열차의 정차 판정</b><small>같은 GLB로 검토하는 이동과 감지 조건</small></span>'+icon('arrow-right',18),'casejump'):''}
  ${['tauri','flutter','deploy'].includes(o.id)?`<details class="essay" data-rail="구성도"><summary>${icon('layers',18)}<span>${structures[o.id][0]}</span>${icon('chevron-down',16)}</summary>${media}</details>`:''}${connections(o)}${contextualRank(o)}${exampleBlock(o)}${hybridPromptHide?'':hasHybrid&&typeof renderHybridPrompt==='function'?renderHybridPrompt(o):promptCard(o)}${inlineTerms(o)}${studyBlock(o)}${e?`<details class="essay"${hasHybrid&&!hybridPromptHide?'':' data-rail="심화 읽기"'} id="deeper"><summary>${icon('book-open-text',21)} <span>${esc(e.length===1?'심화 · '+e[0][0]:e[0][0])}${e.length>1?' 외 '+(e.length-1)+'개 항목':''}</span>${icon('chevron-down',18)}</summary><div class="essaybody">${e.map(([title,p],i)=>`<section id="section${i}"><h3>${esc(title)}</h3><p>${rich(p)}</p></section>`).join('')}</div></details>`:''}
  ${stepNav(o)}<section class="section"${hasHybrid?'':' data-rail="함께 읽기"'}>${subTitle(o.id==='station'?'엔진별 구현 방식':'함께 읽기')}<div class="related">${next.map(v=>link('read/'+v.id,groupIcon(cat(v.cat))+esc(v.name)+icon('chevron-right',16))).join('')}</div></section>
@@ -50,9 +57,11 @@ function compare(n=0,a,b){
  const x=item(a),y=item(b)
  const select=(code,val,values)=>`<label>${code==='family'?'비교 분야':code==='first'?'첫 번째 항목':'두 번째 항목'}<select id="${code}">${values.map(([id,t])=>`<option value="${id}"${id===val?' selected':''}>${t}</option>`).join('')}</select></label>`
  const list=ids.map(id=>[id,id==='ncpserver'?'NCP Server':id==='cloudflareworkers'?'Workers':item(id).name])
+ const versusHtml=typeof renderVersusStrip==='function'?renderVersusStrip(x,y):''
  return `<div class="comparison">${pageIntro('도구 비교','두 항목의 쓰임과 제약을 같은 기준으로 비교합니다.')}
  <div class="selectors">${select('family',n,PAIRS.map(([s],i)=>[i,s]))}${select('first',a,list)}${select('second',b,list)}</div>
- <div class="duo">${[x,y].map(q=>`<div>${q.en?image(q.id):galleries[q.id]&&ART[galleries[q.id][0][0]]?image(galleries[q.id][0][0],q.name+' 사례','compimg'):groupIcon(cat(q.cat),23)}<h2>${q.name}</h2>${textAction('read/'+q.id,'본문과 근거')}</div>`).join('')}</div>
+ ${versusHtml}
+ <div class="duo">${[x,y].map(q=>`<div>${q.en?image(q.id):galleries[q.id]&&ART[galleries[q.id][0][0]]?image(galleries[q.id][0][0],q.name+' 사례','compimg'):groupIcon(cat(q.cat),23)}<h2>${q.name}</h2>${typeof renderMetaStrip==='function'?renderMetaStrip(q,true):''}${textAction('read/'+q.id,'본문과 근거')}</div>`).join('')}</div>
  ${familyNote(x,y)}${[['핵심 개념','lead'],['선택 기준','fit'],['제약과 주의점','risk']].map(([title,attr])=>`<section class="criterion"><h3>${title}</h3><div class="duo">${[x,y].map(q=>`<p><strong>${q.name}</strong>${esc(q[attr])}</p>`).join('')}</div></section>`).join('')}
  </div>`
 }
@@ -72,8 +81,8 @@ function say(s){$('#toast').textContent=s;$('#toast').classList.add('on');clearT
 function drawer(open){
  if(!narrow.matches){document.body.classList.toggle('closeNav');return}
  document.body.classList.toggle('hasNav',open)
- const foot=$('#siteFooter')
- $('#work').inert=open;if(foot)foot.inert=open;nav.inert=!open
+ const foot=$('#siteFooter'),tabbar=$('#tabbar')
+ $('#work').inert=open;if(foot)foot.inert=open;if(tabbar)tabbar.inert=open;nav.inert=!open
  if(open){previousFocus=document.activeElement;nav.querySelector('button').focus()}
  else previousFocus?.focus?.({preventScroll:true})
 }
@@ -286,7 +295,7 @@ document.addEventListener('click',async e=>{
  }
  if(action==='copy'){
   const explicit=b.dataset.copyText
-  const p=b.parentElement.querySelector('p')
+  const p=b.closest('.px-stage-code')?.querySelector('.px-stage-text')||b.parentElement.querySelector('p')
   const text=explicit!=null?explicit:p?p.textContent.slice(1,-1):''
   if(!text)return
   try{await navigator.clipboard.writeText(text);say('문장을 복사했습니다')}
@@ -314,7 +323,7 @@ document.addEventListener('keydown',e=>{
   }
  }
 })
-const adapt=()=>{document.body.classList.remove('hasNav','closeNav');$('#work').inert=false;const foot=$('#siteFooter');if(foot)foot.inert=false;nav.inert=narrow.matches}
+const adapt=()=>{document.body.classList.remove('hasNav','closeNav');$('#work').inert=false;const foot=$('#siteFooter');if(foot)foot.inert=false;const tabbar=$('#tabbar');if(tabbar)tabbar.inert=false;nav.inert=narrow.matches}
 narrow.addEventListener?.('change',adapt)
 document.body.classList.toggle('large',readStore('large',false))
 history.scrollRestoration='manual'

@@ -197,7 +197,8 @@ body.gate-open #work {
   padding-bottom: max(var(--px-raw-space-2), env(safe-area-inset-bottom));
 }
 
-.px-side-level {
+.px-side-level,
+.px-side-contents {
   display: none;
 }
 
@@ -235,6 +236,24 @@ body.gate-open #work {
   display: inline-flex;
   font-weight: var(--px-fw-semibold);
   color: var(--px-text-primary);
+}
+
+#bar .crumb .px-brand-short {
+  display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+  #bar .searchbtn kbd {
+    display: none;
+  }
+
+  #bar .bare,
+  #bar .searchbtn,
+  .finder button,
+  #utility button {
+    min-width: var(--px-touch-min);
+    min-height: var(--px-touch-min);
+  }
 }
 
 #bar .searchbtn {
@@ -371,11 +390,25 @@ body.gate-open #work {
     left: 0;
     top: 0;
     bottom: 0;
-    height: auto;
+    align-self: stretch;
+    height: 100dvh;
+    z-index: 25;
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .hasNav #veil {
+    z-index: 20;
   }
 
   #work {
     margin-left: 0;
+  }
+
+  #bar .bare,
+  #bar .searchbtn,
+  .finder button {
+    min-width: var(--px-touch-min);
+    min-height: var(--px-touch-min);
   }
 }
 
@@ -389,6 +422,8 @@ body.gate-open #work {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     min-height: calc(var(--px-tabbar-h) + env(safe-area-inset-bottom));
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--px-bg-topbar);
     border-top: 1px solid var(--px-line-hairline);
@@ -484,13 +519,84 @@ body.gate-open #work {
 }
 
 @media (max-height: 480px) and (orientation: landscape) {
+  #bar {
+    position: static;
+    height: var(--px-topbar-h-landscape);
+  }
+
   .px-tabbar {
     display: none;
+  }
+
+  .px-side-contents {
+    display: inline-flex;
   }
 
   #main {
     padding-bottom: var(--px-raw-space-6);
   }
+
+  #main .onpage,
+  #main .px-step-rail,
+  #main .px-inline-toc {
+    position: static;
+  }
+
+  /* 가로 화면 시연 스크롤 갇힘 방어: 높이 제한 + 비율 연동 폭 축소(Konva 좌표 정합성 보존) */
+  #main .nativeStage .device,
+  #main .demo .player,
+  #main .demo .model,
+  #main .trainview,
+  #main .sheet {
+    max-height: 60dvh;
+    margin-inline: auto;
+  }
+
+  #main .nativeStage .device {
+    max-width: min(100%, calc(60dvh * 2));
+  }
+
+  #main .demo .player,
+  #main .sheet {
+    max-width: min(100%, calc(60dvh * 16 / 9));
+  }
+
+  #main .demo .model {
+    max-width: min(100%, calc(60dvh * 1.466));
+  }
+
+  #main .trainview {
+    max-width: min(100%, calc(60dvh * 1.65));
+  }
+
+  #main .model img,
+  #main .trainview img,
+  #main .nativeStage .device img,
+  #main .player .poster {
+    touch-action: pan-y;
+  }
+
+  #find {
+    top: calc(var(--px-vv-top) + 6px);
+    max-height: calc(var(--px-vv-h) - 12px);
+    margin-top: 6px;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  #utility,
+  #utility[data-mode] {
+    top: calc(var(--px-vv-top) + 6px);
+    bottom: auto;
+    max-height: calc(var(--px-vv-h) - 12px);
+    left: max(8px, env(safe-area-inset-left));
+    right: max(8px, env(safe-area-inset-right));
+  }
+}
+
+#siteFooter .px-f-inner {
+  padding-left: max(clamp(20px, 3.6vw, 48px), env(safe-area-inset-left));
+  padding-right: max(clamp(20px, 3.6vw, 48px), env(safe-area-inset-right));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -511,7 +617,16 @@ body.gate-open #work {
   }
 
   #bar .smallbrand {
+    visibility: visible;
     font-size: var(--px-fs-label);
+  }
+
+  #bar .crumb .px-brand-full {
+    display: none;
+  }
+
+  #bar .crumb .px-brand-short {
+    display: inline;
   }
 
   #bar .searchbtn span,

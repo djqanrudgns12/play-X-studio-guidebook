@@ -42,6 +42,7 @@ code_refs:
 3. **Zero-Conflict 데이터 분리 (`extras.mjs`)**
    - 확장 데이터는 `atlas/site/content/v2/extras.mjs`에만 추가하며, 기존 원고 키(`records.json`)를 덮어쓰는 충돌은 빌드에서 차단합니다.
    - 1차 파일럿으로 `바이브 코딩 6단계` 17편 전체를 **별 받기 30초** 공통 교실 예제로 일관 개편하고, 나머지 8개 분야의 4트랙 기준을 [style-guide.md](../content/style-guide.md)에 확정합니다.
+   - **갱신 메모 (2026-12-22, [ADR-0007](ADR-0007-global-hybrid-rollout.md))**: 전역 확장에서 이 오버레이 구조를 분야 파일(`atlas/site/content/v2/fields/<분야>.mjs`, 원고 `body` + 확장 `extras`)로 옮기고 `extras.mjs`는 호환용 다시 내보내기로 남깁니다. "4트랙 = 분야" 대응은 글 단위 `kind`(`do` · `concept` · `tool` · `service`) × `depth`(A · B · C)로 바뀌었고, 확장 키는 14종으로 닫혔습니다. 충돌 차단도 "기존 원고 키 덮어쓰기 금지"에서 **칸별 단일 출처 검사**로 넓어집니다.
 4. **WCAG AA 대비 & 토큰 래칫 0 유지**
    - `--px-warning-soft` 위 텍스트는 `--px-text-primary`(15.24:1)로 고정하고 주황색은 아이콘·좌측 선에만 사용합니다.
    - 신규 스테이지·상태 테두리 토큰 7종을 `tokens.css`에 추가해 원시 색상 하드코딩 0건을 유지합니다.
@@ -49,7 +50,7 @@ code_refs:
 ## 결과
 - `바이브 코딩 6단계` 상위 탭과 17편 전수가 5대 검증 게이트(빌드 · `check-public` · `verify-design-tokens` · `lint-wiki` · `pages-check.cjs`) 및 PC 1440 / 랩톱 1100 / 모바일 390 시각 검수를 통과했습니다.
 - 기존 글 `id`, 공유 링크(`#read/...`), 옛 분류 리다이렉트(`moved`), `terms.json`과의 하위 호환이 100% 유지됩니다.
-- 나머지 8개 분야 내용 보강 작업은 [style-guide.md](../content/style-guide.md)의 4트랙 규약과 `extras.mjs` 스키마를 그대로 따라 병행·확장할 수 있습니다.
+- 나머지 8개 분야 내용 보강 작업은 [style-guide.md](../content/style-guide.md)의 `kind` × `depth` 규약과 확장 키 계약을 따라 병행·확장합니다(전역 확장 순서는 [ADR-0007](ADR-0007-global-hybrid-rollout.md)).
 
 ## 버린 대안
 - **모든 글에 동일한 Before/After 클리닉 일괄 삽입**: 도구 비교·권한 경계·되돌리기 비교 글에는 억지 대비가 되어 정보 밀도를 떨어뜨리므로 3열 비교표(`panel`)와 선택 배치했습니다.

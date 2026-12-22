@@ -3,14 +3,14 @@
 #main.reading .onpage{display:none}
 #main[aria-busy=true]{cursor:progress}
 .homeHead .textlink{white-space:nowrap}
-.onpage button{min-height:36px;display:flex;gap:7px;text-align:left;align-items:center;color:var(--px-text-muted);font-size:15px;padding-left:12px;border-left:2px solid var(--px-bg-subtle);line-height:1.38;width:100%}
+.onpage button{min-height:36px;display:flex;gap:7px;text-align:left;justify-content:flex-start;align-items:center;color:var(--px-text-muted);font-size:15px;padding-left:12px;border-left:2px solid var(--px-bg-subtle);line-height:1.38;width:100%}
 .onpage strong{padding:0 0 12px 14px;font-size:15px;display:block}
 .onpage hr{border:0;border-top:1px solid var(--line);margin:15px 0 10px}
 .onpage [data-cite]{border:none}
 .onpage button:hover{color:var(--blue)}
 .onpage button[aria-current]{color:var(--px-accent);font-weight:var(--px-fw-semibold);border-color:var(--blue)}
 @media(min-width:1280px){
- #main.reading{display:grid;grid-template-columns:minmax(0,870px) 147px;grid-template-rows:max-content 1fr;gap:0 clamp(30px,3vw,61px);max-width:calc(1078px + 2 * var(--pad))}
+ #main.reading{display:grid;grid-template-columns:minmax(0,var(--px-read-max)) var(--px-rail-w);grid-template-rows:max-content 1fr;gap:0 clamp(30px,3vw,61px);max-width:calc(var(--px-read-max) + var(--px-rail-w) + 61px + 2 * var(--pad))}
  /* 오른쪽 목차는 경로와 본문 두 행에 걸쳐 배치합니다. */
  #main.reading .onpage{display:block;grid-column:2;grid-row:1 / span 2;position:sticky;top:calc(var(--navH) + var(--px-page-pad) + var(--px-raw-space-2));align-self:start;margin-top:var(--px-raw-space-2);max-height:calc(100dvh - 145px);overflow:auto}
  #main.reading .copyurl{display:none}

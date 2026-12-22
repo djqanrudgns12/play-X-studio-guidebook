@@ -1,19 +1,41 @@
 'use strict'
-// 토스페이먼츠 Clarity × Stripe 스펙 × Before/After 클리닉 하이브리드 UI
-// 중첩 테두리 0 · 광학 좌측 정렬 · 시선 분산 최소화 · AA 대비 준수
+// 토스페이먼츠 Clarity × Stripe 결정 스펙 × Before/After 클리닉 하이브리드 전역 UI (ADR-0006 · ADR-0007)
+// 중첩 테두리 0 · 광학 좌측 정렬 · 4-kind 맞춤 렌더 · 3축 반응형(@container · 높이/방향 · 5단 폭)
 
 const HYBRID_STEP_ICONS=['target','wrench','send','play','rotate-ccw','shield-check']
+const HYBRID_KIND_BY_CAT={basics:'do',design:'concept',mechanics:'do',art:'concept',engine:'tool',frontend:'tool',platform:'tool',backend:'service',deploy:'service'}
+const QUICK_SPECS={
+ do:[['time','clock-3','예상 소요'],['prep','folder-open','준비물'],['output','file-check','끝나면 남는 것']],
+ concept:[['scene','compass','이런 장면에서'],['decide','sliders-horizontal','정할 값'],['myth','info','헷갈리기 쉬운 점']],
+ tool:[['pick','circle-check','고를 때'],['avoid','circle-x','피할 때'],['device','monitor-smartphone','학교 기기에서']],
+ service:[['free','circle-check','무료로 되는 것'],['over','info','한도를 넘으면'],['school','shield-check','학교에서 쓸 때']]
+}
+const NOTICE_META={
+ sunset:{label:'종료 안내',icon:'info',cls:'is-danger'},
+ age:{label:'연령·학교 제한',icon:'shield-check',cls:'is-danger'},
+ terms:{label:'약관·권리 주의',icon:'info',cls:'is-warn'},
+ billing:{label:'자동 과금 주의',icon:'info',cls:'is-warn'}
+}
+
+function resolveArticleKind(o){
+ return o?.extras?.kind||HYBRID_KIND_BY_CAT[o?.cat]||'concept'
+}
+
+function formatYearMonth(ym){
+ const [y,m]=String(ym||'').split('-')
+ return y&&m?`${y}년 ${Number(m)}월`:ym
+}
 
 function renderStepCategory(c,group){
  const subs=allSubs(c.id)
  const triageList=DATA.triage?.[c.id]||[]
  const activeGroup=+group||0
- const tabs=`<nav class="px-step-rail" aria-label="단계별 이동">${['전체',...subs].map((t,i)=>{
+ const tabs=`<nav class="px-step-rail px-fold-tabs" aria-label="단계별 이동">${['전체',...subs].map((t,i)=>{
   const slug=i?c.subs[i-1][0]:''
   const count=i?members(c.id).filter(o=>o.sub===t).length:members(c.id).length
   const chosen=activeGroup===i
   return link('topic/'+c.id+(slug?'/'+slug:''),`${i?`<span class="px-sr-num">${i}</span>`:''}<span>${esc(t)}</span><small>${count}</small>`,chosen?'chosen':'')
- }).join('')}</nav>`
+ }).join('')}<button type="button" class="px-tabs-toggle" aria-expanded="false" data-tabs-toggle>전체 단계 펼치기</button></nav>`
 
  const triageHtml=!activeGroup&&triageList.length?`<section class="px-triage" aria-labelledby="triageHeading">
   <div class="px-triage-head">
@@ -40,7 +62,7 @@ function renderStepCategory(c,group){
      <p class="px-step-about">${esc(about)}</p>
      ${done?`<p class="px-step-gate">${icon('circle-check',16)}<span><b>다음 단계 기준</b>${esc(done)}</span></p>`:''}
     </div>
-    <div class="px-step-rows">${subset.map((o,j)=>`<div class="px-step-row">${link('read/'+o.id,`<span class="px-row-idx">${i+1}.${j+1}</span><span class="px-row-body"><strong>${esc(o.name)}${o.badge?`<em class="px-row-tag">${esc(o.badge)}</em>`:''}</strong><small>${esc(o.lead)}</small></span>${icon('chevron-right',17)}`)}${bookmark(o.id)}</div>`).join('')}</div>
+    <div class="px-step-rows">${subset.map((o,j)=>`<div class="px-step-row">${link('read/'+o.id,`<span class="px-row-idx">${i+1}.${j+1}</span><span class="px-row-body"><strong>${esc(o.name)}${flagBadges(o)}${o.badge?`<em class="px-row-tag">${esc(o.badge)}</em>`:''}</strong><small>${esc(o.lead)}</small></span>${icon('chevron-right',17)}`)}${bookmark(o.id)}</div>`).join('')}</div>
    </div>
   </section>`
  }).join('')
@@ -48,21 +70,86 @@ function renderStepCategory(c,group){
  return `<div class="category px-step-cat">${pageIntro(c.name,c.lead)}${tabs}${triageHtml}<div class="px-step-flow">${bands}</div></div>`
 }
 
-function renderQuickFacts(q){
+// ADR-0007 일반 8개 분야 진입 패널 (기존 데이터 재활용 · 분야당 1개)
+function renderCategoryEntryPanel(c,group){
+ if(+group)return ''
+ if(c.id==='backend'){
+  return `<div class="px-cat-entry">${flow(0)}</div>`
+ }
+ if(c.id==='deploy'){
+  return `<section class="px-cat-entry px-deploy-spectrum" aria-label="관리 범위 5단계">
+   <div class="px-ce-head"><h2>누가 서버를 관리합니까?</h2><span>오른쪽으로 갈수록 자유도와 관리 부담이 함께 커집니다</span></div>
+   <ol class="px-spectrum-grid">${c.subs.map(([slug,title,about],i)=>`<li>${link('topic/deploy/'+slug,`<span class="px-sp-no">${i+1}</span><b>${esc(title)}</b><small>${esc(about)}</small>`)}</li>`).join('')}</ol>
+  </section>${taskRoute(c,group)}`
+ }
+ if(c.id==='mechanics'){
+  return `<section class="px-cat-entry px-mech-menu" aria-label="게임 기능 6묶음">
+   <div class="px-ce-head"><h2>붙일 기능부터 고릅니다</h2><span>순서대로 따라 할 필요 없이 지금 필요한 기능만 열어 봅니다</span></div>
+   <div class="px-mech-grid">${c.subs.map(([slug,title,about],i)=>`${link('topic/mechanics/'+slug,`<span class="px-mech-num">0${i+1}</span><span><b>${esc(title)}</b><small>${esc(about)}</small></span>${icon('chevron-right',16)}`)}`).join('')}</div>
+  </section>`
+ }
+ return taskRoute(c,group)
+}
+
+function renderHybridBanners(o){
+ const m=o?.extras?.meta
+ if(!m)return ''
+ const list=[]
+ if(m.sunset){
+  const nowYM=new Date().toISOString().slice(0,7)
+  const ended=nowYM>m.sunset.date
+  const heading=ended?`${formatYearMonth(m.sunset.date)} 종료됨`:`${formatYearMonth(m.sunset.date)} 종료 예정`
+  const moves=(m.sunset.moveTo||[]).map(id=>item(id)).filter(Boolean).map(t=>link('read/'+t.id,`${esc(t.name)} 보기${icon('arrow-right',14)}`,'px-banner-link')).join('')
+  list.push(`<aside class="px-banner is-danger" aria-label="${esc(heading)}">${icon('info',17)}<div class="px-banner-body"><b>${esc(heading)}</b><p>${esc(m.sunset.what)}</p>${moves?`<div class="px-banner-links"><span>옮길 곳</span>${moves}</div>`:''}</div></aside>`)
+ }
+ if(m.notice){
+  const info=NOTICE_META[m.notice.kind]||NOTICE_META.terms
+  list.push(`<aside class="px-banner ${info.cls}" aria-label="${esc(info.label)}">${icon(info.icon,17)}<div class="px-banner-body"><b>${esc(info.label)}</b><p>${rich(m.notice.text)}</p></div></aside>`)
+ }
+ return list.join('')
+}
+
+function renderMetaStrip(o,compact=false){
+ const m=o?.extras?.meta
+ if(!m||(!m.version&&!m.checked))return ''
+ const parts=[]
+ if(m.version){
+  const vText=[m.version.label,m.version.value].filter(Boolean).join(' ')
+  parts.push(`<span><b>판</b>${esc(vText)}${m.version.released&&!compact?` <small>(${esc(m.version.released)})</small>`:''}</span>`)
+ }
+ if(m.checked){
+  parts.push(`<span><b>확인일</b>${esc(m.checked)}${compact?'':' <small>· 요금·한도는 학기 시작 전 공식 문서 재확인</small>'}</span>`)
+ }
+ return `<div class="px-meta-strip${compact?' is-compact':''}" aria-label="기준 정보">${parts.join('')}</div>`
+}
+
+function renderQuickFacts(o){
+ const q=o?.extras?.quick
  if(!q)return ''
- return `<dl class="px-q3" aria-label="한눈에 보기">
-  <div class="px-q3-item"><dt>${icon('clock-3',15)} 예상 소요</dt><dd>${esc(q.time)}</dd></div>
-  <div class="px-q3-item"><dt>${icon('folder-open',15)} 준비물</dt><dd>${esc(q.prep)}</dd></div>
-  <div class="px-q3-item"><dt>${icon('file-check',15)} 끝나면 남는 것</dt><dd>${esc(q.output)}</dd></div>
- </dl>`
+ const kind=resolveArticleKind(o)
+ const spec=QUICK_SPECS[kind]||QUICK_SPECS.do
+ const entries=spec.filter(([k])=>q[k]!=null)
+ if(!entries.length)return ''
+ return `<dl class="px-q3" aria-label="한눈에 보기">${entries.map(([k,ic,label])=>`<div class="px-q3-item"><dt>${icon(ic,15)} ${esc(label)}</dt><dd>${esc(q[k])}</dd></div>`).join('')}</dl>`
+}
+
+function renderObservePanel(o){
+ const list=o?.extras?.observe
+ if(!list?.length)return ''
+ return `<section class="px-hsec px-observe" data-rail="관찰 포인트">
+  <div class="px-hsec-head"><h2>시연에서 확인할 점</h2><p>위 시연의 조작부를 직접 움직여 아래 차이를 확인합니다.</p></div>
+  <ol class="px-obs-list">${list.map((ob,i)=>`<li><span class="px-obs-ctrl">${icon('eye',15)}<b>${esc(ob.control)}</b></span><p>${rich(ob.see)}</p></li>`).join('')}</ol>
+ </section>`
 }
 
 function renderClinicPanel(o){
  const cl=o.extras?.clinic
  if(!cl||!cl.cases?.length)return ''
+ const mode=cl.mode||'request'
  const multi=cl.cases.length>1
- const railAttr=o.extras?.builder?'':' data-rail="실전 클리닉"'
- return `<section class="px-hsec px-clinic"${railAttr} data-clinic-id="${esc(o.id)}">
+ const railLabel=mode==='myth'?'오해와 실제':'실전 클리닉'
+ const railAttr=o.extras?.builder?'':` data-rail="${railLabel}"`
+ return `<section class="px-hsec px-clinic${mode==='myth'?' is-myth':''}"${railAttr} data-clinic-id="${esc(o.id)}" data-clinic-mode="${esc(mode)}">
   <div class="px-hsec-head">
    <h2>${esc(cl.title)}</h2>
    ${cl.intro?`<p>${rich(cl.intro)}</p>`:''}
@@ -72,23 +159,27 @@ function renderClinicPanel(o){
  </section>`
 }
 
-function clinicCaseHTML(cs){
+function clinicCaseHTML(cs,mode='request'){
+ const isMyth=mode==='myth'
  const artImg=cs.art&&ART[cs.art]?`<div class="px-clinic-media">${image(cs.art,cs.label+' 장면 예시')}</div>`:''
- return `<div class="px-clinic-grid">
-  <div class="px-clinic-col is-bad">
-   <div class="px-col-label">${icon('circle-x',16)}<span>모호한 시도</span></div>
-   <p class="px-bad-quote">${esc(cs.bad)}</p>
-   <div class="px-col-sub">이렇게 두면 생기는 문제</div>
-   <ul class="px-col-list">${cs.bugs.map(b=>`<li>${rich(b)}</li>`).join('')}</ul>
-  </div>
-  <div class="px-clinic-col is-good">
-   <div class="px-col-label">${icon('circle-check',16)}<span>조건을 보탠 요청</span></div>
-   <div class="px-stage-code">
+ const goodBlock=isMyth
+  ?`<p class="px-good-quote">${esc(cs.good)}</p>`
+  :`<div class="px-stage-code">
     <div class="px-stage-bar"><span>바로 복사해서 사용</span><button type="button" class="px-stage-copy" data-action="copy" data-copy-text="${esc(cs.good)}" aria-label="조건을 보탠 요청문 복사">${icon('copy',14)}<span>복사</span></button></div>
     <p class="px-stage-text">${esc(cs.good)}</p>
-   </div>
-   <div class="px-col-sub">실행 뒤 확인할 것</div>
-   <ul class="px-col-list">${cs.verify.map(v=>`<li>${rich(v)}</li>`).join('')}</ul>
+   </div>`
+ return `<div class="px-clinic-grid">
+  <div class="px-clinic-col is-bad">
+   <div class="px-col-label">${icon('circle-x',16)}<span>${isMyth?'흔한 오해':'모호한 시도'}</span></div>
+   <p class="px-bad-quote">${esc(cs.bad)}</p>
+   <div class="px-col-sub">${isMyth?'왜 어긋납니까':'이렇게 두면 생기는 문제'}</div>
+   <ul class="px-col-list">${(cs.bugs||[]).map(b=>`<li>${rich(b)}</li>`).join('')}</ul>
+  </div>
+  <div class="px-clinic-col is-good">
+   <div class="px-col-label">${icon('circle-check',16)}<span>${isMyth?'실제 동작':'조건을 보탠 요청'}</span></div>
+   ${goodBlock}
+   <div class="px-col-sub">${isMyth?'현장에서 확인할 것':'실행 뒤 확인할 것'}</div>
+   <ul class="px-col-list">${(cs.verify||[]).map(v=>`<li>${rich(v)}</li>`).join('')}</ul>
   </div>
  </div>
  ${cs.whyTitle?`<div class="px-clinic-why${artImg?'':' no-media'}">${artImg}<div><h3>${esc(cs.whyTitle)}</h3><p>${rich(cs.whyBody)}</p></div></div>`:''}`
@@ -117,44 +208,82 @@ function renderSpecPanel(o){
   </div>
   <div class="px-spec-table" role="table" aria-label="${esc(p.title)}">
    <div class="px-spec-thead" role="row">${p.cols.map(c=>`<div role="columnheader">${esc(c)}</div>`).join('')}</div>
-   ${p.rows.map(r=>`<div class="px-spec-tr" role="row">${r.map((cell,ci)=>`<div role="cell" data-col="${esc(p.cols[ci]||'')}">${ci===0?`<strong>${esc(cell)}</strong>`:rich(cell)}</div>`).join('')}</div>`).join('')}
+   ${p.rows.map(r=>`<div class="px-spec-tr" role="row">${r.map((cell,ci)=>`<div role="cell">${ci>0?`<span class="px-col-label-m">${esc(p.cols[ci]||'')}</span>`:''}${ci===0?`<strong>${esc(cell)}</strong>`:`<span>${rich(cell)}</span>`}</div>`).join('')}</div>`).join('')}
   </div>
  </section>`
 }
 
-function renderHybridArticleHead(o){
- const ext=o.extras
- if(!ext)return ''
- return renderQuickFacts(ext.quick)+renderBuilderPanel(o)+renderClinicPanel(o)+renderSpecPanel(o)
+function renderHybridTop(o){
+ if(!o?.extras)return ''
+ return renderHybridBanners(o)+renderMetaStrip(o)+renderQuickFacts(o)
 }
 
-function renderHybridHowto(o){
- const h=o.howto,ext=o.extras
- if(!h)return ''
- const checks=ext?.checks
- const checkHtml=checks?.length?`<div class="px-checklist" data-check-id="${esc(o.id)}">
+function renderHybridPanels(o){
+ if(!o?.extras)return ''
+ return renderBuilderPanel(o)+renderClinicPanel(o)+renderSpecPanel(o)
+}
+
+// 하위 호환 별칭
+function renderHybridArticleHead(o){
+ return renderHybridTop(o)+renderHybridPanels(o)
+}
+
+function renderHybridChecklist(o){
+ const checks=o?.extras?.checks
+ if(!checks?.length)return ''
+ return `<div class="px-checklist" data-check-id="${esc(o.id)}">
   <div class="px-check-head">
-   <strong>${icon('list-checks',17)}<span>실행 완료 확인표</span></strong>
+   <strong>${icon('list-checks',17)}<span>실행 완료 확인표</span><em class="px-check-local">이 기기에 저장됨</em></strong>
    <div class="px-check-meta"><span class="px-check-count"></span><button type="button" class="px-check-reset" data-check-reset>${icon('refresh-cw',13)}초기화</button></div>
   </div>
   <div class="px-check-track" aria-hidden="true"><div class="px-check-fill"></div></div>
   <div class="px-check-list" role="group" aria-label="완료 확인 체크리스트">${checks.map((c,i)=>`<button type="button" class="px-check-row" role="checkbox" aria-checked="false" data-check-idx="${i}"><span class="px-chk-box" aria-hidden="true">${icon('check',13)}</span><span><b>${esc(c[0])}</b><small>${rich(c[1])}</small></span></button>`).join('')}</div>
- </div>`:`<p class="howdone">${icon('circle-check',18)}<span><b>다 됐는지 확인</b>${esc(h.done)}</span></p>`
+ </div>`
+}
 
- const trapsDetail=ext?.trapsDetail
- const trapsHtml=h.traps.length?`<section class="traps px-traps" data-rail="막힐 때">
-  <h2>${icon('life-buoy',19)} 막힐 때</h2>
-  <div class="px-trap-list">${h.traps.map(([title,text],i)=>{
-   const td=trapsDetail?.[i]
-   return `<details class="px-trap"${i===0?' open':''}><summary><span>${esc(title)}</span>${icon('chevron-down',17)}</summary>${td?`<div class="px-trap-grid"><div class="px-trap-cause"><b>원인</b><p>${rich(td.cause)}</p></div><div class="px-trap-fix"><b>바로 푸는 방법</b><p>${rich(td.fix)}</p>${td.link&&item(td.link)?textAction('read/'+td.link,item(td.link).name+' 보기'):''}</div></div>`:`<p class="px-trap-single">${rich(text)}</p>`}</details>`
-  }).join('')}</div>
- </section>`:''
+function renderTrapItem(title,cause,fix,verify,linkId,openFirst,singleText){
+ if(!cause||!fix){
+  return `<details class="px-trap"${openFirst?' open':''}><summary><span>${esc(title)}</span>${icon('chevron-down',17)}</summary><p class="px-trap-single">${rich(singleText||'')}</p></details>`
+ }
+ const refLink=linkId&&item(linkId)?textAction('read/'+linkId,item(linkId).name+' 보기'):''
+ return `<details class="px-trap"${openFirst?' open':''}><summary><span>${esc(title)}</span>${icon('chevron-down',17)}</summary><div class="px-trap-grid"><div class="px-trap-cause"><b>원인</b><p>${rich(cause)}</p></div><div class="px-trap-fix"><b>바로 푸는 방법</b><p>${rich(fix)}</p>${verify?`<p class="px-trap-verify"><strong>고쳐졌는지 확인</strong> ${rich(verify)}</p>`:''}${refLink}</div></div></details>`
+}
 
+function renderHybridTraps(o){
+ const h=o?.howto,ext=o?.extras
+ const items=[]
+ if(h?.traps?.length){
+  h.traps.forEach(([title,text],i)=>{
+   const td=ext?.trapsDetail?.[i]
+   items.push(renderTrapItem(title,td?.cause,td?.fix,td?.verify,td?.link,i===0,text))
+  })
+ }
+ if(ext?.traps?.length){
+  ext.traps.forEach((tp,i)=>{
+   items.push(renderTrapItem(tp.symptom,tp.cause,tp.fix,tp.verify,tp.link,!items.length&&i===0,''))
+  })
+ }
+ if(!items.length)return ''
+ return `<section class="traps px-traps" data-rail="막힐 때"><h2>${icon('life-buoy',19)} 막힐 때</h2><div class="px-trap-list">${items.join('')}</div></section>`
+}
+
+function renderHybridHowto(o){
+ const h=o.howto
+ if(!h)return ''
+ const checkHtml=renderHybridChecklist(o)||`<p class="howdone">${icon('circle-check',18)}<span><b>다 됐는지 확인</b>${esc(h.done)}</span></p>`
  return `<section class="howto px-howto" data-rail="하는 순서">
   <h2>${icon('list-checks',19)} 하는 순서</h2>
   <ol>${h.steps.map(([title,text])=>`<li><h3>${esc(title)}</h3><p>${rich(text)}</p></li>`).join('')}</ol>
   ${checkHtml}
- </section>${trapsHtml}`
+ </section>${renderHybridTraps(o)}`
+}
+
+// howto가 없는 글에서도 checks와 extras.traps를 독립 렌더링합니다(ADR-0007 P0-5).
+function renderHybridStandalone(o){
+ if(!o?.extras)return ''
+ const chk=o.extras.checks?.length?`<section class="px-hsec" data-rail="확인표">${renderHybridChecklist(o)}</section>`:''
+ const trp=renderHybridTraps(o)
+ return chk+trp
 }
 
 function renderHybridPrompt(o){
@@ -171,7 +300,30 @@ function renderHybridPrompt(o){
  </section>`
 }
 
+function renderVersusStrip(x,y){
+ const pairKey=x.id<y.id?x.id+'|'+y.id:y.id+'|'+x.id
+ const v=DATA.versus?.[pairKey]
+ if(!v)return ''
+ const pickX=x.id<y.id?v.pickA:v.pickB
+ const pickY=x.id<y.id?v.pickB:v.pickA
+ return `<section class="px-versus-strip" aria-label="선택 요약">
+  <div><b>${esc(x.name)} 고를 때</b><p>${rich(pickX)}</p></div>
+  <div><b>${esc(y.name)} 고를 때</b><p>${rich(pickY)}</p></div>
+ </section>`
+}
+
 function mountHybrid(o,c){
+ // 0. 320-479px 단계·분류 탭 펼치기 토글
+ const foldNav=main.querySelector('.px-fold-tabs')
+ const foldBtn=foldNav?.querySelector('[data-tabs-toggle]')
+ if(foldNav&&foldBtn){
+  foldBtn.onclick=()=>{
+   const open=foldNav.classList.toggle('is-open')
+   foldBtn.setAttribute('aria-expanded',String(open))
+   foldBtn.textContent=open?'접기':(foldNav.classList.contains('px-step-rail')?'전체 단계 펼치기':'전체 주제 펼치기')
+  }
+ }
+
  // 1. 상위 탭 증상 진단 바
  const triageBox=main.querySelector('.px-triage')
  if(triageBox&&c){
@@ -188,16 +340,17 @@ function mountHybrid(o,c){
   if(list.length)show(0)
  }
 
- // 2. 실전 클리닉 탭
+ // 2. 실전 클리닉 / 오해와 실제 탭
  const clinicBox=main.querySelector('.px-clinic')
  if(clinicBox&&o?.extras?.clinic){
   const cases=o.extras.clinic.cases
+  const mode=o.extras.clinic.mode||'request'
   const btns=[...clinicBox.querySelectorAll('[data-clinic-case]')]
   const stage=clinicBox.querySelector('.px-clinic-stage')
   const show=i=>{
    const cs=cases[i];if(!cs)return
    btns.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))
-   stage.innerHTML=clinicCaseHTML(cs)
+   stage.innerHTML=clinicCaseHTML(cs,mode)
   }
   btns.forEach((b,i)=>{b.onclick=()=>show(i)})
   show(0)
@@ -225,7 +378,7 @@ function mountHybrid(o,c){
   draw()
  }
 
- // 4. 인터랙티브 완료 체크리스트 (playcheck · safecheck · handoff)
+ // 4. 인터랙티브 완료 체크리스트 (howto 독립 동작)
  const cBox=main.querySelector('.px-checklist')
  if(cBox&&o?.extras?.checks){
   const list=o.extras.checks

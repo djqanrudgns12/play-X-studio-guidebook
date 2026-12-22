@@ -111,3 +111,19 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-action="menu"],[data-action="search"]'))closeUtility(false)
 })
 window.addEventListener('resize',()=>{utility.removeAttribute('style')})
+if(window.visualViewport){
+ const syncVV=()=>{
+  const vv=window.visualViewport
+  document.documentElement.style.setProperty('--px-vv-h',Math.round(vv.height)+'px')
+  document.documentElement.style.setProperty('--px-vv-top',Math.round(vv.offsetTop)+'px')
+  if(!utility.hidden&&utility.style.left){
+   const r=utility.getBoundingClientRect()
+   const x=Math.max(8,Math.min(vv.width-r.width-8,r.left))
+   const y=Math.max(vv.offsetTop+8,Math.min(vv.offsetTop+vv.height-r.height-8,r.top))
+   utility.style.left=x+'px';utility.style.top=y+'px'
+  }
+ }
+ window.visualViewport.addEventListener('resize',syncVV)
+ window.visualViewport.addEventListener('scroll',syncVV)
+ syncVV()
+}

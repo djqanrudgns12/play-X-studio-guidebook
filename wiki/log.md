@@ -4,6 +4,11 @@
 - 상단 질문 패널을 없애고 `#pet`·`#chat`으로 교체, ADR-0009와 마스코트 모션 예외 추가
 - 원고에서 챗봇 자료 1,750조각을 자동 생성하고 공개 검사에 등록
 
+## [2026-12-22] update | 하이브리드 체계 전역 확장 정본 반영 (ADR-0007, 문서 전용)
+- `ADR-0007` 신설: 분야 파일 `fields/<분야>.mjs`(원고 `body` + 확장 `extras`)와 칸별 단일 출처 검사, 글 단위 `kind`(`do` · `concept` · `tool` · `service`) × `depth`(A · B · C), 확장 키 14종, P0 결함 10건, 3축 반응형, 성능 예산, Phase 0~5 순서, 오류 메시지 사전 `#errors/<slug>`
+- `style-guide.md`(키 계약·`quick` 고정 키·깊이별 예산·조사 대응표·상투 방지 7대 금지선), `components.md`(10절 전역 확장 부품), `responsive.md`(3축·정본 치수 `244/236px` · `870px` · `160px`·필수 8케이스), `a11y.md`, `routes-and-state.md`, `build-and-csp.md`(낡은 Phase 1a/1b 예정 문구 현행화), `design.md`(5·8·9·10절), `ADR-0006` 갱신 메모
+- 코드와 `terms.json`은 바꾸지 않음. 예정 항목은 각 문서에 "예정(Phase N)"으로 표시
+
 ## [2026-12-22] update | 수록 기준을 정하고 글 19편·용어 52개를 정리
 - 기준과 목록은 [ADR-0008](decisions/ADR-0008-what-to-include.md)에 있습니다. 옛 주소는 `tree.mjs`의 `retired`로 이어집니다.
 - 빌드의 실무 원고 최소 개수는 Compose 글이 빠진 만큼 21에서 20으로 바꿨습니다.
