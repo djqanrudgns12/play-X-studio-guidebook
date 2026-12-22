@@ -3270,6 +3270,25 @@ body.gate-open #siteFooter.px-footer {
   color: var(--px-text-primary);
 }
 
+.px-versus-strip > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.px-versus-strip a {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--px-raw-space-1);
+  min-height: 44px;
+  margin-top: auto;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-medium);
+  color: var(--px-accent);
+  white-space: nowrap;
+}
+
 /* 320-479px 단계·분류 탭 펼치기 버튼 (기본 숨김) */
 .px-tabs-toggle {
   display: none;
