@@ -125,7 +125,7 @@ for (const name of ['cards.txt', 'vectors.bin', 'basis.bin']) expected.add('chat
 const cards = read('chat/cards.txt').split('\n')
 assert.equal(cards[0], PX_CHAT_INDEX.rev, '뜻 검색 표와 색인의 판이 다릅니다.')
 assert.deepEqual(cards.slice(1).map(c => c.split('\t')[0]), Array.from(PX_CHAT_INDEX.meta, m => m[0]), '뜻 검색 표의 순서가 색인과 다릅니다.')
-assert.equal(lstatSync(join(root, 'chat/vectors.bin')).size, PX_CHAT_INDEX.meta.length * 512, '뜻 검색 벡터 크기가 다릅니다.')
+assert.equal(lstatSync(join(root, 'chat/vectors.bin')).size, PX_CHAT_INDEX.meta.length * 256, '뜻 검색 벡터 크기가 다릅니다.')
 assert.equal(lstatSync(join(root, 'chat/basis.bin')).size, 262144, '뜻 검색 축 크기가 다릅니다.')
 assert.deepEqual([...chunks.keys()].sort(), Array.from(PX_CHAT_INDEX.meta, m => m[0]).sort(), '챗봇 색인과 자료가 다릅니다.')
 for (const {id} of DATA.items) assert(chunks.has('a:' + id), '챗봇 자료에 빠진 글 ' + id)

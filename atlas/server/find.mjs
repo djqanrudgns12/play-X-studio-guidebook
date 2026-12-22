@@ -21,9 +21,9 @@ export function parseFind(data) {
   return { question: data.question.trim().normalize('NFC'), previous: (data.previous ?? '').trim(), rev: data.rev, lexical: data.lexical }
 }
 
-// 같은 화면으로 가는 조각을 하나로 봅니다.
+// 같은 글의 조각을 하나로 봅니다. 용어와 보충 지식은 저마다 다른 문제를 다루므로 따로 셉니다.
 export function groupOf(id, page) {
-  if (page && id[0] !== 't') return page
+  if (page && !'tn'.includes(id[0])) return page
   return /^[rv]:\d+/.exec(id)?.[0] ?? id
 }
 
@@ -40,20 +40,17 @@ export function project(vector, basis) {
 
 // 점수마다 1위를 1, 31위를 0으로 맞춰 단위가 다른 두 점수를 더합니다.
 function scale(values) {
-  const top = Float32Array.from(values).sort()
+  const top = values.slice().sort()
   const high = top[top.length - 1], low = top[Math.max(0, top.length - 31)]
   return values.map(v => (v - low) / ((high - low) || 1))
 }
 
 export function fuse(cards, vectors, query, lexical) {
-  const count = cards.length, meaning = new Array(count).fill(0), words = new Array(count).fill(0)
+  const count = cards.length, meaning = new Float32Array(count), words = new Float32Array(count)
   for (let i = 0; i < count; i++) {
-    let body = 0, asked = 0
-    for (let k = 0, at = i * 2 * DIMS; k < DIMS; k++) {
-      body += query[k] * vectors[at + k]
-      asked += query[k] * vectors[at + DIMS + k]
-    }
-    meaning[i] = (body + asked) / 127
+    let sum = 0
+    for (let k = 0, at = i * DIMS; k < DIMS; k++) sum += query[k] * vectors[at + k]
+    meaning[i] = sum
   }
   for (const [i, score] of lexical) if (i < count) words[i] = score
   const a = scale(meaning), b = scale(words)
@@ -76,7 +73,7 @@ export function evidence(cards, scores, order, max = 12) {
   order.slice(0, 8).forEach((i, n) => {
     out.push(i)
     if (n > 2 || cards[i].id[0] === 't') return
-    const more = cards.map((c, j) => j).filter(j => j !== i && cards[j].group === cards[i].group).sort((x, y) => scores[y] - scores[x])
+    const more = cards.map((c, j) => j).filter(j => j !== i && cards[i].page && cards[j].page === cards[i].page && cards[j].id[0] !== 't').sort((x, y) => scores[y] - scores[x])
     out.push(...more.slice(0, 2))
   })
   return [...new Set(out)].slice(0, max)
@@ -84,9 +81,10 @@ export function evidence(cards, scores, order, max = 12) {
 
 export function parseCards(raw) {
   const [rev, ...lines] = raw.split('\n')
+  // 무료 요금제의 CPU 한도가 10ms라 본문은 쓸 때만 자릅니다.
   return { rev, cards: lines.map(line => {
-    const [id, page, old, body] = line.split('\t')
-    return { id, page, old: old === '1', body, group: groupOf(id, page) }
+    const a = line.indexOf('\t'), b = line.indexOf('\t', a + 1), id = line.slice(0, a), page = line.slice(a + 1, b)
+    return { id, page, old: line[b + 1] === '1', group: groupOf(id, page), get body() { return line.slice(b + 3) } }
   }) }
 }
 
@@ -111,6 +109,22 @@ async function allow(db, name, max, now = Date.now()) {
   return row.used <= max
 }
 
+// 배포가 바뀌면 새 실행 환경이 뜨므로 같은 환경에서는 표를 한 번만 읽습니다.
+const loaded = new WeakMap()
+function tables(assets, url) {
+  if (loaded.has(assets)) return loaded.get(assets)
+  const file = async name => {
+    const response = await assets.fetch(new Request(new URL('/chat/' + name, url)))
+    if (!response.ok) throw Error(name)
+    return response
+  }
+  const task = Promise.all([file('cards.txt').then(r => r.text()), file('vectors.bin').then(r => r.arrayBuffer()), file('basis.bin').then(r => r.arrayBuffer())])
+    .then(([raw, vectors, basis]) => ({ ...parseCards(raw), vectors: new Int8Array(vectors), basis: new Int8Array(basis) }))
+  loaded.set(assets, task)
+  task.catch(() => loaded.delete(assets))
+  return task
+}
+
 const limit = (promise, ms) => Promise.race([promise, new Promise((_, no) => setTimeout(() => no(Error('시간 초과')), ms))])
 
 export async function find({ request, env }) {
@@ -122,21 +136,14 @@ export async function find({ request, env }) {
   try { data = parseFind(JSON.parse((await request.text()).slice(0, 8192))) } catch { return fail(400) }
   if (!data) return fail(400)
   if (!env.AI?.run) return fail(503)
-  const file = async name => {
-    const response = await env.ASSETS.fetch(new Request(new URL('/chat/' + name, request.url)))
-    if (!response.ok) throw Error(name)
-    return response
-  }
   try {
     if (!await allow(env.CHAT_DB, 'find', Number(env.FIND_DAILY ?? 3000))) return fail(429)
-    const [embedded, raw, vectors, basis] = await Promise.all([
+    const [embedded, { rev, cards, vectors, basis }] = await Promise.all([
       limit(env.AI.run(embedModel, { text: [(data.previous ? data.previous + ' ' : '') + data.question] }), 5000),
-      file('cards.txt').then(r => r.text()),
-      file('vectors.bin').then(r => r.arrayBuffer()), file('basis.bin').then(r => r.arrayBuffer())
+      tables(env.ASSETS, request.url)
     ])
-    const { rev, cards } = parseCards(raw)
     if (rev !== data.rev) return fail(409)
-    const scores = fuse(cards, new Int8Array(vectors), project(embedded.data[0], new Int8Array(basis)), data.lexical)
+    const scores = fuse(cards, vectors, project(embedded.data[0], basis), data.lexical)
     let result = { order: select(cards, scores), outside: false, picked: 0 }
     if (await allow(env.CHAT_DB, 'rank', Number(env.RANK_DAILY ?? 300)).catch(() => false)) {
       try {

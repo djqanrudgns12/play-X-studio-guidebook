@@ -7,8 +7,8 @@ const rows = [['a:git', 'git', 0, '되돌리기 — 저장한 때로 돌아갑�
   ['t:Commit', 'git', 0, 'Commit'], ['a:old', 'old', 1, '지난 도구'], ['v:12', '', 0, '비교'], ['v:12:1', '', 0, '비교 이어서']]
 const raw = ['rev1', ...rows.map(r => r.join('\t'))].join('\n')
 // 축 k에만 값이 있는 벡터로 뜻이 어느 자료와 가까운지 정합니다.
-const vectors = new Int8Array(rows.length * DIMS * 2)
-rows.forEach((_, i) => { vectors[i * DIMS * 2 + i] = 127; vectors[i * DIMS * 2 + DIMS + i] = 127 })
+const vectors = new Int8Array(rows.length * DIMS)
+rows.forEach((_, i) => { vectors[i * DIMS + i] = 127 })
 const basis = new Int8Array(DIMS * WIDTH)
 for (let k = 0; k < DIMS; k++) basis[k * WIDTH + k] = 127
 const near = i => Array.from({ length: WIDTH }, (_, k) => k === i ? 1 : 0)

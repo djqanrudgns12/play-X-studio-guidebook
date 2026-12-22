@@ -64,6 +64,8 @@
 !/atlas/site/build/chat-questions.mjs
 !/atlas/site/build/chat-answers.mjs
 !/atlas/site/build/chat-vectors.mjs
+!/atlas/site/build/chat-ai.mjs
+!/atlas/site/build/chat-find-eval.mjs
 
 /docs/*
 !/docs/evidence/

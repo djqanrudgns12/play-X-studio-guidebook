@@ -119,6 +119,8 @@
   const defShortTail = /(?:이|가|은|는|을|를)?\s*알려\s*(?:줘|주세요)$/i
   const nonDef = /왜|어떻게|방법|추천|만들|고치|고쳐|작동|해결|안\s*[되돼나보열움]|어디|언제|바꿔|켜야|넣어|올려|보내|깔아|차이|달라|쓸\s*때|써야|주의/
 
+  const longDef = /^(.{2,24}?)[\s,?]*(?:이란|란|이라는|라는|은|는|이|가|요거|요게|요건|이거|이게|이건)?[\s,?]*(?:게|건|거|것은|것이|말은|말이|말|단어|용어)?\s*(?:정확히\s*|각각\s*)?(?:뭐|뭔|뭘|머[임야지에]|무엇|무슨\s*(?:뜻|말)|뜻|의미|정의)/
+
   function extractSubject(q) {
     if (defTail.test(q)) {
       const sub = q.replace(defTail,'').trim()
@@ -378,6 +380,16 @@
           result.kind = 'define'
         }
       }
+      // '○○란 게 뭘 말하는 거예요?'처럼 길게 물어도 용어 이름이 정확히 맞으면 바로 답합니다.
+      const long = !exact && asksMeaning(query) && query.match(longDef)
+      if (long) {
+        const found = lookupTerm(long[1].trim())
+        if (found && key(found.subject) === key(long[1])) {
+          exact = found.set
+          effectiveKind = 'define'
+          result.kind = 'define'
+        }
+      }
       if (exact) {
         const ids = [...exact].map(i => docs[i].id)
         if (ids.length === 1) Object.assign(result, {route: 'direct', direct: ids[0]})
@@ -391,7 +403,7 @@
           if (!tokens.has(t) || tokens.get(t) < val) tokens.set(t, val)
         }
       }
-      expand(effectiveKind === 'define' && subInfo ? subInfo.subject : query, 1)
+      expand(effectiveKind === 'define' && (long || subInfo) ? (long ? long[1] : subInfo.subject) : query, 1)
 
       const mentioned = findProductsIn(query)
       const compared = new Set(effectiveKind === 'compare' || mentioned.size >= 2 ? mentioned : [])
