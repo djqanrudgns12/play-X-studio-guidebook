@@ -396,8 +396,13 @@ body.gate-open #work {
     padding-left: env(safe-area-inset-left);
   }
 
+  /* 연 메뉴는 바이브냥과 집, 말풍선(z-index 28~32)보다 위에 둡니다. 아래에 두면 좁은 화면에서 메뉴 링크를 가립니다. */
   .hasNav #veil {
-    z-index: 20;
+    z-index: 33;
+  }
+
+  .hasNav #nav {
+    z-index: 34;
   }
 
   #work {

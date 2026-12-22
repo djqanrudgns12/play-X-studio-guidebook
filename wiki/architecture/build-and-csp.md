@@ -80,6 +80,6 @@ code_refs:
 
 ## 9. 검증 게이트와 CI (현행)
 - **CI(`pages.yml`) 5대 게이트**: `index.mjs --public` · `check-public.mjs` · `verify-design-tokens.mjs` · `lint-wiki.mjs` · `pages-check.cjs`(로컬 정적 서버 대상 Chromium + WebKit 필수 8케이스, `±1px` 경계값, 200% 글자 확대, `#errors` 및 `⌘K` 정규화 매칭).
-- 크롬 검사는 마스코트(`pet`)·대화(`talk`)·글과 목록(`read`)을 서로 다른 브라우저에서 돌립니다. CI에는 그래픽 카드가 없어 3D를 CPU로 그리므로, 새 검사를 더할 때 한 브라우저에 몰아넣지 않습니다.
+- 크롬 검사는 마스코트(`pet`)·대화(`talk`)·글과 목록(`read`)을 서로 다른 브라우저에서 돌립니다. CI에는 그래픽 카드가 없어 3D를 CPU로 그리므로, 새 검사를 더할 때 한 브라우저에 몰아넣지 않습니다. 고양이를 확인하지 않는 검사는 새 쪽을 열 때 `calm(p)`로 앱의 '가만히 있기'를 켭니다. 쉬는 고양이도 1초에 30번 그려져 다른 화면 검사까지 느려지기 때문이며, 움직이는 고양이와 함께 화면을 옮겨 다니는 확인은 webkit 전체 검사가 맡습니다.
 - `pages-check.cjs`는 기존 흐름에 `addInitScript`로 `px-guide-level`을 JSON 문자열 `"expert"`로 넣고, 새 방문(수준 선택 화면)은 별도 컨텍스트에서 검사합니다.
 - Playwright WebKit은 실제 Safari가 아니므로 출시 전 실기기 검수를 따로 합니다.
