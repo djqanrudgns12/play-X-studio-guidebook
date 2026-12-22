@@ -6525,7 +6525,6 @@
     "id": "",
     "aka": [
       "오픈소스 라이선스",
-      "MIT 라이선스",
       "GPL"
     ],
     "ref": [
@@ -6869,7 +6868,8 @@
     "meaning": "HTML 문서 내부에 독립된 브라우저 창 영역을 만들어 외부 영상, 지도, 설문지 같은 다른 웹페이지를 그대로 표시합니다.",
     "id": "",
     "aka": [
-      "인라인 프레임"
+      "인라인 프레임",
+      "Inline Frame"
     ],
     "ref": [
       "MDN · <iframe>",
@@ -9887,7 +9887,8 @@
     "id": "",
     "aka": [
       "Web Content Accessibility Guidelines",
-      "접근성 표준"
+      "접근성 표준",
+      "WCAG 2.2"
     ],
     "ref": [
       "W3C WAI · WCAG",
@@ -15077,7 +15078,8 @@
     "id": "pwa",
     "aka": [
       "오프라인 퍼스트",
-      "오프라인 지원"
+      "오프라인 지원",
+      "Offline Support"
     ],
     "ref": [
       "web.dev · Learn PWA",
@@ -37621,7 +37623,7 @@
     "aka": [
       "Network Address Translation",
       "공유기 주소 변환",
-      "공인 IP 공유"
+      "Public IP NAT"
     ],
     "ref": [
       "NAT - Glossary | MDN",
@@ -38314,7 +38316,8 @@
       "Forward Proxy",
       "포워드 프록시",
       "학교 프록시",
-      "대리 서버"
+      "대리 서버",
+      "School Proxy"
     ],
     "ref": [
       "Proxy server - Glossary | MDN",
@@ -38337,9 +38340,9 @@
     "id": "deploy",
     "aka": [
       "허용 리스트",
-      "URLAllowlist",
       "접속 허용 목록",
-      "화이트리스트"
+      "화이트리스트",
+      "Whitelist"
     ],
     "ref": [
       "Allow or block access to websites - Chrome Enterprise and Education Help",
@@ -38363,7 +38366,8 @@
     "aka": [
       "DNS 필터링",
       "도메인 차단",
-      "학교망 차단"
+      "학교망 차단",
+      "DNS Content Block"
     ],
     "ref": [
       "What is DNS filtering? · Cloudflare Learning Paths",
@@ -39198,7 +39202,6 @@
     "meaning": "특정 사이트나 주소 패턴을 정책으로 제한할 때 사용합니다. 수업 전에는 관리되는 학생 기기에서 어떤 주소가 막혔는지 확인합니다.",
     "id": "deploy",
     "aka": [
-      "URLBlocklist",
       "차단 리스트",
       "사이트 차단"
     ],
@@ -46959,7 +46962,8 @@
     "aka": [
       "scopes",
       "권한 범위",
-      "동의 항목"
+      "동의 항목",
+      "OAuth Scopes"
     ],
     "ref": [
       "OAuth.net",
@@ -47482,7 +47486,8 @@
     "id": "safecheck",
     "aka": [
       "Formula Injection",
-      "엑셀 수식 주입"
+      "엑셀 수식 주입",
+      "Spreadsheet Formula Injection"
     ],
     "ref": [
       "OWASP CSV Injection",
@@ -47929,7 +47934,8 @@
       "동의 화면",
       "OAuth 동의",
       "Google Auth Platform",
-      "OAuth consent screen"
+      "OAuth consent screen",
+      "Google OAuth Consent"
     ],
     "ref": [
       "Google Identity",
@@ -48241,7 +48247,8 @@
       "XFO",
       "DENY",
       "SAMEORIGIN",
-      "아이프레임 차단"
+      "아이프레임 차단",
+      "iframe Embedding Block"
     ],
     "ref": [
       "MDN Web Docs",
@@ -67659,5 +67666,3116 @@
     "say": "웹 게임에서 webglcontextlost가 발생하면 타이머를 멈추고, webglcontextrestored 이후 그림 자원을 다시 만든 뒤 같은 문제에서 이어가게 해 주세요.",
     "seen": "canvas.addEventListener(\"webglcontextlost\", …), WebGL 컨텍스트 유실 경고",
     "code": "canvas.addEventListener(\"webglcontextlost\", e => { e.preventDefault(); pauseGame(); });\ncanvas.addEventListener(\"webglcontextrestored\", rebuildAndResume);"
+  },
+  {
+    "term": "Personal Information",
+    "ko": "개인정보",
+    "meaning": "이름·전화번호·사진처럼 그 자체로 누구인지 드러나는 정보뿐 아니라, 학년·반·번호처럼 출석부와 쉽게 결합해 특정 학생을 알아볼 수 있는 정보도 개인정보에 해당합니다. 학급 앱을 만들 때 실명만 빼면 안전하다고 오해하기 쉬우므로 결합 가능성까지 함께 따집니다.",
+    "id": "safecheck",
+    "aka": [
+      "개인 정보",
+      "학생 개인정보",
+      "Personal Data",
+      "식별 가능 정보"
+    ],
+    "ref": [
+      "개인정보 보호법 제2조(정의) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "core",
+    "short": "살아 있는 개인을 알아볼 수 있는 정보와 이를 가명처리한 정보",
+    "example": "체육 줄넘기 기록표에서 이름은 뺐지만 5학년 2반 7번과 횟수가 남아 출석부와 대조하면 학생이 특정됩니다.",
+    "contrast": "가명정보도 개인정보입니다. 익명정보는 시간·비용·기술을 합리적으로 고려해 다른 정보를 써도 더는 개인을 알아볼 수 없는 정보입니다.",
+    "say": "학급 퀴즈에서 학년·반·번호를 일회용 참여 코드로 바꾸고, 접속 기록과 합쳐도 학생을 알아볼 수 있는지 개인정보 관점에서 점검해 주세요.",
+    "seen": "개인정보 보호법 제2조, 클라우드 약관의 Personal Data 항목, 학교 보안성 검토표",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "PII",
+    "ko": "개인식별정보",
+    "meaning": "미국과 해외 개발 문서, AI 도구 안내, 분석 콘솔에서 이름·이메일·생체 정보처럼 개인을 구분하거나 추적하는 정보를 가리킬 때 쓰는 약어입니다. AI 코딩 도구의 보안 점검 결과나 클라우드 로그 주의 문구에 'Do not log PII' 형태로 자주 등장합니다.",
+    "id": "safecheck",
+    "aka": [
+      "Personally Identifiable Information",
+      "식별 정보",
+      "개인 식별자"
+    ],
+    "ref": [
+      "NIST CSRC Glossary · Personally Identifiable Information (PII)",
+      "https://csrc.nist.gov/glossary/term/personally_identifiable_information"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "개인의 신원을 구분하거나 추적할 수 있는 정보의 영문 약어",
+    "example": "오류 추적 도구 설정 문서에 학생 이메일 같은 PII를 로그에 남기지 말라는 경고가 뜹니다.",
+    "contrast": "PII는 해외 기술 문서와 미국 표준에서 쓰는 표현이고, 한국 법령에서는 결합 가능 정보와 가명정보까지 포괄하는 개인정보 개념을 씁니다.",
+    "say": "서버 오류 로그를 저장하기 전에 이메일과 이름 같은 PII 필드를 자동으로 제거하는 필터를 붙여 주세요.",
+    "seen": "Sentry JavaScript SDK의 sendDefaultPii 옵션, NIST 용어집의 Personally Identifiable Information (PII)"
+  },
+  {
+    "term": "Sensitive Information",
+    "ko": "민감정보",
+    "meaning": "건강·사상·신념 등 사생활을 크게 침해할 우려가 있어 법에서 처리를 원칙적으로 금지하는 개인정보입니다. 알레르기처럼 건강에 관한 정보는 다른 개인정보 처리와 구분해 별도 동의를 받거나 법령에서 처리를 요구하거나 허용하는 근거가 있어야 다룰 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "민감 정보",
+      "Special Category Data",
+      "건강 정보"
+    ],
+    "ref": [
+      "개인정보 보호법 제23조(민감정보의 처리 제한) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "사생활 침해 우려가 커 별도 제한이 걸리는 건강·신념 등의 정보",
+    "example": "현장 체험 학습 신청 앱에 학생의 급식 알레르기와 복용 약을 입력받으려다 민감정보 수집 제한을 확인합니다.",
+    "contrast": "일반 개인정보의 수집·이용에 동의한 것만으로 민감정보까지 처리할 수는 없습니다. 상담 기록은 그 안에 담긴 정보의 성격을 살핍니다.",
+    "say": "현장 학습 신청 앱에서 불필요한 민감정보 입력란을 빼고 자유 응답에도 건강 정보를 적지 않도록 안내해 주세요.",
+    "seen": "개인정보 보호법 제23조, 학교 설문·상담 앱 설계 검토 항목",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Pseudonymization",
+    "ko": "가명처리",
+    "meaning": "일부 정보를 지우거나 다른 값으로 바꿔 추가 정보 없이는 특정 학생을 알아볼 수 없게 처리합니다. 가명정보도 개인정보이므로 이름 대응표가 있으면 따로 분리해 안전하게 관리합니다.",
+    "id": "safecheck",
+    "aka": [
+      "가명정보",
+      "가명화",
+      "Pseudonymous Data",
+      "별명 치환"
+    ],
+    "ref": [
+      "개인정보 보호법 제2조(정의) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "추가 정보 없이는 개인을 못 알아보게 일부를 지우거나 바꾸는 처리",
+    "example": "독서 기록 통계를 정리하면서 학생 이름 대신 무작위 식별 코드로 바꾸고 이름 대응표는 교사 PC에만 따로 둡니다.",
+    "contrast": "가명정보는 추가 정보로 개인을 알아볼 수 있습니다. 익명정보는 합리적으로 동원할 수 있는 다른 정보를 사용해도 개인을 알아볼 수 없습니다.",
+    "say": "학급 독서 기록 내보내기 기능에 실명 대신 무작위 ID로 바꾸는 Pseudonymization 옵션을 추가하고 대응표는 내려받기 파일에 포함하지 말아 주세요.",
+    "seen": "개인정보 보호법 제2조·제28조의2, 데이터 분석 가이드, GDPR 설정 안내",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Anonymization",
+    "ko": "익명처리",
+    "meaning": "시간·비용·기술을 합리적으로 고려할 때 다른 자료와 결합해도 특정 개인을 되찾을 수 없도록 식별 요소를 완전히 지우거나 묶어 버리는 처리입니다. 반 전체의 문항별 정답률처럼 개인이 드러나지 않는 집계 형태로 만들면 개인정보 보호법 적용 대상에서 벗어납니다.",
+    "id": "safecheck",
+    "aka": [
+      "익명정보",
+      "익명화",
+      "Anonymous Data",
+      "비식별화"
+    ],
+    "ref": [
+      "개인정보 보호법 제58조의2(적용제외) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "다른 정보를 합쳐도 더 이상 개인을 알아볼 수 없게 만드는 처리",
+    "example": "수학 진단 결과를 공유하기 전에 문항별 학급 정답률에서 한 명의 응답이 드러나는 항목은 제외합니다.",
+    "contrast": "단순히 이름 칸만 지우고 닉네임이나 접속 시각·기기 정보가 그대로 남아 있으면 특정 학생이 추론될 수 있어 익명처리가 완료된 것이 아닙니다.",
+    "say": "진단 평가 결과를 익명처리할 때 문항별 정답 수만 집계하고 소수 응답이나 전후 수치 차이로 개인 답이 드러나는지 점검해 주세요.",
+    "seen": "개인정보 보호법 제58조의2의 적용 제외 기준, 통계 내보내기 전 익명처리 점검",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Consent",
+    "ko": "정보주체 동의",
+    "meaning": "동의를 근거로 개인정보를 수집·이용할 때 목적과 항목, 보유·이용 기간, 거부할 권리와 거부에 따른 불이익이 있으면 그 내용을 알립니다. 필수·선택 사항이나 제3자 제공처럼 서로 다른 동의 사항을 구분해 의사를 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "개인정보 수집 동의",
+      "수집·이용 동의",
+      "Informed Consent"
+    ],
+    "ref": [
+      "개인정보 보호법 제22조(동의를 받는 방법) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "core",
+    "short": "처리 목적과 항목 등을 알리고 동의 사항별로 받는 개인정보 처리 허락",
+    "example": "방과 후 동아리 신청 웹앱에서 이름·연락처 수집 동의와 행사 사진 게시 동의를 별도 체크박스로 나눕니다.",
+    "contrast": "서비스 이용약관 동의는 사용 규칙에 대한 계약이고, 개인정보 수집 동의는 개인정보 처리 목적과 범위에 대한 별도 허락입니다.",
+    "say": "동아리 신청 화면에서 필수 수집 항목과 선택 항목을 구분해 각각 체크할 수 있는 Consent UI를 만들어 주세요.",
+    "seen": "개인정보 보호법 제22조, 회원 가입·설문 화면의 동의 체크박스",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Parental Consent",
+    "ko": "법정대리인 동의",
+    "meaning": "대한민국 개인정보 보호법상 만 14세 미만 아동의 개인정보 처리에 동의가 필요할 때는 학생 본인이 아니라 부모 등 법정대리인의 동의를 받아야 합니다. 체크박스만 두는 것으로 끝나지 않고 실제로 법정대리인이 동의했는지 확인하는 절차가 뒤따르므로, 초·중등 학급 앱은 아예 개인정보 수집 없이 쓰도록 설계하는 편이 안전합니다.",
+    "id": "safecheck",
+    "aka": [
+      "만 14세 미만 동의",
+      "보호자 동의",
+      "아동 개인정보 동의",
+      "Verifiable Parental Consent"
+    ],
+    "ref": [
+      "개인정보 보호법 제22조의2(아동의 개인정보 보호) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "core",
+    "short": "만 14세 미만 아동의 개인정보 처리에 동의가 필요할 때 받는 법정대리인의 동의",
+    "example": "초등 5학년 포트폴리오 앱에서 학생별 작품을 저장하려고 처리 근거와 법정대리인 동의 확인 방법을 먼저 검토합니다.",
+    "contrast": "미국 COPPA의 아동 기준은 만 13세 미만입니다. 한국에서는 만 14세 미만 아동의 개인정보 처리에 법상 동의가 필요할 때 법정대리인의 동의를 받고 실제 동의 여부를 확인합니다.",
+    "say": "참여 코드 방식의 초등 수업 앱에서 접속 로그까지 포함해 어떤 개인정보가 남는지 정리하고 법정대리인 동의 검토가 필요한 부분을 표시해 주세요.",
+    "seen": "개인정보 보호법 제22조의2, 가정통신문 개인정보 수집 동의서, 앱스토어 아동 정책",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Data Minimization",
+    "ko": "최소 수집 원칙",
+    "meaning": "나중에 쓸지 모른다는 이유로 생년월일·전화번호·주소까지 미리 받지 않고, 앱 기능에 꼭 필요한 항목만 수집해야 하는 법적 원칙입니다. 왜 그 항목이 최소한인지 증명할 책임은 수집하는 쪽에 있으며, 선택 항목에 동의하지 않는다는 이유로 기본 서비스 이용을 막을 수 없습니다.",
+    "id": "safecheck",
+    "aka": [
+      "최소 수집",
+      "개인정보 수집 제한",
+      "Data Minimisation"
+    ],
+    "ref": [
+      "개인정보 보호법 제16조(개인정보의 수집 제한) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "core",
+    "short": "목적 달성에 꼭 필요한 최소한의 개인정보만 수집해야 하는 원칙",
+    "example": "학급 청소 구역 추첨 웹앱에서 이메일과 학번 입력 칸을 모두 빼고 교실 칠판에 적은 방 번호와 별명만 받습니다.",
+    "contrast": "최소 권한 원칙은 서버와 계정의 접근 권한을 줄이는 보안 규칙이고, 최소 수집 원칙은 애초에 수집하는 개인정보 항목 자체를 줄이는 설계 원칙입니다.",
+    "say": "퀴즈 앱의 입력 폼을 점검해 점수 집계에 꼭 필요하지 않은 학생 정보 필드를 Data Minimization 원칙에 따라 모두 삭제해 주세요.",
+    "seen": "개인정보 보호법 제3조·제16조, GDPR 원칙, 앱스토어 데이터 보안 심사",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Data Retention",
+    "ko": "보유 기간",
+    "meaning": "수집 목적을 고려해 개인정보 보유 기간을 정하고 처리방침에 공개합니다. 기간이 남아도 목적을 달성해 불필요해지면 지체 없이 파기하고, 다른 법령에 따라 보존해야 하는 자료는 분리해 관리합니다.",
+    "id": "safecheck",
+    "aka": [
+      "데이터 보관 기간",
+      "Retention Period",
+      "Storage Limitation"
+    ],
+    "ref": [
+      "European Commission · Principles of the GDPR",
+      "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "수집 목적과 법령상 의무에 따라 정보를 보관하는 기간",
+    "example": "학년 말까지 필요한 모둠 토론 게시글에는 작성일과 무관하게 같은 학년 종료일을 만료일로 지정합니다.",
+    "contrast": "로그 보관 기간은 접속·오류 기록 등에 적용하는 보유 기간입니다. 로그에 개인정보가 들어 있으면 해당 정보의 파기 기준도 적용됩니다.",
+    "say": "토론 게시판 테이블에 만료 시각 열을 두고 설정한 Data Retention 기간이 지난 행을 정리하는 관리자 기능을 만들어 주세요.",
+    "seen": "개인정보 보호법 제21조·제30조, Google Analytics의 Data retention 설정"
+  },
+  {
+    "term": "Data Destruction",
+    "ko": "개인정보 파기",
+    "meaning": "보유 기간이 끝나거나 목적을 달성해 개인정보가 불필요해지면 지체 없이 복구·재생할 수 없도록 파기합니다. 다른 법령에 따라 보존해야 하는 자료는 분리해 관리하며, 파기 대상은 휴지통과 백업 사본까지 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "파기",
+      "데이터 완전 삭제",
+      "지체 없는 파기"
+    ],
+    "ref": [
+      "개인정보 보호법 제21조(개인정보의 파기) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "보유 기간이 끝나거나 목적을 이룬 개인정보를 복구 불가하게 없애는 절차",
+    "example": "학예회가 끝난 뒤 보존 의무가 없는 신청자 연락처를 구글 시트와 백업 파일에서 찾아 파기합니다.",
+    "contrast": "보유 기간이 보관할 수 있는 기한을 정하는 기준이라면, 파기는 그 기한이 지났을 때 복구할 수 없게 없애는 실행 단계입니다.",
+    "say": "학생 제출물과 첨부 파일의 파기 대상 목록을 먼저 보여 주고 법정 보존 자료를 제외한 뒤 담당자가 승인해야 파기하도록 설계해 주세요.",
+    "seen": "개인정보 보호법 제21조, 개인정보 처리방침의 파기 절차·방법 항목",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Privacy Policy",
+    "ko": "개인정보 처리방침",
+    "meaning": "서비스가 어떤 정보를 왜 처리하고, 어디에 맡기며, 언제 지우고, 이용자가 어디로 권리를 행사할 수 있는지 공개하는 문서입니다. Google OAuth 브랜드 검증을 받을 때는 홈페이지와 동의 화면에 같은 처리방침 링크를 넣습니다.",
+    "id": "safecheck",
+    "aka": [
+      "개인정보처리방침",
+      "프라이버시 정책",
+      "개인정보 보호정책"
+    ],
+    "ref": [
+      "개인정보 보호법 제30조(개인정보 처리방침의 수립 및 공개) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "core",
+    "short": "개인정보의 처리 목적·보유 기간·위탁·파기 기준을 공개하는 문서",
+    "example": "Google 로그인을 붙인 영어 단어장 웹앱의 OAuth 동의 화면 설정에 개인정보 처리방침 주소를 입력합니다.",
+    "contrast": "이용약관(Terms of Service)은 서비스 사용 규칙과 책임 한계를 정하고, 개인정보 처리방침(Privacy Policy)은 개인정보를 다루는 방식만 따로 공개합니다.",
+    "say": "단어장 앱의 로그인·접속 로그·로컬 저장과 외부 전송을 조사해 Privacy Policy 초안을 만들고 확인이 필요한 항목은 따로 표시해 주세요.",
+    "seen": "개인정보 보호법 제30조, Google OAuth 앱 브랜딩의 Privacy Policy 링크",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Terms of Service",
+    "ko": "이용약관",
+    "meaning": "웹 서비스나 AI 도구를 쓰기 전에 동의하는 규칙 문서로, 가입 가능 연령, 상업적 이용 범위, 올린 자료의 권리, 서비스 중단 시 책임이 적혀 있습니다. 수업에 외부 무료 도구를 도입하기 전에 학생 가입 연령 제한과 교육용 이용 허용 여부를 반드시 이 문서에서 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "ToS",
+      "Terms of Use",
+      "서비스 약관"
+    ],
+    "ref": [
+      "Google Terms of Service",
+      "https://policies.google.com/terms?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "core",
+    "short": "서비스 사용 자격·금지 행위·콘텐츠 권리를 정한 이용 계약",
+    "example": "학생이 직접 가입할 수 없는 효과음 사이트라서 교사가 내려받은 음원을 학급에 다시 배포해도 되는지 라이선스를 따로 확인합니다.",
+    "contrast": "이용약관은 서비스 사용 조건을 정합니다. 개인정보 처리방침은 수집·이용과 제3자 제공, 위탁, 파기, 이용자 권리 행사 방법 등을 알립니다.",
+    "say": "수업에 도입할 외부 웹 도구의 Terms of Service에서 가입 최소 연령, 학생 데이터 학습 활용 여부, 무료 계정 제한을 항목별로 정리해 주세요.",
+    "seen": "회원가입 하단의 Terms of Service 링크, 외부 SaaS·AI 도구 바닥글"
+  },
+  {
+    "term": "Minimum Age Requirement",
+    "ko": "서비스 가입 최소 연령",
+    "meaning": "서비스에서 학생이 직접 계정을 만들거나 관리할 수 있도록 정한 연령 기준입니다. 한국에서 개인 Google 계정을 스스로 관리하려면 만 14세 이상이어야 하며, 그보다 어리면 보호자 감독 계정이나 학교 발급 계정에 적용되는 조건을 따로 확인합니다.",
+    "id": "imageai",
+    "aka": [
+      "Age Requirement",
+      "나이 조건",
+      "가입 연령 제한",
+      "디지털 동의 연령"
+    ],
+    "ref": [
+      "Google Account Help · Age requirements on Google Accounts",
+      "https://support.google.com/accounts/answer/1350409?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "core",
+    "short": "이용약관이 정한 계정 직접 가입·관리 가능 최소 나이 조건",
+    "example": "한국 개인 Google 계정의 스스로 관리 가능 연령이 만 14세 이상임을 확인하고 초등학생 수업에는 학교 발급 계정을 씁니다.",
+    "contrast": "가입 최소 연령은 계정을 만들 수 있는 이용약관 조건이고, 연령 등급(Age Rating)은 게임·앱 콘텐츠의 이용 권장 나이를 표시하는 등급입니다.",
+    "say": "수업에 쓰려는 AI 이미지 도구의 약관에서 한국 기준 Minimum Age Requirement와 만 18세 미만 제한 조항을 확인해 표로 정리해 주세요.",
+    "seen": "Google 계정 고객센터의 Age requirements on Google Accounts, 서비스 약관의 연령 요건",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Age Rating",
+    "ko": "연령 등급",
+    "meaning": "Google Play나 App Store에 수업용 게임이나 앱을 올릴 때 폭력 묘사, 사용자 간 자유 채팅, 외부 링크, 결제 여부 설문을 제출해 받는 등급입니다. 설문을 내지 않으면 등급 미지정으로 배포가 차단될 수 있고, 채팅이나 게시판이 들어가면 예상보다 높은 연령 등급이 나올 수 있습니다.",
+    "id": "deploy",
+    "aka": [
+      "Content Rating",
+      "이용등급",
+      "IARC 등급",
+      "콘텐츠 등급"
+    ],
+    "ref": [
+      "Google Play Console Help · Content rating requirements",
+      "https://support.google.com/googleplay/android-developer/answer/9859655?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "앱·게임의 폭력성·채팅·결제 요소를 심사해 붙이는 이용 가능 연령 표시",
+    "example": "초등 연산 게임을 Google Play에 올릴 때 IARC 등급 설문에 응답해 전체 이용가 등급을 받습니다.",
+    "contrast": "연령 등급은 콘텐츠의 적합 연령을 알리는 스토어 표시이고, 가입 최소 연령은 계정을 개설할 수 있는 약관·법령 기준입니다.",
+    "say": "Google Play에 올릴 연산 게임의 IARC Age Rating 설문에 답하기 전에 자유 입력 채팅이나 외부 광고 링크가 없는지 점검해 주세요.",
+    "seen": "Google Play Console → 앱 콘텐츠 → 콘텐츠 등급(IARC), App Store Connect 연령 등급",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Data Processing Entrustment",
+    "ko": "개인정보 처리 위탁",
+    "meaning": "호스팅 서버, 클라우드 데이터베이스, 알림 발송 서비스처럼 학교의 원래 업무를 돕기 위해 외부 사업자에게 개인정보 저장·처리를 맡기는 관계입니다. 위탁할 때는 목적 외 처리 금지, 기술적·관리적 보호조치, 재위탁 제한, 감독과 손해배상 책임을 문서에 적어야 합니다.",
+    "id": "baas",
+    "aka": [
+      "처리 위탁",
+      "업무위탁",
+      "수탁자",
+      "개인정보 위탁"
+    ],
+    "ref": [
+      "개인정보 보호법 제26조(업무위탁에 따른 개인정보의 처리 제한) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "학교·교사의 업무를 대신 처리하도록 외부 업체에 개인정보 처리를 맡기는 것",
+    "example": "학생 진로 탐색 활동 기록을 외부 클라우드 데이터베이스에 저장하려고 도입 전 처리 위탁 계약 기재 사항을 점검합니다.",
+    "contrast": "처리 위탁은 위탁자인 학교의 업무를 대신하는 것이고, 제3자 제공은 넘겨받은 업체가 자기 자체 목적을 위해 개인정보를 활용하는 것입니다.",
+    "say": "외부 호스팅과 데이터베이스를 쓰는 학급 앱의 Data Processing Entrustment 점검표에 목적·범위, 재위탁 제한, 보호조치 항목을 정리해 주세요.",
+    "seen": "개인정보 보호법 제26조·시행령 제28조, 학교 소프트웨어 도입 검토서",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Third-Party Provision",
+    "ko": "개인정보 제3자 제공",
+    "meaning": "외부 기관 등이 자체 목적으로 쓰도록 개인정보를 전달하거나 공유하는 것입니다. 법에서 허용하는 제공 근거를 확인하고, 동의를 받는 경우 제공받는 자·이용 목적·제공 항목·보유 및 이용 기간·거부권과 거부 시 불이익을 알립니다.",
+    "id": "safecheck",
+    "aka": [
+      "제3자 제공",
+      "개인정보 공유",
+      "Third-Party Sharing"
+    ],
+    "ref": [
+      "개인정보 보호법 제17조(개인정보의 제공) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "다른 기관이나 업체가 자체 목적으로 쓰도록 개인정보를 넘겨주는 행위",
+    "example": "외부 체험 기관이 학생을 자체 회원으로 등록하려고 명단을 요청해 학교가 제3자 제공 근거와 별도 동의 필요 여부를 확인합니다.",
+    "contrast": "처리 위탁은 학교의 지시 안에서 업무만 대신하지만, 제3자 제공은 정보를 받은 쪽이 자기 판단과 이익을 위해 정보를 처리합니다.",
+    "say": "이 앱이 외부 분석·광고 스크립트에 학생 식별값을 보내 Third-Party Provision에 해당하는 전송이 일어나는지 네트워크 요청을 점검해 주세요.",
+    "seen": "개인정보 보호법 제17조, 가정통신문 제3자 제공 동의란, 앱스토어 데이터 공유 항목",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "DPA",
+    "ko": "개인정보 처리 위탁 계약서",
+    "meaning": "클라우드나 SaaS 공급자가 고객을 대신해 개인정보를 처리할 때 양측의 의무를 정하는 계약입니다. 보안 조치, 사고 통지, 계약 종료 후 데이터 처리와 재위탁 조항을 살피고 서비스 약관에 이미 포함되는지 확인합니다.",
+    "id": "baas",
+    "aka": [
+      "Data Processing Addendum",
+      "Data Processing Agreement",
+      "데이터 처리 부록"
+    ],
+    "ref": [
+      "Google Cloud · Cloud Data Processing Addendum",
+      "https://cloud.google.com/terms/data-processing-addendum/"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 3,
+    "era": "core",
+    "short": "클라우드·SaaS 사업자와 개인정보 처리·보안 의무를 맺는 부속 계약",
+    "example": "학교 계정에 클라우드 백엔드를 도입하기 전 공급자의 법무 문서에서 DPA 제공 여부와 요금제 조건을 확인합니다.",
+    "contrast": "Privacy Policy는 서비스가 일반 이용자에게 공개하는 안내문이고, DPA는 기관과 공급자 사이에 법적 위탁 의무를 고정하는 계약 문서입니다.",
+    "say": "백엔드 후보 서비스들의 공식 법무 페이지에서 DPA 제공 요금제와 데이터 삭제 기한 조항을 비교표로 정리해 주세요.",
+    "seen": "Google Cloud 약관의 Cloud Data Processing Addendum, 제11절 Subprocessors"
+  },
+  {
+    "term": "Subprocessor",
+    "ko": "재수탁자",
+    "meaning": "클라우드나 에듀테크 서비스가 위탁받은 개인정보 처리 업무를 다시 맡기는 업체입니다. 재위탁에는 위탁자의 동의가 필요하며, 업체별 업무와 소재지를 확인한 뒤 우리 앱의 실제 처리 지역과 대조합니다.",
+    "id": "baas",
+    "aka": [
+      "Sub-processor",
+      "하위 처리자",
+      "재위탁 업체"
+    ],
+    "ref": [
+      "개인정보 보호법 제26조(업무위탁에 따른 개인정보의 처리 제한) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 3,
+    "era": "core",
+    "short": "수탁 업체가 데이터 저장·이메일 발송 등을 다시 맡기는 하위 외부 업체",
+    "example": "국내 서비스인 줄 알았던 설문 SaaS의 재수탁자 목록을 열어 보니 해외 이메일 발송사와 미국 클라우드가 포함되어 있습니다.",
+    "contrast": "수탁자는 내가 직접 계약한 1차 서비스 업체이고, 재수탁자는 그 업체가 뒤편에서 업무를 다시 넘기는 2차 하위 업체입니다.",
+    "say": "백엔드의 Subprocessor 목록에서 이메일·로그 처리 업체와 공개된 처리 지역을 뽑고, 실제 데이터 경로를 확인하려면 무엇이 더 필요한지 표시해 주세요.",
+    "seen": "개인정보 보호법 제26조 제6항, Supabase·Cloudflare·Google의 Subprocessors 페이지",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Cross-Border Data Transfer",
+    "ko": "개인정보 국외 이전",
+    "meaning": "해외 서버에 학생 개인정보를 보관하거나 해외 업체에 처리를 맡기거나 국외에서 조회하는 경우를 포함합니다. 별도 동의 등 법에서 정한 근거와 보호조치를 확인한 뒤에만 해외 AI나 클라우드에 개인정보를 보냅니다.",
+    "id": "safecheck",
+    "aka": [
+      "국외 이전",
+      "해외 이전",
+      "International Data Transfer"
+    ],
+    "ref": [
+      "개인정보 보호법 제28조의8(개인정보의 국외 이전) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "core",
+    "short": "개인정보를 해외 서버에 보관·위탁하거나 국외에서 조회하게 하는 처리",
+    "example": "미국 서버를 쓰는 AI 채점 API에 학생 이름과 답안을 그대로 전송하면 국외 이전 요건을 어길 수 있어 이름 없이 문항 텍스트만 보냅니다.",
+    "contrast": "데이터 저장 지역은 자료가 보관되는 장소입니다. 국외 이전에는 국내 서버의 개인정보를 국외에서 조회하는 경우도 포함됩니다.",
+    "say": "해외 AI API를 호출하는 서버 코드에서 학생 식별 정보가 요청 본문에 섞여 Cross-Border Data Transfer가 생기지 않도록 입력 스키마를 제한해 주세요.",
+    "seen": "개인정보 보호법 제28조의8, 학교 학습지원 소프트웨어 개인정보 검토표",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Data Residency",
+    "ko": "데이터 저장 지역",
+    "meaning": "데이터가 물리적으로 저장되는 국가나 지역을 가리킵니다. Supabase에서 특정 국가에 저장해야 한다면 여러 지역을 포괄하는 권역 대신 개별 리전을 고릅니다. 기존 프로젝트의 리전을 바꾸려면 새 프로젝트로 데이터를 옮겨야 합니다.",
+    "id": "baas",
+    "aka": [
+      "데이터 소재지",
+      "저장 리전",
+      "리전 선택"
+    ],
+    "ref": [
+      "Supabase Docs · Available regions",
+      "https://supabase.com/docs/guides/platform/regions"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "데이터베이스와 파일이 물리적으로 보관되는 국가와 리전 기준",
+    "example": "Supabase에서 문제 은행을 국내에 저장하려고 개별 리전 목록에서 Northeast Asia (Seoul)을 선택합니다.",
+    "contrast": "데이터 저장 지역을 서울로 골라도 본사가 해외에서 장애 지원을 위해 조회하거나 백업을 해외에 복제하면 국외 이전 검토는 여전히 필요합니다.",
+    "say": "Supabase의 Data Residency를 검토할 수 있게 서울 리전(ap-northeast-2) 선택 방법과 기존 프로젝트 이전 시 필요한 작업을 정리해 주세요.",
+    "seen": "Supabase 공식 문서의 Available regions 목록과 Change a region 안내",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "COPPA",
+    "ko": "미국 아동 온라인 개인정보 보호법",
+    "meaning": "미국의 아동 온라인 개인정보 보호법으로, 연방거래위원회가 시행 규칙을 집행합니다. 만 13세 미만 아동을 대상으로 하거나 그 연령의 아동에게서 개인정보를 수집한다는 사실을 아는 상업적 온라인 서비스 운영자는 규칙상 예외가 없으면 수집 전에 검증 가능한 부모 동의를 받아야 합니다.",
+    "id": "safecheck",
+    "aka": [
+      "코파",
+      "Children's Online Privacy Protection Act",
+      "COPPA Rule",
+      "만 13세 미만 규칙"
+    ],
+    "ref": [
+      "eCFR · 16 CFR Part 312 (COPPA Rule)",
+      "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-C/part-312"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 3,
+    "era": "core",
+    "short": "미국에서 만 13세 미만 아동의 온라인 개인정보 수집을 규제하는 규칙",
+    "example": "미국 기반 코딩 플랫폼의 교육자 안내에 COPPA 준수 문구가 적혀 있어 국내 만 14세 기준과 차이를 대조합니다.",
+    "contrast": "미국 서비스의 COPPA 준수 안내만으로 국내 요건을 판단할 수 없습니다. 한국에서 개인정보 처리에 동의가 필요한 경우 만 14세 미만 아동은 법정대리인의 동의와 확인 절차를 거칩니다.",
+    "say": "해외 플랫폼의 COPPA 안내문과 한국 개인정보 보호법의 만 14세 미만 동의 기준이 어떻게 다른지 교사용 점검표로 비교해 주세요.",
+    "seen": "미국 에듀테크·게임 플랫폼 약관, Google Play Families 정책, 16 CFR Part 312",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "GDPR",
+    "ko": "유럽 일반 개인정보 보호법",
+    "meaning": "유럽연합의 개인정보 보호 규정으로, 정보를 처리할 법적 근거와 목적에 필요한 최소 수집, 정보주체의 권리 등을 정합니다. EU 밖의 사업자도 EU 안에 있는 사람에게 서비스를 제공하거나 그곳에서의 행동을 추적하면 적용 대상이 될 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "General Data Protection Regulation",
+      "EU 개인정보 보호법"
+    ],
+    "ref": [
+      "European Commission · Legal framework of EU data protection",
+      "https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 3,
+    "era": "core",
+    "short": "유럽연합의 개인정보 수집 최소화·동의·삭제권을 규정한 대표 법령",
+    "example": "해외 설문 도구의 GDPR 안내에서 학생 응답을 삭제할 방법과 보유 기간을 찾아 국내 학교 기준과 대조합니다.",
+    "contrast": "GDPR 준수 표시는 국내 개인정보 보호법의 아동 보호 요건이나 초·중등교육법의 학습지원 소프트웨어 선정 심의를 대신하지 않습니다.",
+    "say": "도입할 설문 도구의 GDPR 안내와 처리 계약에서 데이터 삭제 요청 방법과 보유 기간을 찾아 근거 문구와 함께 정리해 주세요.",
+    "seen": "유럽연합 집행위원회 개인정보 보호 법령 안내의 Regulation (EU) 2016/679, 클라우드 공급자의 GDPR 준수 안내"
+  },
+  {
+    "term": "Learning Support Software Review",
+    "ko": "학습지원 소프트웨어 선정 심의",
+    "meaning": "학교장이 교육 자료로 선정하려는 소프트웨어가 학교 교육과정 운영 지원을 위해 개발·보급됐는지 확인합니다. 이 중 학생 개인정보를 처리하거나 교과 성취기준 관련 학습콘텐츠를 포함하면 교육부 기준을 따르고 학교운영위원회 심의를 거칩니다. 학생 개인정보 처리 없이 교사가 수업 준비나 행정업무에만 쓰는 도구는 제외됩니다.",
+    "id": "safecheck",
+    "aka": [
+      "학습지원 소프트웨어 심의",
+      "학운위 심의",
+      "에듀테크 심의",
+      "초·중등교육법 제29조의2"
+    ],
+    "ref": [
+      "교육부 · 학교의 안전하고 효과적인 학습지원 소프트웨어 선정을 위한 기준 안내",
+      "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105007&lev=0&m=020402&opType=N&page=1&s=moe&searchType=null&statusYN=W"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 5,
+    "era": "trend",
+    "short": "학교 교육 자료로 쓸 학습지원 소프트웨어에 교육부 기준과 학운위 심의를 거치는 절차",
+    "example": "학급에 새 AI 학습 웹앱을 정식 도입하기 전에 개인정보 처리 여부와 교육부 기준 충족 항목을 정리해 학교운영위원회 안건을 준비합니다.",
+    "contrast": "무료 여부나 학생 로그인 기능만으로 심의 대상을 가르지 않습니다. 로그인 없이도 학생 개인정보를 처리하거나 교과 성취기준 관련 콘텐츠를 제공할 수 있습니다.",
+    "say": "이 앱의 개발·보급 목적, 실제 수업 용도, 학생 개인정보 처리와 성취기준 관련 콘텐츠 유무를 학습지원 소프트웨어 선정 심의 점검표로 정리해 주세요.",
+    "seen": "초·중등교육법 제29조의2, 교육부 학습지원 소프트웨어 선정 기준 안내, 에듀집(edzip.kr)",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Consent Banner",
+    "ko": "동의 배너",
+    "meaning": "웹페이지 첫 방문 시 화면 하단이나 팝업으로 떠서 필수 기능 외의 추적 쿠키나 분석 스크립트 실행 여부를 묻는 UI입니다. 학급 수업 앱에서는 복잡한 동의 배너를 달기 전에 애초에 추적 쿠키와 외부 광고 스크립트를 넣지 않는 설계를 먼저 검토합니다.",
+    "id": "safecheck",
+    "aka": [
+      "쿠키 배너",
+      "Cookie Banner",
+      "CMP",
+      "쿠키 동의 팝업"
+    ],
+    "ref": [
+      "Google for Developers · Consent mode overview",
+      "https://developers.google.com/tag-platform/security/concepts/consent-mode?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 3,
+    "era": "core",
+    "short": "분석·광고 쿠키를 심기 전 이용자의 허용·거절을 받는 안내 창",
+    "example": "공개 학급 전시 사이트에 외부 방문 분석을 붙이려다 추적 쿠키가 필요함을 보고 동의 배너 대신 쿠키 없는 집계로 바꿉니다.",
+    "contrast": "로그인 유지용 필수 세션 쿠키는 동의 배너 대상에서 구분하지만, 방문자 행동 추적 쿠키는 이용자가 거절할 수 있어야 합니다.",
+    "say": "공개 교사용 자료 사이트에 분석 스크립트를 넣어야 한다면 거절 버튼이 동등하게 보이는 Consent Banner를 두고 거절 시 태그를 불러오지 않게 해 주세요.",
+    "seen": "웹사이트 하단 쿠키 설정 바, Google Consent Mode 문서"
+  },
+  {
+    "term": "Data Subject Rights",
+    "ko": "정보주체 권리",
+    "meaning": "학생은 자신에 관한 정보의 열람을 요청하고, 열람한 내용을 정정하거나 삭제해 달라고 요구할 수 있습니다. 다른 법령에서 수집 대상으로 명시한 정보는 삭제를 요구할 수 없습니다. 학교는 요청자의 권한과 대상 자료를 확인해 필요한 조치를 하고 결과를 알립니다.",
+    "id": "safecheck",
+    "aka": [
+      "열람·정정·삭제 요구권",
+      "Right to Erasure",
+      "개인정보 삭제 요청"
+    ],
+    "ref": [
+      "개인정보 보호법 제36조(개인정보의 정정ㆍ삭제) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 3,
+    "era": "core",
+    "short": "본인 또는 적법한 대리인이 개인정보의 열람·정정·삭제 등을 요구할 권리",
+    "example": "전학 가는 학생의 법정대리인이 활동 기록 삭제를 요청해 담당자가 대상 기록과 법령상 예외를 확인한 뒤 처리 결과를 알립니다.",
+    "contrast": "파기는 목적 달성 등으로 불필요해진 개인정보를 없애는 의무입니다. 정보주체는 보유 기간 중에도 자신의 정보에 대해 열람·정정·삭제 등을 요청할 수 있습니다.",
+    "say": "정보주체 권리 요청을 접수하면 담당자가 요청자 권한과 삭제 가능 범위를 확인한 뒤 조치 결과를 기록할 수 있게 해 주세요.",
+    "seen": "개인정보 보호법 제35조·제36조, 개인정보 처리방침의 정보주체 권리 항목",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Data Breach Notification",
+    "ko": "개인정보 유출 통지·신고",
+    "meaning": "학생 개인정보 유출 등이 의심되면 즉시 학교 담당자에게 알리고 추가 노출을 막습니다. 학교는 유출 등을 알게 되면 지체 없이 해당 정보주체에게 통지하며, 법령에서 정한 유출 가능성이 있는 경우에도 피해 예방 정보를 알립니다. 관계 기관 신고 여부는 정보 유형·유출 경로·규모 등 시행령 요건에 따라 판단합니다.",
+    "id": "safecheck",
+    "aka": [
+      "유출 통지",
+      "개인정보 유출 신고",
+      "침해 사고 통지"
+    ],
+    "ref": [
+      "개인정보 보호법 제34조(개인정보 유출등의 통지ㆍ신고) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=283839&lsId=011357&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20260911&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 3,
+    "era": "core",
+    "short": "개인정보 유출 등을 당사자에게 알리고 법정 요건에 따라 기관에 신고하는 절차",
+    "example": "공개 학급 투표 페이지의 네트워크 응답에 학생 명단이 실수로 포함된 것을 발견해 즉시 공개를 내리고 학교 개인정보 담당자에게 알립니다.",
+    "contrast": "통지는 피해를 줄이도록 정보주체에게 알리는 절차입니다. 신고는 법정 요건에 해당하는 사건을 개인정보보호위원회나 지정 전문기관에 알리는 절차입니다.",
+    "say": "학급 게시판에서 개인정보가 노출됐을 때 학교 내 보고, 정보주체 통지, 관계 기관 신고를 구분한 대응 점검표를 만들어 주세요.",
+    "seen": "개인정보 보호법 제34조, 학교 정보보안·개인정보 침해 대응 매뉴얼",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Copyright",
+    "ko": "저작권",
+    "meaning": "글·그림·사진·음악·프로그램 등 창작적 표현에 대한 권리는 창작한 때부터 생기며 등록이나 © 표시는 필요하지 않습니다. 인터넷 검색으로 찾은 이미지나 공개 GitHub 저장소 코드라도 이용허락 표시가 따로 없으면 마음대로 복사하거나 앱에 넣을 수 없습니다.",
+    "id": "safecheck",
+    "aka": [
+      "저작재산권",
+      "저작인격권",
+      "저작권 보호"
+    ],
+    "ref": [
+      "저작권법 제10조(저작권) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285693&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20261029&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "창작한 순간 별도 등록 없이 저작자에게 자동으로 생기는 권리",
+    "example": "과학 실험 안내 웹앱에 포털 검색으로 찾은 식물 사진을 넣으려다 저작권 표시가 없어도 보호 대상임을 알고 직접 찍은 사진으로 바꿉니다.",
+    "contrast": "저작권은 표현된 창작물 자체를 보호하고, 상표권은 로고나 서비스 이름처럼 출처를 구분하는 표식을 보호합니다.",
+    "say": "프로젝트의 assets 폴더를 훑어 출처와 이용허락 기록이 빠진 외부 그림·음원 파일을 찾아 Copyright 점검 목록으로 뽑아 주세요.",
+    "seen": "저작권법 제10조, GitHub 저장소 안내, 에셋 다운로드 페이지",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "License",
+    "ko": "이용허락(라이선스)",
+    "meaning": "다른 사람이 코드·글꼴·그림·음원을 어떤 조건으로 복사·수정·배포할 수 있는지 정한 허락입니다. 무료로 받은 파일이라도 웹 배포와 수정이 허용되는지 원래 이용 조건에서 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "라이선스",
+      "사용 허락",
+      "이용 조건"
+    ],
+    "ref": [
+      "저작권법 제46조(저작물의 이용허락) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285693&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20261029&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "권리자가 정한 방법과 조건에 따라 저작물을 쓸 수 있도록 하는 허락",
+    "example": "무료 아이콘 팩을 내려받은 뒤 압축 폴더 안의 LICENSE.txt를 열어 교실 웹 배포와 색상 수정이 허용되는지 살핍니다.",
+    "contrast": "저작권은 권리 자체가 누구에게 있는지 뜻하고, 이용허락은 권리를 넘기지 않은 채 정해진 조건으로 사용만 허가하는 것입니다.",
+    "say": "저장소에 내려받은 외부 글꼴과 아이콘 폴더마다 License 원문 파일이 함께 있는지 확인하고 누락된 항목을 알려 주세요.",
+    "seen": "저작권법 제46조, 에셋 ZIP 안의 LICENSE.txt, npm 패키지 정보",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Open Source",
+    "ko": "오픈소스",
+    "meaning": "누구나 소스 코드를 살펴보고 사용·수정·재배포할 수 있는 조건으로 공개한 소프트웨어입니다. GitHub에서 코드를 볼 수 있어도 이용허락이 없다면 이런 권리가 자동으로 생기지 않으므로 파일별 고지와 저장소 라이선스를 확인합니다.",
+    "id": "git",
+    "aka": [
+      "오픈소스 소프트웨어",
+      "OSS",
+      "Open Source Software"
+    ],
+    "ref": [
+      "GitHub Docs · Licensing a repository",
+      "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "소스 코드를 공개하고 정해진 조건 아래 자유로운 재배포·수정을 허용하는 방식",
+    "example": "GitHub에서 찾은 받아쓰기 웹앱 저장소에 LICENSE 파일이 비어 있어 바로 복사하지 않고 제작자에게 허락을 묻습니다.",
+    "contrast": "무료 소프트웨어(Freeware)는 가격만 0원일 뿐 수정과 재배포가 막혀 있는 경우가 많고, 오픈소스는 소스 접근과 수정·재배포 권리를 보장합니다.",
+    "say": "우리 앱을 Open Source로 공개하기 전에 직접 만든 코드와 외부 자료의 권리를 구분하고 공개 가능한 코드에 붙일 라이선스 후보와 의무를 정리해 주세요.",
+    "seen": "GitHub 저장소 상단 License 배지, Open Source Definition"
+  },
+  {
+    "term": "MIT License",
+    "ko": "MIT 라이선스",
+    "meaning": "자바스크립트와 웹 생태계에서 널리 쓰이는 허용적 라이선스로, 복사·수정·병합·배포·상업적 이용을 폭넓게 허락합니다. 다만 '출처 이름만 적으면 끝'이 아니라 모든 사본이나 주요 부분에 원본 저작권 표시(Copyright)와 MIT 허가문 전문을 함께 포함해야 의무가 충족됩니다.",
+    "id": "safecheck",
+    "aka": [
+      "MIT",
+      "MIT 허가서"
+    ],
+    "ref": [
+      "Open Source Initiative · The MIT License",
+      "https://opensource.org/license/mit"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "저작권 표시와 허가문 전문만 유지하면 수정·배포·상업 이용을 넓게 허용하는 라이선스",
+    "example": "React와 Tailwind CSS처럼 MIT 라이선스 패키지를 묶어 만든 웹앱의 정보 창에 저작권 표시와 허가문을 함께 싣습니다.",
+    "contrast": "MIT는 수정 소스를 제공할 의무가 없습니다. GPL 적용 프로그램을 실행 파일로 배포할 때는 받는 사람이 대응 소스를 구할 수 있도록 해야 합니다.",
+    "say": "빌드 결과물에 포함된 MIT License 패키지의 저작권 표시와 허가문 전문을 추출해 고지 페이지에 넣어 주세요.",
+    "seen": "package.json의 \"license\": \"MIT\", GitHub 저장소 LICENSE 파일",
+    "code": "{\"license\": \"MIT\"}"
+  },
+  {
+    "term": "Apache License 2.0",
+    "ko": "아파치 2.0 라이선스",
+    "meaning": "수정과 상업 이용을 허용하며 기여자가 허락할 수 있는 특허 중 해당 기여로 인해 필연적으로 쓰이는 범위를 다룹니다. 재배포 시 라이선스 사본을 제공하고 수정 파일에 변경 사실을 밝히며, 파생물 소스에는 관련 저작권·특허·상표·출처 고지를 유지합니다. 원본에 NOTICE가 있으면 파생물 배포 시 관련 출처 고지도 읽을 수 있게 제공합니다.",
+    "id": "safecheck",
+    "aka": [
+      "Apache License",
+      "Apache-2.0",
+      "아파치 라이선스"
+    ],
+    "ref": [
+      "Open Source Initiative · Apache License, Version 2.0",
+      "https://opensource.org/license/apache-2.0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "재배포 고지 조건과 기여자의 특허 이용허락 범위를 명시한 허용적 라이선스",
+    "example": "Apache 2.0으로 배포된 차트 라이브러리의 일부 코드를 고쳐 배포하면서 수정 파일 상단에 변경 고지를 남기고 NOTICE 파일을 동봉합니다.",
+    "contrast": "MIT와 달리 특허 허여의 범위와 수정 파일 표시를 명시합니다. 관련 NOTICE 고지는 별도 파일이나 문서, 통상 고지를 표시하는 화면에 실을 수 있습니다.",
+    "say": "의존성 가운데 Apache License 2.0 패키지가 있는지 조회하고 각 패키지의 NOTICE 파일 포함 여부를 검사해 주세요.",
+    "seen": "package.json의 \"license\": \"Apache-2.0\", 안드로이드·구글 오픈소스 저장소",
+    "code": "{\"license\": \"Apache-2.0\"}"
+  },
+  {
+    "term": "GNU GPL",
+    "ko": "GNU 일반 공중 사용 허가서",
+    "meaning": "GPL 프로그램을 수정해 한 프로그램으로 배포할 때는 전체에 해당 GPL 조건을 적용합니다. 실행 파일을 받은 사람이 빌드·수정에 필요한 대응 소스를 구할 수 있도록 해당 판이 정한 방법으로 제공합니다. 배포 없이 개인 PC에서 실행하는 것만으로 소스 제공 의무가 생기지는 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "GPL",
+      "GPLv3",
+      "GPL-3.0",
+      "GPL-2.0"
+    ],
+    "ref": [
+      "Open Source Initiative · GNU General Public License version 3",
+      "https://opensource.org/license/gpl-3.0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "GPL 적용 프로그램 배포 시 수령자에게 같은 자유와 대응 소스를 보장하는 라이선스",
+    "example": "스토어에 비공개 소스로 올릴 데스크톱 수업 도구에 GPL 라이브러리가 섞여 있는지 빌드 전 라이선스 목록을 확인합니다.",
+    "contrast": "GPL 코드를 결합해 만든 하나의 프로그램과 독립된 프로그램을 한 매체에 함께 담은 경우를 구분합니다. 단순히 함께 담았다고 다른 프로그램까지 GPL이 적용되지는 않습니다.",
+    "say": "package.json 의존성 트리에서 GNU GPL 계열 라이선스 패키지가 포함되었는지 검사하는 명령을 실행해 주세요.",
+    "seen": "npm 패키지 라이선스 검사기, 오픈소스 데스크톱 도구 LICENSE 파일",
+    "code": "{\"license\": \"GPL-3.0-only\"}"
+  },
+  {
+    "term": "LGPL",
+    "ko": "GNU 약소 일반 공중 사용 허가서",
+    "meaning": "라이브러리를 수정해 배포할 때는 그 수정분도 포함한 대응 소스를 제공해야 합니다. 앱은 이용자가 호환되는 수정 라이브러리를 교체하거나 다시 연결할 수 있게 하고 고지와 라이선스 사본 제공 등 해당 판의 조건을 지키면 다른 라이선스로 배포할 수 있습니다.",
+    "id": "pygame",
+    "aka": [
+      "Lesser GPL",
+      "LGPL-2.1",
+      "LGPL-3.0"
+    ],
+    "ref": [
+      "Open Source Initiative · GNU Lesser General Public License version 3",
+      "https://opensource.org/license/lgpl-3-0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "배포 조건을 지키면 연결한 앱에 별도 라이선스를 허용하는 라이브러리용 라이선스",
+    "example": "pygame-ce로 만든 수학 게임을 학교 PC용으로 묶기 전에 포함된 라이브러리의 LGPL 판과 고지·소스 제공 방법을 확인합니다.",
+    "contrast": "GPL과 달리 LGPL은 결합물 배포 요건을 지키면 앱 본체의 소스를 제공하지 않고 라이브러리와 연결해 배포할 수 있습니다.",
+    "say": "LGPL 라이브러리인 pygame-ce를 포함한 배포 폴더에 필요한 고지문과 라이브러리 교체 안내 요건을 정리해 주세요.",
+    "seen": "pygame-ce·FFmpeg 라이선스 파일, 의존성 라이선스 검사 결과"
+  },
+  {
+    "term": "AGPL",
+    "ko": "GNU 아페로 일반 공중 사용 허가서",
+    "meaning": "일반 GPL의 '서버 실행 구멍'을 막기 위해 만든 강한 카피레프트 라이선스로, 코드를 수정해 웹 서버에 올려 학생들이 브라우저로 접속해 쓰기만 해도 전체 수정본의 소스를 내려받을 수 있게 제공해야 합니다. AI가 PDF 변환기나 오픈소스 백엔드 도구로 AGPL 패키지를 추천할 때 웹 서비스 공개 범위를 꼭 따져 봐야 합니다.",
+    "id": "safecheck",
+    "aka": [
+      "AGPL-3.0",
+      "Affero GPL"
+    ],
+    "ref": [
+      "Open Source Initiative · GNU Affero General Public License version 3",
+      "https://opensource.org/license/agpl-3-0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "수정한 프로그램의 원격 사용자에게도 대응 소스를 제공하도록 하는 라이선스",
+    "example": "AGPL 문서 변환기를 수정해 웹에서 제공하려다가 이용자에게 수정본 소스를 제공할 수 있는지 먼저 검토합니다.",
+    "contrast": "GPL에서는 서버에서 실행만 하고 프로그램을 배포하지 않으면 소스 제공 의무가 생기지 않습니다. AGPL에서는 수정한 프로그램과 네트워크로 상호작용하는 사용자에게도 그 버전의 대응 소스를 받을 방법을 알려야 합니다.",
+    "say": "새로 설치하려는 PDF·문서 변환 패키지 후보 가운데 AGPL 라이선스가 걸린 것을 걸러 내고 MIT나 Apache 2.0 대안을 제안해 주세요.",
+    "seen": "npm·PyPI 패키지 메타데이터의 AGPL-3.0 표기, 오픈소스 SaaS 저장소"
+  },
+  {
+    "term": "BSD License",
+    "ko": "BSD 라이선스",
+    "meaning": "MIT와 마찬가지로 소스 비공개 수정과 상업적 이용을 허용하는 간결한 허용적 라이선스입니다. 2조항(BSD-2-Clause)과 3조항(BSD-3-Clause)이 주로 쓰이며, 3조항판은 서면 허락 없이 원저작자나 기여자 이름을 내 파생 앱의 보증·홍보에 쓰지 못하도록 명시합니다.",
+    "id": "safecheck",
+    "aka": [
+      "BSD-3-Clause",
+      "BSD-2-Clause",
+      "수정 BSD 라이선스"
+    ],
+    "ref": [
+      "Open Source Initiative · The 3-Clause BSD License",
+      "https://opensource.org/license/bsd-3-clause"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "재배포할 때 저작권 표시·조건 목록·면책문을 유지하는 허용적 라이선스",
+    "example": "BSD-3-Clause 3D 뷰어 라이브러리를 넣어 만든 지리 학습 앱의 소개 문구에 원제작자 공식 추천처럼 보이는 표현을 뺍니다.",
+    "contrast": "BSD 3조항판은 MIT에 없는 조건을 둡니다. 파생 제품의 보증이나 홍보에 권리자·기여자 이름을 쓰려면 미리 구체적인 서면 허락을 받아야 합니다.",
+    "say": "배포하는 BSD License 패키지의 저작권 표시와 조건 목록, 면책문을 빠짐없이 모아 고지 파일을 만들어 주세요.",
+    "seen": "package.json의 BSD-3-Clause·BSD-2-Clause, Python·웹 라이브러리 LICENSE",
+    "code": "{\"license\": \"BSD-3-Clause\"}"
+  },
+  {
+    "term": "Permissive License",
+    "ko": "허용적 라이선스",
+    "meaning": "MIT, Apache 2.0, BSD, ISC처럼 원본 저작권 표시와 허가문 유지 같은 최소 조건만 지키면 수정본을 비공개하거나 다른 라이선스로 배포할 수 있는 오픈소스 계열을 뜻합니다. 학교 배포용 앱이나 스토어 출시 앱에서 라이브러리를 고를 때 법적 결합 충돌이 적은 편입니다.",
+    "id": "safecheck",
+    "aka": [
+      "관대한 라이선스",
+      "비카피레프트 라이선스",
+      "MIT·Apache·BSD 계열"
+    ],
+    "ref": [
+      "Open Source Initiative · The MIT License",
+      "https://opensource.org/license/mit"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "저작권·허가문 고지 외에 수정본의 공개 방식을 강제하지 않는 오픈소스 계열",
+    "example": "새 수업용 웹 게임을 시작하며 AI에게 라이브러리 후보는 허용적 라이선스 위주로 고르라고 조건을 적습니다.",
+    "contrast": "허용적 라이선스는 파생물의 라이선스를 강제하지 않지만, 카피레프트(GPL·AGPL)는 파생물에도 같은 공개 조건을 이어받게 합니다.",
+    "say": "앱에 새로 추가할 퀴즈 차트 라이브러리를 고를 때 GPL 계열은 제외하고 Permissive License 패키지만 비교해 주세요.",
+    "seen": "오픈소스 라이선스 비교표, 기업·학교 의존성 감사 정책"
+  },
+  {
+    "term": "Copyleft",
+    "ko": "카피레프트",
+    "meaning": "프로그램이나 저작물을 자유롭게 쓰게 하되, 이를 고치거나 합쳐서 다시 배포하는 사람도 똑같이 소스나 이용 자유를 개방하도록 의무화하는 방식입니다. 코드에서는 GPL·AGPL이, 이미지·문서에서는 CC BY-SA가 대표적인 카피레프트 조건에 해당합니다.",
+    "id": "safecheck",
+    "aka": [
+      "동일조건 유지",
+      "상호적 라이선스",
+      "전염성 라이선스"
+    ],
+    "ref": [
+      "GNU Project · What is Copyleft?",
+      "https://www.gnu.org/licenses/copyleft.en.html"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "수정·확장해 배포하는 결과물에도 같은 자유 이용 조건을 이어받게 하는 원칙",
+    "example": "카피레프트 조건인 CC BY-SA 일러스트를 수정해 게임 화면에 쓰려면 수정한 그림도 같은 조건으로 공유해야 함을 확인합니다.",
+    "contrast": "카피레프트는 저작권을 바탕으로 파생물의 이용 자유를 유지합니다. 퍼블릭 도메인은 저작권 제한이 없는 상태이고 CC0는 법이 허용하는 범위에서 권리를 포기하는 수단입니다.",
+    "say": "우리 웹앱에 쓰인 코드와 이미지 가운데 배포 시 동일 조건 공개가 필요한 Copyleft 항목만 따로 목록으로 뽑아 주세요.",
+    "seen": "GNU 라이선스 안내, Creative Commons ShareAlike 설명"
+  },
+  {
+    "term": "SPDX Identifier",
+    "ko": "SPDX 라이선스 식별자",
+    "meaning": "MIT, Apache-2.0, GPL-3.0-only처럼 라이선스를 구별하는 표준 식별자입니다. package.json이나 소스 주석에 적으면 이를 지원하는 도구가 조건을 구분할 수 있습니다. GitHub의 저장소 라이선스 표시는 별도로 라이선스 파일을 분석합니다.",
+    "id": "git",
+    "aka": [
+      "SPDX",
+      "SPDX ID",
+      "표준 라이선스 코드"
+    ],
+    "ref": [
+      "SPDX · SPDX License List",
+      "https://spdx.org/licenses/"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "패키지 설정과 소스 상단에 라이선스를 기계가 읽게 적는 표준 약어",
+    "example": "package.json에 \"Apache 2\" 대신 표준 SPDX 식별자인 \"Apache-2.0\"을 적어 npm 경고를 없앱니다.",
+    "contrast": "SPDX 식별자는 어떤 라이선스인지 알려 줍니다. 라이선스 사본이나 저작권 표시가 필요한 경우 식별자만으로 고지 의무를 대신할 수 없습니다.",
+    "say": "package.json과 소스 파일 헤더의 라이선스 표기를 공식 SPDX Identifier 규칙에 맞게 정리해 주세요.",
+    "seen": "package.json의 license 필드, npm init 경고, 소스 파일 상단 주석",
+    "code": "// SPDX-License-Identifier: MIT"
+  },
+  {
+    "term": "NOTICE File",
+    "ko": "NOTICE 고지 파일",
+    "meaning": "Apache 2.0 원본에 NOTICE 파일이 있으면 파생물을 배포할 때 관련 부분의 출처 고지를 읽을 수 있게 포함합니다. 별도 NOTICE 파일, 함께 제공하는 소스나 문서, 통상 이런 고지를 표시하는 앱 화면 중 한 곳에 실을 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "NOTICE",
+      "NOTICE.txt",
+      "아파치 고지 파일"
+    ],
+    "ref": [
+      "Open Source Initiative · Apache License, Version 2.0",
+      "https://opensource.org/license/apache-2.0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "Apache 2.0 파생물 배포 시 이어서 실어야 할 출처 고지를 담은 파일",
+    "example": "Apache 2.0 기반 음향 처리 라이브러리를 데스크톱 앱에 포함하면서 원본 저장소의 NOTICE 문구를 앱 정보 화면에 같이 싣습니다.",
+    "contrast": "LICENSE 파일은 이용 조건 본문을 담고, NOTICE 파일은 저작자·소속 기관의 법적 출처 고지 문구를 담습니다.",
+    "say": "node_modules 안의 Apache-2.0 패키지에서 NOTICE File이 있는 항목을 모두 찾아 배포용 고지 파일에 합쳐 주세요.",
+    "seen": "Apache 2.0 오픈소스 저장소 루트의 NOTICE 파일, 앱 정보 고지문"
+  },
+  {
+    "term": "Third-Party Notices",
+    "ko": "오픈소스 고지문",
+    "meaning": "앱과 함께 배포하는 패키지·웹폰트·아이콘·효과음에 필요한 저작권 표시와 라이선스 문구 등을 한곳에 모은 파일이나 메뉴입니다. 압축 과정에서 주석이 빠질 수 있으므로 배포본에서 실제로 열어 볼 수 있는지 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "THIRD-PARTY-NOTICES",
+      "오픈소스 라이선스 고지",
+      "OSS Notice"
+    ],
+    "ref": [
+      "Open Source Initiative · Apache License, Version 2.0",
+      "https://opensource.org/license/apache-2.0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "앱에 묶인 모든 외부 라이브러리·글꼴·에셋의 저작권과 허가문을 모은 문서",
+    "example": "학급 타이머 웹앱을 공개 배포하기 전 사용 중인 React·Lucide 아이콘·Pretendard 글꼴의 고지문을 앱 하단 링크에 연결합니다.",
+    "contrast": "package.json은 프로젝트 설정과 의존성 등을 기록합니다. 오픈소스 고지문은 실제 배포한 외부 저작물의 라이선스 조건에 맞춰 이용자에게 제공하는 자료입니다.",
+    "say": "프로덕션 빌드에 포함되는 패키지와 글꼴의 라이선스를 수집해 앱 설정에서 열 수 있는 Third-Party Notices 페이지를 생성해 주세요.",
+    "seen": "웹앱·데스크톱 앱의 '정보 → 오픈소스 라이선스' 화면, THIRD-PARTY-NOTICES.txt"
+  },
+  {
+    "term": "Creative Commons",
+    "ko": "크리에이티브 커먼즈(CC)",
+    "meaning": "이미지·사진·음악·영상·교과 자료처럼 코드 외의 창작물에 저작자가 미리 이용 조건을 붙여 공유하는 국제 표준 라이선스 체계입니다. 저작자표시(BY), 동일조건변경허락(SA), 비영리(NC), 변경금지(ND) 조건을 조합한 6종 라이선스와 저작권 기증(CC0)이 있으며, 'CC 이미지'라고 다 같은 조건이 아니므로 뒤의 영문 약어를 꼭 확인해야 합니다.",
+    "id": "safecheck",
+    "aka": [
+      "CC",
+      "CCL",
+      "Creative Commons License",
+      "자유이용허락표시"
+    ],
+    "ref": [
+      "Creative Commons · About CC Licenses",
+      "https://creativecommons.org/cc-licenses/"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "BY·SA·NC·ND 네 조건을 조합해 만든 6종 콘텐츠 자유이용허락 체계",
+    "example": "우리 동네 생태 지도 자료에 쓸 야생화 사진을 찾을 때 CC 표식 뒤에 NC나 ND가 붙어 있는지 확인하고 고릅니다.",
+    "contrast": "MIT·GPL은 주로 소프트웨어 소스 코드에 쓰고, Creative Commons는 그림·음원·문서 같은 콘텐츠 저작물에 씁니다.",
+    "say": "수업 게임에 넣은 외부 이미지와 효과음의 Creative Commons 종류를 항목별로 정리하고 출처 표시가 필요한 파일만 따로 모아 주세요.",
+    "seen": "Wikimedia Commons·Freesound·공유마당의 CC 아이콘과 약어"
+  },
+  {
+    "term": "CC0",
+    "ko": "CC0(저작권 기증)",
+    "meaning": "복사·수정·배포·상업적 이용을 허락이나 출처 표시 없이도 자유롭게 할 수 있도록 저작자가 권리를 기증한 표시입니다. Kenney 게임 에셋처럼 CC0로 통일된 자료는 초·중등 학생이 크레딧 표기를 빠뜨려 생기는 실수를 줄여 주지만, 상표권·초상권·제작자 보증 암시 금지는 그대로 남습니다.",
+    "id": "safecheck",
+    "aka": [
+      "CC0 1.0",
+      "CC Zero",
+      "퍼블릭 도메인 기증"
+    ],
+    "ref": [
+      "Creative Commons · CC0 1.0 Universal Deed",
+      "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "저작자가 법이 허용하는 최대 범위로 저작권을 포기해 출처 없이도 쓰게 한 표시",
+    "example": "학생들이 직접 게임 스프라이트를 고르는 수업에서 출처 누락 위험이 없는 CC0 전용 에셋 폴더를 먼저 배부합니다.",
+    "contrast": "CC0는 저작권 포기로 출처 표시가 의무가 아니지만, CC BY는 원저작자·라이선스 링크·수정 여부를 반드시 밝혀야 합니다.",
+    "say": "assets/cc0 폴더와 출처 표시가 필요한 폴더를 분리해 CC0가 아닌 자료만 크레딧 화면에 자동 출력되게 구성해 주세요.",
+    "seen": "Kenney·Freesound·OpenGameArt의 CC0 1.0 배지"
+  },
+  {
+    "term": "CC BY",
+    "ko": "CC BY(저작자표시)",
+    "meaning": "복사·수정·재배포·상업 이용을 허용합니다. 4.0판으로 공유할 때는 제공된 저작자 정보, 저작권·라이선스·면책 고지와 원본 링크를 적절히 유지하고 라이선스와 변경 내역을 밝힙니다. 작품명도 함께 적으면 원본을 찾는 데 도움이 됩니다.",
+    "id": "audio",
+    "aka": [
+      "CC BY 4.0",
+      "CC-BY",
+      "저작자표시 라이선스"
+    ],
+    "ref": [
+      "Creative Commons · CC BY 4.0 Deed",
+      "https://creativecommons.org/licenses/by/4.0/deed.en"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "출처·라이선스 링크·수정 여부를 적으면 상업 이용과 편집까지 허용하는 CC 라이선스",
+    "example": "Freesound에서 받은 CC BY 4.0 정답 효과음을 게임에 넣고 크레딧 창에 소리 이름, 작성자, 원본 주소, 라이선스 링크를 함께 적습니다.",
+    "contrast": "CC0는 출처 표시 의무가 없지만, CC BY는 적절한 출처 표시와 라이선스 링크, 수정 여부 고지가 필수 조건입니다.",
+    "say": "CC BY 자료의 작품명, 저작자, 원본 URL, 라이선스 링크, 수정 여부를 credits.json에서 읽어 크레딧 모달에 표시해 주세요.",
+    "seen": "Creative Commons의 Attribution 4.0 International 안내, 음원 파일의 CC BY 4.0 표시"
+  },
+  {
+    "term": "CC BY-SA",
+    "ko": "CC BY-SA(저작자표시-동일조건변경허락)",
+    "meaning": "상업적 이용과 편집을 허용합니다. CC BY-SA 4.0 자료를 각색해 공유할 때는 출처와 변경 내역을 밝히고 각색한 부분에 같은 조건의 4.0판이나 이후 판, 또는 CC가 지정한 호환 라이선스를 적용합니다.",
+    "id": "safecheck",
+    "aka": [
+      "CC BY-SA 4.0",
+      "CC-BY-SA",
+      "동일조건변경허락"
+    ],
+    "ref": [
+      "Creative Commons · CC BY-SA 4.0 Deed",
+      "https://creativecommons.org/licenses/by-sa/4.0/deed.en"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "각색물을 공유할 때 출처 표시와 동일조건 또는 지정된 호환 조건을 요구하는 라이선스",
+    "example": "CC BY-SA 배경 이미지를 리터칭해 학급 보드게임 맵으로 쓰기로 했으므로 수정한 맵 파일에도 같은 CC BY-SA 표시를 붙입니다.",
+    "contrast": "CC BY에서도 원본에 대한 표시 의무는 유지됩니다. CC BY-SA에서는 공유하는 각색물에 붙일 수 있는 라이선스도 제한됩니다.",
+    "say": "크레딧 목록에 CC BY-SA로 표시된 수정 이미지를 따로 구분해 같은 라이선스 안내 문구를 함께 출력해 주세요.",
+    "seen": "Wikimedia·OpenGameArt·공유 자료의 CC BY-SA 4.0 배지"
+  },
+  {
+    "term": "CC BY-NC",
+    "ko": "CC BY-NC(저작자표시-비영리)",
+    "meaning": "CC BY-NC 4.0은 주된 목적이 상업적 이익이나 금전적 보상이 아닌 이용을 허용하며, 공유할 때 출처와 라이선스, 변경 내역을 밝혀야 합니다. 공개 여부만으로 판단하지 않고 판매·광고 등 실제 이용 목적을 확인합니다.",
+    "id": "audio",
+    "aka": [
+      "CC BY-NC 4.0",
+      "CC-BY-NC",
+      "비영리 라이선스"
+    ],
+    "ref": [
+      "Creative Commons · CC BY-NC 4.0 Deed",
+      "https://creativecommons.org/licenses/by-nc/4.0/deed.en"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "출처를 밝히고 영리 목적이 아닐 때만 쓸 수 있는 CC 라이선스",
+    "example": "수업용으로만 쓰던 음악 리듬 게임을 교육 박람회 공개 앱으로 바꾸면서 CC BY-NC 음원을 CC0 음원으로 교체합니다.",
+    "contrast": "CC BY는 상업적 프로젝트에도 쓸 수 있지만, CC BY-NC는 비영리 목적에만 허용됩니다.",
+    "say": "에셋 목록의 CC BY-NC 자료를 찾아 유료판이나 광고 수익을 얻는 버전에 들어가는지 표시하고 교체 후보를 정리해 주세요.",
+    "seen": "Freesound·무료 음원·교육 콘텐츠의 CC BY-NC 배지"
+  },
+  {
+    "term": "CC BY-ND",
+    "ko": "CC BY-ND(저작자표시-변경금지)",
+    "meaning": "CC BY-ND 4.0은 출처와 라이선스 등을 밝히면 상업적 이용과 원본 공유를 허용합니다. 개인적으로 각색할 수는 있지만 그 결과물을 별도 허락 없이 공유할 수는 없습니다. 재생을 위해 필요한 파일 형식 변환 자체는 각색에 해당하지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "CC BY-ND 4.0",
+      "CC-BY-ND",
+      "변경금지 라이선스"
+    ],
+    "ref": [
+      "Creative Commons · CC BY-ND 4.0 Deed",
+      "https://creativecommons.org/licenses/by-nd/4.0/deed.en"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "출처를 밝히고 원본을 공유할 수 있으나 각색물 공유는 허용하지 않는 CC 라이선스",
+    "example": "배경 그림을 재구성해 새 게임 캐릭터로 배포하려다가 CC BY-ND 조건을 확인하고 각색물 공유를 허용한 그림으로 바꿉니다.",
+    "contrast": "CC BY-SA는 동일조건 등 요건에 맞춰 각색물을 공유할 수 있습니다. CC BY-ND는 출처를 밝혀도 각색물 공유까지 허용하지 않습니다.",
+    "say": "에셋 점검 스크립트에서 라이선스가 CC BY-ND로 적힌 파일이 이미지 자르기나 오디오 편집 파이프라인에 들어가면 경고를 띄워 주세요.",
+    "seen": "공유 사진·인포그래픽·공공 자료의 CC BY-ND 표시"
+  },
+  {
+    "term": "Attribution",
+    "ko": "출처 표시",
+    "meaning": "저작권법에 따른 출처 명시는 이용 상황에 맞는 합리적인 방법으로 하며 저작자의 실명이나 이명이 표시되어 있으면 그 이름을 밝힙니다. 별도 라이선스로 쓸 때는 해당 조건에 따라 작품명·원본 링크·허가문·변경 내역 등 필요한 표시를 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "출처 명시",
+      "크레딧 표기",
+      "저작자 표시"
+    ],
+    "ref": [
+      "저작권법 제37조(출처의 명시) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285693&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20261029&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "다른 사람의 저작물을 쓸 때 법령이나 이용 조건에 맞춰 출처를 밝히는 일",
+    "example": "역사 방탈출 웹앱의 마지막 화면에 참고한 박물관 사진과 효과음의 저작자, 제목, 원본 링크, 라이선스를 목록으로 싣습니다.",
+    "contrast": "출처 표시를 했다고 해서 허락 없는 유료·저작권 자료의 무단 복제가 합법이 되지는 않으며, 반드시 법령 예외나 이용허락이 전제되어야 합니다.",
+    "say": "게임 시작 화면 하단에 '출처 및 라이선스' 버튼을 두고 누르면 모든 외부 그림·음원·글꼴의 Attribution 목록이 열리게 해 주세요.",
+    "seen": "저작권법 제37조, CC BY 안내, 게임 크레딧 화면",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Public Domain",
+    "ko": "퍼블릭 도메인",
+    "meaning": "작품의 저작권 보호 기간이 끝났거나 처음부터 저작권 보호 대상이 아닌 경우 등이 해당합니다. 국가와 작품 종류에 따라 판단이 달라지며, 고전 악보의 보호가 끝나도 새로 연주해 녹음한 음반에는 별도 권리가 남아 있을 수 있습니다.",
+    "id": "safecheck",
+    "aka": [
+      "공유 저작물",
+      "저작권 만료 저작물",
+      "Public Domain Mark"
+    ],
+    "ref": [
+      "Creative Commons · Public Domain Mark 1.0",
+      "https://creativecommons.org/publicdomain/mark/1.0/deed.en"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "저작권 보호 기간 만료 등으로 저작권의 제한 없이 이용할 수 있는 저작물의 범위",
+    "example": "미술 감상 슬라이드 활동에 저작권 보호 기간이 지난 고전 명화의 박물관 Public Domain 공개 이미지를 내려받아 씁니다.",
+    "contrast": "무료 다운로드 표시는 가격에 관한 안내입니다. Public Domain Mark는 알려진 저작권 제한이 없는 것으로 확인된 자료에 붙이는 표시입니다.",
+    "say": "미술 퀴즈 문항 데이터에 작품 제작 연도와 Public Domain 확인 출처 주소를 함께 기록할 필드를 추가해 주세요.",
+    "seen": "저작권법 제39조, 공유마당·박물관 공개 아카이브의 Public Domain Mark"
+  },
+  {
+    "term": "KOGL",
+    "ko": "공공누리",
+    "meaning": "제0유형은 출처 표시 조건 없이 자유롭게 이용할 수 있고, 제1~4유형은 모두 출처를 표시합니다. 제1유형은 상업 이용과 변경이 가능하고, 제2유형은 상업 이용, 제3유형은 변경, 제4유형은 둘 다 금지합니다. 제1~4유형에 함께 붙는 AI유형은 인공지능 학습용 데이터 이용 조건을 따로 정합니다.",
+    "id": "safecheck",
+    "aka": [
+      "공공누리 유형",
+      "공공저작물 자유이용허락표시",
+      "제0유형~제4유형",
+      "공공누리 AI유형"
+    ],
+    "ref": [
+      "공공누리 · 공공누리 유형안내",
+      "https://www.kogl.or.kr/info/license.do"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "공공저작물의 출처 표시·상업 이용·변경 허용 조건 등을 알리는 표지",
+    "example": "박물관의 제1유형 사진을 사회 탐구 앱에 넣고 기관명·작성 연도·작품명·작성자·이용 유형과 원본 링크를 표시합니다.",
+    "contrast": "공공누리 제1유형은 편집과 앱 재가공이 가능하지만, 제3유형과 제4유형은 변경 금지 조건이 걸려 이미지를 잘라 쓰거나 재편집할 수 없습니다.",
+    "say": "공공저작물 목록에서 KOGL 제0~4유형과 별도 AI유형 표시를 구분해 기록하고 유형별 출처·상업 이용·변경 조건을 보여 주세요.",
+    "seen": "정부·교육청·박물관 누리집 하단의 공공누리 마크, 공유마당",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Educational Use Exception",
+    "ko": "수업 목적 저작물 이용",
+    "meaning": "저작권법 제25조에 따라 초·중·고 학교의 수업 목적이라면 공표된 저작물의 일부분(부득이한 경우 전부)을 복제·배포·공중송신할 수 있습니다. 다만 온라인으로 전송할 때는 해당 학급 학생만 들어오게 막는 접근제한조치, 복제방지조치, 저작권 경고 문구를 갖춰야 하며, 누구나 검색해 여는 공개 웹앱에는 이 예외가 적용되지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "저작권법 제25조",
+      "학교교육 목적 이용",
+      "수업목적 저작물"
+    ],
+    "ref": [
+      "저작권법 제25조(학교교육 목적 등에의 이용) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285693&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20261029&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 5,
+    "era": "core",
+    "short": "학교 정규 수업에 필요한 범위에서 공표된 저작물 일부를 허락 없이 쓰는 법령 예외",
+    "example": "국어 지문을 담은 앱에서 수업 대상자만 지문 파일을 받을 수 있도록 서버 권한을 제한하고 복제 방지 조치와 저작권 경고를 점검합니다.",
+    "contrast": "수업 목적 이용은 해당 수업 대상자에게 한정된 공간에서만 인정되므로, 외부에 공개하는 앱·유튜브·SNS에는 직접 허락이나 CC·공공누리 자료를 써야 합니다.",
+    "say": "수업 목적 저작물 이용 요건에 맞게 지문 파일의 직접 주소도 수업 대상자만 열 수 있도록 설계하고 복제 방지·저작권 경고·출처 표시를 점검해 주세요.",
+    "seen": "저작권법 제25조, 원격수업 저작권 안내문, 학교 LMS 자료실 경고 문구",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Fair Use",
+    "ko": "공정이용",
+    "meaning": "저작권법 제35조의5에 따라 이용 목적과 성격, 저작물 종류, 이용 비중, 시장에 미치는 영향을 종합해 저작자의 정당한 이익을 부당하게 해치지 않으면 허용되는 일반 예외 조항입니다. 비영리나 교육 목적이라는 이유만으로 무조건 공정이용이 인정되지 않으므로, 상업 일러스트나 문제집을 통째로 앱에 넣는 용도로 기대해서는 안 됩니다.",
+    "id": "safecheck",
+    "aka": [
+      "저작물의 공정한 이용",
+      "저작권법 제35조의5",
+      "페어 유즈"
+    ],
+    "ref": [
+      "저작권법 제35조의5(저작물의 공정한 이용) | 국가법령정보센터",
+      "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=285693&chrClsCd=010202&urlMode=lsInfoR&viewCls=lsInfoR&efYd=20261029&vSct=&ancYnChk=0"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "원저작물의 정상적 이용과 이익을 해치지 않는 범위에서 예외적으로 허용하는 법리",
+    "example": "시중 문제집 문항을 통째로 온라인 문제 은행에 올리면 원본 시장을 대체할 위험이 있어 직접 문항을 만듭니다.",
+    "contrast": "수업 목적 이용(제25조)은 학교 수업에 한정된 구체적 예외이고, 공정이용(제35조의5)은 사안마다 4가지 요소를 따져 판단하는 포괄적 예외입니다.",
+    "say": "공개 앱에 넣을 외부 자료별로 이용 목적·저작물의 종류·사용 비중과 핵심성·시장 영향을 기록하는 공정이용 검토표를 만들어 주세요.",
+    "seen": "저작권법 제35조의5, 유튜브 저작권 분쟁 안내, 미국 저작권청 Fair Use Index",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "SIL OFL",
+    "ko": "SIL 오픈 폰트 라이선스",
+    "meaning": "글꼴 파일의 단독 판매를 제한하되 앱에 묶어 상업적으로도 배포할 수 있게 합니다. 글꼴 파일을 배포할 때는 저작권 표시와 OFL 허가문을 함께 제공하고, 수정본은 별도 허락 없이 지정된 예약명을 쓰지 않습니다. 원본 글꼴 데이터를 그대로 유지하는 WOFF 변환 등은 정해진 요건을 충족하면 수정으로 보지 않습니다.",
+    "id": "webui",
+    "aka": [
+      "OFL",
+      "OFL-1.1",
+      "Open Font License",
+      "오픈 폰트 라이선스"
+    ],
+    "ref": [
+      "SIL International · SIL Open Font License FAQ",
+      "https://openfontlicense.org/ofl-faq/"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "Pretendard·Noto Sans 같은 무료 오픈소스 글꼴에 적용되는 표준 라이선스",
+    "example": "Pretendard WOFF2 파일을 학교 폐쇄망용 웹앱에 자체 호스팅하면서 배포 폴더에 원본 OFL 1.1 LICENSE 파일을 함께 넣습니다.",
+    "contrast": "MIT와 달리 OFL은 글꼴 단독 판매를 제한합니다. 수정본은 허가문에 예약된 글꼴 이름이 있는지도 확인해야 합니다.",
+    "say": "자체 호스팅하는 한글 웹폰트의 SIL OFL 1.1 전문을 배포 폴더에 포함하고 서브셋 수정본이 예약된 글꼴 이름을 쓰지 않는지 점검해 주세요.",
+    "seen": "Pretendard·Google Fonts 저장소의 OFL.txt·LICENSE 파일"
+  },
+  {
+    "term": "Font License",
+    "ko": "글꼴 라이선스",
+    "meaning": "무료로 내려받을 수 있는 한글 글꼴이라도 '개인 비상업 인쇄만 무료', '앱 임베딩 금지', '웹폰트 파일 재배포 금지'처럼 제작사마다 허용 범위가 크게 다릅니다. 눈누 같은 요약 사이트의 체크표만 믿지 말고 글꼴 제작사의 원 허가문에서 웹·앱 포함과 서브셋 허용 여부를 직접 확인해야 합니다.",
+    "id": "webui",
+    "aka": [
+      "폰트 라이선스",
+      "웹폰트 임베딩 라이선스",
+      "Font Embedding"
+    ],
+    "ref": [
+      "SIL International · SIL Open Font License FAQ",
+      "https://openfontlicense.org/ofl-faq/"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "글꼴 파일의 웹 임베딩·앱 포함·인쇄·BI 사용 범위를 정한 제작사 약관",
+    "example": "기업 무료 배포 한글 글꼴을 설치형 수업 앱에 넣으려다 원 약관의 소프트웨어 임베딩 금지 조항을 보고 OFL 글꼴로 교체합니다.",
+    "contrast": "글자를 그림으로 출력하는 일과 글꼴 파일을 앱에 함께 배포하는 일은 허용 조건이 다를 수 있습니다. OFL에서는 문서 안에 글꼴을 포함하는 임베딩과 글꼴 파일을 함께 배포하는 번들링도 구분합니다.",
+    "say": "프로젝트의 CSS와 public/fonts 폴더에 들어간 모든 글꼴의 Font License 원문 주소와 앱 임베딩 허용 여부를 목록으로 정리해 주세요.",
+    "seen": "글꼴 제작사 다운로드 약관, 눈누 라이선스 주의 문구, SIL OFL FAQ"
+  },
+  {
+    "term": "Royalty-Free",
+    "ko": "로열티 프리",
+    "meaning": "배경음악·효과음·스톡 이미지 사이트에서 자주 보이는 표현으로, '무조건 공짜'라는 뜻이 아니라 한 번 허락이나 구매를 마치면 조회 수나 이용 횟수에 따라 로열티를 반복 지급하지 않아도 된다는 뜻입니다. 무료 로열티 프리 라이브러리라도 출처 표기 의무나 유튜브 외 앱 배포 제한이 있을 수 있어 세부 약관을 확인합니다.",
+    "id": "audio",
+    "aka": [
+      "로열티프리",
+      "추가 사용료 면제",
+      "RF 음원"
+    ],
+    "ref": [
+      "YouTube Help · Use music and sound effects from the Audio Library",
+      "https://support.google.com/youtube/answer/3376882?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "허락된 범위 안에서 이용 횟수마다 사용료를 내지 않는 계약 방식",
+    "example": "유튜브 오디오 라이브러리의 로열티 프리 배경음을 교실 웹 게임에도 넣으려다 서비스 약관의 사용 플랫폼 범위를 먼저 확인합니다.",
+    "contrast": "CC0는 법이 허용하는 범위에서 저작권 등을 포기하는 수단입니다. 로열티 프리 자료는 이용 횟수별 사용료가 없어도 사용 기간이나 매체가 제한될 수 있습니다.",
+    "say": "게임 배경음 후보 목록에서 Royalty-Free 표기만 믿지 않도록 각 음원의 출처 의무와 웹앱 재배포 허용 조건을 따로 기록해 주세요.",
+    "seen": "YouTube Audio Library, 스톡 음원·이미지 사이트의 Royalty-Free 배지"
+  },
+  {
+    "term": "Audio License",
+    "ko": "음원·효과음 라이선스",
+    "meaning": "같은 효과음 공유 사이트 안에서도 파일마다 CC0, CC BY, CC BY-NC가 섞여 있어 파일 단위로 조건을 확인해야 합니다. 시판 대중가요나 방송 효과음은 작곡·작사 저작권 외에 가수와 음반제작자의 저작인접권도 걸려 있으므로 수업용 앱에는 CC0·CC BY로 출처가 명확한 음원만 골라 씁니다.",
+    "id": "audio",
+    "aka": [
+      "음원 라이선스",
+      "효과음 라이선스",
+      "사운드 저작권"
+    ],
+    "ref": [
+      "Freesound · FAQ",
+      "https://freesound.org/help/faq/"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "core",
+    "short": "배경음악과 효과음 파일의 배포·편집·상업 이용·출처 조건을 정한 허락 기준",
+    "example": "Freesound에서 받은 효과음 6개 중 2개가 CC BY-NC임을 확인하고 공개용 웹 게임에는 CC0와 CC BY 4.0 파일만 남깁니다.",
+    "contrast": "영상 플랫폼의 음원 사용 허락과 독립 웹앱·설치 파일에 음원을 직접 묶어 배포하는 허락은 범위가 다를 수 있습니다.",
+    "say": "public/audio 폴더의 모든 효과음과 배경음에 대해 파일명, 원본 URL, Audio License 종류를 담는 audio-credits.json 구조를 만들어 주세요.",
+    "seen": "Freesound 파일 페이지의 License란, Kenney License.txt"
+  },
+  {
+    "term": "Trademark",
+    "ko": "상표권",
+    "meaning": "단어, 로고, 기호, 디자인처럼 특정 브랜드나 서비스의 출처를 나타내는 표식을 보호하는 권리입니다. 코드가 MIT이거나 에셋이 CC0라도 서비스의 공식 로고, 유명 캐릭터 상표, 'QR Code' 같은 등록 상표는 저작권 포기와 별개로 보호되므로 제작사 공식 보증처럼 오해될 표기는 피해야 합니다.",
+    "id": "safecheck",
+    "aka": [
+      "상표",
+      "로고 권리",
+      "브랜드 표시"
+    ],
+    "ref": [
+      "USPTO · What is a trademark?",
+      "https://www.uspto.gov/trademarks/basics/what-trademark"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "특정 제품이나 서비스의 출처를 구별하는 이름·로고·심벌을 보호하는 권리",
+    "example": "CC0 게임 에셋 사이트의 홈페이지 상단 로고를 게임 제목 화면에 크게 넣지 않고 텍스트 출처만 표기합니다.",
+    "contrast": "저작권은 창작 표현을 보호하고, 상표권은 이용자가 공식 제품이나 제휴 서비스로 혼동하지 않도록 브랜드 표식을 보호합니다.",
+    "say": "앱 소개 화면과 아이콘에서 외부 서비스 로고나 등록된 Trademark를 무단으로 넣은 부분이 없는지 점검해 주세요.",
+    "seen": "CC0 안내문의 trademark 예외 조항, Apache 2.0 제6조, Chrome QR 도움말 바닥글"
+  },
+  {
+    "term": "AI-Generated Content Copyright",
+    "ko": "AI 생성물 저작권",
+    "meaning": "미국 저작권청은 단순한 프롬프트 입력만으로는 부족하며 사람이 창작적 표현을 충분히 결정한 부분이 보호될 수 있다고 설명합니다. 수업 앱에 넣을 때는 직접 편집·구성한 부분을 기록하고 기존 작품의 구체적인 표현이나 캐릭터가 재현됐는지 살핍니다.",
+    "id": "imageai",
+    "aka": [
+      "생성형 AI 저작권",
+      "AI 이미지 저작권",
+      "인공지능 창작물 권리"
+    ],
+    "ref": [
+      "U.S. Copyright Office · Part 2 of Artificial Intelligence Report",
+      "https://www.copyright.gov/newsnet/2025/1060.html"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 4,
+    "era": "trend",
+    "short": "생성형 AI가 만든 그림·글·음원의 저작권 보호 한계와 타인 권리 침해 쟁점",
+    "example": "창작 동화 전자책 앱의 배경 일러스트를 AI로 생성한 뒤 유명 애니메이션 캐릭터와 닮은 컷을 걸러 내고 직접 배치와 자막을 편집합니다.",
+    "contrast": "생성형 AI 서비스 약관이 결과물 사용을 허용한다고 해서 그 결과물에 독점 저작권이 생기거나 타인의 저작권·상표권 침해 책임이 사라지지는 않습니다.",
+    "say": "프로젝트의 에셋 목록에 직접 그린 자료와 AI 생성 자료를 구분해 기록하고 AI-Generated Content Copyright 검토 메모 칸을 추가해 주세요.",
+    "seen": "미국 저작권청 AI 보고서, 한국저작권위원회 AI 저작권 안내, 이미지 AI 약관",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Chromebook",
+    "ko": "크롬북",
+    "meaning": "ChromeOS를 쓰는 기기로 웹앱과 PWA를 실행하며 일부 기기에서는 안드로이드 앱도 사용할 수 있습니다. 학교에서 관리하는 기기는 설치와 접속이 제한될 수 있어 수업 전 학생 계정으로 웹앱을 열어 봅니다.",
+    "id": "pwa",
+    "aka": [
+      "ChromeOS 기기",
+      "크롬OS 노트북",
+      "학교 크롬북"
+    ],
+    "ref": [
+      "Chromebook Help · Learn about Chromebooks",
+      "https://support.google.com/chromebook/answer/3265094?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 5,
+    "era": "core",
+    "short": "ChromeOS를 사용하며 브라우저 중심으로 활동하는 노트북 등 컴퓨터",
+    "example": "Python 데스크톱 게임(.exe)을 만들었다가 학교 크롬북에서 열리지 않아 브라우저에서 실행되는 정적 웹 게임으로 다시 만듭니다.",
+    "contrast": "Windows용 .exe 파일은 크롬북에서 기본 실행되지 않습니다. 브라우저에서 열리는 웹앱은 운영체제를 가리지 않고 배포하기 좋습니다.",
+    "say": "Windows 설치 파일 대신 학교 Chromebook 브라우저에서 별도 설치 없이 바로 실행되도록 정적 웹 빌드 구성을 잡아 주세요.",
+    "seen": "학교 공용 노트북 충전함, chrome://version, Chrome Enterprise 정책"
+  },
+  {
+    "term": "Device Management",
+    "ko": "기기 관리(MDM)",
+    "meaning": "기기 관리 서비스를 통해 학교 기기에 와이파이, 허용 앱, 브라우저 제한과 화면 잠금 정책 등을 원격으로 적용합니다. 예를 들어 학교는 Apple School Manager에서 iPad를 기기 관리 서비스에 배정하고 해당 서비스를 통해 사용할 앱과 설정을 배포합니다.",
+    "id": "pwa",
+    "aka": [
+      "MDM",
+      "Mobile Device Management",
+      "단말기 관리",
+      "Endpoint Management"
+    ],
+    "ref": [
+      "Apple Platform Deployment · Intro to device management",
+      "https://support.apple.com/guide/deployment/intro-to-device-management-depc0aadd3fe/web"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "학교 태블릿·크롬북 수십 대의 앱 설치와 보안 정책을 원격으로 일괄 제어하는 체계",
+    "example": "교실 아이패드 28대에 앱 스토어가 잠겨 있어 MDM 담당 교사에게 PWA 북마크와 웹앱 링크를 일괄 배포해 달라고 요청합니다.",
+    "contrast": "개별 기기 설정 화면은 한 대씩 손으로 바꾸지만, MDM은 조직 정책 프로필을 통해 전체 교실 기기에 같은 규칙을 자동으로 적용합니다.",
+    "say": "학교 Device Management로 앱 스토어 설치가 막힌 태블릿에서도 브라우저 홈 화면 바로가기로 열 수 있게 PWA 매니페스트를 구성해 주세요.",
+    "seen": "iPad 설정 → 일반 → VPN 및 기기 관리, Chrome의 chrome://management"
+  },
+  {
+    "term": "Chrome Policy",
+    "ko": "크롬북·크롬 관리 정책",
+    "meaning": "Google 관리 콘솔에서 설정한 기기 수준·사용자 수준 규칙으로, 웹사이트 차단, 시크릿 모드 금지, 임시 프로필 초기화, 웹앱 설치 허용 여부 등을 강제합니다. 기기 수준 정책은 학생이 게스트나 개인 Gmail로 로그인해도 그대로 적용되며, 크롬 주소창에 `chrome://policy`를 입력하면 현재 기기에 걸린 정책 목록을 직접 확인할 수 있습니다.",
+    "id": "pwa",
+    "aka": [
+      "ChromeOS 정책",
+      "chrome://policy",
+      "조직 브라우저 정책"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Set ChromeOS device policies",
+      "https://support.google.com/chrome/a/answer/3316168?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "학교 관리자가 크롬북과 크롬 브라우저에 일괄 적용하는 기능·접속 제어 규칙",
+    "example": "수업 앱의 카메라 권한이 교실 크롬북에서만 거절되어 주소창에 chrome://policy를 열어 적용된 제한 정책을 확인합니다.",
+    "contrast": "사용자 수준 정책은 학교 계정으로 로그인했을 때 따라다니고, 기기 수준 정책은 해당 학교 크롬북을 쓰는 모든 사람에게 적용됩니다.",
+    "say": "학생 기기의 Chrome Policy로 카메라나 알림 권한이 막혀 있어도 앱이 멈추지 않고 대체 입력 화면으로 넘어가게 예외 처리를 넣어 주세요.",
+    "seen": "크롬 주소창 chrome://policy, 설정 상단 '조직에서 관리함'",
+    "code": "chrome://policy"
+  },
+  {
+    "term": "Managed Guest Session",
+    "ko": "관리 게스트 세션",
+    "meaning": "초등 저학년이나 도서관·컴퓨터실처럼 학생 개별 계정 없이 여러 사람이 같은 크롬북을 돌려 쓸 때 관리자가 켜 두는 공용 세션입니다. 세션을 끝내거나 기기를 다시 켜면 이전 학생의 방문 기록과 브라우저 저장소가 비워지므로, 다음 차시에 이어서 해야 하는 활동은 로컬 저장소에만 맡기지 않습니다.",
+    "id": "local",
+    "aka": [
+      "공용 세션",
+      "Public Session",
+      "게스트 모드 크롬북"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Managed guest session devices",
+      "https://support.google.com/chrome/a/answer/3017014?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "계정 로그인 없이 여러 학생이 공용 크롬북을 쓰고 종료 시 기록을 비우는 모드",
+    "example": "도서관 크롬북의 관리 게스트 세션에서 영어 단어장을 풀었다가 로그아웃하자 localStorage에 저장한 진도가 모두 사라집니다.",
+    "contrast": "일반 게스트 모드는 개인이 일회성으로 여는 창이고, 관리 게스트 세션은 학교 관리자가 허용 웹사이트·시작 페이지·앱을 미리 묶어 배포하는 공용 환경입니다.",
+    "say": "Managed Guest Session처럼 로그아웃 시 브라우저 저장소가 초기화되는 공용 기기를 위해 이어 하기 코드를 복사·입력하는 기능을 추가해 주세요.",
+    "seen": "Google Admin console → Devices → Chrome → Settings → Managed guest session settings"
+  },
+  {
+    "term": "Ephemeral Mode",
+    "ko": "임시 프로필 모드",
+    "meaning": "학교 공용 PC나 크롬북에 학생 흔적이 남지 않도록 관리자가 켜 두는 Chrome 정책입니다. 이 모드가 켜져 있으면 해당 프로필의 마지막 창이 닫힐 때 삭제 대상으로 표시되고 다음 실행 시 프로필이 지워지므로, localStorage나 IndexedDB에만 저장한 학생 작품과 점수가 다음 수업 때 사라질 수 있습니다.",
+    "id": "local",
+    "aka": [
+      "Ephemeral Profile",
+      "종료 시 프로필 삭제",
+      "공용 기기 자동 초기화"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Ephemeral mode",
+      "https://support.google.com/chrome/a/answer/3538894?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "브라우저 창을 닫으면 로컬 프로필과 저장 데이터를 삭제하도록 표시하는 정책",
+    "example": "미술 픽셀 아트 웹앱을 브라우저에만 저장했는데 교실 크롬북에 임시 프로필 모드가 켜져 있어 다음 주에 그림이 비어 있습니다.",
+    "contrast": "시크릿 모드는 사용자가 직접 창을 여는 임시 탐색이고, 임시 프로필 모드는 일반 창으로 로그인해도 종료 뒤 프로필을 자동 삭제하는 관리자 정책입니다.",
+    "say": "교실 기기에 Ephemeral Mode가 켜져 있어도 학생 작품이 날아가지 않도록 작업 중 PNG·JSON 파일로 바로 내려받는 저장 버튼을 넣어 주세요.",
+    "seen": "chrome://policy의 DeviceEphemeralUsersEnabled(ChromeOS), ForceEphemeralProfiles(Windows·Mac·Linux)"
+  },
+  {
+    "term": "Kiosk Mode",
+    "ko": "키오스크 모드",
+    "meaning": "전시 안내판이나 투표 부스에서 이용자가 지정된 앱을 벗어나지 못하도록 기기에서 실행을 제한합니다. ChromeOS에는 여러 키오스크 앱을 배포할 수 있으며 기기를 켤 때 자동 실행할 앱은 하나만 지정합니다.",
+    "id": "pwa",
+    "aka": [
+      "단일 앱 모드",
+      "Single-App Kiosk",
+      "시험 잠금 화면"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Manage Chrome kiosk app settings",
+      "https://support.google.com/chrome/a/answer/9273974?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "공용 기기에서 지정한 앱에 집중하도록 다른 앱으로의 이동을 제한하는 모드",
+    "example": "학교 축제 전시 부스의 크롬북 4대를 키오스크 모드로 설정해 학생 작품 전시 웹앱 하나만 자동 실행되게 합니다.",
+    "contrast": "브라우저 전체 화면은 창 표시 방식만 바꿉니다. 키오스크 모드는 기기 정책으로 실행할 앱을 제한하며 자동 시작도 설정할 수 있습니다.",
+    "say": "전시용 크롬북의 Kiosk Mode에서 주소창이나 뒤로가기 버튼 없이도 화면 안에서 처음 화면으로 돌아갈 수 있게 홈 버튼을 배치해 주세요.",
+    "seen": "Chrome 관리 콘솔 → 기기 → Chrome → 앱 및 확장 프로그램 → 키오스크"
+  },
+  {
+    "term": "Auto Update Expiration",
+    "ko": "크롬북 자동 업데이트 만료(AUE)",
+    "meaning": "ChromeOS는 플랫폼 출시를 기준으로 10년간 업데이트를 제공하며 일부 구형 모델은 연장 업데이트를 신청해야 하고 기능에 제약이 있을 수 있습니다. 구매일만으로 계산하지 말고 기기별 만료일과 브라우저 버전을 확인합니다.",
+    "id": "responsive",
+    "aka": [
+      "AUE",
+      "업데이트 지원 종료일",
+      "Auto Update Policy"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Auto Update policy",
+      "https://support.google.com/chrome/a/answer/6220366?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 3,
+    "era": "core",
+    "short": "크롬북 모델별로 보안과 브라우저 자동 업데이트가 멈추는 지원 종료 시점",
+    "example": "몇 년 전 보급된 교실 크롬북의 업데이트가 멈춰 있어 최신 CSS 중첩 문법 대신 호환되는 빌드 타깃으로 낮춰 배포합니다.",
+    "contrast": "새 문법 때문에 생긴 표시 오류는 구형 브라우저용 빌드로 줄일 수 있지만 보안 업데이트가 다시 제공되지는 않습니다. 지원이 끝난 기기는 관리 담당자와 사용 여부를 확인합니다.",
+    "say": "Auto Update Expiration이 임박하거나 지난 구형 학교 크롬북에서도 화면이 깨지지 않도록 Vite 빌드 타깃을 구형 Chrome 호환으로 낮춰 주세요.",
+    "seen": "크롬북 설정 → ChromeOS 정보 → 추가 세부정보 → 업데이트 일정",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Force-Installed App",
+    "ko": "관리자 강제 설치 앱",
+    "meaning": "관리자가 지정한 앱이나 확장 프로그램을 사용자의 개별 설치 없이 자동으로 설치하고 임의로 삭제하지 못하게 하는 기능입니다. ChromeOS 작업 표시줄에도 고정하려면 고정이 포함된 설치 정책을 선택합니다.",
+    "id": "pwa",
+    "aka": [
+      "자동 설치 앱",
+      "강제 설치 확장 프로그램",
+      "Force-install"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Automatically install apps and extensions",
+      "https://support.google.com/chrome/a/answer/6306504?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 3,
+    "era": "core",
+    "short": "학교 관리 콘솔에서 학생 기기에 자동으로 깔아 두고 삭제를 막는 웹앱·확장",
+    "example": "매일 쓰는 알림장 웹앱을 자동 설치하고 하단에 고정하려고 관리자가 Force install + pin to ChromeOS taskbar를 선택합니다.",
+    "contrast": "학생이 직접 '홈 화면에 추가'를 누르는 수동 설치는 정책에 막힐 수 있지만, 관리자 강제 설치는 중앙 콘솔에서 한 번에 배포됩니다.",
+    "say": "학교 관리 콘솔에 Force-Installed App으로 등록할 수 있게 웹앱 매니페스트의 start_url과 아이콘 규격을 점검해 주세요.",
+    "seen": "Chrome 관리 콘솔의 Installation policy → Force install 또는 Force install + pin to ChromeOS taskbar"
+  },
+  {
+    "term": "Web App Installation Policy",
+    "ko": "웹 앱 설치 허용 정책",
+    "meaning": "사용자가 Chrome에서 웹앱을 직접 설치할 수 있는지 관리자가 정하는 정책입니다. 직접 설치가 막혀도 WebAppInstallForceList로 관리자가 배포하는 웹앱에는 이 설정이 적용되지 않습니다.",
+    "id": "pwa",
+    "aka": [
+      "PWA 설치 정책",
+      "WebAppInstallByUserEnabled",
+      "웹앱 설치 차단"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Web app installation by users",
+      "https://support.google.com/chrome/a/answer/9039146?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 3,
+    "era": "core",
+    "short": "사용자가 크롬 브라우저에서 PWA 웹앱을 직접 설치할 수 있는지 제어하는 정책",
+    "example": "집 컴퓨터에서는 보이던 PWA 설치 아이콘이 학교 크롬북에서만 보이지 않아 웹 앱 설치 정책을 확인하고 북마크 안내로 전환합니다.",
+    "contrast": "매니페스트 문제와 설치 정책은 모두 설치에 영향을 줄 수 있습니다. 개발자 도구의 Application 탭과 chrome://policy에서 각각 확인합니다.",
+    "say": "학교 기기의 Web App Installation Policy 때문에 설치 버튼이 안 보일 때도 일반 브라우저 탭에서 불편 없이 쓸 수 있게 레이아웃을 점검해 주세요.",
+    "seen": "Chrome Enterprise 정책 목록의 WebAppInstallByUserEnabled"
+  },
+  {
+    "term": "Content Filter",
+    "ko": "유해 사이트 차단(콘텐츠 필터)",
+    "meaning": "교육청 스쿨넷 보안 장비나 기기 관리 솔루션이 도메인 분류와 URL 규칙을 보고 유해·게임·신규 도메인 접속을 차단하는 기능입니다. 교사가 새로 배포한 `*.pages.dev`, `*.vercel.app`, `itch.io` 주소가 '미분류 사이트'나 '게임' 카테고리로 걸려 집에서는 열리는데 학교 교실 와이파이에서만 차단 화면이 뜰 수 있습니다.",
+    "id": "deploy",
+    "aka": [
+      "웹 필터",
+      "스쿨넷 차단",
+      "유해물 차단",
+      "Web Filter"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Allow or block access to websites",
+      "https://support.google.com/chrome/a/answer/7532419?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 5,
+    "era": "core",
+    "short": "학교 네트워크나 기기 정책이 유해·미분류·게임 분류 웹사이트 접속을 막는 장치",
+    "example": "Cloudflare Pages에 올린 별자리 탐험 보드게임 주소가 교실 와이파이의 유해 사이트 차단 화면에 걸려 수업 하루 전 학교 망에서 미리 열어 확인합니다.",
+    "contrast": "방화벽 포트 차단은 통신 통로 자체를 닫는 것이고, 콘텐츠 필터는 443 웹 접속이라도 도메인 분류나 URL 규칙을 보고 페이지를 가로막습니다.",
+    "say": "학교 Content Filter에 외부 CDN이 막혀도 깨지지 않도록 아이콘과 한글 웹폰트를 외부 링크 대신 앱 내부 정적 파일로 묶어 주세요.",
+    "seen": "학교 접속 시 뜨는 교육청 유해 사이트 차단 안내 화면, Chrome URL 차단 설정"
+  },
+  {
+    "term": "URLBlocklist",
+    "ko": "크롬 URL 차단 목록 정책",
+    "meaning": "학교 관리자가 전체 웹이나 특정 주소에 대한 접근을 제한할 때 사용합니다. 호스트 이름을 적으면 하위 도메인도 포함되며, 맨 앞에 점을 붙이면 그 호스트만 일치합니다. 실제 적용 범위는 허용 예외와 함께 확인합니다.",
+    "id": "deploy",
+    "aka": [
+      "URL 차단 목록",
+      "크롬 사이트 차단 정책"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · URL blocklist filter format",
+      "https://support.google.com/chrome/a/answer/9942583?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 3,
+    "era": "core",
+    "short": "Chrome에서 접속을 차단할 주소 패턴을 지정하는 정책",
+    "example": "체험용 크롬북에서 연습 사이트만 열리지 않아 chrome://policy에서 해당 주소와 일치하는 URLBlocklist 규칙을 확인합니다.",
+    "contrast": "URLBlocklist에는 차단할 주소를, URLAllowlist에는 차단 목록에서 예외로 허용할 주소를 적습니다. 두 정책 모두 학교 방화벽과는 별개입니다.",
+    "say": "크롬북에서 열리지 않는 연습 사이트 주소를 URLBlocklist 패턴과 대조해 하위 도메인까지 차단한 규칙이 있는지 찾아 주세요.",
+    "seen": "Chrome 관리 콘솔 → URL 차단(URLBlocklist / URLAllowlist), chrome://policy",
+    "code": "{\"URLBlocklist\":[\".practice.example.org\"]}"
+  },
+  {
+    "term": "SafeSearch",
+    "ko": "세이프서치",
+    "meaning": "Google 검색 결과에서 노골적인 이미지나 웹페이지가 노출되는 것을 줄이는 기능입니다. 학교에서는 관리자가 필터 적용을 강제할 수 있습니다. 수업 앱에서 특정 자료로 바로 이동하는 링크는 별도로 점검합니다.",
+    "id": "safecheck",
+    "aka": [
+      "ForceGoogleSafeSearch",
+      "안전 검색 필터",
+      "검색 결과 필터링"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Set Chrome policies for users or browsers",
+      "https://support.google.com/chrome/a/answer/2657289?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 3,
+    "era": "core",
+    "short": "Google 검색 결과에서 노골적인 콘텐츠를 걸러 내거나 흐리게 표시하는 설정",
+    "example": "교사가 수업 자료로 찾은 이미지가 학생 계정의 검색 결과에는 보이지 않아 SafeSearch 설정을 확인합니다.",
+    "contrast": "SafeSearch는 Google 검색 결과를 거릅니다. 삽입한 YouTube 영상의 재생 가능 여부에는 YouTube 제한 모드 등 별도 설정이 영향을 줍니다.",
+    "say": "학생 기기의 SafeSearch로 이미지 검색 결과가 달라져도 활동할 수 있게 교사가 미리 고른 자료 목록을 함께 보여 주세요.",
+    "seen": "Chrome 관리 정책의 SafeSearch for Google Search queries, chrome://policy의 ForceGoogleSafeSearch"
+  },
+  {
+    "term": "TLS Inspection",
+    "ko": "TLS·SSL 복호화 검사",
+    "meaning": "학교나 교육청 보안 장비가 유해 사이트와 악성 파일을 가려내기 위해 HTTPS 통신 사이에 자체 인증서를 끼워 넣어 내용을 검사하는 기능입니다. 브라우저에는 학교 인증서가 등록되어 정상으로 열리더라도, 교사가 학교 PC 터미널에서 `npm install`, `git push`, `pip`를 돌릴 때 자체 인증서를 인식하지 못해 인증서 오류가 나는 대표적인 원인입니다.",
+    "id": "debug",
+    "aka": [
+      "SSL Inspection",
+      "HTTPS 복호화 감시",
+      "보안 장비 인증서 교체",
+      "UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · About TLS (or SSL) inspection on ChromeOS devices",
+      "https://support.google.com/chrome/a/answer/3504942?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "학교 웹 필터가 HTTPS 암호화 통신을 중간에서 풀어 위협을 검사하는 보안 방식",
+    "example": "집에서는 잘 되던 npm install이 학교 컴퓨터에서만 인증서 검증 오류로 실패해 보안 장비의 TLS 검사 영향인지 확인합니다.",
+    "contrast": "인증서 만료는 유효 기간과 기기 시각을 확인합니다. 발급자를 신뢰하지 못한다는 오류는 인증서 체인과 학교 검사 장비의 영향을 함께 살핍니다.",
+    "say": "학교망의 TLS Inspection 영향을 확인하고 학교 관리자가 검증해 제공한 인증서만 Node.js에 추가하는 절차를 정리해 주세요.",
+    "seen": "ChromeOS 네트워크 인증서 설정, 터미널의 UNABLE_TO_VERIFY_LEAF_SIGNATURE 오류"
+  },
+  {
+    "term": "Shared Public IP",
+    "ko": "공인 IP 공유",
+    "meaning": "학교 라우터나 프록시를 거쳐 여러 기기가 같은 공인 IP로 접속하면 외부 서버에서는 여러 학생의 요청이 한 주소에서 온 것으로 보입니다. IP만 기준으로 횟수를 제한하면 정상적인 단체 접속도 일부 거절될 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "학교 공용 IP",
+      "단일 외부 IP",
+      "교실 단체 차단",
+      "Unusual traffic"
+    ],
+    "ref": [
+      "Google Search Help · Resolve Google Search's Unusual traffic message",
+      "https://support.google.com/websearch/answer/86640?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 5,
+    "era": "core",
+    "short": "학교 전체 기기가 소수의 외부 공인 IP를 함께 써서 외부 서버에 한 곳의 요청으로 보이는 환경",
+    "example": "발표자 뽑기 앱에 한 반이 동시에 들어오자 같은 IP에서 온 뒤쪽 요청이 429 오류로 거절돼 세션별 제한을 함께 검토합니다.",
+    "contrast": "NAT는 내부 주소를 외부 주소로 바꾸는 네트워크 기술 이름이고, 공인 IP 공유는 그 결과 교실 수십 명이 외부 서버에서 같은 IP로 묶여 겪는 운영 문제입니다.",
+    "say": "학교의 Shared Public IP 환경에서 30명이 동시에 접속해도 막히지 않도록 요청 제한 기준을 IP 단독이 아니라 사용자 세션 키와 여유 한도로 조정해 주세요.",
+    "seen": "Google의 '비정상적인 트래픽 감지(Unusual traffic)', 서버 로그에 찍히는 동일한 클라이언트 IP"
+  },
+  {
+    "term": "Hostname Allowlist",
+    "ko": "방화벽 허용 호스트 목록",
+    "meaning": "외부 통신을 제한하는 학교 망에서 교실 웹앱이 정상 동작하려면 첫 페이지 도메인뿐 아니라 백엔드 API, 인증, 파일 저장소, 웹폰트 호스트까지 모두 열려 있어야 합니다. 정보 담당자나 교육청에 차단을 풀어 달라고 요청할 때 앱이 접속하는 모든 호스트와 포트(보통 443)를 한 장으로 정리해 제출하면 시행착오가 줄어듭니다.",
+    "id": "deploy",
+    "aka": [
+      "허용 도메인 목록",
+      "스쿨넷 예외 요청 목록",
+      "Outbound Allowlist"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Set up a hostname allowlist",
+      "https://support.google.com/chrome/a/answer/6334001?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "학교 방화벽과 프록시에서 통신을 열어 줘야 하는 앱·API·저장소 도메인 목록",
+    "example": "새 수업 앱 주소만 열어 달라고 했다가 API 도메인이 막혀 저장이 안 되자, 개발자 도구 Network 탭에서 전체 호스트 목록을 뽑아 추가 요청합니다.",
+    "contrast": "일반 허용 목록(Allowlist)은 접근 허용 개념 전반을 뜻하고, 방화벽 허용 호스트 목록은 학교 보안 담당자에게 전달하는 실제 도메인·엔드포인트 명세입니다.",
+    "say": "이 프로젝트가 브라우저에서 호출하는 모든 외부 호스트를 정리해 학교 정보부에 제출할 Hostname Allowlist 표로 만들어 주세요.",
+    "seen": "ChromeOS 방화벽 설정 문서, 개발자 도구 Network 탭의 Domain 열"
+  },
+  {
+    "term": "QR Code",
+    "ko": "QR 코드",
+    "meaning": "초·중등 교실에서 학생 30명이 긴 영문 URL을 오타 없이 입력하기 어려울 때 전자칠판이나 활동지에 띄워 태블릿 카메라로 바로 접속하게 돕는 도구입니다. 외부 무료 QR 사이트의 '동적 QR'은 중간 단축 주소가 만료되거나 광고 화면이 끼어들 수 있으므로, Chrome 기본 공유 기능이나 앱 내부 생성기로 원 주소를 직접 담은 정적 QR을 씁니다.",
+    "id": "deploy",
+    "aka": [
+      "큐알 코드",
+      "Quick Response Code",
+      "수업 링크 QR"
+    ],
+    "ref": [
+      "Google Chrome Help · Share tabs in Chrome",
+      "https://support.google.com/chrome/answer/10051760?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 5,
+    "era": "core",
+    "short": "카메라로 비춰 긴 웹앱 주소를 입력 없이 바로 열게 해 주는 2차원 바코드",
+    "example": "교사 화면 상단에 현재 활동 방 번호가 담긴 정적 QR 코드를 크게 띄워 학생들이 태블릿으로 찍고 10초 안에 모둠 보드에 들어오게 합니다.",
+    "contrast": "정적 QR의 내용은 고정되어 있어 연결된 주소가 만료되면 새 코드가 필요합니다. 동적 QR은 중계 주소의 목적지를 바꿀 수 있지만 중계 서비스에 의존합니다.",
+    "say": "교사 대기 화면에 외부 서버를 거치지 않고 현재 수업 방 URL을 직접 인코딩하는 정적 QR Code 모달을 넣어 주세요.",
+    "seen": "컴퓨터용 Chrome → 더보기 → 전송, 저장 및 공유 → QR 코드 만들기"
+  },
+  {
+    "term": "Short URL",
+    "ko": "단축 주소(단축 URL)",
+    "meaning": "칠판이나 안내장에 적기 편하도록 긴 주소를 짧은 주소로 연결합니다. 학교망에서 중계 도메인이 차단되거나 운영사가 링크 지원을 중단하면 원본이 살아 있어도 접속이 막힙니다. Google은 goo.gl 전면 종료 계획을 바꿔 중단 안내가 표시된 링크 외에는 유지한다고 공지했습니다.",
+    "id": "deploy",
+    "aka": [
+      "단축 링크",
+      "URL Shortener",
+      "줄임 주소"
+    ],
+    "ref": [
+      "Google Developers Blog · Google URL Shortener links will no longer be available",
+      "https://developers.googleblog.com/google-url-shortener-links-will-no-longer-be-available/"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "긴 웹 주소를 짧은 주소로 바꿔 접속 시 원래 주소로 이동시켜 주는 중계 링크",
+    "example": "가정통신문에 넣었던 외부 단축 주소가 학교 방화벽에 막혀 호스팅 사이트의 짧은 하위 경로(`/math1`) 리다이렉트로 바꿉니다.",
+    "contrast": "외부 단축 주소는 중계 서비스에 의존합니다. Cloudflare Pages처럼 _redirects를 지원하는 호스팅에서는 사이트 안에 짧은 경로를 직접 연결할 수 있습니다.",
+    "say": "Cloudflare Pages의 _redirects에 /quiz1을 분수 퀴즈로 연결하는 임시 리다이렉트를 추가해 외부 Short URL 없이 공유하게 해 주세요.",
+    "seen": "가정통신문·칠판 링크, 외부 단축 서비스 차단 화면, goo.gl 종료 공지",
+    "code": "/quiz1 /games/fraction-quiz/ 302",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Embed",
+    "ko": "임베드(화면 삽입)",
+    "meaning": "교사가 만든 퀴즈 웹앱을 구글 사이트, 패들렛, 노션, 학교 LMS 페이지 안에 `<iframe>`으로 끼워 넣어 학생이 새 창으로 이동하지 않고 활동하게 하는 방식입니다. 다만 상대 사이트가 보안 헤더(`X-Frame-Options`나 `frame-ancestors`)로 삽입을 막아 두면 회색 상자나 연결 거부 화면이 뜨고, 서드파티 쿠키 차단 때문에 삽입된 화면 안에서는 로그인이 풀릴 수 있습니다.",
+    "id": "webui",
+    "aka": [
+      "임베드 코드",
+      "화면 끼워 넣기",
+      "외부 앱 삽입"
+    ],
+    "ref": [
+      "MDN Web Docs · <iframe> HTML inline frame element",
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "만든 웹 게임이나 설문을 다른 사이트·LMS 페이지 안에 그대로 끼워 표시하는 방식",
+    "example": "구글 사이트 수업 안내 페이지 안에 직접 만든 분수 게임을 임베드했는데 모바일 화면에서 높이가 잘려 반응형 비율을 맞춥니다.",
+    "contrast": "iframe은 삽입에 쓰는 HTML 태그 이름이고, 임베드는 외부 플랫폼에 내 앱을 끼워 넣을 때 크기·권한·로그인 제약을 함께 맞추는 배포 방식입니다.",
+    "say": "이 퀴즈 웹앱을 구글 사이트에 Embed했을 때 스크롤이 이중으로 생기지 않게 전체 높이 조정과 전체 화면 버튼을 추가해 주세요.",
+    "seen": "Google Sites '삽입(Embed)', 노션 `/embed`, YouTube·Padlet의 공유 → 퍼가기",
+    "code": "<iframe src=\"https://app.example.org/quiz\" title=\"분수 퀴즈\" width=\"320\" height=\"600\"></iframe>"
+  },
+  {
+    "term": "iframe sandbox",
+    "ko": "아이프레임 샌드박스 속성",
+    "meaning": "`<iframe>`에 `sandbox` 속성을 붙이면 삽입된 문서의 자바스크립트 실행, 팝업 열기, 상단 창 이동, 폼 제출을 기본으로 모두 막고 꼭 필요한 토큰(`allow-scripts` 등)만 골라 허용합니다. 학생이 만든 HTML 작품을 학급 전시 페이지에 띄울 때 필수 안전장치이며, `allow-scripts`와 `allow-same-origin`을 같은 출처 문서에 함께 주면 샌드박스를 스스로 해제할 수 있어 주의합니다.",
+    "id": "safecheck",
+    "aka": [
+      "sandbox 속성",
+      "임베드 격리",
+      "iframe 보안 제한"
+    ],
+    "ref": [
+      "MDN Web Docs · <iframe> HTML inline frame element",
+      "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 3,
+    "era": "core",
+    "short": "삽입한 외부 페이지나 학생 HTML의 스크립트·팝업·폼 권한을 제한하는 속성",
+    "example": "학급 게임 전시관에서 별도 출처의 학생 작품에 스크립트 실행만 허용하고 팝업과 상위 화면 이동을 제한합니다.",
+    "contrast": "sandbox는 팝업이나 폼 제출 같은 동작을 제한하지만 외부 요청까지 모두 막지는 않습니다. 신뢰할 수 없는 작품 파일은 직접 열어도 관리 화면과 같은 권한을 갖지 않도록 출처를 분리합니다.",
+    "say": "학생 작품 HTML 미리보기 영역에 iframe sandbox를 적용해 스크립트만 허용하고 팝업과 상위 창 이동, 같은 출처 접근은 막아 주세요.",
+    "seen": "HTML의 <iframe sandbox>와 allow-scripts, allow-same-origin 속성값",
+    "code": "<iframe sandbox=\"allow-scripts\" srcdoc=\"...\" title=\"학생 작품\"></iframe>"
+  },
+  {
+    "term": "Offline Mode",
+    "ko": "오프라인 모드",
+    "meaning": "교실 와이파이가 순간 끊기거나 네트워크가 없는 현장 체험 학습장에서도 미리 받아 둔 문제와 화면을 열어 이어서 활동할 수 있게 만드는 대응 방식입니다. 브라우저의 `navigator.onLine` 값은 방화벽이나 내부망만 연결돼도 `true`로 나올 수 있어, 그것만 믿지 말고 실제 `fetch` 실패 시 오프라인 안내와 임시 저장으로 전환해야 합니다.",
+    "id": "pwa",
+    "aka": [
+      "오프라인 동작",
+      "네트워크 끊김 대응"
+    ],
+    "ref": [
+      "MDN Web Docs · Navigator: onLine property",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Navigator/onLine"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 4,
+    "era": "core",
+    "short": "교실 와이파이가 끊기거나 야외 체험 중에도 앱이 멈추지 않고 동작하도록 준비한 상태",
+    "example": "식물원 현장 학습에서 통신이 끊기자 관찰 일지 앱이 오프라인 모드로 전환되어 기기에 임시 저장한 뒤 교실 와이파이에서 제출합니다.",
+    "contrast": "Offline-first는 처음부터 로컬 저장을 주 저장소로 삼는 설계 사상이고, 오프라인 모드는 연결이 끊긴 상태에서 화면 안내와 임시 저장·재전송을 다루는 동작 상태입니다.",
+    "say": "교실 와이파이가 끊겨도 풀던 답안이 날아가지 않도록 fetch 실패 시 Offline Mode 배너를 띄우고 로컬에 임시 보관했다가 다시 보내게 해 주세요.",
+    "seen": "Chrome DevTools → Network → Offline 토글, navigator.onLine API",
+    "code": "window.addEventListener(\"offline\", () => showBanner(\"오프라인 임시 저장 중\"));"
+  },
+  {
+    "term": "Google Workspace for Education",
+    "ko": "구글 워크스페이스 교육판",
+    "meaning": "Classroom, Drive, Docs, Sheets, Forms 같은 '핵심 서비스(Core Services)'와 YouTube·Maps 같은 '추가 서비스(Additional Services)'로 나뉘어 학교 관리 콘솔에서 제어되는 교육용 계정 체계입니다. 개인 Gmail과 달리 광고 타깃팅이 제한되고 관리자가 학생용 외부 앱 접근과 연령별 기능을 중앙에서 통제합니다.",
+    "id": "baas",
+    "aka": [
+      "구글 에듀 계정",
+      "GWE",
+      "학교 구글 계정"
+    ],
+    "ref": [
+      "Google Workspace Help · Google Workspace for Education FAQ",
+      "https://knowledge.workspace.google.com/admin/getting-started/editions/google-workspace-for-education-faq?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 5,
+    "era": "core",
+    "short": "학교 도메인으로 교사와 학생에게 제공하는 교육 기관용 구글 서비스 묶음",
+    "example": "개인 Gmail에서는 바로 열리던 외부 웹앱 로그인이 학교 Google Workspace for Education 계정에서는 관리자 승인 대기로 멈춥니다.",
+    "contrast": "개인 Google 계정은 거주 국가와 나이에 따라 직접 관리하거나 보호자가 감독합니다. 학교 교육판에서는 학교 관리자가 조직 단위 등에 따라 서비스 접근 권한을 정합니다.",
+    "say": "학교 Google Workspace for Education 계정 환경에서도 학생이 막히지 않도록 Google 로그인 없이 쓸 수 있는 대안 접속 경로를 함께 넣어 주세요.",
+    "seen": "학교 이메일(@*.hs.kr·@*.ms.kr·@*.es.kr), Google Admin Console",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Google Admin Console",
+    "ko": "구글 관리 콘솔",
+    "meaning": "`admin.google.com`에서 학교 도메인의 학생·교사 계정 발급, 조직 단위 구분, 크롬북 키오스크·URL 차단, 타사 앱 접근 허용을 모두 관리하는 화면입니다. 일반 교사 계정으로는 들어갈 수 없으므로, 수업 앱이 학교 계정 정책에 걸리면 오류 화면과 필요한 도메인·클라이언트 ID를 정리해 학교 관리자에게 요청해야 합니다.",
+    "id": "deploy",
+    "aka": [
+      "Admin Console",
+      "admin.google.com",
+      "구글 워크스페이스 관리자"
+    ],
+    "ref": [
+      "Google Workspace Help · Sign in to your Admin console",
+      "https://knowledge.workspace.google.com/admin/getting-started/sign-in-to-your-admin-console?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "학교 정보 관리자가 계정·크롬북·외부 앱·연령 정책을 설정하는 웹 포털",
+    "example": "학생 계정에서 앱스 스크립트 웹앱이 막혀 오류 메시지와 프로젝트 주소를 적어 구글 관리 콘솔 담당 교사에게 검토를 요청합니다.",
+    "contrast": "Google Cloud Console은 개발자가 API 키와 OAuth 앱을 만드는 공간이고, Google Admin Console은 학교 관리자가 조직 계정과 기기 정책을 제어하는 공간입니다.",
+    "say": "학교 관리자가 Google Admin Console에서 앱의 허용 범위를 판단하도록 OAuth 클라이언트 ID, 요청하는 권한, 각각의 사용 목적을 정리해 주세요.",
+    "seen": "admin.google.com, 오류 문구의 '기관 관리자에게 문의'"
+  },
+  {
+    "term": "Organizational Unit",
+    "ko": "조직 단위(OU)",
+    "meaning": "학교 도메인 안의 계정과 크롬북을 '교사', '6학년', '전시용 기기'처럼 하위 단위로 묶어 서로 다른 앱·웹사이트·연령 정책을 적용하는 구조입니다. 교사 OU에서는 열리는 YouTube·외부 OAuth 앱·확장 프로그램이 학생 OU에서는 막혀 있을 수 있으므로 수업 전 반드시 학생 OU의 시험 계정으로 동작을 확인해야 합니다.",
+    "id": "playcheck",
+    "aka": [
+      "OU",
+      "학교 계정 그룹",
+      "교사·학생 OU"
+    ],
+    "ref": [
+      "Google Workspace Help · How the organizational structure works",
+      "https://knowledge.workspace.google.com/admin/users/advanced/how-the-organizational-structure-works?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "구글 관리 콘솔에서 교사·학생·학년별로 다른 정책을 적용하려고 나누는 계층 그룹",
+    "example": "교사 계정으로 시연할 때는 정상 작동하던 구글 시트 연동이 6학년 학생 OU 계정에서만 차단되어 시험 계정으로 다시 검증합니다.",
+    "contrast": "사용자나 기기는 한 번에 하나의 조직 단위에 속해 상위 설정을 물려받습니다. 사용자는 여러 그룹에 속할 수 있고 일부 서비스 설정도 그룹별로 다르게 적용할 수 있습니다.",
+    "say": "수업 전 점검표에 교사 계정뿐 아니라 학생 Organizational Unit 시험 계정에서 로그인과 저장을 각각 확인하는 항목을 추가해 주세요.",
+    "seen": "Google Admin Console → 디렉터리 → 조직 단위"
+  },
+  {
+    "term": "Third-Party App Access",
+    "ko": "타사 앱 접근 제어",
+    "meaning": "Google 관리 콘솔에서 앱별로 Trusted, Limited, Specific Google data, Blocked 중 하나를 고릅니다. 만 18세 미만으로 지정된 사용자는 미설정 앱 접근이 기본적으로 제한됩니다. 관리자는 Google 로그인에 필요한 기본 정보만 요청하는 앱을 허용할 수 있습니다.",
+    "id": "baas",
+    "aka": [
+      "외부 앱 접근 제한",
+      "Access blocked 오류",
+      "신뢰할 수 있는 앱 설정"
+    ],
+    "ref": [
+      "Google Workspace Help · Control which apps access Google Workspace data",
+      "https://knowledge.workspace.google.com/admin/apps/control-which-apps-access-google-workspace-data?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 5,
+    "era": "core",
+    "short": "학교 계정의 외부 앱 로그인과 Google 데이터 접근 범위를 정하는 관리자 설정",
+    "example": "학생 계정에서 과제 도구 접근이 차단되어 관리자가 필요한 데이터 범위와 허용할 조직 단위를 검토합니다.",
+    "contrast": "OAuth 클라이언트 설정이 올바르더라도 조직의 앱 접근 정책에 따라 로그인이 차단될 수 있습니다. 교사와 학생 계정에는 서로 다른 정책이 적용될 수 있습니다.",
+    "say": "Third-Party App Access로 로그인이 차단되면 오류 원인과 관리자에게 검토를 요청하는 방법을 보여 주고 학생 데이터 요청은 중단해 주세요.",
+    "seen": "Google Admin console → Security → Access and data control → API controls → Manage App Access",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Age-based Access Settings",
+    "ko": "연령 기반 접근 설정",
+    "meaning": "초·중·고 교육 기관에서는 만 18세 이상으로 따로 지정되지 않은 사용자에게 일부 Google 서비스의 연령 제한이 기본 적용됩니다. 미설정 타사 앱의 로그인 가능 여부는 연령 지정과 학교의 앱 접근 설정을 함께 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "만 18세 미만 라벨",
+      "연령별 서비스 제어",
+      "Under 18 설정"
+    ],
+    "ref": [
+      "Google Workspace Help · Control access to Google services by age",
+      "https://knowledge.workspace.google.com/admin/getting-started/editions/control-access-to-google-services-by-age?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "구글 교육판에서 만 18세 미만 사용자에게 추가 서비스와 미승인 외부 앱을 제한하는 설정",
+    "example": "신입 교사 계정이 만 18세 이상 조직 단위로 옮겨지지 않아 추가 서비스 메뉴가 보이지 않아 관리자에게 연령 설정 조정을 요청합니다.",
+    "contrast": "개인 Google 계정은 생년월일로 나이를 따지지만, 학교 교육판은 관리 콘솔의 연령 기반 접근 설정(18세 미만/이상 라벨)으로 서비스 범위를 결정합니다.",
+    "say": "Google Workspace의 Age-based Access Settings로 추가 서비스가 닫힌 학생 계정을 고려해 외부 Google API 의존을 최소한으로 줄여 주세요.",
+    "seen": "Google Admin Console → 계정 → 계정 설정 → 연령 기반 액세스 설정",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Google Classroom",
+    "ko": "구글 클래스룸",
+    "meaning": "교사가 수업 자료와 웹앱 링크를 배포하고 과제 제출 상태를 확인하는 Google 서비스입니다. 웹앱에 Classroom 공유 버튼을 넣으면 교사가 공유 창에서 수업과 게시 유형을 선택해 과제 등을 작성할 수 있습니다.",
+    "id": "deploy",
+    "aka": [
+      "클래스룸",
+      "Classroom 공유 버튼",
+      "과제 연동"
+    ],
+    "ref": [
+      "Google Classroom Help · About Classroom",
+      "https://support.google.com/edu/classroom/answer/6020279?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "수업 과제 배부·제출과 외부 웹앱 링크 공유를 한곳에서 묶는 학교용 학습 관리 도구",
+    "example": "분수 연습 앱의 공유 버튼을 누른 교사가 자기 반을 선택하고 과제 안내를 작성해 게시합니다.",
+    "contrast": "Google Classroom은 링크 배포와 과제 관리 허브이고, 게임 점수 자동 저장이나 실시간 대전은 별도 백엔드나 Apps Script로 구현합니다.",
+    "say": "교사가 현재 활동 링크로 과제 작성 창을 열 수 있게 Google Classroom 공유 버튼을 교사용 패널에 추가해 주세요.",
+    "seen": "classroom.google.com, 교사용 웹앱의 'Classroom에 공유' 버튼"
+  },
+  {
+    "term": "Google Forms",
+    "ko": "구글 설문지",
+    "meaning": "서버를 직접 만들지 않고도 활동 소감이나 퀴즈 응답을 모을 수 있습니다. 응답을 저장할 스프레드시트를 연결하면 새 응답이 행으로 추가됩니다. 설문 제출 이벤트에 설치형 트리거를 등록해 요약 표를 갱신할 수도 있습니다.",
+    "id": "local",
+    "aka": [
+      "구글 폼",
+      "설문 시트 연동",
+      "사전 채우기 링크"
+    ],
+    "ref": [
+      "Google Docs Editors Help · Choose where to save form responses",
+      "https://support.google.com/docs/answer/2917686?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "응답을 모으고 필요하면 Google Sheets에 연결해 자동 저장하는 설문 도구",
+    "example": "학급 독서 소감 앱의 백엔드를 직접 짜는 대신 구글 설문지 응답 시트와 Apps Script로 제출 목록을 자동 정리합니다.",
+    "contrast": "구글 설문지는 정해진 문항 입력·수집에 강하지만, 실시간 타이머·애니메이션·맞춤 피드백이 필요한 게임 화면은 직접 만든 웹앱이 적합합니다.",
+    "say": "웹 게임 종료 화면에서 별도 서버 없이 점수와 활동 번호를 Google Forms 사전 채우기 링크로 넘길 수 있게 URL 생성 함수를 짜 주세요.",
+    "seen": "Google Forms → Responses → More → Select destination for responses"
+  },
+  {
+    "term": "Google Apps Script",
+    "ko": "구글 앱스 스크립트",
+    "meaning": "Google Sheets, Docs, Forms, Drive, Gmail을 JavaScript로 연결하고 doGet·doPost 함수를 이용해 웹앱을 배포할 수 있는 클라우드 환경입니다. 별도 서버를 설치하지 않아도 학급 점수를 모으고 시트를 정리할 수 있으며, 실행 방식과 계정에 따라 적용되는 할당량을 확인해야 합니다.",
+    "id": "serverapi",
+    "aka": [
+      "GAS",
+      "앱스 스크립트",
+      "script.google.com"
+    ],
+    "ref": [
+      "Google for Developers · Google Apps Script overview",
+      "https://developers.google.com/apps-script/overview?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 5,
+    "era": "core",
+    "short": "별도 서버 없이 Google 클라우드에서 JavaScript로 시트·문서·웹앱을 자동화하는 플랫폼",
+    "example": "구글 시트의 '확장 프로그램 → Apps Script'를 열어 체육대회 응원 투표 결과를 새 행으로 저장하는 `doPost` 함수를 배포합니다.",
+    "contrast": "Apps Script는 Google Workspace 자동화와 소규모 시트 수집에 간편하지만, 학생별 개별 로그인과 행 단위 보안 조회가 필요하면 Supabase 같은 BaaS가 적합합니다.",
+    "say": "구글 시트에 퀴즈 점수를 기록하고 JSON 응답을 돌려주는 Google Apps Script 웹앱 기본 코드와 배포 순서를 작성해 주세요.",
+    "seen": "Google Sheets 메뉴 → 확장 프로그램 → Apps Script, script.google.com"
+  },
+  {
+    "term": "Google Sheets API",
+    "ko": "구글 시트 API",
+    "meaning": "웹앱이나 서버가 HTTP로 시트의 값을 읽고 쓰거나 서식을 바꾸는 API입니다. 기본 분당 한도는 읽기와 쓰기 각각 프로젝트당 300회, 같은 프로젝트에서 사용자당 60회입니다. 한 서비스 계정으로 처리하는 요청은 같은 사용자로 집계되므로 실제 프로젝트 할당량을 확인하고 429 오류에는 재시도 간격을 늘립니다.",
+    "id": "serverapi",
+    "aka": [
+      "Sheets API v4",
+      "스프레드시트 REST API"
+    ],
+    "ref": [
+      "Google for Developers · Google Sheets API Usage limits",
+      "https://developers.google.com/workspace/sheets/api/limits?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "외부 웹앱이나 서버가 HTTP 요청으로 구글 스프레드시트를 직접 읽고 쓰는 공식 API",
+    "example": "Next.js 서버 API 라우트에서 Google Sheets API로 문제 은행 시트를 읽어 캐시한 뒤 학생 30명에게 전달합니다.",
+    "contrast": "Apps Script는 Google 안에서 돌아가는 스크립트이고, Google Sheets API는 내 외부 서버가 Google Cloud 인증으로 시트에 직접 통신하는 인터페이스입니다.",
+    "say": "문제 은행 시트를 학생 요청마다 부르지 말고 서버에서 Google Sheets API로 한 번 읽어 5분간 캐시해 분당 한도를 넘기지 않게 해 주세요.",
+    "seen": "Google Cloud Console → API 및 서비스 → Google Sheets API, HTTP 429 오류",
+    "code": "GET https://sheets.googleapis.com/v4/spreadsheets/{id}/values/Sheet1!A1:D50",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Spreadsheet as Database",
+    "ko": "스프레드시트를 저장소로 쓰기",
+    "meaning": "수업 문제와 제출 결과를 교사가 표에서 직접 확인하고 수정할 수 있는 저장 방식입니다. 다음 행 번호를 직접 계산해 쓰면 동시 요청이 같은 행을 덮을 수 있고, Apps Script의 appendRow는 등호로 시작하는 값을 수식으로 해석합니다. 시트 공유만으로 학생별 읽기 권한을 행마다 나눌 수는 없습니다.",
+    "id": "baas",
+    "aka": [
+      "시트 DB",
+      "구글 시트 백엔드",
+      "Sheets Backend"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Class Sheet",
+      "https://developers.google.com/apps-script/reference/spreadsheet/sheet?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 5,
+    "era": "trend",
+    "short": "별도 데이터베이스 대신 구글 스프레드시트에 앱 데이터를 행 단위로 쌓고 관리하는 방식",
+    "example": "받아쓰기 문제 목록은 교사가 시트에서 바로 고치게 두고, 동시 제출이 몰리는 학급 랭킹은 정식 DB로 분리합니다.",
+    "contrast": "스프레드시트 저장소는 교사가 표를 직접 편집·열람하기 쉽지만, 동시 쓰기 성능·관계형 조인·행별 권한 분리에서는 데이터베이스(PostgreSQL·Supabase)에 못 미칩니다.",
+    "say": "학급 제출물을 시트에 저장할 때 서버에서 입력값을 검사하고 LockService로 잠근 구간 안에서 제출 ID의 중복 확인과 행 추가를 함께 처리해 주세요.",
+    "seen": "Apps Script의 sheet.appendRow(), Google Sheets 문제 은행 연동 패턴",
+    "code": "if (typeof submitId === \"string\" && /^[a-z0-9-]+$/i.test(submitId) && Number.isInteger(quizNo) && Number.isFinite(score)) sheet.appendRow([submitId, quizNo, score]);"
+  },
+  {
+    "term": "doGet / doPost",
+    "ko": "Apps Script 웹 앱 진입 함수",
+    "meaning": "Apps Script를 웹 앱으로 배포했을 때 브라우저가 주소로 조회 요청을 보내면 `doGet(e)`가, 게임이나 폼이 점수 데이터를 담아 전송하면 `doPost(e)`가 자동으로 호출됩니다. 전달받은 매개변수(`e.parameter`, `e.postData.contents`)를 검증한 뒤 시트에 기록하고 `ContentService`나 `HtmlService`로 결과를 돌려줍니다.",
+    "id": "serverapi",
+    "aka": [
+      "doGet",
+      "doPost",
+      "웹 앱 요청 처리 함수"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Web Apps",
+      "https://developers.google.com/apps-script/guides/web?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "Apps Script 웹 앱이 HTTP GET 조회와 POST 제출 요청을 받을 때 자동 실행되는 예약 함수",
+    "example": "도형 넓이 연습 웹앱에서 점수를 POST로 보내는데 Apps Script에 `doGet`만 작성해 두어 저장이 실행되지 않음을 발견하고 `doPost`를 추가합니다.",
+    "contrast": "도우미 함수는 다른 코드가 필요할 때 호출합니다. 웹 앱의 doGet과 doPost는 들어온 HTTP 요청의 메서드에 따라 Apps Script가 호출합니다.",
+    "say": "Apps Script에서 문제 목록 조회는 doGet으로, 점수 제출 저장은 doPost로 나누고 입력값 형식을 검사하는 코드를 작성해 주세요.",
+    "seen": "Apps Script Code.gs의 function doGet(e) / function doPost(e)",
+    "code": "function doGet() { return ContentService.createTextOutput(JSON.stringify({ status: \"ready\" })).setMimeType(ContentService.MimeType.JSON); }"
+  },
+  {
+    "term": "Web App Deployment",
+    "ko": "Apps Script 웹 앱 배포 설정",
+    "meaning": "Apps Script 편집기 오른쪽 상단 '배포'에서 웹 앱을 열 때 누구 권한으로 실행할지(나 / 접속하는 사용자)와 누가 열 수 있는지(나만 / 같은 학교 도메인 / 모든 사용자)를 따로 지정합니다. 코드를 고치고 저장만 해서는 `/exec` 배포 주소에 반영되지 않으며, 반드시 '배포 관리 → 새 버전'으로 갱신해야 바뀐 코드가 동작합니다.",
+    "id": "deploy",
+    "aka": [
+      "새 배포",
+      "배포 관리",
+      "실행 주체와 액세스 권한",
+      "exec URL"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Web Apps",
+      "https://developers.google.com/apps-script/guides/web?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 5,
+    "era": "core",
+    "short": "Apps Script를 웹 주소로 공개할 때 실행 주체·접근 범위·버전을 고정하는 설정",
+    "example": "시트 저장 버그를 고치고 저장했는데 학생 화면에서는 옛 오류가 계속 나와 배포 관리에서 새 버전으로 다시 배포합니다.",
+    "contrast": "실행 주체를 ‘나’로 정하면 배포자의 승인 범위에서 코드가 실행됩니다. 로그인 없이 열 수 있는지는 별도 접근 설정과 학교 정책에 달려 있으며 배포자 권한으로 처리할 요청은 서버에서 검증해야 합니다.",
+    "say": "학교 정책에 맞는 Web App Deployment의 실행 주체와 접근 대상을 각각 정리하고 점수 제출 외의 작업을 차단하는 서버 검증과 새 버전 배포 절차를 제안해 주세요.",
+    "seen": "Apps Script 편집기 상단 '배포 → 새 배포 / 배포 관리', `/exec` 주소"
+  },
+  {
+    "term": "Simple Trigger",
+    "ko": "단순 트리거",
+    "meaning": "시트에 연결된 스크립트에 onOpen이나 onEdit을 정의하면 편집 권한이 있는 사용자가 시트를 열거나 값을 직접 바꿀 때 실행됩니다. 스크립트로 셀을 바꿔도 onEdit은 호출되지 않습니다. 이런 단순 트리거는 승인받아야 하는 서비스에 접근할 수 없고 실행 시간도 30초로 제한됩니다.",
+    "id": "serverapi",
+    "aka": [
+      "onOpen",
+      "onEdit",
+      "기본 트리거"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Simple Triggers",
+      "https://developers.google.com/apps-script/guides/triggers?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "문서를 열거나 셀을 고칠 때 별도 승인 없이 자동 실행되는 Apps Script 예약 함수",
+    "example": "시트에서 체크박스를 누르면 메일을 보내려고 `onEdit`에 코드를 넣었다가 권한 오류로 막혀 설치형 트리거로 옮깁니다.",
+    "contrast": "단순 트리거는 함수 이름만 적으면 즉시 돌지만 권한이 막힌 서비스는 못 쓰고, 설치형 트리거는 승인을 한 번 받아 두면 이메일과 외부 API까지 실행할 수 있습니다.",
+    "say": "교사가 구글 시트를 열 때 상단에 '퀴즈 문제 검사' 맞춤 메뉴를 추가하는 Simple Trigger(onOpen) 함수를 만들어 주세요.",
+    "seen": "Apps Script의 function onOpen(e) / function onEdit(e)",
+    "code": "function onOpen() { SpreadsheetApp.getUi().createMenu(\"수업 도구\").addItem(\"점수 정리\", \"sortScores\").addToUi(); }",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Installable Trigger",
+    "ko": "설치형 트리거",
+    "meaning": "Apps Script의 트리거 메뉴나 코드로 실행할 함수와 이벤트를 등록합니다. 시간 기반 트리거는 정해진 시간대 안에서 실행 시각이 달라질 수 있습니다. 트리거를 만든 계정의 승인 범위에서 메일을 보내거나 외부 API를 호출할 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "시간 기반 트리거",
+      "Time-driven Trigger",
+      "onFormSubmit 트리거"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Installable Triggers",
+      "https://developers.google.com/apps-script/guides/triggers/installable?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "계정 권한으로 시간대나 설문 제출 등 지정 이벤트에 맞춰 실행하도록 등록하는 기능",
+    "example": "매일 아침 시간대에 청소 구역을 집계하도록 트리거를 등록하고 수업 전 마지막 갱신 시각을 확인합니다.",
+    "contrast": "단순 트리거는 정해진 함수 이름과 제한된 권한으로 동작합니다. 설치형 트리거는 실행할 함수를 직접 등록하고 시간 기반 실행이나 설문 제출도 선택할 수 있습니다.",
+    "say": "구글 설문지 응답이 제출될 때마다 자동으로 점수를 채점해 요약 시트에 기록하는 Installable Trigger용 함수와 설정 순서를 알려 주세요.",
+    "seen": "Apps Script 왼쪽 메뉴 '트리거(시계 아이콘) → 트리거 추가'"
+  },
+  {
+    "term": "Apps Script Quotas",
+    "ko": "Apps Script 실행 할당량",
+    "meaning": "일반 스크립트는 실행당 최대 6분, 사용자당 동시 실행은 최대 30개입니다. 맞춤 함수에는 더 짧은 시간 제한이 있고 메일·외부 요청 등에도 별도 할당량이 있습니다. 교사 한 명의 권한으로 학급 전체 요청을 처리하면 실행이 겹칠 수 있습니다.",
+    "id": "serverapi",
+    "aka": [
+      "앱스 스크립트 한도",
+      "동시 실행 30개",
+      "6분 실행 제한"
+    ],
+    "ref": [
+      "Google for Developers · Quotas for Google Services",
+      "https://developers.google.com/apps-script/guides/services/quotas?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 5,
+    "era": "core",
+    "short": "Apps Script의 1회 실행 시간·동시 실행 수·일일 API 호출 상한선",
+    "example": "교사 계정으로 실행되는 여러 학급의 제출이 겹쳐 일부 요청이 거절되자 제출 번호를 유지하면서 간격을 두고 재시도하게 합니다.",
+    "contrast": "구글 시트 파일의 최대 셀 수 한도는 저장 용량 제한이고, Apps Script 할당량은 코드 실행 시간과 동시 요청·일일 서비스 호출 제한입니다.",
+    "say": "교사 계정에 제출이 몰릴 때 Apps Script Quotas 초과 오류를 구분하고 같은 제출 ID로 제한된 횟수만 재시도하게 해 주세요.",
+    "seen": "Apps Script 실행 로그의 'Service invoked too many times'·'Exceeded maximum execution time' 오류",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "LockService",
+    "ko": "Apps Script 동시 실행 잠금",
+    "meaning": "학급 학생 여러 명이 동시에 퀴즈를 제출하면 두 실행이 같은 빈 행을 동시에 덮어쓰거나 중복 제출 번호를 두 줄 넣는 경합이 생깁니다. `LockService.getScriptLock()`으로 잠금을 만들고 `waitLock()`으로 차례를 얻은 뒤 시트 쓰기와 `SpreadsheetApp.flush()`를 마치고 `finally`에서 `releaseLock()`을 호출해야 안전합니다.",
+    "id": "serverapi",
+    "aka": [
+      "getScriptLock",
+      "waitLock",
+      "시트 동시 쓰기 방지"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Class LockService",
+      "https://developers.google.com/apps-script/reference/lock/lock-service?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "같은 잠금을 쓰는 실행이 동시에 공유 자료를 바꾸지 못하게 하는 Apps Script 서비스",
+    "example": "같은 제출 번호가 시트에 두 줄씩 쌓이던 문제를 `LockService`로 잠그고 기존 번호 검사 뒤 새 번호만 추가하게 고쳐 해결합니다.",
+    "contrast": "getScriptLock은 같은 스크립트의 사용자 전체에서 잠근 구간을 보호하고 getUserLock은 같은 사용자의 실행끼리만 제한합니다. 다른 프로젝트나 시트에서 직접 한 편집까지 잠기지는 않습니다.",
+    "say": "doPost 점수 저장 코드에 LockService의 getScriptLock과 waitLock, SpreadsheetApp.flush, finally releaseLock 순서를 적용해 주세요.",
+    "seen": "Apps Script 코드의 LockService.getScriptLock().waitLock(30000)",
+    "code": "const lock = LockService.getScriptLock(); lock.waitLock(30000);\ntry { saveIfNew(); SpreadsheetApp.flush(); } finally { lock.releaseLock(); }"
+  },
+  {
+    "term": "PropertiesService",
+    "ko": "Apps Script 속성 저장소",
+    "meaning": "시트 ID 같은 설정을 코드와 분리해 저장하고 필요할 때 읽습니다. 스크립트·사용자·문서 속성은 공유 범위가 다릅니다. 스크립트 속성은 프로젝트 편집자가 코드로 읽을 수 있으므로 학생과 편집 권한을 공유하는 프로젝트에 비밀값을 넣지 않습니다.",
+    "id": "safecheck",
+    "aka": [
+      "Script Properties",
+      "스크립트 속성",
+      "Apps Script 환경 변수"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Properties Service",
+      "https://developers.google.com/apps-script/guides/properties?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "Apps Script가 설정을 문자열 키와 값으로 저장하고 읽는 서비스",
+    "example": "다른 반 교사에게 나눠 줄 양식에서 기존 학급 시트 ID를 빼고 각 교사가 스크립트 속성에 자기 시트 ID를 등록하게 합니다.",
+    "contrast": "스크립트 속성은 프로젝트가 공유하고 사용자 속성은 현재 사용자별로 구분합니다. 비밀 키는 신뢰할 수 있는 서버에서만 사용하고 화면 코드나 응답에 넣지 않습니다.",
+    "say": "대상 시트 ID를 PropertiesService로 읽고 설정이 없으면 쓰기 전에 중단해 교사에게 설정 방법을 안내해 주세요.",
+    "seen": "Apps Script 프로젝트 설정 → 스크립트 속성, PropertiesService.getScriptProperties()",
+    "code": "const sheetId = PropertiesService.getScriptProperties().getProperty(\"SHEET_ID\");"
+  },
+  {
+    "term": "ContentService",
+    "ko": "Apps Script JSON·텍스트 응답 서비스",
+    "meaning": "Apps Script 웹 앱이 JSON이나 CSV 같은 텍스트를 반환할 때 사용합니다. 응답은 script.googleusercontent.com의 일회용 주소로 이동하므로 HTTP 클라이언트가 리다이렉트를 따라야 합니다. 브라우저에서 다른 출처의 응답을 읽으려면 CORS 허용 여부도 확인합니다.",
+    "id": "serverapi",
+    "aka": [
+      "createTextOutput",
+      "script.googleusercontent.com",
+      "앱스 스크립트 API 응답"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Content Service",
+      "https://developers.google.com/apps-script/guides/content?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "Apps Script 웹 앱에서 JSON이나 일반 텍스트 데이터를 HTTP 응답으로 돌려주는 서비스",
+    "example": "학급 칭찬 스티커 기록은 시트에 저장됐는데 브라우저에서 JSON 응답을 못 읽어 ContentService의 리다이렉트와 Content-Type 헤더를 점검합니다.",
+    "contrast": "HtmlService는 완성된 웹페이지 HTML 화면을 내려주고, ContentService는 다른 웹앱이 데이터로 받아 쓸 JSON·CSV·텍스트 본문만 내려줍니다.",
+    "say": "Apps Script doPost가 저장한 접수 번호를 ContentService의 JSON 응답으로 반환하고 클라이언트 fetch가 리다이렉트를 따라 읽게 해 주세요.",
+    "seen": "Apps Script의 ContentService.createTextOutput(), Network 탭의 script.googleusercontent.com 302 이동",
+    "code": "function doGet() { return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON); }"
+  },
+  {
+    "term": "HtmlService",
+    "ko": "Apps Script HTML 화면 서비스",
+    "meaning": "외부 정적 호스팅을 따로 두지 않고 Apps Script 프로젝트 안에 HTML 파일을 함께 넣어 웹 앱 화면이나 구글 시트 오른쪽 사이드바 도구를 띄울 때 씁니다. 화면 안의 자바스크립트는 `google.script.run`으로 서버 측 Apps Script 함수를 부를 수 있지만, 페이지 전체가 iframe 샌드박스 안에 감싸여 열려 일부 브라우저 API와 모바일 반응형에 제약이 생깁니다.",
+    "id": "webui",
+    "aka": [
+      "createHtmlOutputFromFile",
+      "시트 사이드바 UI"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script HTML Service",
+      "https://developers.google.com/apps-script/guides/html?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 3,
+    "era": "core",
+    "short": "Apps Script 프로젝트 안에서 웹페이지나 시트 사이드바 UI를 직접 띄우는 서비스",
+    "example": "구글 시트 오른쪽에 문제 일괄 검수 버튼을 둔 교사용 사이드바를 `HtmlService`로 띄워 시트 안에서 바로 작업합니다.",
+    "contrast": "외부 정적 호스팅(Cloudflare Pages)은 자유로운 도메인·PWA·오프라인을 지원하지만, HtmlService는 구글 시트 내부 사이드바·대화상자 제작에 바로 붙이기 좋습니다.",
+    "say": "구글 시트에서 선택한 문항 행을 미리보기로 확인하는 교사용 사이드바를 HtmlService와 google.script.run으로 만들어 주세요.",
+    "seen": "Apps Script의 HtmlService.createHtmlOutputFromFile(), Google Sheets 맞춤 사이드바",
+    "code": "function showQuiz() { const page = HtmlService.createHtmlOutputFromFile(\"index\").setTitle(\"학급 퀴즈 관리\"); SpreadsheetApp.getUi().showSidebar(page); }"
+  },
+  {
+    "term": "Container-bound Script",
+    "ko": "문서 종속 스크립트",
+    "meaning": "시트·문서·프레젠테이션·설문 파일에 연결되어 그 파일을 복사할 때 함께 복제되는 스크립트입니다. 시트 메뉴나 사이드바에서 실행하면 getActiveSpreadsheet()로 해당 파일에 접근할 수 있습니다. 웹 앱으로 실행할 때는 이 방식에 의존하지 말고 대상 파일을 명시합니다.",
+    "id": "serverapi",
+    "aka": [
+      "Bound Script",
+      "바운드 스크립트",
+      "시트 내장 스크립트"
+    ],
+    "ref": [
+      "Google for Developers · Container-bound Scripts",
+      "https://developers.google.com/apps-script/guides/bound?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 3,
+    "era": "core",
+    "short": "특정 구글 시트·문서·설문 파일 안에 붙어 생성되어 함께 복사되는 Apps Script",
+    "example": "학급 출석 시트 안에 종속 스크립트를 만들어 두어 다른 반 교사가 시트 사본만 만들어도 같은 자동 집계 메뉴를 그대로 씁니다.",
+    "contrast": "독립형 스크립트(Standalone Script)는 드라이브에 따로 존재해 여러 파일을 ID로 열어 다루고, 문서 종속 스크립트는 한 파일에 붙어 분리할 수 없습니다.",
+    "say": "시트의 맞춤 메뉴에서 실행하는 집계 함수가 사본에서도 그 파일을 읽도록 Container-bound Script의 getActiveSpreadsheet()를 사용해 주세요.",
+    "seen": "Google Sheets → 확장 프로그램 → Apps Script",
+    "code": "const ss = SpreadsheetApp.getActiveSpreadsheet();"
+  },
+  {
+    "term": "UrlFetchApp",
+    "ko": "Apps Script 외부 HTTP 요청 서비스",
+    "meaning": "구글 시트나 Apps Script 웹앱에서 외부 날씨 API, 공공데이터 포털, 메신저 웹훅, AI API에 요청을 보낼 때 쓰는 내장 HTTP 클라이언트입니다. Google 서버에서 실행되므로 API 키를 학생 브라우저에 노출하지 않고 `PropertiesService`에서 꺼내 헤더에 실어 보낼 수 있으며, 일일 호출 할당량 제한을 받습니다.",
+    "id": "serverapi",
+    "aka": [
+      "UrlFetchApp.fetch",
+      "URL Fetch Service",
+      "스크립트 외부 API 호출"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Class UrlFetchApp",
+      "https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 3,
+    "era": "core",
+    "short": "Apps Script 서버에서 외부 웹사이트나 API로 HTTP 요청을 보내고 응답을 받는 서비스",
+    "example": "매일 아침 공공데이터 급식 API를 `UrlFetchApp.fetch()`로 불러와 학급 시간표 시트에 자동으로 채워 넣습니다.",
+    "contrast": "공개 API는 브라우저의 fetch로도 요청할 수 있습니다. 비밀 키가 필요하면 편집 권한을 제한한 서버 코드에서 UrlFetchApp으로 호출하고 화면에는 필요한 결과만 보냅니다.",
+    "say": "시트에서 공공데이터 급식 정보를 받아 오도록 UrlFetchApp.fetch 호출과 응답 상태 코드(200) 확인 코드를 작성해 주세요.",
+    "seen": "Apps Script 코드의 UrlFetchApp.fetch(url, options), script.external_request 권한",
+    "code": "const res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });"
+  },
+  {
+    "term": "clasp",
+    "ko": "Apps Script 로컬 CLI 도구",
+    "meaning": "브라우저의 Apps Script 웹 편집기에 코드를 일일이 복사·붙여넣기하지 않고, 내 컴퓨터 폴더에서 VS Code·Claude Code·Codex로 코드를 편집하고 Git으로 버전을 관리한 뒤 `clasp push`로 Google 서버에 반영하는 Node.js 도구입니다. 여러 파일로 커진 시트 연동 프로젝트를 AI와 협업할 때 실수를 줄여 줍니다.",
+    "id": "aitool",
+    "aka": [
+      "@google/clasp",
+      "Command Line Apps Script Projects",
+      "앱스 스크립트 CLI"
+    ],
+    "ref": [
+      "Google for Developers · Use the command-line interface with clasp",
+      "https://developers.google.com/apps-script/guides/clasp?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 3,
+    "era": "trend",
+    "short": "Apps Script 코드를 내 PC 편집기와 AI 코딩 도구·Git으로 개발하고 올리는 공식 CLI",
+    "example": "시트 점수 집계 스크립트가 5개 파일로 커지자 `clasp pull`로 로컬 폴더에 내려받아 Git 커밋과 AI 수정을 함께 관리합니다.",
+    "contrast": "웹 편집기는 브라우저에서 바로 한두 함수를 고치기 간편하지만, `clasp`는 로컬 Git 이력과 AI 코딩 에이전트 협업을 가능하게 합니다.",
+    "say": "기존 Apps Script 프로젝트를 로컬 폴더로 내려받아 Git으로 관리할 수 있게 clasp login부터 clone·push까지의 명령 순서를 정리해 주세요.",
+    "seen": "터미널의 npx @google/clasp, 프로젝트 폴더의 .clasp.json·appsscript.json",
+    "code": "npx @google/clasp versions"
+  },
+  {
+    "term": "A1 Notation",
+    "ko": "A1 셀 범위 표기법",
+    "meaning": "셀 위치를 열 문자와 행 번호로 적고 범위의 시작과 끝은 콜론으로 연결합니다. Google Sheets API에서 A1:B2는 첫 번째 보이는 시트의 범위를 가리키며 공백이 있는 시트 이름은 '1학기 점수'!A1:D처럼 감쌉니다. Apps Script에서 sheet.getRange('A1')은 해당 sheet의 A1을 읽거나 쓸 범위를 돌려줍니다.",
+    "id": "serverapi",
+    "aka": [
+      "A1 표기",
+      "셀 범위 문자열",
+      "Sheet1!A1:D10"
+    ],
+    "ref": [
+      "Google for Developers · Google Sheets API Overview",
+      "https://developers.google.com/workspace/sheets/api/guides/concepts?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "시트 이름과 열 알파벳·행 번호로 읽고 쓸 셀 영역을 가리키는 표준 문자열 표기",
+    "example": "시트 탭 이름을 '1학기 실험실'로 바꾼 뒤 API 조회가 실패해 A1 표기법에 작은따옴표를 둘러 오류를 고칩니다.",
+    "contrast": "R1C1 표기법은 행과 열을 모두 숫자로 적고, A1 표기법은 열을 알파벳(A, B, C)으로 적어 Google Sheets API와 엑셀 수식의 기본 규격으로 씁니다.",
+    "say": "시트 이름에 공백이나 한글이 들어가도 깨지지 않게 A1 Notation 범위 문자열을 안전하게 생성하는 함수를 만들어 주세요.",
+    "seen": "Google Sheets API의 range 매개변수, Apps Script의 getRange(\"Sheet1!A1:B2\")",
+    "code": "const range = `'1학기 점수'!A2:D100`;"
+  },
+  {
+    "term": "ValueInputOption",
+    "ko": "시트 입력 해석 옵션",
+    "meaning": "Google Sheets API의 `values.append`나 `values.update` 호출 시 필수로 넘기는 설정입니다. 학생이 입력한 자유 텍스트를 `USER_ENTERED`로 쓰면 `=`로 시작하는 글자가 수식으로 실행되거나 `01-03` 같은 번호가 날짜로 바뀌어 버리므로, 사용자 입력 데이터는 반드시 `RAW`로 저장해 수식 삽입과 형식 변형을 막습니다.",
+    "id": "safecheck",
+    "aka": [
+      "RAW vs USER_ENTERED",
+      "valueInputOption",
+      "시트 수식 해석 방지"
+    ],
+    "ref": [
+      "Google for Developers · Google Sheets API ValueInputOption",
+      "https://developers.google.com/workspace/sheets/api/reference/rest/v4/ValueInputOption?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "Sheets API로 값을 쓸 때 문자열 그대로 둘지(RAW) 수식·날짜로 해석할지(USER_ENTERED) 고르는 옵션",
+    "example": "학생 별명이 `=1+1`이나 `3-2`로 들어왔을 때 날짜나 수식으로 바뀌어 `valueInputOption`을 `RAW`로 바꿉니다.",
+    "contrast": "RAW는 받은 문자열을 그대로 기록하고 USER_ENTERED는 시트에서 직접 입력한 것처럼 해석합니다. CSV로 내보낼 때는 다른 프로그램에서 수식으로 읽히지 않게 별도 점검합니다.",
+    "say": "Google Sheets API로 학생 답안을 기록하는 코드에서 ValueInputOption을 RAW로 고정하고 수식 문자 시작 여부를 서버에서 한 번 더 검사해 주세요.",
+    "seen": "Google Sheets API 요청 쿼리 `?valueInputOption=RAW`",
+    "code": "const options = { valueInputOption: \"RAW\" };"
+  },
+  {
+    "term": "Service Account",
+    "ko": "구글 서비스 계정",
+    "meaning": "백엔드 프로그램이 자기 권한으로 Google API를 호출할 때 사용하는 계정입니다. 읽기만 필요한 시트라면 정책이 허용하는 경우 서비스 계정에 뷰어 권한만 부여합니다. 가능한 경우 별도 키 파일 없이 실행 환경의 서비스 계정으로 인증합니다.",
+    "id": "safecheck",
+    "aka": [
+      "서비스 계정",
+      "로봇 계정",
+      "서비스 계정 JSON 키"
+    ],
+    "ref": [
+      "Google Cloud Documentation · Service accounts overview",
+      "https://docs.cloud.google.com/iam/docs/service-account-overview?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "사람 로그인 대신 백엔드 서버가 Google Sheets 등 API에 접근할 때 쓰는 전용 계정",
+    "example": "Vercel 서버 함수가 학급 문제 시트를 읽도록 Google Cloud에서 서비스 계정을 만들고 시트 공유 대상에 서비스 계정 이메일만 뷰어로 추가합니다.",
+    "contrast": "사용자 OAuth는 로그인한 사람이 허용한 범위에서 실행합니다. 서비스 계정은 그 계정에 부여한 권한으로 실행하므로 비공개 키를 쓸 때는 서버에서만 관리하고 화면 코드나 공개 저장소에 넣지 않습니다.",
+    "say": "문제 은행 시트를 읽기만 하는 서버에서 Service Account에 최소 권한을 부여하고 장기 비공개 키 없이 인증할 방법을 먼저 확인해 주세요.",
+    "seen": "Google Cloud Console → IAM 및 관리자 → 서비스 계정, `.json` 비공개 키 파일"
+  },
+  {
+    "term": "Pilot Test",
+    "ko": "시범 적용(파일럿 테스트)",
+    "meaning": "만든 앱을 곧바로 전 학년이나 공개 수업에 투입하지 않고, 동료 교사나 한 모둠(3~5명)과 실제 교실 와이파이·태블릿에서 QR 접속부터 제출·종료까지 그대로 진행해 보는 사전 리허설입니다. 안내 문구의 모호함, 시간 배분, 학교 망 차단처럼 개발 PC에서는 보이지 않던 현장 결함을 미리 잡아냅니다.",
+    "id": "playcheck",
+    "aka": [
+      "파일럿 테스트",
+      "사전 시범 운영",
+      "소규모 리허설"
+    ],
+    "ref": [
+      "Nielsen Norman Group · Pilot Testing: Getting It Right (Before) the First Time",
+      "https://www.nngroup.com/articles/pilot-testing/"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 4,
+    "era": "core",
+    "short": "전체 학급·학년 배포 전에 소규모 인원으로 실제 수업 절차와 기기를 리허설하는 시험",
+    "example": "공개 수업 이틀 전 동학년 교사 3명과 교실 크롬북으로 시범 적용을 돌려 와이파이 차단과 제출 버튼 겹침을 미리 고칩니다.",
+    "contrast": "단위 테스트는 코드 함수의 계산이 맞는지 자동 검사하고, 시범 적용은 실제 교실 기기·네트워크·안내 절차 전체가 매끄럽게 이어지는지 사람과 함께 리허설합니다.",
+    "say": "본 수업 전 10분 안에 동료 교사와 진행할 Pilot Test 시나리오와 기기·네트워크·제출 점검표를 만들어 주세요.",
+    "seen": "수업 앱 배포 전 체크리스트, NN/g 사용자 조사 절차"
+  },
+  {
+    "term": "Heuristic Evaluation",
+    "ko": "휴리스틱 평가",
+    "meaning": "평가자가 앱을 사용해 보며 상태 표시, 되돌리기, 일관성, 실수 예방 같은 원칙을 지키는지 검토합니다. 예를 들어 닐슨의 10가지 원칙을 쓰면 제출 과정에서 진행 표시와 취소 수단이 빠진 곳을 찾아낼 수 있습니다.",
+    "id": "playcheck",
+    "aka": [
+      "사용성 원칙 점검",
+      "닐슨 10대 원칙",
+      "전문가 자가 검수"
+    ],
+    "ref": [
+      "Nielsen Norman Group · 10 Usability Heuristics for User Interface Design",
+      "https://www.nngroup.com/articles/ten-usability-heuristics/"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 3,
+    "era": "core",
+    "short": "평가자가 사용성 원칙에 비추어 화면과 조작 과정의 문제를 찾는 방법",
+    "example": "제출 버튼을 눌렀는데 로딩 표시가 없어 학생들이 다섯 번씩 연타할 위험을 휴리스틱 평가 체크리스트로 미리 발견합니다.",
+    "contrast": "사용자 테스트는 실제 사용자가 앱을 쓰는 모습을 관찰합니다. 휴리스틱 평가는 평가자가 화면과 조작 절차를 사용성 원칙에 대조합니다.",
+    "say": "현재 퀴즈 웹앱 화면을 닐슨 10원칙 기준 Heuristic Evaluation으로 점검해 상태 표시·실수 예방·되돌리기 누락 항목을 찾아 주세요.",
+    "seen": "UX 검수 체크리스트, NN/g 10 Usability Heuristics"
+  },
+  {
+    "term": "Sample Size",
+    "ko": "표본 크기",
+    "meaning": "비슷한 사용자층의 조작 문제를 찾는 정성 조사에서는 소수의 관찰로도 개선점을 발견할 수 있습니다. 두 화면의 완료율 차이를 비교할 때 필요한 인원은 예상 차이와 허용할 오차 등에 따라 달라지므로 한 반의 작은 차이만으로 우열을 확정하지 않습니다.",
+    "id": "playcheck",
+    "aka": [
+      "참여자 수",
+      "샘플 크기",
+      "표본 수 한계"
+    ],
+    "ref": [
+      "Nielsen Norman Group · How Many Test Users in a Usability Study?",
+      "https://www.nngroup.com/articles/how-many-test-users/"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 3,
+    "era": "core",
+    "short": "사용성 조사나 실험에서 실제로 관찰하거나 분석한 대상의 수",
+    "example": "한 반 24명을 A·B안 12명씩 나눠 비교한 클릭률 차이가 우연일 수 있음을 알고 표본 크기를 고려해 직접 관찰 메모를 함께 봅니다.",
+    "contrast": "정성 관찰에서는 적은 표본으로도 치명적 UI 결함을 찾을 수 있지만, 정량 지표 비교에서는 표본 크기가 작으면 오차 범위가 매우 커집니다.",
+    "say": "학급 25명 규모의 퀴즈 개선 실험에서 작은 Sample Size 때문에 숫자를 과잉 해석하지 않도록 관찰 기록과 함께 볼 요약 지표를 설계해 주세요.",
+    "seen": "A/B 테스트 계산기, NN/g 사용성 조사 인원 가이드"
+  },
+  {
+    "term": "Target Size",
+    "ko": "터치·클릭 대상 크기",
+    "meaning": "WCAG 2.2에서 포인터로 누르는 영역은 원칙적으로 AA 기준 24×24 CSS 픽셀, AAA 기준 44×44 CSS 픽셀 이상입니다. 문장 속 링크 등 예외가 있으며 AA에서는 작은 대상도 정해진 간격 조건을 충족하면 허용됩니다. 교실 태블릿에서는 옆 버튼을 잘못 누르지 않도록 실제 누르는 영역을 넉넉히 잡습니다.",
+    "id": "responsive",
+    "aka": [
+      "터치 영역 크기",
+      "버튼 최소 크기",
+      "WCAG 2.2 Target Size"
+    ],
+    "ref": [
+      "W3C · Understanding SC 2.5.8: Target Size (Minimum)",
+      "https://raw.githubusercontent.com/w3c/wcag/main/understanding/22/target-size-minimum.html"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 4,
+    "era": "core",
+    "short": "손가락이나 마우스로 실수 없이 누를 수 있도록 버튼에 확보해야 하는 최소 가로·세로 크기",
+    "example": "태블릿 받아쓰기 앱에서 작은 다시 듣기 아이콘을 누르려다 옆 제출 버튼을 자꾸 눌러 모든 버튼의 터치 영역을 44px 이상으로 키웁니다.",
+    "contrast": "시각적 아이콘 그림 크기는 20px로 작게 보이더라도, 패딩을 포함한 실제 클릭 영역(Target Size)은 44×44px 이상으로 넓혀 잡을 수 있습니다.",
+    "say": "태블릿 수업에서 오터치를 막도록 모든 버튼과 닫기 아이콘의 Target Size를 최소 44×44 CSS 픽셀 이상으로 맞추고 인접 간격을 확보해 주세요.",
+    "seen": "WCAG 2.2 성공 기준 2.5.8(최소 24px)·2.5.5(44px), Lighthouse 접근성 검사",
+    "code": ".icon-btn { min-width: 44px; min-height: 44px; }"
+  },
+  {
+    "term": "Three Flashes",
+    "ko": "광과민성 깜빡임 제한",
+    "meaning": "WCAG 2.2의 2.3.1(A)은 어느 1초 동안에도 섬광이 3회를 넘지 않거나 일반 섬광과 적색 섬광의 기준치 미만이어야 합니다. 2.3.2(AAA)는 기준치 예외 없이 3회 초과를 금지합니다. 교실 게임에서는 빠른 점멸을 없애고 색을 서서히 바꾸는 편이 안전합니다.",
+    "id": "motionpref",
+    "aka": [
+      "광과민성 발작 예방",
+      "초당 3회 초과 깜빡임 제한",
+      "Seizure Safety"
+    ],
+    "ref": [
+      "W3C · WCAG 2.2 SC 2.3.1: Three Flashes or Below Threshold",
+      "https://raw.githubusercontent.com/w3c/wcag/main/guidelines/sc/20/three-flashes-or-below-threshold.html"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 4,
+    "era": "core",
+    "short": "어느 1초 구간에서도 섬광이 3회를 넘지 않도록 하는 WCAG 강화 기준",
+    "example": "리듬 게임의 피버 모드에서 배경이 1초에 6번 번쩍이는 효과를 발견해 부드러운 테두리 발광 전환으로 교체합니다.",
+    "contrast": "동작 줄이기 설정(Reduced Motion)은 사용자 OS 설정에 따라 움직임을 덜어 내는 배려이고, 초당 3회 깜빡임 제한은 설정 여부와 무관하게 기본 화면부터 지켜야 하는 안전 기준입니다.",
+    "say": "게임의 피격·정답·경고 애니메이션을 점검해 Three Flashes 기준을 어기는 초당 3회 초과 깜빡임을 모두 완만한 색상 전환으로 바꿔 주세요.",
+    "seen": "WCAG 2.2의 2.3.1 Three Flashes or Below Threshold(A), 2.3.2 Three Flashes(AAA)"
+  },
+  {
+    "term": "Captions",
+    "ko": "자막(음성 대체 텍스트)",
+    "meaning": "청각 장애 학생뿐 아니라 이어폰 없이 태블릿 30대를 함께 쓰는 무음 교실 환경에서도 게임 설명 음성, 힌트 나레이션, 정답·오답 신호를 놓치지 않게 해 주는 텍스트 표시입니다. HTML `<video>`에는 `<track kind=\"captions\">` 파일을 붙이고, 게임 음성이나 효과음에는 화면 알림 문구를 함께 띄웁니다.",
+    "id": "audio",
+    "aka": [
+      "닫힌 자막",
+      "Closed Captions",
+      "영상·음성 자막"
+    ],
+    "ref": [
+      "MDN Web Docs · Understanding WCAG Perceivable",
+      "https://developer.mozilla.org/en-US/docs/Web/Accessibility/Guides/Understanding_WCAG/Perceivable"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 4,
+    "era": "core",
+    "short": "영상과 음성 안내, 주요 효과음 정보를 글자로 함께 보여 주는 접근성 요소",
+    "example": "영어 듣기 게임에 무음 모드에서도 지시문을 읽을 수 있게 자막 토글과 정답·오답 텍스트 배지를 함께 넣습니다.",
+    "contrast": "일반 외국어 번역 자막(Subtitles)은 대사 번역에 초점을 두지만, 접근성 자막(Captions)은 화자 구분과 경고음·종소리 같은 중요 소리 정보까지 글자로 전달합니다.",
+    "say": "수업 안내 영상에 WebVTT Captions 트랙을 연결하고 효과음 재생 시에도 화면 상단에 짧은 상태 문구가 함께 뜨게 해 주세요.",
+    "seen": "WCAG 2.2 성공 기준 1.2.2 Captions, HTML <track kind=\"captions\">",
+    "code": "<track kind=\"captions\" src=\"guide-ko.vtt\" srclang=\"ko\" label=\"한국어\" default>"
+  },
+  {
+    "term": "Privacy-First Analytics",
+    "ko": "개인정보 보호형 웹 분석",
+    "meaning": "방문자의 개인정보 수집을 줄이면서 페이지 조회 수나 로딩 속도 등을 집계합니다. 예를 들어 Cloudflare Web Analytics는 방문자 추적용 쿠키를 쓰지 않습니다. 도구를 붙이기 전에 페이지 주소나 수집 항목에 학생 정보가 섞이는지도 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "쿠키 없는 웹 분석",
+      "개인정보 보호형 애널리틱스",
+      "Cloudflare Web Analytics"
+    ],
+    "ref": [
+      "Cloudflare Docs · Cloudflare Web Analytics",
+      "https://developers.cloudflare.com/web-analytics/"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 4,
+    "era": "trend",
+    "short": "방문자를 추적하는 정보를 줄이며 이용 현황을 파악하는 분석 방식",
+    "example": "공개 수업 자료실에 기존 추적형 분석 스크립트 대신 쿠키를 쓰지 않는 Cloudflare Web Analytics를 붙여 조회 수만 봅니다.",
+    "contrast": "쿠키 미사용은 저장 방식에 관한 설명입니다. 쿠키를 쓰지 않아도 고유 식별자나 개인별 주소를 전송하면 방문자를 구별할 수 있습니다.",
+    "say": "우리 공개 교사용 가이드 사이트에서 추적 쿠키와 개인 식별자 없이 조회 수만 보도록 Privacy-First Analytics 도입 방법을 안내해 주세요.",
+    "seen": "Cloudflare 대시보드의 Web Analytics, Cloudflare Web Analytics 공식 소개"
+  },
+  {
+    "term": "Event Tracking",
+    "ko": "이벤트 추적",
+    "meaning": "페이지 주소만으로 알기 어려운 힌트 열기, 제출 성공, 오류 발생 같은 행동을 이벤트로 기록합니다. 수업 앱에서는 분석에 필요한 동작만 정하고 이름이나 답안 원문을 넣지 않습니다.",
+    "id": "playcheck",
+    "aka": [
+      "사용자 이벤트 기록",
+      "맞춤 이벤트",
+      "Custom Event"
+    ],
+    "ref": [
+      "Google Analytics Help · About events",
+      "https://support.google.com/analytics/answer/9322688?hl=en"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 3,
+    "era": "core",
+    "short": "단순 방문 수가 아니라 '퀴즈 시작'·'힌트 클릭'·'제출 완료' 같은 행동 단위를 세는 측정",
+    "example": "방탈출 게임에서 방 번호별 힌트 클릭 횟수를 따로 세어 두 번째 방에서 힌트 요청이 몰리는 점을 발견합니다.",
+    "contrast": "페이지뷰는 화면이 열린 횟수만 세고, 이벤트 추적은 버튼 클릭·완료·오류 같은 구체적 상호작용 발생 횟수를 셉니다.",
+    "say": "단일 페이지 퀴즈 앱에서 학생 식별 정보는 빼고 '시작·힌트·완료' 세 가지 익명 횟수만 기록하는 Event Tracking 헬퍼를 만들어 주세요.",
+    "seen": "Google Analytics의 Events 보고서, Google 태그의 gtag('event', ...) 호출",
+    "code": "gtag(\"event\", \"quiz_completed\", { stage: 3 });"
+  },
+  {
+    "term": "Telemetry",
+    "ko": "원격 측정(텔레메트리)",
+    "meaning": "프레임워크(Next.js·Expo·VS Code)나 앱 내부 SDK가 기능 사용 빈도, 기기 정보, 성능 지표를 제작사 서버로 보내는 자동 수집 체계입니다. 학교 PC에서 개발 도구를 설치하거나 학급 앱에 외부 라이브러리를 붙일 때 원치 않는 원격 측정이 켜져 있는지 확인하고 필요하면 비활성화 옵션을 지정합니다.",
+    "id": "safecheck",
+    "aka": [
+      "텔레메트리",
+      "사용 데이터 자동 전송",
+      "NEXT_TELEMETRY_DISABLED"
+    ],
+    "ref": [
+      "NIST CSRC Glossary · telemetry",
+      "https://csrc.nist.gov/glossary/term/telemetry"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 3,
+    "era": "core",
+    "short": "앱이나 개발 도구가 실행 환경·오류·사용 통계를 원격 서버로 자동 전송하는 기능",
+    "example": "학교 컴퓨터실에 개발 환경을 세팅하면서 Next.js의 기본 익명 텔레메트리 전송을 끄는 환경 변수를 설정합니다.",
+    "contrast": "이벤트 추적은 어떤 행동이 일어났는지 기록하는 방법이고, 원격 측정은 측정값을 다른 시스템으로 보내는 방식입니다. 클릭 횟수도 서버로 보내면 원격 측정 자료가 될 수 있습니다.",
+    "say": "이 프로젝트의 개발 도구와 라이브러리에 외부 서버로 자동 전송되는 Telemetry 설정이 있는지 찾아 끄는 환경 변수를 정리해 주세요.",
+    "seen": "Next.js의 NEXT_TELEMETRY_DISABLED 환경 변수, next telemetry 명령",
+    "code": "export NEXT_TELEMETRY_DISABLED=1"
+  },
+  {
+    "term": "Opt-in / Opt-out",
+    "ko": "명시적 참여 / 거부 의사 표시",
+    "meaning": "Opt-in은 이용자가 먼저 선택해야 기능을 켜고, Opt-out은 기본으로 제공하되 이용자가 거부할 수 있게 합니다. 동의를 근거로 학생 개인정보를 처리한다면 미리 선택된 체크박스에 의존하지 말고 동의 절차와 철회 방법을 마련합니다.",
+    "id": "safecheck",
+    "aka": [
+      "옵트인",
+      "옵트아웃",
+      "동의 철회"
+    ],
+    "ref": [
+      "European Commission · Principles of the GDPR",
+      "https://commission.europa.eu/law/law-topic/data-protection/information-business-and-organisations/principles-gdpr_en"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 4,
+    "era": "core",
+    "short": "직접 체크해야 수집을 시작하는 방식(Opt-in)과 기본 수집 뒤 끄게 하는 방식(Opt-out)",
+    "example": "학급 소식지 이메일 구독 체크박스가 기본 선택되어 있던 코드를 기본 해제 상태의 Opt-in 방식으로 고칩니다.",
+    "contrast": "Opt-in은 동의 전까지 수집하지 않는 보수적 기본값이고, Opt-out은 거부 의사를 밝히기 전까지 자동 적용되는 기본값입니다.",
+    "say": "알림 수신과 사용 통계 수집 체크박스를 기본 해제된 Opt-in 방식으로 만들고 설정 화면에서 언제든 끌 수 있게 구현해 주세요.",
+    "seen": "개인정보 수집 동의 체크박스, 앱 설정의 '사용 데이터 공유' 토글"
+  },
+  {
+    "term": "Data Masking",
+    "ko": "데이터 마스킹",
+    "meaning": "이름·이메일·답안 등 민감한 내용을 기록하거나 보여 줄 때 일부 또는 전부를 다른 문자로 가리는 방법입니다. Microsoft는 만 18세 미만을 대상으로 하는 사이트나 앱에 Clarity를 사용하지 않도록 안내합니다. 학생용 화면에는 이 도구를 넣지 않고 서버 로그에서도 불필요한 입력값을 제외합니다.",
+    "id": "safecheck",
+    "aka": [
+      "마스킹 처리",
+      "민감 화면 가리기",
+      "Clarity Masking"
+    ],
+    "ref": [
+      "Microsoft Learn · Clarity FAQ",
+      "https://learn.microsoft.com/en-us/clarity/faq"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 4,
+    "era": "core",
+    "short": "세션 녹화·로그·화면 공유에서 학생 이름과 입력칸 내용을 가려 노출을 막는 처리",
+    "example": "성인 교사 전용 체험 페이지에서 Clarity가 기본으로 가리는 입력란 외에 결과 카드에도 마스킹 속성을 지정합니다.",
+    "contrast": "암호화는 키를 써서 복호화할 수 있게 데이터를 변환합니다. 화면 마스킹은 표시 내용을 가릴 뿐 원본 데이터나 별도의 네트워크 요청까지 지우지 않습니다.",
+    "say": "학생용 화면에서 세션 녹화 도구를 제외하고 서버 오류 로그에 Data Masking을 적용한 뒤 이름과 답안 원문이 남지 않는지 검사해 주세요.",
+    "seen": "Microsoft Clarity 설정의 Masking 모드, HTML `data-clarity-mask=\"true\"`",
+    "code": "<div data-clarity-mask=\"true\" class=\"teacher-preview\">...</div>",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Bounce Rate",
+    "ko": "이탈률(비참여 방문 비율)",
+    "meaning": "GA4의 참여 세션은 설정한 기준 시간보다 길거나, 핵심 이벤트가 발생하거나, 페이지 또는 화면 조회가 2회 이상인 세션입니다. 기본 기준 시간은 10초이며 조정할 수 있습니다. 짧은 단일 화면 활동은 일반 클릭을 기록해도 이탈로 잡힐 수 있습니다.",
+    "id": "playcheck",
+    "aka": [
+      "바운스율",
+      "비참여 세션 비율"
+    ],
+    "ref": [
+      "Google Analytics Help · [GA4] Engagement rate and bounce rate",
+      "https://support.google.com/analytics/answer/12195621?hl=en"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 3,
+    "era": "core",
+    "short": "GA4에서 전체 세션 중 참여 세션에 해당하지 않는 비율",
+    "example": "공개 수업 자료 페이지의 이탈률이 85%로 높게 나와 모바일 첫 화면 로딩 속도와 시작 버튼 가시성을 점검합니다.",
+    "contrast": "Bounce Rate는 재방문을 포함한 전체 세션을 기준으로 합니다. 단계 이탈률은 특정 단계에 도달한 사용자 중 다음 단계로 넘어가지 못한 비율입니다.",
+    "say": "GA4에서 짧은 퀴즈 완료가 Bounce Rate에 어떻게 반영되는지 확인하고 완료 이벤트의 핵심 이벤트 지정 여부와 참여 시간 설정을 점검해 주세요.",
+    "seen": "Google Analytics 4 보고서의 이탈률(Bounce rate)·참여율(Engagement rate)",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Active Users",
+    "ko": "활성 사용자 수(DAU·MAU)",
+    "meaning": "일간·주간·월간 기준으로 구분하며 어떤 활동을 셀지는 서비스마다 다릅니다. GA4 웹에서는 참여 세션 외에 first_visit 이벤트나 engagement_time_msec 값이 수집된 경우도 포함될 수 있습니다. 공용 기기는 여러 학생을 한 명으로, 임시 프로필은 한 학생을 여러 명으로 셀 수 있습니다.",
+    "id": "playcheck",
+    "aka": [
+      "DAU",
+      "WAU",
+      "MAU",
+      "활성 이용자"
+    ],
+    "ref": [
+      "Google Analytics Help · [GA4] Understand user metrics",
+      "https://support.google.com/analytics/answer/12253918?hl=en"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 3,
+    "era": "core",
+    "short": "정해진 기간에 분석 도구가 활동 기준을 충족했다고 집계한 고유 사용자 수",
+    "example": "전교생이 쓰는 학급 문고 추천 앱의 월간 활성 사용자 수가 예상보다 낮아 공용 태블릿 브라우저가 한 기기로 묶여 집계되는 점을 확인합니다.",
+    "contrast": "누적 가입자 수는 활동하지 않는 계정도 포함합니다. 활성 사용자 수는 설정한 기간과 활동 기준에 따라 달라지며 실제 학생 수와 일치하지 않을 수 있습니다.",
+    "say": "공용 태블릿 환경의 한계를 감안해 브라우저 단위 Active Users 대신 학급 코드별 일간 참여 제출 건수를 함께 집계하는 대시보드를 만들어 주세요.",
+    "seen": "Google Analytics 4의 Active users 측정항목, 사용자 지표 안내의 Total users와 Active users"
+  },
+  {
+    "term": "Drop-off Rate",
+    "ko": "단계 이탈률",
+    "meaning": "해당 단계에 도달한 사용자 중 정해진 순서와 시간 안에 다음 단계를 완료하지 않은 사용자의 비율입니다. 실제 포기뿐 아니라 단계 건너뛰기나 측정 누락도 이탈로 잡힐 수 있으므로 화면과 기록을 함께 확인합니다.",
+    "id": "playcheck",
+    "aka": [
+      "중도 이탈률",
+      "Abandonment Rate",
+      "문항 이탈률"
+    ],
+    "ref": [
+      "Google Analytics Help · [GA4] Funnel exploration",
+      "https://support.google.com/analytics/answer/9327974?hl=en"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 3,
+    "era": "core",
+    "short": "한 단계에 도달한 사용자 중 정한 조건에 맞게 다음 단계에 도달하지 않은 비율",
+    "example": "10문항 역사 퀴즈에서 4번 문항을 넘어가며 단계 이탈률이 40%로 튀어 확인해 보니 해당 문항 이미지가 깨져 있었습니다.",
+    "contrast": "Funnel은 단계별 통과 인원을 시각화한 분석 도구이고, Drop-off Rate는 그 각 단계 사이에서 빠져나간 비율 자체를 뜻하는 수치입니다.",
+    "say": "같은 활동에서 중복 클릭을 제외하고 단계별 도달 인원과 그중 다음 단계로 넘어간 인원으로 Drop-off Rate를 구하되 도달자가 없으면 계산에서 빼 주세요.",
+    "seen": "GA4 Funnel exploration의 이탈률(Abandonment / Drop-off)"
+  },
+  {
+    "term": "UTF-8 BOM",
+    "ko": "UTF-8 바이트 순서 표시(엑셀 한글 깨짐 방지)",
+    "meaning": "UTF-8로 저장한 CSV를 Windows Excel에서 바로 열면 인코딩을 잘못 인식해 한글이 깨질 수 있습니다. 파일 맨 앞에 U+FEFF를 넣으면 UTF-8에서 EF BB BF로 기록되어 Excel이 인코딩을 판단하는 데 도움이 됩니다.",
+    "id": "local",
+    "aka": [
+      "BOM",
+      "Byte Order Mark",
+      "\\uFEFF",
+      "CSV 엑셀 한글 깨짐"
+    ],
+    "ref": [
+      "Unicode Consortium · FAQ - UTF-8, UTF-16, UTF-32 & BOM",
+      "https://www.unicode.org/faq/utf_bom.html"
+    ],
+    "group": "기획·디자인",
+    "sub": "검증과 데이터",
+    "star": 4,
+    "era": "core",
+    "short": "CSV 파일 맨 앞에 붙여 Windows Excel에서 한글이 깨지지 않게 알리는 3바이트 서명",
+    "example": "구구단 달리기 결과 CSV를 내려받아 학교 Windows PC 엑셀에서 열었더니 한글이 깨져 다운로드 코드 맨 앞에 `\\uFEFF`를 붙여 해결합니다.",
+    "contrast": "일반 JSON이나 소스 코드 파일에는 BOM을 넣지 않는 편이 표준이지만, 교사가 Excel로 바로 열어 보는 한글 CSV 내보내기 파일에는 UTF-8 BOM을 붙이는 것이 실용적입니다.",
+    "say": "학급 활동 결과 CSV 내보내기 함수에서 Windows Excel 한글 깨짐을 막도록 문자열 맨 앞에 UTF-8 BOM(\\uFEFF)을 포함해 Blob을 생성해 주세요.",
+    "seen": "CSV 다운로드 코드의 `\"\\uFEFF\" + csvText`, 편집기 상태바의 `UTF-8 with BOM`",
+    "code": "const blob = new Blob([\"\\uFEFF\" + csv], { type: \"text/csv;charset=utf-8\" });"
+  },
+  {
+    "term": "Unverified App Warning",
+    "ko": "Google 미확인 앱 경고",
+    "meaning": "민감하거나 제한된 OAuth 권한을 요청하는 앱이 Google 검증을 마치지 않았거나 테스트 중일 때 표시될 수 있습니다. 학생에게 경고를 무시하게 안내하지 말고 요청 권한과 배포 대상, 검증 필요 여부를 확인합니다.",
+    "id": "safecheck",
+    "aka": [
+      "Google에서 확인하지 않은 앱",
+      "확인되지 않은 앱 화면",
+      "OAuth 앱 검증 경고"
+    ],
+    "ref": [
+      "Google Cloud Help · Unverified apps",
+      "https://support.google.com/cloud/answer/7454865?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 5,
+    "era": "core",
+    "short": "Google 검증을 거치지 않은 OAuth 앱이나 Apps Script가 민감 권한을 요청할 때 뜨는 경고 화면",
+    "example": "동료 교사에게 공유한 시트 자동화 스크립트를 처음 실행하자 미확인 앱 경고가 떠서 꼭 필요한 권한만 남기도록 범위를 줄입니다.",
+    "contrast": "기관 정책 때문에 접근이 차단되는 경우와 Google이 앱을 확인하지 못했다는 경고는 원인이 다릅니다. 차단 안내의 세부 사유와 OAuth 검증 상태를 따로 확인합니다.",
+    "say": "Unverified App Warning을 본 학생이 승인을 중단할 수 있게 안내하고 요청 권한 중 불필요한 것과 Google 검증이 필요한 항목을 구분해 주세요.",
+    "seen": "Google OAuth 동의 화면의 'Google hasn't verified this app' 경고 창"
+  },
+  {
+    "term": "appsscript.json",
+    "ko": "Apps Script 매니페스트 파일",
+    "meaning": "프로젝트 설정에서 매니페스트 파일 표시를 켜면 편집할 수 있습니다. timeZone에 Asia/Seoul 같은 시간대를 넣고 oauthScopes에는 실제 호출에 필요한 권한 주소만 배열로 지정합니다. 시트 안에서 실행하는 문서 종속 함수라면 현재 파일 전용 권한으로 충분한지 검토합니다.",
+    "id": "safecheck",
+    "aka": [
+      "Apps Script Manifest",
+      "앱스 스크립트 설정 파일",
+      "oauthScopes 설정"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Manifests",
+      "https://developers.google.com/apps-script/concepts/manifests?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 4,
+    "era": "core",
+    "short": "Apps Script의 시간대·권한·실행 환경 등을 선언하는 JSON 설정 파일",
+    "example": "시트 하나만 다루는 스크립트가 전체 드라이브 권한을 요구해 `appsscript.json`의 `oauthScopes`를 현재 시트 전용 범위로 좁힙니다.",
+    "contrast": "`Code.gs`는 실행할 자바스크립트 로직을 적고, `appsscript.json`은 스크립트가 요구하는 권한 범위·시간대·런타임 버전을 선언합니다.",
+    "say": "현재 스프레드시트의 메뉴로만 실행하는 함수에 필요한 권한을 확인하고 appsscript.json의 oauthScopes와 timeZone을 각각 설정해 주세요.",
+    "seen": "Apps Script 프로젝트 설정 → 'appsscript.json 매니페스트 파일 표시'",
+    "code": "{\"timeZone\":\"Asia/Seoul\",\"oauthScopes\":[\"https://www.googleapis.com/auth/spreadsheets.currentonly\"]}"
+  },
+  {
+    "term": "CacheService",
+    "ko": "Apps Script 임시 캐시 서비스",
+    "meaning": "학급 30명이 동시에 `doGet`으로 같은 문제 목록이나 시간표를 불러올 때마다 스프레드시트를 매번 열면 응답이 느려지고 할당량 부담이 커집니다. `CacheService.getScriptCache()`에 조회 결과를 몇 분간 캐시해 두면 시트 열기 횟수를 크게 줄일 수 있으며, 영구 저장이 아니므로 캐시가 비어 있으면 시트에서 다시 읽도록 작성합니다.",
+    "id": "serverapi",
+    "aka": [
+      "getScriptCache",
+      "앱스 스크립트 캐시",
+      "시트 읽기 캐싱"
+    ],
+    "ref": [
+      "Google for Developers · Apps Script Class CacheService",
+      "https://developers.google.com/apps-script/reference/cache/cache-service?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 3,
+    "era": "core",
+    "short": "자주 바뀌지 않는 시트 조회 결과를 메모리에 잠시 담아 두고 빠르게 돌려주는 서비스",
+    "example": "급식·시간표 알림 웹앱에서 학생이 열 때마다 시트를 읽던 코드를 `CacheService` 10분 캐시로 바꿔 응답 속도를 높입니다.",
+    "contrast": "PropertiesService는 설정을 지속해서 보관하지만 CacheService는 만료 전에도 값이 사라질 수 있습니다. 스크립트 캐시는 사용자가 함께 쓰므로 학생별 자료가 섞이지 않도록 주의합니다.",
+    "say": "모든 학급에 공통인 문항만 CacheService의 스크립트 캐시에 5분간 저장하고 값이 비어 있으면 바로 시트에서 다시 읽게 해 주세요.",
+    "seen": "Apps Script 코드의 CacheService.getScriptCache().get() / put()",
+    "code": "const cache = CacheService.getScriptCache(); const cached = cache.get(\"questions\");"
+  },
+  {
+    "term": "Data Safety Section",
+    "ko": "Google Play 데이터 보안 섹션",
+    "meaning": "Google Play에 공개하는 앱은 데이터를 수집하지 않아도 데이터 보안 양식을 작성합니다. 앱 코드와 외부 SDK가 기기 밖으로 보내는 항목을 조사해 신고 대상과 공유 여부, 전송 중 암호화 등을 기재합니다. 내부 테스트 트랙에서만 제공하는 앱은 양식 제출 대상에서 제외됩니다.",
+    "id": "deploy",
+    "aka": [
+      "데이터 보안 양식",
+      "Data safety form",
+      "스토어 데이터 공개"
+    ],
+    "ref": [
+      "Google Play Console Help · Provide information for Google Play's Data safety section",
+      "https://support.google.com/googleplay/android-developer/answer/10787469?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "core",
+    "short": "Google Play에서 앱의 데이터 수집·공유·보호 방식을 공개하는 항목",
+    "example": "안드로이드 한글 타자 연습 앱을 Google Play에 제출하기 전 포함된 충돌 보고 SDK가 기기 식별자를 보내는지 점검해 데이터 보안 양식을 채웁니다.",
+    "contrast": "개인정보 처리방침은 웹 주소로 연결하는 상세 문서이고, 데이터 보안 섹션은 스토어 목록에 표준 아이콘과 요약으로 바로 보여 주는 필수 신고표입니다.",
+    "say": "이 안드로이드 앱의 의존성 패키지와 네트워크 호출을 점검해 Google Play Data Safety Section 양식에 신고해야 할 수집 항목을 정리해 주세요.",
+    "seen": "Google Play Console → 앱 콘텐츠 → 데이터 보안",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Account Deletion",
+    "ko": "앱 계정 삭제 요구사항",
+    "meaning": "Google Play와 Apple App Store 모두 앱 안에서 계정을 만들 수 있다면 사용자가 직접 계정과 연결된 데이터 삭제를 요청할 수 있는 기능을 앱 안에 반드시 넣도록 요구합니다. Google Play는 앱을 이미 지운 사용자도 탈퇴를 신청할 수 있는 별도 웹 URL 등록까지 요구하므로, 회원가입을 넣기 전에 이 유지 부담을 함께 따져 봅니다.",
+    "id": "safecheck",
+    "aka": [
+      "계정 삭제 경로",
+      "회원 탈퇴 기능",
+      "Delete Account URL"
+    ],
+    "ref": [
+      "Google Play Console Help · Understanding Google Play's app account deletion requirements",
+      "https://support.google.com/googleplay/android-developer/answer/13327111?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "개인정보와 동의",
+    "star": 4,
+    "era": "trend",
+    "short": "계정 생성 기능이 있는 앱에서 사용자가 계정 삭제를 요청할 수 있게 하는 절차",
+    "example": "회원가입을 넣어 만든 학급 단어장 앱이 스토어 심사에서 계정 삭제 버튼과 웹 탈퇴 링크 누락으로 반려되어 설정 화면에 탈퇴 기능을 추가합니다.",
+    "contrast": "로그아웃은 기기의 로그인 상태를 끝냅니다. 계정 삭제는 계정과 관련 데이터를 없애는 절차이며 법적 의무 등으로 보관할 자료가 있으면 그 범위와 이유를 안내합니다.",
+    "say": "Google Play에 배포할 단어장 앱에서 계정 삭제를 요청할 수 있도록 앱 설정과 외부 웹페이지에 각각 경로를 마련해 주세요.",
+    "seen": "Google Play Console 데이터 보안 → 계정 삭제 URL, App Store Review 심사 반려 사유",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "ISC License",
+    "ko": "ISC 라이선스",
+    "meaning": "사용·복사·수정·배포를 유료와 무료 모두 허용하는 간결한 라이선스입니다. 모든 사본에 저작권 표시와 허가문을 포함해야 합니다. npm 버전과 설정에 따라 초기값이 달라지므로 프로젝트의 실제 license 항목과 허가문을 확인합니다.",
+    "id": "git",
+    "aka": [
+      "ISC",
+      "ISC 허가서"
+    ],
+    "ref": [
+      "Open Source Initiative · ISC License",
+      "https://opensource.org/license/isc-license-txt"
+    ],
+    "group": "학교와 권리",
+    "sub": "저작권과 라이선스",
+    "star": 3,
+    "era": "core",
+    "short": "사본에 저작권 표시와 허가문을 남기면 수정과 배포를 허용하는 라이선스",
+    "example": "웹앱에 포함한 패키지의 license 값이 ISC인 것을 확인하고 배포용 고지문에 해당 저작권 표시와 허가문을 넣습니다.",
+    "contrast": "MIT 라이선스와 실무적 허용 범위 및 저작권·허가문 유지 의무가 사실상 같고 문장만 더 간결하게 줄인 형태입니다.",
+    "say": "의존성 중 ISC License 패키지를 찾아 배포본의 저작권 표시와 허가문이 원본과 일치하는지 대조해 주세요.",
+    "seen": "npm 패키지의 package.json에 있는 \"license\": \"ISC\"와 LICENSE 파일",
+    "code": "{\"license\":\"ISC\"}",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Incognito Mode",
+    "ko": "시크릿 모드(비공개 탐색)",
+    "meaning": "교사 계정으로 로그인하지 않아도 학생 링크가 열리는지 확인할 때 사용합니다. 열려 있는 시크릿 창끼리는 세션을 공유하므로 이미 로그인한 시크릿 창이 있다면 새 창에도 그 상태가 이어집니다. 시크릿 모드로 학교의 학생 계정 정책까지 재현할 수는 없습니다.",
+    "id": "safecheck",
+    "aka": [
+      "시크릿 창",
+      "Private Browsing",
+      "비공개 창 테스트"
+    ],
+    "ref": [
+      "Google Chrome Help · Browse in Incognito mode",
+      "https://support.google.com/chrome/answer/95464?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 5,
+    "era": "core",
+    "short": "일반 창과 세션을 분리하고 모든 시크릿 창을 닫으면 방문 기록과 사이트 데이터를 지우는 모드",
+    "example": "배포한 학급 자리 배치 앱이 교사 로그인 없이도 열리는지 확인하려고 새 시크릿 창에서 주소를 열어 점검합니다.",
+    "contrast": "시크릿 창을 모두 닫아도 내려받은 파일과 북마크는 남습니다. 접속한 사이트나 학교 네트워크에도 활동이 보일 수 있습니다.",
+    "say": "공개 앱 점검표에 로그인되지 않은 Incognito Mode 세션에서 학생 링크와 공개 응답을 확인하고, 학교 정책은 별도 학생 시험 계정으로 확인하는 절차를 넣어 주세요.",
+    "seen": "Chrome 메뉴 → 새 시크릿 창(Ctrl+Shift+N / Cmd+Shift+N)"
+  },
+  {
+    "term": "URLAllowlist",
+    "ko": "크롬 URL 차단 예외 목록",
+    "meaning": "URLBlocklist에 걸린 주소 중 수업에 필요한 사이트나 경로만 예외로 허용합니다. 차단 목록을 설정하지 않은 상태에서 허용 목록에 사이트를 추가해도 나머지 사이트가 자동으로 차단되지는 않습니다.",
+    "id": "deploy",
+    "aka": [
+      "URL 허용 목록",
+      "Blocked URL exceptions"
+    ],
+    "ref": [
+      "Chrome Enterprise and Education Help · Allow or block access to websites",
+      "https://support.google.com/chrome/a/answer/7532419?hl=en"
+    ],
+    "group": "학교와 권리",
+    "sub": "학교 기기와 네트워크",
+    "star": 3,
+    "era": "core",
+    "short": "Chrome에서 차단한 주소 중 일부를 예외적으로 열어 주는 정책",
+    "example": "실습 도메인 전체가 차단된 학교에서 교사가 전시관 주소만 허용하도록 관리 담당자에게 요청합니다.",
+    "contrast": "URLBlocklist는 차단 규칙이고 URLAllowlist는 해당 규칙의 예외입니다. Chrome에서 예외로 지정해도 학교망에서 막은 통신까지 열리지는 않습니다.",
+    "say": "개발자 도구에서 확인한 접속 기록을 바탕으로 전시관에 꼭 필요한 호스트만 URLAllowlist 예외 검토표에 넣어 주세요.",
+    "seen": "chrome://policy의 URLAllowlist, Chrome 관리 콘솔의 Blocked URL exceptions",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "google.script.run",
+    "ko": "Apps Script 화면에서 서버 함수 호출",
+    "meaning": "HtmlService로 만든 웹페이지나 사이드바에서 서버 쪽 Apps Script 함수를 이름으로 호출합니다. 반환값은 호출 즉시 받을 수 없으므로 성공 처리 함수에서 표시하고 실패 처리 함수에서 오류를 안내합니다.",
+    "id": "webui",
+    "aka": [
+      "withSuccessHandler",
+      "withFailureHandler",
+      "구글 스크립트 런"
+    ],
+    "ref": [
+      "Google for Developers · Class google.script.run (Client-side API)",
+      "https://developers.google.com/apps-script/guides/html/reference/run"
+    ],
+    "group": "학교와 권리",
+    "sub": "구글 워크스페이스 연동",
+    "star": 3,
+    "era": "core",
+    "short": "Apps Script가 제공하는 HTML 화면에서 서버 함수를 비동기로 부르는 API",
+    "example": "교사용 문항 관리 사이드바에서 미리보기를 누르면 서버가 읽어 온 첫 문항을 성공 처리 함수가 화면에 표시합니다.",
+    "contrast": "브라우저의 fetch는 URL로 HTTP 요청을 보냅니다. google.script.run은 Apps Script HTML 화면에서 서버 함수를 직접 지정하며 일반 정적 웹사이트에서는 기본 제공되지 않습니다.",
+    "say": "문항 미리보기에서 google.script.run으로 서버의 getQuestion을 호출하고 성공과 실패 모두에서 로딩 표시를 해제해 주세요.",
+    "seen": "Apps Script HTML 파일의 google.script.run.withSuccessHandler와 withFailureHandler",
+    "code": "google.script.run.withSuccessHandler(showQuestion).withFailureHandler(showError).getQuestion();",
+    "checked": "2026.12.22"
   }
 ]
