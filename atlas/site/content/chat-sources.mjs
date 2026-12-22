@@ -16,7 +16,7 @@ const fields = {
   f: 'title problem decision test refs',
   n: 'id page title body url',
   m: 'id kind tool message variants where meaning causes ask dont done link refs',
-  t: 'term ko meaning id aka ref group sub star era short example contrast say'
+  t: 'term ko meaning id aka ref group sub star era short example contrast say seen code checked'
 }
 function check(kind, record) {
   const known = fields[kind].split(' ')
@@ -108,7 +108,7 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[],errors
   for (const t of terms) {
     check('t',t)
     add('t:'+t.term,'term',t.id||'',t.term,[t.ko,...t.aka],
-      [t.ko,t.short,t.meaning,t.example,t.contrast,t.say],t.ref[1],'#lexicon/'+encodeURIComponent(t.term))
+      [t.ko,t.short,t.meaning,t.example,t.contrast,t.say,t.seen&&'보는 곳 · '+t.seen],t.ref[1],'#lexicon/'+encodeURIComponent(t.term))
   }
   choices.forEach((row,i)=>{
     const [label,title,detail,rank] = tuple(row,5)
