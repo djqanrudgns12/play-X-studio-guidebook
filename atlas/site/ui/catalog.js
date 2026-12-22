@@ -1,6 +1,8 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const stripMarkup=x=>String(x??'').replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/`([^`\n]+)`/g,'$1')
+const rich=x=>esc(x??'').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+)`/g,'<code>$1</code>')
 const icon=window.icon=(name,size=19)=>`<svg class="icon" aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`
 const mark=`<svg aria-hidden="true" viewBox="0 0 44 44" width="40" height="40"><defs><linearGradient id="blue" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#54c5ff"/><stop offset="1" stop-color="#1265ea"/></linearGradient></defs><path d="M4 7.5Q4 2 9 4L37 19Q42 22 37 25L9 40Q4 42 4 36Z" fill="url(#blue)"/><path d="M4 33V17L15 23.2 32 16.3 37 19Q42 22 37 25L9 40Q4 42 4 36Z" fill="#1743d0"/><path d="M4 7.5Q4 2 9 4L29 14.7 19 20 4 12Z" fill="#67daff"/><path d="m12 13 16 9-16 9z" fill="white"/></svg>`
 const image=(name,alt='',className='')=>{
@@ -56,7 +58,7 @@ const aliases={godot:'고도엔진 고도엔진4 GDScript 고도닷',three:'쓰�
 const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[\s_.·/]+/g,'')
 for(const o of items){
  o.demo=o.demo||liveKind[o.id]||extendedMedia[o.id]?.[0]
- o.search=[o.name,[o.alias,aliases[o.id],o.signals.join(' '),...DATA.terms.filter(t=>t.id===o.id).flatMap(t=>[t.term,t.ko,...t.aka])].join(' '),o.sub+' '+cat(o.cat).name,[o.lead,...o.topics].join(' ')].map(normalize)
+ o.search=[o.name,[o.alias,aliases[o.id],o.signals.join(' '),...DATA.terms.filter(t=>t.id===o.id).flatMap(t=>[t.term,t.ko,...t.aka])].join(' '),o.sub+' '+cat(o.cat).name,stripMarkup([o.lead,...o.topics].join(' '))].map(normalize)
 }
 const indexTerms=DATA.terms.map(t=>({...t,exact:[t.term,t.ko,...t.aka].map(normalize)}))
 function score(o,q){
@@ -114,6 +116,7 @@ function pathways(){
 }
 function category(c,group){
  if(c.id==='lab')return pageIntro('실험실',c.lead)+`<div class="empty">${icon('flask-conical',32)}<h2>실험실</h2><p>분과원이 직접 만든 실험은 조작 전후의 차이와 재현 방법, 작은 화면과 키보드에서의 동작을 확인한 뒤 수록합니다.</p>${textAction('read/matter','가이드에 수록된 물리 시연 보기')}</div>`
+ if(c.steps&&typeof renderStepCategory==='function')return renderStepCategory(c,group)
  const subs=allSubs(c.id),pair=PAIRS.findIndex(([,ids])=>ids.some(i=>item(i).cat===c.id))
  return `<div class="category">${pageIntro(c.name,c.lead,pair===-1?'':link('compare/'+pair,icon('columns-2',17)+'비교하기','soft'))}<nav class="tabs smalltabs" aria-label="하위 영역">${['전체',...subs].map((t,i)=>link('topic/'+c.id+(i?'/'+c.subs[i-1][0]:''),(i&&c.steps?i+'. ':'')+t,+group===i?'chosen':'')).join('')}</nav>
  ${taskRoute(c,group)}${subs.map((s,i)=>{

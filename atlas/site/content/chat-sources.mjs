@@ -7,8 +7,9 @@ const files = new Set([
   'lexicon.json','v2/creators.json','v2/lexicon-groups.json','chat-eval.json','chat-questions.json','chat-synonyms.json','chat-notes.json','chat-vectors.json'
 ])
 const fields = {
-  assembled: 'items cats groups moved tracks pairs choices galleries routes',
-  a: 'id name en alias lead fit risk note prompt essay howto project archived cat sub slug signals next refs demo',
+  assembled: 'items cats groups moved tracks pairs choices galleries routes triage',
+  a: 'id name en alias lead fit risk note prompt essay howto project archived cat sub slug signals next refs demo extras',
+  x: 'badge quick clinic panel builder checks trapsDetail promptCheck',
   h: 'steps done traps',
   p: 'title kind url observe versus prompt',
   q: 'question answer check prompt ref',
@@ -33,7 +34,7 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
     if (name.endsWith('.json') && !files.has(name)) throw Error('미등록 원고 ' + name)
   }
   check('assembled', assembled)
-  const {items,choices,pairs,cats,tracks} = assembled
+  const {items,choices,pairs,cats,tracks,triage={}} = assembled
   const pages = new Map(items.map(o=>[o.id,o]))
   const docs = new Map()
   function add(id,kind,page,title,alias,paragraphs,url,link='#read/'+page) {
@@ -52,7 +53,7 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
     }
     if (part) parts.push(part)
     if (!parts.length) throw Error('빈 원고 ' + id)
-    parts.forEach((body,i)=>{
+    parts.map(s=>s.replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/`([^`\n]+)`/g,'$1')).forEach((body,i)=>{
       const key = i ? id+':'+i : id
       if (docs.has(key)) throw Error('중복 조각 ' + key)
       const doc = {id:key,kind,page,title,alias:[...new Set(alias.filter(Boolean))],body,link,url:url||'',state}
@@ -75,6 +76,17 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
     if (h) {
       check('h',h)
       add('h:'+id,'howto',id,name,alias,[h.steps.map(r=>tuple(r,2)),h.done,h.traps.map(r=>tuple(r,2))],url)
+    }
+    if (o.extras) {
+      check('x',o.extras)
+      const {quick,clinic,panel,builder,checks,trapsDetail,promptCheck} = o.extras
+      clinic?.cases.forEach((c,i)=>add('x:'+id+'/'+i,'clinic',id,clinic.title+' · '+c.label,[name],
+        ['모호한 요청 · '+c.bad,'생기는 문제 · '+c.bugs.join(' '),'고친 요청 · '+c.good,'확인 · '+c.verify.join(' '),c.whyTitle&&c.whyTitle+' '+c.whyBody],url))
+      const detail = [quick&&`준비 · ${quick.prep}. 결과 · ${quick.output}. 걸리는 시간 · ${quick.time}`,
+        panel&&[panel.title+'. '+panel.intro,...panel.rows.map(r=>r.join(' · '))],
+        builder&&[builder.title+'. '+builder.intro,...builder.slots.map(v=>v.label+' · '+v.text+' · 빠지면 '+v.miss)],
+        checks?.map(r=>r.join(' · ')),promptCheck,trapsDetail?.map(t=>t.cause+' '+t.fix)]
+      if (detail.flat(2).some(Boolean)) add('x:'+id,'clinic',id,panel?.title||name+' 점검',[name],detail,url)
     }
     if (p) {
       check('p',p)
@@ -114,6 +126,8 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[]}) {
     add('s:'+c.id+'/'+slug,'section','',c.steps?`${c.name} · ${i+1}단계 ${title}`:c.name+' · '+title,[title],
       [c.lead,lead,done&&'다음으로 넘어가는 기준 · '+done,inside.length&&'읽을 글 · '+inside.map(o=>o.name).join(', ')],'','#topic/'+c.id+'/'+slug)
   }
+  for (const [cat,rows] of Object.entries(triage)) rows.forEach((t,i)=>
+    add('d:'+cat+'/'+i,'triage',t.target,t.label,[pages.get(t.target).name],['원인 · '+t.cause,'할 일 · '+t.action],pages.get(t.target).refs[0][1]))
   // 보충 지식: 원고에 없는 교실 상황을 공식 문서로 확인해 적은 챗봇 전용 자료
   for (const n of notes) {
     check('n',n)

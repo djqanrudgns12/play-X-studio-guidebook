@@ -1669,3 +1669,1203 @@ body.gate-open #siteFooter.px-footer {
     grid-column: 1;
   }
 }
+
+/* ── 토스페이먼츠 Clarity × Stripe 스펙 × 클리닉 하이브리드 (바이브 코딩 6단계) ── */
+/* Zero-Hardcoding · 중첩 테두리 0 · 광학 좌측 정렬 · AA 대비 검증 */
+
+/* 1. 하이브리드 읽기 화면 타이포 정합화 (tokens.css 8단계 스케일 통일) */
+#main.reading article.px-hybrid-article .pageintro {
+  margin-bottom: var(--px-raw-space-4);
+}
+
+#main.reading article.px-hybrid-article h1 {
+  font-size: var(--px-fs-title1);
+  line-height: var(--px-lh-title);
+  font-weight: var(--px-fw-bold);
+}
+
+#main.reading article.px-hybrid-article .pageintro p {
+  font-size: var(--px-fs-body-l);
+  line-height: var(--px-lh-body-l);
+  color: var(--px-text-secondary);
+  max-width: 42em;
+}
+
+#main.reading article.px-hybrid-article .prose {
+  max-width: none;
+  margin: 0;
+}
+
+#main.reading article.px-hybrid-article .prose p:not(.px-stage-text) {
+  font-size: var(--px-fs-body);
+  line-height: 1.68;
+  color: var(--px-text-secondary);
+  max-width: 44em;
+}
+
+/* 본문 볼드는 본문색 600 굵기 유지(파랑 오인 방지) · 인라인 코드 칩 */
+.px-hybrid-article strong,
+.px-step-cat strong {
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+}
+
+.px-hybrid-article code,
+.px-step-cat code {
+  font-family: var(--px-font-mono);
+  font-size: 0.88em;
+  padding: 2px 6px;
+  border-radius: var(--px-radius-xs);
+  background: var(--px-bg-grouped);
+  color: var(--px-text-primary);
+}
+
+/* 2. 상위 탭: 6단계 로드맵 레일 (기존 필터 탭 대체 · 중복 제거) */
+.px-step-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--px-raw-space-2);
+  margin: var(--px-raw-space-5) 0 var(--px-raw-space-6);
+}
+
+.px-step-rail a {
+  min-height: var(--px-touch-min);
+  padding: 0 var(--px-raw-space-3);
+  border-radius: var(--px-radius-sm);
+  background: var(--px-bg-grouped);
+  color: var(--px-text-secondary);
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-raw-space-2);
+  transition: background-color var(--px-dur-hover) var(--px-ease), color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-step-rail a:hover {
+  background: var(--px-bg-subtle);
+  color: var(--px-text-primary);
+}
+
+.px-step-rail a.chosen {
+  background: var(--px-accent);
+  color: var(--px-text-on-accent);
+  font-weight: var(--px-fw-semibold);
+}
+
+.px-sr-num {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-bg-canvas);
+  color: var(--px-text-secondary);
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  font-variant-numeric: tabular-nums;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+}
+
+.px-step-rail a.chosen .px-sr-num {
+  background: var(--px-bg-canvas);
+  color: var(--px-accent);
+}
+
+.px-step-rail small {
+  font-size: var(--px-fs-caption);
+  font-variant-numeric: tabular-nums;
+  color: var(--px-text-muted);
+}
+
+.px-step-rail a.chosen small {
+  color: var(--px-text-on-accent);
+}
+
+/* 3. 상위 탭: 05 증상 진단 바 (평면 쿨 미스트 1겹 · 중첩 테두리 0) */
+.px-triage {
+  margin-bottom: var(--px-raw-space-10);
+  padding: var(--px-raw-space-6);
+  border-radius: var(--px-radius-lg);
+  background: var(--px-bg-grouped);
+}
+
+.px-triage-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--px-raw-space-2);
+  margin-bottom: var(--px-raw-space-4);
+}
+
+.px-triage-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-raw-space-2);
+  font-size: var(--px-fs-title3);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-text-primary);
+}
+
+.px-triage-head h2 svg {
+  color: var(--px-accent);
+  flex: none;
+}
+
+.px-triage-hint {
+  font-size: var(--px-fs-caption);
+  color: var(--px-text-muted);
+}
+
+.px-triage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--px-raw-space-2);
+}
+
+.px-triage-btn {
+  min-height: var(--px-touch-min);
+  padding: var(--px-raw-space-3) var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  background: var(--px-bg-canvas);
+  border: 1px solid transparent;
+  color: var(--px-text-primary);
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-medium);
+  line-height: 1.45;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--px-raw-space-3);
+  text-align: left;
+  transition: border-color var(--px-dur-hover) var(--px-ease), background-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-triage-btn:hover {
+  border-color: var(--px-line-strong);
+}
+
+.px-triage-btn[aria-pressed="true"] {
+  border-color: var(--px-accent);
+  background: var(--px-accent-soft);
+  color: var(--px-accent);
+  font-weight: var(--px-fw-semibold);
+}
+
+.px-triage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-line-strong);
+  flex: none;
+}
+
+.px-triage-btn[aria-pressed="true"] .px-triage-dot {
+  background: var(--px-accent);
+}
+
+.px-triage-rx {
+  margin-top: var(--px-raw-space-4);
+  padding-top: var(--px-raw-space-4);
+  border-top: 1px solid var(--px-line-hairline);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--px-raw-space-4) var(--px-raw-space-6);
+  align-items: center;
+}
+
+.px-rx-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-raw-space-2);
+}
+
+.px-rx-text p {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr);
+  gap: var(--px-raw-space-2);
+  font-size: var(--px-fs-body);
+  line-height: 1.58;
+  color: var(--px-text-secondary);
+}
+
+.px-rx-text b {
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+}
+
+.px-rx-link {
+  min-height: var(--px-touch-min);
+  padding: 0 var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  background: var(--px-accent);
+  color: var(--px-text-on-accent);
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-semibold);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-rx-link:hover {
+  background: var(--px-accent-hover);
+  color: var(--px-text-on-accent);
+}
+
+/* 4. 상위 탭: 토스 수직 타임라인 척추 + Stripe 2단 단계 흐름 */
+.px-step-flow {
+  display: flex;
+  flex-direction: column;
+}
+
+.px-step-band {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--px-raw-space-5);
+  padding-bottom: var(--px-raw-space-10);
+}
+
+.px-step-band:last-child {
+  padding-bottom: 0;
+}
+
+.px-step-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.px-spine-num {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-accent);
+  color: var(--px-text-on-accent);
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-bold);
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.px-spine-line {
+  width: 2px;
+  flex: 1 1 auto;
+  margin-top: var(--px-raw-space-2);
+  background: var(--px-raw-blue-100);
+  border-radius: var(--px-radius-full);
+}
+
+.px-step-band:last-child .px-spine-line,
+.px-step-band.is-single .px-spine-line {
+  background: var(--px-line-hairline);
+}
+
+.px-step-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--px-raw-space-5);
+  min-width: 0;
+  padding-bottom: var(--px-raw-space-2);
+}
+
+.px-step-info {
+  min-width: 0;
+}
+
+.px-step-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-accent);
+  margin-bottom: var(--px-raw-space-1);
+}
+
+.px-step-info h2 {
+  font-size: var(--px-fs-title2);
+  font-weight: var(--px-fw-bold);
+  line-height: 1.3;
+  color: var(--px-text-primary);
+}
+
+.px-step-about {
+  margin-top: var(--px-raw-space-2);
+  font-size: var(--px-fs-body);
+  line-height: 1.62;
+  color: var(--px-text-secondary);
+  max-width: 40em;
+}
+
+.px-step-gate {
+  margin-top: var(--px-raw-space-4);
+  padding: var(--px-raw-space-3) var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  background: var(--px-success-soft);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--px-raw-space-2);
+  font-size: var(--px-fs-label);
+  line-height: 1.52;
+  color: var(--px-text-primary);
+}
+
+.px-step-gate svg {
+  color: var(--px-success);
+  flex: none;
+  margin-top: 3px;
+}
+
+.px-step-gate b {
+  display: block;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-success);
+  margin-bottom: 2px;
+}
+
+.px-step-rows {
+  border-top: 1px solid var(--px-line-hairline);
+  border-bottom: 1px solid var(--px-line-hairline);
+}
+
+.px-step-row {
+  display: flex;
+  align-items: center;
+  gap: var(--px-raw-space-2);
+  border-top: 1px solid var(--px-line-hairline);
+}
+
+.px-step-row:first-child {
+  border-top: 0;
+}
+
+.px-step-row > a {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 68px;
+  padding: var(--px-raw-space-4) var(--px-raw-space-2);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  transition: background-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-step-row > a:hover {
+  background: var(--px-bg-hover);
+}
+
+.px-row-idx {
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  font-variant-numeric: tabular-nums;
+  color: var(--px-text-muted);
+  min-width: 24px;
+  flex: none;
+}
+
+.px-row-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: block;
+}
+
+.px-row-body strong {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--px-raw-space-2);
+  font-size: var(--px-fs-body);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+  line-height: 1.4;
+}
+
+.px-row-tag {
+  font-style: normal;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  padding: 2px 8px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-accent-soft);
+  color: var(--px-accent);
+  white-space: nowrap;
+}
+
+.px-row-body small {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--px-fs-label);
+  line-height: 1.5;
+  color: var(--px-text-secondary);
+}
+
+.px-step-row > a > svg {
+  color: var(--px-text-placeholder);
+  margin-left: auto;
+  flex: none;
+}
+
+/* Stripe 2단은 1280px 이상 넓은 화면에서만 적용 (칸당 충분한 폭 확보) */
+@media (min-width: 1280px) {
+  .px-step-grid {
+    grid-template-columns: minmax(260px, 37%) minmax(0, 1fr);
+    gap: var(--px-raw-space-8);
+    align-items: start;
+  }
+}
+
+/* 5. 하위 글: Quick Facts 3칸 (평면 쿨 미스트 1겹 스트립) */
+.px-q3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: var(--px-raw-space-2) 0 var(--px-raw-space-8);
+  padding: var(--px-raw-space-5) 0;
+  border-radius: var(--px-radius-md);
+  background: var(--px-bg-grouped);
+}
+
+.px-q3-item {
+  padding: 0 var(--px-raw-space-5);
+  border-left: 1px solid var(--px-line-hairline);
+  min-width: 0;
+}
+
+.px-q3-item:first-child {
+  border-left: 0;
+}
+
+.px-q3-item dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-muted);
+  margin-bottom: var(--px-raw-space-1);
+}
+
+.px-q3-item dd {
+  margin: 0;
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+  line-height: 1.48;
+}
+
+/* 6. 하위 글 공통 섹션 헤더 (광학 좌측 정렬 + 넉넉한 여백) */
+.px-hsec {
+  margin: var(--px-raw-space-10) 0;
+}
+
+.px-hsec-head {
+  margin-bottom: var(--px-raw-space-4);
+}
+
+.px-hsec-head h2 {
+  font-size: var(--px-fs-title2);
+  font-weight: var(--px-fw-bold);
+  line-height: 1.32;
+  color: var(--px-text-primary);
+}
+
+.px-hsec-head p {
+  margin-top: var(--px-raw-space-2);
+  font-size: var(--px-fs-body);
+  line-height: 1.65;
+  color: var(--px-text-secondary);
+  max-width: 44em;
+}
+
+/* 토스형 밑줄 탭 (칩 남발 제거) */
+.px-utabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--px-raw-space-1) var(--px-raw-space-5);
+  margin-top: var(--px-raw-space-4);
+  border-bottom: 1px solid var(--px-line-hairline);
+}
+
+.px-utabs button {
+  position: relative;
+  min-height: var(--px-touch-min);
+  padding: 0 2px;
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-medium);
+  color: var(--px-text-muted);
+  white-space: nowrap;
+  transition: color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-utabs button:hover {
+  color: var(--px-text-primary);
+}
+
+.px-utabs button[aria-pressed="true"] {
+  color: var(--px-accent);
+  font-weight: var(--px-fw-bold);
+}
+
+.px-utabs button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--px-accent);
+  border-radius: var(--px-radius-full);
+}
+
+/* 7. Before / After 실전 클리닉 (단일 1겹 헤어라인 · 중앙 수직선 분할) */
+.px-clinic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--px-line-hairline);
+  border-radius: var(--px-radius-lg);
+  background: var(--px-bg-canvas);
+  overflow: hidden;
+}
+
+.px-clinic-col {
+  padding: var(--px-raw-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-raw-space-4);
+  min-width: 0;
+}
+
+.px-clinic-col.is-good {
+  border-left: 1px solid var(--px-line-hairline);
+}
+
+.px-col-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+}
+
+.px-clinic-col.is-bad .px-col-label {
+  color: var(--px-danger);
+}
+
+.px-clinic-col.is-good .px-col-label {
+  color: var(--px-success);
+}
+
+.px-bad-quote {
+  margin: 0;
+  padding: var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  background: var(--px-bg-grouped);
+  font-size: var(--px-fs-body);
+  line-height: 1.62;
+  color: var(--px-text-primary);
+}
+
+.px-col-sub {
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-text-muted);
+  margin-bottom: calc(var(--px-raw-space-2) * -1);
+}
+
+.px-col-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-raw-space-2);
+  font-size: var(--px-fs-label);
+  line-height: 1.58;
+  color: var(--px-text-secondary);
+}
+
+/* 토스페이먼츠 딥 네이비 요청/코드 스테이지 카드 (테두리 0 · 고대비 14.3:1) */
+.px-stage-code {
+  border-radius: var(--px-radius-md);
+  background: var(--px-surface-stage);
+  overflow: hidden;
+}
+
+.px-stage-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--px-raw-space-3);
+  padding: var(--px-raw-space-2) var(--px-raw-space-4);
+  background: var(--px-surface-stage-bar);
+  border-bottom: 1px solid var(--px-surface-stage-line);
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-on-dark-muted);
+}
+
+.px-stage-copy {
+  min-height: 32px;
+  padding: 0 var(--px-raw-space-3);
+  border-radius: var(--px-radius-xs);
+  background: var(--px-surface-stage-btn);
+  color: var(--px-text-on-dark);
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: background-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-stage-copy:hover {
+  background: var(--px-surface-stage-btn-hover);
+  color: var(--px-text-on-accent);
+}
+
+#main.reading article.px-hybrid-article .px-stage-code .px-stage-text,
+.px-stage-code .px-stage-text {
+  margin: 0;
+  max-width: none;
+  padding: var(--px-raw-space-4) var(--px-raw-space-5);
+  font-size: var(--px-fs-body);
+  line-height: 1.68;
+  color: var(--px-text-on-dark);
+}
+
+.px-clinic-why {
+  margin-top: var(--px-raw-space-4);
+  padding: var(--px-raw-space-5);
+  border-radius: var(--px-radius-md);
+  background: var(--px-bg-grouped);
+  display: grid;
+  grid-template-columns: 164px minmax(0, 1fr);
+  gap: var(--px-raw-space-5);
+  align-items: center;
+}
+
+.px-clinic-why.no-media {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.px-clinic-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--px-radius-sm);
+}
+
+.px-clinic-why h3 {
+  font-size: var(--px-fs-body);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-text-primary);
+  margin-bottom: var(--px-raw-space-1);
+}
+
+.px-clinic-why p {
+  font-size: var(--px-fs-label);
+  line-height: 1.62;
+  color: var(--px-text-secondary);
+}
+
+/* 8. 칩 조립 빌더 (request 5요소 · debug 4요소) */
+.px-bchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--px-raw-space-2);
+  margin-bottom: var(--px-raw-space-4);
+}
+
+.px-bchip {
+  min-height: var(--px-touch-min);
+  padding: 0 var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  border: 1px solid var(--px-line-strong);
+  background: var(--px-bg-canvas);
+  color: var(--px-text-secondary);
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-semibold);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color var(--px-dur-hover) var(--px-ease), background-color var(--px-dur-hover) var(--px-ease), color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-bchip[aria-pressed="true"] {
+  border-color: var(--px-accent);
+  background: var(--px-accent-soft);
+  color: var(--px-accent);
+}
+
+.px-bchip[aria-pressed="false"] svg {
+  opacity: 0.25;
+}
+
+.px-bdiag {
+  margin-top: var(--px-raw-space-3);
+  padding: var(--px-raw-space-3) var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--px-raw-space-3);
+  font-size: var(--px-fs-label);
+  line-height: 1.55;
+  color: var(--px-text-primary);
+}
+
+.px-bdiag.is-warn {
+  background: var(--px-warning-soft);
+  border-left: 3px solid var(--px-warning);
+}
+
+.px-bdiag.is-warn svg {
+  color: var(--px-warning);
+  flex: none;
+  margin-top: 2px;
+}
+
+.px-bdiag.is-ok {
+  background: var(--px-success-soft);
+}
+
+.px-bdiag.is-ok svg {
+  color: var(--px-success);
+  flex: none;
+  margin-top: 2px;
+}
+
+.px-bdiag b {
+  display: block;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-text-primary);
+  margin-bottom: 2px;
+}
+
+/* 9. 전용 판단·비교 표 (클리닉 미사용 6편) */
+.px-spec-table {
+  border-top: 1px solid var(--px-line-strong);
+}
+
+.px-spec-thead,
+.px-spec-tr {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.78fr) minmax(0, 1.15fr) minmax(0, 1.15fr);
+  gap: var(--px-raw-space-4);
+  padding: var(--px-raw-space-4) var(--px-raw-space-2);
+  border-bottom: 1px solid var(--px-line-hairline);
+  align-items: start;
+}
+
+.px-spec-thead {
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-muted);
+  background: var(--px-bg-sidebar);
+  padding-block: var(--px-raw-space-3);
+}
+
+.px-spec-tr {
+  font-size: var(--px-fs-label);
+  line-height: 1.58;
+  color: var(--px-text-secondary);
+}
+
+/* 10. 하이브리드 하는 순서 · 완료 체크리스트 · 막힐 때 */
+#main .howto.px-howto {
+  padding: 0;
+  margin: var(--px-raw-space-10) 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+#main .howto.px-howto > h2,
+#main .traps.px-traps > h2 {
+  font-size: var(--px-fs-title2);
+  font-weight: var(--px-fw-bold);
+  margin-bottom: var(--px-raw-space-5);
+  color: var(--px-text-primary);
+}
+
+#main .howto.px-howto > h2 svg,
+#main .traps.px-traps > h2 svg {
+  color: var(--px-accent);
+}
+
+#main .howto.px-howto li {
+  padding: 0 0 var(--px-raw-space-6) calc(28px + var(--px-raw-space-4));
+}
+
+#main .howto.px-howto li::before {
+  background: var(--px-accent-soft);
+  border-color: transparent;
+  color: var(--px-accent);
+  font-weight: var(--px-fw-bold);
+}
+
+#main .howto.px-howto li:not(:last-child)::after {
+  background: var(--px-raw-blue-100);
+}
+
+#main .howto.px-howto li h3 {
+  font-size: var(--px-fs-body);
+  font-weight: var(--px-fw-bold);
+  line-height: 28px;
+}
+
+#main .howto.px-howto li p {
+  margin-top: var(--px-raw-space-1);
+  font-size: var(--px-fs-body);
+  line-height: 1.68;
+  color: var(--px-text-secondary);
+}
+
+#main .howto.px-howto .howdone {
+  margin-top: var(--px-raw-space-2);
+  padding: var(--px-raw-space-4) var(--px-raw-space-5);
+  border-top: 0;
+  border-radius: var(--px-radius-md);
+  background: var(--px-success-soft);
+  font-size: var(--px-fs-label);
+  line-height: 1.58;
+}
+
+#main .howto.px-howto .howdone b {
+  font-size: var(--px-fs-caption);
+  color: var(--px-success);
+  margin-bottom: 2px;
+}
+
+/* 인터랙티브 완료 체크리스트 (토스 체크 행 스타일) */
+.px-checklist {
+  margin-top: var(--px-raw-space-5);
+  padding: var(--px-raw-space-5) var(--px-raw-space-6);
+  border-radius: var(--px-radius-lg);
+  background: var(--px-bg-grouped);
+}
+
+.px-check-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--px-raw-space-2);
+  margin-bottom: var(--px-raw-space-3);
+}
+
+.px-check-head strong {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-raw-space-2);
+  font-size: var(--px-fs-body);
+  font-weight: var(--px-fw-bold);
+}
+
+.px-check-head strong svg {
+  color: var(--px-accent);
+}
+
+.px-check-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-raw-space-3);
+}
+
+.px-check-count {
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--px-accent);
+}
+
+.px-check-reset {
+  min-height: 32px;
+  padding: 0 var(--px-raw-space-2);
+  border-radius: var(--px-radius-xs);
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-medium);
+  color: var(--px-text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.px-check-reset:hover {
+  background: var(--px-bg-hover);
+  color: var(--px-text-primary);
+}
+
+.px-check-track {
+  height: 4px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-line-hairline);
+  overflow: hidden;
+  margin-bottom: var(--px-raw-space-4);
+}
+
+.px-check-fill {
+  height: 100%;
+  background: var(--px-accent-bright);
+  border-radius: var(--px-radius-full);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 180ms var(--px-ease);
+}
+
+.px-check-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.px-check-row {
+  width: 100%;
+  min-height: var(--px-touch-min);
+  padding: var(--px-raw-space-3) var(--px-raw-space-2);
+  border-top: 1px solid var(--px-line-hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--px-raw-space-3);
+  text-align: left;
+  border-radius: var(--px-radius-xs);
+  transition: background-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-check-row:first-child {
+  border-top: 0;
+}
+
+.px-check-row:hover {
+  background: var(--px-bg-hover);
+}
+
+.px-chk-box {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--px-radius-xs);
+  border: 1.5px solid var(--px-line-strong);
+  background: var(--px-bg-canvas);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 2px;
+  transition: background-color var(--px-dur-hover) var(--px-ease), border-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-check-row[aria-checked="true"] .px-chk-box {
+  background: var(--px-accent);
+  border-color: var(--px-accent);
+  color: var(--px-text-on-accent);
+}
+
+.px-check-row b {
+  display: block;
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+  line-height: 1.42;
+}
+
+.px-check-row small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--px-fs-label);
+  line-height: 1.52;
+  color: var(--px-text-secondary);
+}
+
+/* 막힐 때 트러블슈터 (네이티브 details · 높이 애니메이션 0) */
+.px-trap-list {
+  border-top: 1px solid var(--px-line-hairline);
+}
+
+.px-trap {
+  border-bottom: 1px solid var(--px-line-hairline);
+}
+
+.px-trap summary {
+  min-height: 52px;
+  padding: var(--px-raw-space-4) 0;
+  font-size: var(--px-fs-body);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--px-raw-space-3);
+}
+
+.px-trap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--px-raw-space-4);
+  padding-bottom: var(--px-raw-space-5);
+}
+
+.px-trap-cause,
+.px-trap-fix {
+  padding: var(--px-raw-space-4);
+  border-radius: var(--px-radius-sm);
+}
+
+.px-trap-cause {
+  background: var(--px-warning-soft);
+  border-left: 3px solid var(--px-warning);
+}
+
+.px-trap-fix {
+  background: var(--px-bg-grouped);
+}
+
+.px-trap-cause b,
+.px-trap-fix b {
+  display: block;
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-bold);
+  color: var(--px-text-primary);
+  margin-bottom: var(--px-raw-space-1);
+}
+
+#main.reading article.px-hybrid-article .px-trap-cause p,
+#main.reading article.px-hybrid-article .px-trap-fix p,
+.px-trap-cause p,
+.px-trap-fix p,
+.px-trap-single {
+  margin: 0;
+  font-size: var(--px-fs-label);
+  line-height: 1.6;
+  color: var(--px-text-primary);
+}
+
+.px-trap-single {
+  padding-bottom: var(--px-raw-space-4);
+  color: var(--px-text-secondary);
+}
+
+.px-prompt-check {
+  margin-top: var(--px-raw-space-3);
+  font-size: var(--px-fs-label);
+  line-height: 1.6;
+  color: var(--px-text-secondary);
+}
+
+.px-prompt-check b {
+  margin-right: var(--px-raw-space-2);
+  color: var(--px-text-primary);
+}
+
+/* 11. 5단 반응형 마감 (허용 브레이크포인트 767px · 479px 준수) */
+@media (max-width: 767px) {
+  .px-triage {
+    padding: var(--px-raw-space-5) var(--px-raw-space-4);
+  }
+
+  .px-triage-grid,
+  .px-triage-rx,
+  .px-clinic-grid,
+  .px-trap-grid,
+  .px-q3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .px-q3 {
+    padding: var(--px-raw-space-2) 0;
+  }
+
+  .px-q3-item {
+    padding: var(--px-raw-space-3) var(--px-raw-space-4);
+    border-left: 0;
+    border-top: 1px solid var(--px-line-hairline);
+  }
+
+  .px-q3-item:first-child {
+    border-top: 0;
+  }
+
+  .px-clinic-col {
+    padding: var(--px-raw-space-5) var(--px-raw-space-4);
+  }
+
+  .px-clinic-col.is-good {
+    border-left: 0;
+    border-top: 1px solid var(--px-line-hairline);
+  }
+
+  .px-clinic-why {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--px-raw-space-4);
+  }
+
+  .px-step-band {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: var(--px-raw-space-3);
+    padding-bottom: var(--px-raw-space-8);
+  }
+
+  .px-spine-num {
+    width: 26px;
+    height: 26px;
+    font-size: var(--px-fs-caption);
+  }
+
+  .px-spec-thead {
+    display: none;
+  }
+
+  .px-spec-tr {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--px-raw-space-2);
+    padding: var(--px-raw-space-4) 0;
+  }
+
+  .px-spec-tr > div[data-col]:not(:first-child)::before {
+    content: attr(data-col);
+    display: block;
+    font-size: var(--px-fs-caption);
+    font-weight: var(--px-fw-semibold);
+    color: var(--px-text-muted);
+    margin-bottom: 2px;
+  }
+
+  .px-checklist {
+    padding: var(--px-raw-space-4);
+  }
+}
+
+@media (max-width: 479px) {
+  .px-rx-text p {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .px-step-row > a {
+    padding: var(--px-raw-space-3) 0;
+    gap: var(--px-raw-space-3);
+  }
+
+  .px-step-row > a > svg {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-step-rail a,
+  .px-triage-btn,
+  .px-rx-link,
+  .px-step-row > a,
+  .px-utabs button,
+  .px-stage-copy,
+  .px-bchip,
+  .px-check-fill,
+  .px-check-row,
+  .px-chk-box {
+    transition: none;
+  }
+}

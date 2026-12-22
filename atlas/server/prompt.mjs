@@ -54,7 +54,7 @@ export function parseBody(data) {
   if (!within(question, 500) || !question.trim() || typeof kind !== 'string' || !Object.hasOwn(defaults, kind)
     || typeof effort !== 'string' || !(effort === 'auto' || Object.hasOwn(budgets, effort))
     || !Array.isArray(ids) || ids.length > 12
-    || !ids.every(id => within(id, 256) && /^[aehtpqfrvsgn]:[^\x00-\x1f\x7f]+$/u.test(id))
+    || !ids.every(id => within(id, 256) && /^[aehtpqfrvsgndx]:[^\x00-\x1f\x7f]+$/u.test(id))
     || !Array.isArray(history) || history.length > 2
     || !history.every(h => within(h?.q, 300) && within(h.a, 300) && Object.keys(h).length === 2)) return null
   return { question: question.trim().normalize('NFC'), kind, history, ids: [...new Set(ids)],
