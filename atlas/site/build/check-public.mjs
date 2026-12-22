@@ -94,7 +94,12 @@ for (const path of [...Object.values(ART), ...Object.values(SOURCES).flatMap(s =
   assert.match(path, /^images\/[a-z0-9-]+\.webp$/)
   expected.add(path)
 }
-assert(DATA.items.length && DATA.terms.length && DATA.choices.length, '목차가 비었습니다.')
+// 전체 용어 요약은 첫 화면 목록에 싣지 않고 terms.js로 따로 보냅니다.
+const termsHead = 'DATA.terms=', termsRaw = read('scripts/terms.js')
+expected.add('scripts/terms.js')
+assert(DATA.terms.length === 0 && termsRaw.startsWith(termsHead) && termsRaw.endsWith(';'), '용어 요약 파일의 형식을 확인합니다.')
+const TERMS = JSON.parse(termsRaw.slice(termsHead.length, -1))
+assert(DATA.items.length && TERMS.length && DATA.choices.length, '목차가 비었습니다.')
 // 용어 설명은 분야마다 한 파일입니다. 용어는 자기 분야의 파일에 있어야 펼칠 때 찾을 수 있습니다.
 const lexiconHead = 'Object.assign(window.PX_LEXICON=window.PX_LEXICON||{},'
 const LEXICON = Object.fromEntries(DATA.termGroups.map((g, i) => {
@@ -103,7 +108,7 @@ const LEXICON = Object.fromEntries(DATA.termGroups.map((g, i) => {
   assert(raw.startsWith(lexiconHead) && raw.endsWith(');'), '용어 설명 파일의 형식을 확인합니다. ' + path)
   return [g.name, JSON.parse(raw.slice(lexiconHead.length, -2))]
 }))
-for (const t of DATA.terms) assert(LEXICON[t.group]?.[t.term]?.[0] && LEXICON[t.group][t.term][5]?.startsWith('https://') && t.short && t.star >= 1 && t.star <= 5, '용어 설명 누락 ' + t.term)
+for (const t of TERMS) assert(LEXICON[t.group]?.[t.term]?.[0] && LEXICON[t.group][t.term][5]?.startsWith('https://') && t.short && t.star >= 1 && t.star <= 5, '용어 설명 누락 ' + t.term)
 for (const {id} of DATA.items) {
   assert.match(id, /^[a-z][a-z0-9]+$/)
   const path = 'entries/' + id + '.js'

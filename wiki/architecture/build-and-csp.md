@@ -18,7 +18,10 @@ code_refs:
 - 내부 전용 교정 페이지(`atlas/site/ui/design-lab.html`)와 `wiki/` 마크다운은 절대 `pages-v2/`에 복사하지 않습니다.
 
 ## 용어 백과 전달 방식
-- 첫 화면의 `catalog.js`에는 이름·분류·한 줄 뜻만 싣습니다. 뜻·예시·차이·요청 문장은 분야별 파일 `scripts/lexicon-<번호>.js`에 나눕니다. 번호는 `lexicon-groups.json`의 분야 순서입니다.
+- 첫 화면의 `catalog.js`에는 용어를 싣지 않습니다. 용어가 늘어도 첫 화면 용량은 그대로입니다.
+- 글에 보일 용어(핵심 용어 최대 5개, 제목 아래 풀이 최대 2개)는 빌드가 `content/term-links.mjs`로 골라 글 파일의 `keyTerms`와 `leadTerms`에 넣습니다.
+- 이름·분류·한 줄 뜻 전체는 `scripts/terms.js`에 있고, 백과·검색·질문·출처를 처음 열 때 한 번 받습니다(`termsReady()`, `catalog.js`). 받지 못해도 글 검색은 됩니다.
+- 뜻·예시·차이·요청 문장은 분야별 파일 `scripts/lexicon-<번호>.js`에 나눕니다. 번호는 `lexicon-groups.json`의 분야 순서입니다.
 - 글에서 용어를 펼치면 그 분야 파일 하나만 받습니다. 백과에서 검색을 시작하거나 출처 목록을 열 때만 전체를 한 파일씩 차례로 받습니다(`lexiconReady()`, `reading.js`).
 - 용어에는 보는 곳(`seen`), 짧은 코드(`code`, 240자까지), 수치 확인일(`checked`, `2026.12.22` 형식)을 더 적을 수 있습니다.
 

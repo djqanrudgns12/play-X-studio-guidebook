@@ -73,14 +73,7 @@ function exampleBlock(o){
 document.addEventListener('change',e=>{if(e.target.id==='scenario'||e.target.id==='area')location.hash='recommend/'+e.target.value})
 
 
-function wordInLead(sentence,word){
- const a=word.toLowerCase(),s=sentence.toLowerCase()
- if(!/[a-z]/.test(a))return s.includes(a)
- const k=s.indexOf(a)
- return k>=0&&!/[a-z]/.test(s.charAt(k-1)+s.charAt(k+a.length))
-}
 function shortTerms(o){
- const found=DATA.terms.filter(t=>(t.star||3)>=3&&[t.term,...t.aka].some(a=>a&&a.length>1&&a.length<32&&wordInLead(o.lead,a))&&t.term.toLowerCase()!==o.name.toLowerCase()).sort((a,b)=>(b.id===o.id)-(a.id===o.id)||(b.star||0)-(a.star||0)).slice(0,2)
  const explicit={
   githubpages:['정적 사이트','요청을 받을 때마다 새로 만들지 않고, 준비해 둔 웹 파일을 그대로 보냅니다.'],
   tauri:['WebView','앱의 창 안에서 웹 화면을 보여 주는 운영체제의 기능입니다.'],
@@ -96,7 +89,7 @@ function shortTerms(o){
   workersstatic:['정적 파일','만들어 둔 그림과 웹 문서입니다. 점수 집계처럼 요청마다 새로 계산할 부분은 함수가 맡습니다.'],
   game:['게임 루프','입력, 계산, 그리기를 반복해 움직임을 만듭니다.']
  }
- const pairs=explicit[o.id]?[explicit[o.id]]:found.map(t=>[t.term,t.short||termFull(t).meaning])
+ const pairs=explicit[o.id]?[explicit[o.id]]:o.leadTerms||[]
  if(!pairs.length)return ''
  return `<div class="nearby">${pairs.map(([title,text])=>`<details><summary>${icon('book-open',15)}${esc(title)} 풀이${icon('chevron-down',14)}</summary><p>${esc(text)}</p></details>`).join('')}</div>`
 }

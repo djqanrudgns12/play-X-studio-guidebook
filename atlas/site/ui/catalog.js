@@ -57,9 +57,19 @@ const aliases={godot:'고도엔진 고도엔진4 GDScript 고도닷',three:'쓰�
 const normalize=s=>s.toLowerCase().normalize('NFKC').replace(/[\s_.·/]+/g,'')
 for(const o of items){
  o.demo=o.demo||liveKind[o.id]||extendedMedia[o.id]?.[0]
- o.search=[o.name,[o.alias,aliases[o.id],o.signals.join(' '),...DATA.terms.filter(t=>t.id===o.id).flatMap(t=>[t.term,t.ko,...t.aka])].join(' '),o.sub+' '+cat(o.cat).name,stripMarkup([o.lead,...o.topics].join(' '))].map(normalize)
+ o.search=[o.name,[o.alias,aliases[o.id],o.signals.join(' ')].join(' '),o.sub+' '+cat(o.cat).name,stripMarkup([o.lead,...o.topics].join(' '))].map(normalize)
 }
-const indexTerms=DATA.terms.map(t=>({...t,exact:[t.term,t.ko,...t.aka].map(normalize)}))
+// 전체 용어 요약은 백과·검색·질문·출처를 열 때 한 번 받습니다. 끊기면 한 번 더 시도합니다.
+const indexTerms=[]
+const loadTwice=file=>PX_LOAD.script(file).catch(()=>new Promise(done=>setTimeout(done,400)).then(()=>PX_LOAD.script(file)))
+const termsReady=()=>loadTwice('scripts/terms.js').then(()=>{
+ if(indexTerms.length)return
+ for(const t of DATA.terms){
+  indexTerms.push({...t,exact:[t.term,t.ko,...t.aka].map(normalize)})
+  const o=t.id&&item(t.id)
+  if(o)o.search[1]+=normalize([t.term,t.ko,...t.aka].join(' '))
+ }
+})
 function score(o,q){
  if(o.signals.some(s=>normalize(s)===q))return 205+(o.id==='mesh'?1:0)
  let [name,tags,area,rest]=o.search

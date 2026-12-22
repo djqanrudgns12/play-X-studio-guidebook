@@ -7,6 +7,7 @@ import {execFileSync,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {build,transformSync} from 'esbuild'
 import {assemble} from '../content/library.mjs'
+import {keyTerms,leadTerms} from '../content/term-links.mjs'
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'))
 const release=process.argv.includes('--public'),root=release?'../pages-v2':'../Play-X-Guide'
 const FONT_SOURCE='variable'
@@ -38,6 +39,7 @@ if(!preview){
   if(!(Number.isInteger(t.star)&&t.star>=1&&t.star<=5)||!['legacy','core','trend'].includes(t.era)||!t.ko||!t.short||!t.meaning||!t.say||!Array.isArray(t.aka)||(t.code||'').length>240||(t.checked&&!/^\d{4}\.\d{2}\.\d{2}$/.test(t.checked)))throw Error('용어 원고 오류 '+t.term)
  }
 }
+const termCard=({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short})
 for(const [k,f] of Object.entries(extra))if(!ids.has(k)||!f.refs.every(refsOK))throw Error('원고 참조 오류 '+k)
 for(const o of data.items){
  const {id,name,cat,sub,slug,lead,signals,alias,en,demo,archived}=o
@@ -52,14 +54,18 @@ for(const o of data.items){
  }
  if(!preview&&!o.archived&&!(o.practice?.prompt||o.prompt||o.project?.prompt))throw Error('요청 예시 누락 '+id)
  refs[id]=o.refs
+ o.keyTerms=keyTerms(o,terms).map(termCard)
+ o.leadTerms=leadTerms(o,terms)
  entries[id]=o
  write('entries/'+id+'.js','PX_PAGES.'+id+'='+JSON.stringify(o)+';')
  const topics=[...(o.essay||[]).map(s=>s[0]),o.caseStudy?.title,...(o.howto?.traps||[]).map(t=>t[0])].filter(Boolean)
  chapters.push({id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay,badge:o.extras?.badge||''})
 }
 data.items=chapters
-// 목록과 검색에 쓰는 요약만 첫 화면에 싣고, 뜻·예시·차이·요청 문장은 용어를 펼칠 때 분야별 파일(lexicon-0.js부터)로 받습니다.
-data.terms=terms.map(({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short}))
+// 용어는 첫 화면에 싣지 않습니다. 글에 보일 용어는 글 파일에 넣고, 전체 요약(terms.js)은 백과·검색·질문을 열 때,
+// 뜻·예시·차이·요청 문장은 용어를 펼칠 때 분야별 파일(lexicon-0.js부터)로 받습니다.
+const termList=terms.map(termCard)
+data.terms=[]
 data.termGroups=termGroups.length?termGroups:undefined
 data.creators=creators
 const lexicon=termGroups.map(g=>Object.fromEntries(terms.filter(t=>t.group===g.name).map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1],...(t.seen||t.code||t.checked?[t.seen||'',t.code||'',t.checked||'']:[])]])))
@@ -134,6 +140,7 @@ const optics=read('site/ui/optics.js')
 write('scripts/optics.js',transformSync(optics,compiler).code)
 write('scripts/refs.js','window.PX_REFS='+JSON.stringify(refs)+';window.PX_LICENSES='+JSON.stringify(licenses))
 write('scripts/concepts.js',transformSync(conceptJs,compiler).code)
+write('scripts/terms.js','DATA.terms='+JSON.stringify(termList)+';')
 lexicon.forEach((part,i)=>write('scripts/lexicon-'+i+'.js','Object.assign(window.PX_LEXICON=window.PX_LEXICON||{},'+JSON.stringify(part)+');'))
 write('scripts/reader.js',transformSync(ui+';adapt();render()',{...compiler,minifyIdentifiers:false}).code)
 const tokensCss=read('site/ui/tokens.css')
@@ -145,10 +152,10 @@ const componentsCss=include('site/ui/v2/components.css','')
 const indexTemplate=read('site/ui/index.html')
 const notFoundTemplate=read('site/ui/not-found.html')
 const metaDesc='School-X 교사를 위한 게임 제작 가이드북. 장르와 엔진, 시각 제작, 웹과 서버 도구를 실제 장면과 비교합니다.'
-const corpus=JSON.stringify([data,lexicon,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
+const corpus=JSON.stringify([data,termList,lexicon,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
 execFileSync('uv',['run','--with','fonttools[woff]==4.69.1','--with','brotli==1.2.1','python','site/build/fonts.py',path.resolve(root),'--source',FONT_SOURCE],{input:corpus,stdio:['pipe','inherit','inherit']})
 const fontHash=createHash('sha256').update(fs.readFileSync(out('fonts/ui.woff2'))).digest('hex').slice(0,12)
-const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,BRAND_ICONS,fontHash])).digest('hex').slice(0,12)
+const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,termList,lexicon,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,BRAND_ICONS,fontHash])).digest('hex').slice(0,12)
 const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,BRAND_ICONS,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
 write('scripts/catalog.js','Object.assign(window,'+JSON.stringify(index)+')')
 const layerOrder='@layer reset, tokens, base, shell, components, views, demos;'

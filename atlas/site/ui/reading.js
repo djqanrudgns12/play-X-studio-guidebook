@@ -6,10 +6,7 @@ const termStars=n=>n?`<span class="vstars" role="img" aria-label="중요도 5점
 const eraTag=e=>e&&e!=='core'&&ERA_NAMES[e]?`<i class="era ${e}">${ERA_NAMES[e]}</i>`:''
 const termFull=t=>{const d=window.PX_LEXICON?.[t.term];return d?{...t,meaning:d[0],example:d[1],contrast:d[2],say:d[3],ref:d[4]?[d[4],d[5]]:t.ref,seen:d[6],code:d[7],checked:d[8]}:t}
 // 용어 하나를 펼칠 때는 그 분야 파일만 받습니다. 전체가 필요하면 한 파일씩 차례로 받고, 끊기면 한 번 더 시도합니다.
-const lexiconPart=i=>{
- const file='scripts/lexicon-'+i+'.js'
- return PX_LOAD.script(file).catch(()=>new Promise(done=>setTimeout(done,400)).then(()=>PX_LOAD.script(file)))
-}
+const lexiconPart=i=>loadTwice('scripts/lexicon-'+i+'.js')
 const lexiconReady=name=>{
  const at=DATA.termGroups.findIndex(g=>g.name===name)
  return at>=0?lexiconPart(at):DATA.termGroups.reduce((wait,_,i)=>wait.then(()=>lexiconPart(i)),Promise.resolve())
@@ -17,20 +14,8 @@ const lexiconReady=name=>{
 let termIconCache=null
 const termGroupIcon=name=>(termIconCache||(termIconCache={'바이브코딩·AI':icon('sparkles',20),'프로그래밍 기초':icon('braces',20),'개발 도구·협업':icon('git-branch',20),'프런트엔드':icon('panels-top-left',20),'백엔드·데이터':icon('database',20),'웹·앱 플랫폼':icon('monitor-smartphone',20),'배포·인프라':icon('cloud-upload',20),'그래픽·렌더링':icon('layers',20),'애니메이션·리깅':icon('clapperboard',20),'게임 개발':icon('gamepad-2',20),'기획·디자인':icon('pencil-ruler',20),'학교와 권리':icon('school',20)}))[name]||icon('library-big',20)
 const lexiconGroups=()=>DATA.termGroups||[...new Set(DATA.terms.map(t=>t.group))].map(name=>({name,subs:[...new Set(DATA.terms.filter(t=>t.group===name).map(t=>t.sub))]}))
-const topicsFor=(entry)=>{
- const matches=DATA.terms.filter(t=>t.id===entry.id)
- const context=stripMarkup([entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' '))
- for(const t of DATA.terms){
-  if(matches.includes(t)||t.term.length<2||(t.star||3)<3)continue
-  if(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
-    ||(t.ko.length>1&&context.includes(t.ko)))matches.push(t)
- }
- const area={basics:'바이브코딩·AI',design:'게임 개발','design/view':'그래픽·렌더링','design/depth':'그래픽·렌더링',mechanics:'게임 개발','mechanics/speed':'그래픽·렌더링',art:'그래픽·렌더링','art/motion':'애니메이션·리깅',engine:'게임 개발',frontend:'프런트엔드',platform:'웹·앱 플랫폼',backend:'백엔드·데이터',deploy:'배포·인프라'},field=area[entry.cat+'/'+entry.slug]||area[entry.cat]
- const weight=t=>(t.id===entry.id?8:0)+(field===t.group?2:0)+(entry.lead.includes(t.term)?1:0)+(t.star||3)*.3
- return matches.sort((a,b)=>weight(b)-weight(a)).slice(0,5)
-}
 function inlineTerms(o){
- const selected=topicsFor(o)
+ const selected=o.keyTerms||[]
  if(!selected.length)return ''
  return `<div class="definitions"${o.extras?'':' data-rail="핵심 용어"'}><h2>핵심 용어</h2>${selected.map(t=>termLine(t,o.id)).join('')}</div>`
 }
@@ -46,7 +31,7 @@ document.addEventListener('toggle',e=>{
  if(!d.matches?.('details.term')||!d.open)return
  const pending=d.querySelector('.termBody[data-pending]')
  if(!pending)return
- const t=DATA.terms.find(x=>x.term===d.dataset.term)
+ const same=x=>x.term===d.dataset.term,t=item(d.dataset.from)?.keyTerms?.find(same)||DATA.terms.find(same)
  lexiconReady(t?.group).then(()=>{
   if(t&&pending.isConnected)pending.outerHTML=termBody(t,d.dataset.from)
  }).catch(()=>{if(pending.isConnected)pending.innerHTML='<p class="fine">설명을 불러오지 못했습니다. 연결을 확인한 뒤 다시 펼칩니다.</p>'})
