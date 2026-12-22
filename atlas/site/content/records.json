@@ -2439,129 +2439,29 @@
     "id": "iaas",
     "name": "IaaS · 가상 서버",
     "alias": "Infrastructure as a Service 가상 컴퓨터",
-    "lead": "가상 컴퓨터와 네트워크를 빌립니다. 운영체제와 실행 환경은 사용자가 관리합니다.",
-    "fit": "특수 서버 프로그램이나 세부 시스템 설정이 꼭 필요할 때 검토합니다.",
-    "risk": "업데이트와 백업, 장애 대응을 맡을 사람이 필요합니다.",
-    "refs": [
-      [
-        "azure.microsoft.com · IaaS · 가상 서버",
-        "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-iaas"
-      ]
-    ],
-    "essay": [
-      [
-        "관리 범위",
-        "방화벽, 보안 업데이트, 장애 복구를 누가 맡을지 먼저 정합니다. 가상 서버 한 대를 계속 실행하는 비용과 백업, 네트워크 비용은 따로 계산합니다."
-      ],
-      [
-        "선택이 달라지는 지점",
-        "수업 시간에만 점수를 제출하는 서비스라면 요청 단위의 함수가 관리하기 편합니다. 전용 프로세스나 운영체제 설정까지 필요한 경우에 가상 서버를 검토합니다."
-      ]
-    ],
-    "next": [
-      "lightsail",
-      "ec2",
-      "ncpserver"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "lightsail",
     "name": "Amazon Lightsail",
     "alias": "라이트세일 Lightsail VPS 가상사설서버 고정요금 AWS",
-    "lead": "가상 서버와 저장 공간, 데이터 전송 허용량을 월 요금 묶음으로 제공합니다.",
-    "fit": "전용 서버 한 대의 기본 사양과 월 비용을 미리 정하려는 소규모 팀에 적합합니다.",
-    "risk": "전송 허용량을 넘거나 별도 저장소를 붙이면 추가 비용이 생깁니다. 운영체제 업데이트는 직접 관리합니다.",
-    "refs": [
-      [
-        "Amazon Lightsail: 요금 (영어)",
-        "https://aws.amazon.com/lightsail/pricing/"
-      ],
-      [
-        "Amazon Lightsail: 리전과 가용 영역 (영어)",
-        "https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-regions-and-availability-zones-in-amazon-lightsail.html"
-      ],
-      [
-        "AWS: Amazon EC2와 Amazon Lightsail 비교 (영어)",
-        "https://aws.amazon.com/compare/ec2-and-lightsail/"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "묶음에 포함된 데이터 전송 허용량을 예상 접속량과 비교하고 공인 IPv4 포함 여부에 따른 요금 차이를 확인합니다. 스냅샷을 만든 뒤 새 인스턴스로 복원하는 절차를 미리 연습합니다."
-      ]
-    ],
-    "next": [
-      "iaas",
-      "ec2",
-      "ncpserver"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "ec2",
     "name": "Amazon EC2",
     "alias": "이씨투 AmazonEC2 아마존 가상서버 인스턴스 AWS 전용게임서버",
-    "lead": "CPU, 메모리, 운영체제와 네트워크를 선택해 구성하는 AWS 가상 서버입니다.",
-    "fit": "동시 접속 실험에 맞춰 CPU와 메모리 조합, 네트워크 규칙을 직접 바꿀 때 적합합니다.",
-    "risk": "서버를 중지해도 남은 디스크와 일부 네트워크 자원에 비용이 발생할 수 있습니다.",
-    "refs": [
-      [
-        "Amazon EC2: 개요 (영어)",
-        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
-      ],
-      [
-        "AWS: 프리 티어 (영어)",
-        "https://aws.amazon.com/free/"
-      ],
-      [
-        "AWS: Amazon EC2와 Amazon Lightsail 비교 (영어)",
-        "https://aws.amazon.com/compare/ec2-and-lightsail/"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "보안 그룹에서 게임 포트와 SSH 접속 허용 주소를 최소로 제한했는지 확인합니다. AWS Pricing Calculator로 인스턴스 시간과 데이터 전송 비용을 함께 추정하고 예산 알림을 설정합니다."
-      ]
-    ],
-    "next": [
-      "iaas",
-      "lightsail",
-      "ncpserver"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "ncpserver",
     "name": "NAVER Cloud Platform Server",
     "alias": "네이버클라우드 NCP 엔클라우드 ncloud 국내리전 공공기관 CSAP 가상서버",
-    "lead": "NAVER Cloud에서 리전과 서버 사양을 선택하고 가상 네트워크에 연결합니다.",
-    "fit": "이미 NAVER Cloud에서 계정과 네트워크를 운영하고 한국어 지원이 필요한 팀에 적합합니다.",
-    "risk": "사용 가능한 서버 사양과 저장소가 리전에 따라 달라집니다. 배포 전에 이용할 지역의 조건을 확인합니다.",
-    "refs": [
-      [
-        "NAVER Cloud Platform: Server 개요",
-        "https://www.ncloud.com/product/compute/server"
-      ],
-      [
-        "NAVER Cloud Platform: 공공기관 보안 인증 지원",
-        "https://www.gov-ncloud.com/intro/securityComplianceSupport/public"
-      ],
-      [
-        "NAVER Cloud Platform: 공공기관 보안·컴플라이언스 지원",
-        "https://www.gov-ncloud.com/intro/securityComplianceSupport"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "소속 교육청이나 학교의 클라우드 이용 기준에서 CSAP 요구 여부를 확인하고 공급자의 인증 자료를 함께 받습니다. 서버를 만들기 전에 VPC와 Subnet을 먼저 생성하는 순서를 가이드에 따라 진행합니다."
-      ]
-    ],
-    "next": [
-      "iaas",
-      "lightsail",
-      "ec2"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "saas",
@@ -2707,76 +2607,15 @@
     "id": "deploy",
     "name": "Cloudflare Pages",
     "alias": "클라우드플레어 정적 배포 GitHub",
-    "lead": "저장소의 빌드 결과나 완성한 웹 파일을 주소로 공개합니다.",
-    "fit": "검토용 배포와 실제 서비스에 쓰는 배포를 분리하기 좋습니다.",
-    "risk": "Pages는 파일 하나에 25 MiB 제한이 있습니다. 대형 모형과 영상은 따로 저장합니다.",
-    "refs": [
-      [
-        "웹 스레드와 격리 조건",
-        "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html"
-      ],
-      [
-        "HTTP · Content-Encoding",
-        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding"
-      ],
-      [
-        "developers.cloudflare.com · Cloudflare Pages",
-        "https://developers.cloudflare.com/pages/platform/limits/"
-      ],
-      [
-        "Cloudflare: Pages 응답 헤더 설정 (영어)",
-        "https://developers.cloudflare.com/pages/configuration/headers/"
-      ],
-      [
-        "Cloudflare: Pages 미리보기 배포 (영어)",
-        "https://developers.cloudflare.com/pages/configuration/preview-deployments/"
-      ],
-      [
-        "Cloudflare: Workers 권장 사항 (영어)",
-        "https://developers.cloudflare.com/workers/best-practices/"
-      ],
-      [
-        "Unity: 웹 애플리케이션 배포와 압축 헤더 (영어)",
-        "https://docs.unity3d.com/Manual/webgl-deploying.html"
-      ]
-    ],
-    "essay": [
-      [
-        "주소로 바로 여는 경우",
-        "첫 화면에서 들어갈 때와 글 주소를 바로 열 때의 동작을 비교합니다. 새로고침 뒤에도 같은 항목이 표시되어야 합니다."
-      ],
-      [
-        "자료 갱신",
-        "새 원고가 공개된 뒤에도 이전 버전이 열리면 브라우저 캐시와 배포 파일의 이름을 대조합니다. 이전 주소로 들어온 독자가 새 글을 찾을 수 있도록 경로를 유지합니다."
-      ],
-      [
-        "압축 파일과 격리 헤더",
-        "전송한 파일의 압축 방식과 Content-Encoding 값이 맞아야 합니다. 스레드를 쓰는 Godot 웹 빌드는 COOP와 COEP 헤더 등 교차 출처 격리 조건을 확인합니다. 단일 스레드 빌드에는 이 조건이 필요하지 않습니다."
-      ]
-    ],
-    "next": [
-      "cloudflareworkers",
-      "r2",
-      "responsive"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "r2",
     "name": "Cloudflare R2",
     "alias": "미디어 파일 저장소 CDN",
-    "lead": "영상과 모델 등 큰 파일을 객체 단위로 저장하는 서비스입니다.",
-    "fit": "문서 갱신과 대용량 미디어 교체를 분리할 수 있습니다.",
-    "risk": "공개 접근, 교차 출처 허용과 캐시 갱신을 설계해야 합니다.",
-    "refs": [
-      [
-        "developers.cloudflare.com · Cloudflare R2",
-        "https://developers.cloudflare.com/r2/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "deploy"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "express",
@@ -2838,6 +2677,69 @@
     "id": "convex",
     "name": "Convex",
     "alias": "컨벡스 실시간 쿼리",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "firebasehosting",
+    "name": "Firebase Hosting",
+    "alias": "파이어베이스호스팅 web.app firebaseapp.com firebase.json 미리보기채널 Spark Blaze AppHosting",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "amplify",
+    "name": "AWS Amplify",
+    "alias": "앰플리파이 AmplifyHosting amplifyapp.com AWS 정적배포 SSR Basic요금제 Gen2",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "azurestatic",
+    "name": "Azure Static Web Apps",
+    "alias": "애저정적웹앱 애저 SWA staticwebapp.config.json AzureFunctions 마이크로소프트 정적호스팅 무료플랜",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "digitalocean",
+    "name": "DigitalOcean",
+    "alias": "디지털오션 DO Droplet 드롭릿 VPS 가상서버 AppPlatform nginx 싱가포르",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "workersstatic",
+    "name": "Cloudflare Workers 정적 자산",
+    "alias": "워커스정적자산 Workers Static Assets workers.dev wrangler 클라우드플레어 정적호스팅 _headers 무제한정적요청",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "netlify",
+    "name": "Netlify",
+    "alias": "네틀리파이 넷리파이 netlify.app _headers _redirects 크레딧요금제 배포미리보기 Functions",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "githubpages",
+    "name": "GitHub Pages",
+    "alias": "깃허브페이지 깃헙페이지 github.io gh-pages 정적호스팅 무료호스팅 Actions배포 Jekyll",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "itch",
+    "name": "itch.io",
+    "alias": "잇치 이치 itch 인디게임 HTML5업로드 웹게임 게임잼 브라우저실행 butler",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "alias": "버셀 vercel.app Next.js 넥스트 SSR 서버렌더링 Fluid 미리보기배포 Hobby 서버리스",
     "refs": [],
     "next": []
   }

@@ -635,7 +635,7 @@
   "tool": "browser",
   "message": "TypeError: Failed to fetch",
   "variants": [],
-  "where": "Chrome·Edge 개발자 도구의 콘솔와 개발자 도구의 네트워크 탭",
+  "where": "Chrome·Edge 개발자 도구의 콘솔과 개발자 도구의 네트워크 탭",
   "meaning": "브라우저가 코드에 읽을 수 있는 응답을 전달하지 못했습니다.",
   "causes": [
    {
@@ -974,7 +974,7 @@
   "tool": "browser",
   "message": "500 Internal Server Error",
   "variants": [],
-  "where": "개발자 도구의 네트워크 탭와 서버 실행 로그",
+  "where": "개발자 도구의 네트워크 탭과 서버 실행 로그",
   "meaning": "서버 내부에서 요청 처리를 마치지 못했습니다.",
   "causes": [
    {

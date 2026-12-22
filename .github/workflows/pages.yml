@@ -34,6 +34,14 @@ jobs:
           version: '0.12.19'
           python-version: '3.13'
           enable-cache: false
+      - name: 느린 우분투 패키지 서버 피하기
+        run: |
+          # 기본 서버가 느린 날에는 브라우저 의존성 222 MB를 받다가 18분 제한에 걸려 배포까지 멈춥니다.
+          # 1.8 MB 파일을 4초 안에 받지 못하면 목록에 있는 예비 서버를 씁니다.
+          if ! curl -fsS -o /dev/null --max-time 4 http://azure.archive.ubuntu.com/ubuntu/dists/noble/main/binary-amd64/Packages.gz; then
+            echo '기본 서버가 느려 예비 서버로 바꿉니다.'
+            sudo sed -i '/azure\.archive\.ubuntu\.com/d' /etc/apt/apt-mirrors.txt
+          fi
       - name: 이미지 변환 도구와 의존성 준비
         run: |
           if ! command -v magick && ! command -v convert; then
