@@ -12,7 +12,7 @@
 @media(min-width:1280px){
  #main.reading{display:grid;grid-template-columns:minmax(0,870px) 147px;gap:0 clamp(30px,3vw,61px);max-width:calc(1078px + 2 * var(--pad))}
  #main.reading .onpage{display:block;position:sticky;top:calc(var(--navH) + 44px);align-self:start;margin-top:8px}
- #main.reading footer{grid-column:1/-1}#main.reading .copyurl{display:none}
+ #main.reading .copyurl{display:none}
 }
 .tally{position:absolute;z-index:2;right:12px;top:14px;color:var(--px-surface-stage-deep);padding:7px 13px;background:var(--px-surface-white-glass);border-radius:22px;font-size:15px;font-weight:600;line-height:1.4}
 .sheet.split{--split:50%;isolation:isolate}

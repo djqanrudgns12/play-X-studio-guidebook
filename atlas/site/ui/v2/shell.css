@@ -5,11 +5,17 @@
   stroke-width: var(--px-icon-stroke);
 }
 
-/* 게이트 모드: 사이드바·하단 탭 숨김, 한 화면 한 과업 */
+/* 게이트 모드: 사이드바·하단 탭·풀블리드 푸터 숨김, 한 화면 한 과업 */
 body.gate-open #nav,
 body.gate-open #bar,
-body.gate-open #tabbar {
+body.gate-open #tabbar,
+body.gate-open #siteFooter {
   display: none;
+}
+
+body.gate-open #shell,
+body.closeNav #shell {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 body.gate-open #work {
@@ -25,15 +31,39 @@ body.gate-open #main {
   justify-content: center;
 }
 
+/* 데스크톱 Sticky 셸 Grid: 사이드바가 푸터 상단 경계에서 자연스럽게 정지 */
+#shell {
+  display: grid;
+  grid-template-columns: var(--px-sidebar-w) minmax(0, 1fr);
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
 /* Quiet Chrome 사이드바 */
 #nav {
+  position: sticky;
+  top: 0;
+  left: auto;
+  bottom: auto;
+  height: 100dvh;
+  align-self: start;
   width: var(--px-sidebar-w);
   background: var(--px-bg-sidebar);
   border-right: 1px solid var(--px-line-hairline);
 }
 
 #work {
-  margin-left: var(--px-sidebar-w);
+  margin-left: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#main {
+  width: 100%;
+  flex: 1 0 auto;
+  min-height: 0;
+  padding-bottom: var(--px-raw-space-12);
 }
 
 body.closeNav #work,
@@ -322,6 +352,19 @@ body.gate-open #work {
 }
 
 @media (max-width: 1023px) {
+  #shell {
+    display: block;
+    min-height: auto;
+  }
+
+  #nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    height: auto;
+  }
+
   #work {
     margin-left: 0;
   }
@@ -367,7 +410,7 @@ body.gate-open #work {
   }
 
   #main {
-    padding-bottom: calc(var(--px-tabbar-h) + env(safe-area-inset-bottom) + var(--px-raw-space-6));
+    padding-bottom: var(--px-raw-space-8);
   }
 
   /* 토스형 바텀 시트 (#utility) */

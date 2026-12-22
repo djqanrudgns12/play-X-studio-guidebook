@@ -224,7 +224,6 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 #main .pickerPair select{font-weight:500;font-size:16px}
 @media(max-width:1023px){#main .pickerPair{display:block}#main .pickerPair label{margin-bottom:12px}}
 #main.recommend .rank .chooseTabs{display:none}
-#main footer{display:flex;flex-wrap:wrap;gap:8px 18px}
 
 
 #results .foundTask{background:var(--px-surface-tint);color:var(--px-accent-hover);border-radius:10px}

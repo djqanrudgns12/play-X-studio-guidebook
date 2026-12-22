@@ -120,6 +120,33 @@
   --px-shadow-dialog: 0 24px 64px rgba(15, 34, 49, 0.24);
   --px-shadow-badge: 0 2px 6px rgba(18, 102, 218, 0.22);
 
+  /* 흑요석 아틀리에 풀블리드 푸터 시맨틱 토큰 (Obsidian Atelier v2 · AA 대비 실측 검증) */
+  --px-footer-bg-top: #12151b;
+  --px-footer-bg-bottom: #0c0e12;
+  --px-footer-bg-ambient: radial-gradient(56% 96% at 14% 0%, rgba(164, 190, 238, 0.065), transparent 68%);
+  --px-footer-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  --px-footer-surface: rgba(255, 255, 255, 0.036);
+  --px-footer-surface-hover: rgba(255, 255, 255, 0.068);
+  --px-footer-btn-bg: rgba(255, 255, 255, 0.055);
+  --px-footer-btn-hover: rgba(255, 255, 255, 0.14);
+  --px-footer-line: rgba(255, 255, 255, 0.085);
+  --px-footer-line-strong: rgba(255, 255, 255, 0.19);
+  --px-footer-bevel: rgba(255, 255, 255, 0.075);
+  --px-footer-border-top: #20252f;
+  --px-footer-ink: #f2f4f8;
+  --px-footer-ink-sub: #adb5c4;
+  --px-footer-ink-muted: #808a9b;
+  --px-footer-spotlight: rgba(206, 222, 255, 0.068);
+  --px-footer-ring-track: rgba(255, 255, 255, 0.11);
+  --px-footer-ring-accent: #6ea8ff;
+  --px-footer-wm-start: rgba(244, 247, 255, 0.044);
+  --px-footer-wm-mid: rgba(244, 247, 255, 0.022);
+  --px-footer-wm-end: rgba(244, 247, 255, 0.006);
+  --px-footer-wm-lit: rgba(236, 244, 255, 0.135);
+  --px-footer-mark-fill: #dbe3f2;
+  --px-footer-mark-cut: #101318;
+  --px-footer-dot: rgba(255, 255, 255, 0.24);
+
   /* 그림자 (높이 3단: 평면 → 헤어라인 → 플로팅) */
   --px-shadow-card: var(--px-raw-shadow-card);
   --px-shadow-float: var(--px-raw-shadow-float);

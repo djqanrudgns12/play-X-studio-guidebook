@@ -6,6 +6,9 @@ updated: 2026-12-22
 code_refs:
   - atlas/site/ui/app.js
   - atlas/site/ui/tokens.css
+  - atlas/site/ui/v2/footer.js
+  - atlas/site/ui/v2/components.css
+  - atlas/site/ui/v2/shell.css
 ---
 
 # 핵심 컴포넌트 규격
@@ -52,3 +55,9 @@ code_refs:
 ## 7. 모바일 4탭 하단 내비 & 바텀 시트
 - 하단 탭: `홈` · `목차` · `용어` · `보관함` (가로 높이 ≤ 480px에서 숨기고 상단 메뉴 접근 보장).
 - 질문·빠른 이동(`#utility`): 모바일 `dvh` + `safe-area-inset-bottom` 반영 상향 바텀 시트, 드래그 핸들 + 닫기 버튼 명시.
+
+## 8. Obsidian Atelier v2 풀블리드 풀인터랙티브 푸터 (`#siteFooter`)
+- **사이드바-푸터 분리 (`#shell` Grid)**: `≥1024px`에서 `#nav`를 `position: sticky; height: 100dvh`로 전환해 본문 끝에서 자연 정지시키고, `#siteFooter`를 `#shell` 바깥 100% 풀블리드로 배치합니다(`body.gate-open`에서는 숨김, 모바일 드로어 개방 시 `#siteFooter.inert` 동기화).
+- **시각·토큰 규격**: 모든 색상은 `tokens.css`의 `--px-footer-*` 시맨틱 토큰으로 관리합니다(래칫 0). 최하단 별도 바를 제거한 단일 수평 아키텍처(데스크톱 `≤220px`)와 좌측 정렬 이중 `SCHOOL-X` 워터마크(기본 `0.8~5.6%` 페이드 + 포인터 스포트라이트 범위 미세 각성)를 사용합니다.
+- **풀인터랙티브 (`site/ui/v2/footer.js`)**: 포인터 스포트라이트(rAF 지수 감쇠, `hover: hover`·`pointer: fine` 한정, `IntersectionObserver` 오프스크린 정지, `prefers-reduced-motion` 정적 폴백), 제작자 아이콘 호버·포커스 시 라이브 핸들 리드아웃(`박준효` · `찰떡쌤`), 실시간 읽기 진행률 링 내장 맨 위로 버튼, 원클릭 현재 주소 복사 및 `say()` 토스트를 제공합니다.
+- **모바일 압축 마감**: `≤767px`에서는 상단 1행(브랜드 ↔ 진행률 링) + 2열 컴팩트 벤토 제작자 그리드(`@container (max-width: 316px)`에서 초슬림 1열 가로 행 전환) + 하단 1행 액션·판권으로 구성하고, 고정 4탭 하단 여백을 `#siteFooter`에서 흡수합니다.

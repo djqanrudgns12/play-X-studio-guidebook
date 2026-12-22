@@ -47,6 +47,20 @@ const run = async (type,width,height) => {
     await ready('home')
     assert.equal(await p.evaluate(()=>PX_VERSION),build)
     assert.equal(await p.locator('footer a[href*="review"]').count(),0)
+    await p.evaluate(()=>window.scrollTo(0,document.body.scrollHeight))
+    const footGeom=await p.evaluate(()=>{
+      const nav=document.getElementById('nav'),foot=document.getElementById('siteFooter')
+      const nr=nav?.getBoundingClientRect(),fr=foot?.getBoundingClientRect()
+      return {navBottom:nr?.bottom??0,footTop:fr?.top??0,footHeight:fr?.height??0,footWidth:fr?.width??0}
+    })
+    assert(footGeom.footWidth>=width-1,'푸터 풀블리드 폭 확인')
+    if(width>=1024){
+      assert(footGeom.navBottom<=footGeom.footTop+2,'데스크톱 사이드바는 푸터 상단에서 정지해야 합니다.')
+      assert(footGeom.footHeight<=240,'데스크톱 푸터 높이 상한 초과: '+footGeom.footHeight)
+    }else if(width<600){
+      assert(footGeom.footHeight<=360,'모바일 푸터 높이 상한 초과: '+footGeom.footHeight)
+    }
+    await p.evaluate(()=>window.scrollTo(0,0))
     await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
     await snap('home')
     if(width>=600){

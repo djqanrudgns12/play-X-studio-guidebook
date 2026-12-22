@@ -63,7 +63,8 @@ function say(s){$('#toast').textContent=s;$('#toast').classList.add('on');clearT
 function drawer(open){
  if(!narrow.matches){document.body.classList.toggle('closeNav');return}
  document.body.classList.toggle('hasNav',open)
- $('#work').inert=open;nav.inert=!open
+ const foot=$('#siteFooter')
+ $('#work').inert=open;if(foot)foot.inert=open;nav.inert=!open
  if(open){previousFocus=document.activeElement;nav.querySelector('button').focus()}
  else previousFocus?.focus?.({preventScroll:true})
 }
@@ -122,6 +123,7 @@ async function render(){
  const isGate=shouldShowGate(key)
  const prevPath=pathNow
  document.body.classList.toggle('gate-open',isGate)
+ const footEl=$('#siteFooter');if(footEl)footEl.hidden=isGate
  renderTabBar(key,isGate)
  side(key,c,o,subgroup(c,y))
  document.title=(isGate?'시작 수준 선택':(o?.name||c?.name||shell[key]))+' · Play-X Studio'
@@ -136,7 +138,8 @@ async function render(){
  }
  const crumb=fault||missing?'':breadcrumbHTML(key,c,o,subgroup(c,y))
  const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},recommend:()=>decisionPage(x),paths:()=>pageIntro('목적별 찾기','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
- main.innerHTML=crumb+(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())+`<footer><span>School-X　/　Play-X Studio</span>${footerCreators()}${PX_RELEASE?'':'<a class="textlink" href="review/index.html">PRD와 조사 보고서</a>'}${textAction('sources','자료와 출처')}</footer>`
+ main.innerHTML=crumb+(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())
+ PX_FOOTER?.sync(key)
  main.className=fault||missing?'lost':o?'reading':key
  if(fault||missing){
   pathNow=path;if(narrow.matches)nav.inert=true;main.focus();window.scrollTo(0,0)
@@ -251,7 +254,7 @@ document.addEventListener('click',async e=>{
  if(save){
   if(saved.has(save))saved.delete(save);else saved.add(save)
   const persisted=saveStore('save',[...saved])
-  if(main.className==='saved'){const foot=main.querySelector('footer');main.innerHTML=savedPage();if(foot)main.append(foot)}
+  if(main.className==='saved'){main.innerHTML=savedPage()}
   else {b.outerHTML=bookmark(save,b.classList.contains('soft'));$('[data-save="'+save+'"]')?.focus({preventScroll:true})}
   $('#count').textContent=saved.size
   say((saved.has(save)?'보관함에 저장했습니다.':'보관함에서 제거했습니다.')+(persisted?'':' · 이 창에서만 유지됩니다'))
@@ -292,7 +295,7 @@ document.addEventListener('keydown',e=>{
   }
  }
 })
-const adapt=()=>{document.body.classList.remove('hasNav','closeNav');$('#work').inert=false;nav.inert=narrow.matches}
+const adapt=()=>{document.body.classList.remove('hasNav','closeNav');$('#work').inert=false;const foot=$('#siteFooter');if(foot)foot.inert=false;nav.inert=narrow.matches}
 narrow.addEventListener?.('change',adapt)
 document.body.classList.toggle('large',readStore('large',false))
 history.scrollRestoration='manual'
