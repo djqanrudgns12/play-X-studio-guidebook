@@ -11182,7 +11182,7 @@
     "star": 3,
     "era": "trend",
     "short": "사용자와 가까운 분산 거점에서 실행되는 서버리스 함수",
-    "example": "Supabase Edge Functions에 AI 서비스 키를 Secrets로 넣고, verify_jwt 설정으로 로그인한 사용자의 요청만 받아 AI API에 전달합니다.",
+    "example": "Supabase Edge Functions에 AI 서비스 키를 Secrets로 넣고, 함수 안에서 로그인한 사용자인지 확인한 요청만 AI API에 전달합니다.",
     "contrast": "일반 서버리스 함수는 지정 리전 한 곳에서 돌고, Edge Function은 전 세계 거점에 분산 실행됩니다.",
     "say": "간단한 단축 URL 이동 기능을 Edge Function으로 배포하게 짜 주세요.",
     "seen": "Supabase 대시보드 Edge Functions 메뉴와 verify_jwt 설정"
@@ -11871,7 +11871,8 @@
     "id": "firebase",
     "aka": [
       "실시간 DB",
-      "RTDB"
+      "RTDB",
+      "Firebase Realtime Database"
     ],
     "ref": [
       "Firebase 문서 · Realtime Database",
@@ -13355,7 +13356,8 @@
     "aka": [
       "온라인 상태",
       "접속자 표시",
-      "실시간 참여 상태"
+      "실시간 참여 상태",
+      "Realtime Presence"
     ],
     "ref": [
       "Presence | Supabase Docs (영어)",
@@ -16246,8 +16248,7 @@
     "meaning": "Firestore 문서 DB, Authentication, Cloud Functions, Hosting 등을 묶어 웹·모바일 앱 백엔드를 빠르게 구축하게 해 주는 Google의 개발 플랫폼입니다.",
     "id": "firebase",
     "aka": [
-      "구글 파이어베이스",
-      "Firestore"
+      "구글 파이어베이스"
     ],
     "ref": [
       "Understand Firebase projects | Firebase Documentation (영어)",
@@ -16362,7 +16363,6 @@
     "aka": [
       "오브젝트 스토리지",
       "파일 저장소",
-      "Cloudflare R2",
       "대용량 에셋 저장"
     ],
     "ref": [
@@ -29009,7 +29009,8 @@
     "aka": [
       "CREATE FUNCTION",
       "DB 함수",
-      "SQL 함수"
+      "SQL 함수",
+      "Database Functions"
     ],
     "ref": [
       "PostgreSQL · CREATE FUNCTION",
@@ -29060,7 +29061,8 @@
     "aka": [
       "CREATE TRIGGER",
       "AFTER INSERT",
-      "BEFORE UPDATE"
+      "BEFORE UPDATE",
+      "Database Triggers"
     ],
     "ref": [
       "PostgreSQL · CREATE TRIGGER",
@@ -31681,8 +31683,8 @@
     "id": "cloudflareworkers",
     "aka": [
       "Cloudflare KV",
-      "KV Namespace",
-      "KV 바인딩"
+      "KV 바인딩",
+      "KV"
     ],
     "ref": [
       "Cloudflare Workers KV · How KV Works",
@@ -53633,7 +53635,6 @@
     "id": "debug",
     "aka": [
       "Errno 13",
-      "Permission denied",
       "파일 잠금 오류"
     ],
     "ref": [
@@ -53650,5 +53651,2885 @@
     "say": "CSV 저장 중 PermissionError가 나면 엑셀에서 파일을 닫고 다시 시도하라는 안내를 출력하고 원본 파일은 유지해 주세요.",
     "seen": "터미널의 PermissionError: [Errno 13] Permission denied",
     "code": "try:\n    path.write_text(csv_text, encoding=\"utf-8\")\nexcept PermissionError:\n    print(\"파일을 다른 프로그램에서 닫고 다시 실행해 주세요.\")"
+  },
+  {
+    "term": "Supabase Auth",
+    "ko": "수파베이스 인증",
+    "meaning": "비밀번호, 매직 링크, 일회용 코드(OTP), 소셜 로그인, 익명 로그인을 지원하며 발급한 JWT를 Postgres 행 보안 정책(RLS)과 연결합니다. 사용자 계정은 데이터베이스의 auth 스키마에 보관됩니다.",
+    "id": "supabase",
+    "aka": [
+      "수파베이스 로그인",
+      "GoTrue"
+    ],
+    "ref": [
+      "Supabase · Auth",
+      "https://supabase.com/docs/guides/auth"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "회원 가입·로그인과 JWT 발급을 맡는 Supabase 인증 기능입니다.",
+    "example": "독서 기록 앱에서 학생마다 구글 계정으로 로그인해 본인 독후감만 수정하게 합니다.",
+    "contrast": "API 키는 앱 구성 요소에 접근 권한을 줍니다. 공개 키는 누구나 복사할 수 있어 어느 화면에서 누가 보냈는지 보증하지 못하며, 로그인한 사용자는 Supabase Auth가 발급한 토큰으로 확인합니다.",
+    "say": "학생이 이메일과 비밀번호로 가입하고 로그인 상태를 유지하도록 Supabase Auth 화면을 연결해 주세요.",
+    "seen": "Supabase 대시보드 왼쪽 메뉴 Authentication",
+    "code": "const { data, error } = await supabase.auth.signInWithPassword({ email, password });"
+  },
+  {
+    "term": "Supabase Storage",
+    "ko": "수파베이스 스토리지",
+    "meaning": "S3 호환 API와 이어 올리기(TUS), CDN을 지원합니다. 파일 원본은 객체 저장소에, 경로와 크기 같은 정보는 Postgres에 보관합니다. 비공개 파일에 대한 사용자별 접근은 RLS 정책으로 제한합니다.",
+    "id": "supabase",
+    "aka": [
+      "수파베이스 파일 저장소",
+      "Supabase 파일 업로드"
+    ],
+    "ref": [
+      "Supabase · Storage",
+      "https://supabase.com/docs/guides/storage"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "이미지·음성·PDF 같은 대용량 파일을 버킷에 저장하고 전달하는 기능입니다.",
+    "example": "미술 시간 작품집 앱에서 학생들이 찍은 그림 사진을 Supabase Storage에 올립니다.",
+    "contrast": "Postgres 테이블은 문자·숫자 기록을 검색하는 곳이고, Supabase Storage는 그림·영상·음원 파일 원본을 보관하는 곳입니다.",
+    "say": "학생이 제출한 그림 파일은 Supabase Storage에 올리고 DB에는 저장 경로만 기록해 주세요.",
+    "seen": "Supabase 대시보드 왼쪽 메뉴 Storage",
+    "code": "await supabase.storage.from('artworks').upload('class3/01.png', file);"
+  },
+  {
+    "term": "Supabase Realtime",
+    "ko": "수파베이스 실시간 동기화",
+    "meaning": "WebSocket 연결을 통해 클라이언트끼리 짧은 메시지를 보내고(Broadcast), 현재 접속자를 표시하며(Presence), 데이터베이스 변경을 바로 받아 봅니다(Postgres Changes). 프로젝트 설정의 Realtime 토글로 켜고 끌 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "수파베이스 리얼타임",
+      "Realtime"
+    ],
+    "ref": [
+      "Supabase · Realtime",
+      "https://supabase.com/docs/guides/realtime"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "Broadcast·Presence·Postgres Changes로 화면을 실시간 동기화합니다.",
+    "example": "학급 빙고 게임에서 교사가 번호를 부르면 모든 학생 태블릿의 빙고판이 새로고침 없이 갱신됩니다.",
+    "contrast": "일반 REST 조회는 버튼을 누를 때마다 서버에 묻지만, Supabase Realtime은 연결을 유지한 채 변화가 생길 때 즉시 내려 줍니다.",
+    "say": "교사가 다음 문제를 열면 연결된 학생 화면이 바로 넘어가도록 Supabase Realtime으로 묶어 주세요.",
+    "seen": "Supabase 대시보드 왼쪽 메뉴 Realtime",
+    "code": "supabase.channel('class-bingo').on('broadcast', { event: 'number' }, ({ payload }) => showNumber(payload)).subscribe();"
+  },
+  {
+    "term": "Supabase Edge Functions",
+    "ko": "수파베이스 엣지 함수",
+    "meaning": "브라우저에 노출하면 안 되는 외부 AI API 키나 웹훅 검증 로직을 서버 쪽에서 안전하게 실행합니다. 로컬에서 실행해 시험한 뒤 Supabase CLI나 대시보드로 배포합니다.",
+    "id": "supabase",
+    "aka": [
+      "수파베이스 서버 함수",
+      "Edge Functions"
+    ],
+    "ref": [
+      "Supabase · Edge Functions",
+      "https://supabase.com/docs/guides/functions"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Deno 런타임으로 전 세계 거점에서 실행되는 TypeScript 서버 함수입니다.",
+    "example": "영어 말하기 앱에서 OpenAI 채점 API 키를 숨긴 채 발음 평가 요청을 중계합니다.",
+    "contrast": "Database Functions는 Postgres 안에서 SQL 데이터 처리를 맡고, Supabase Edge Functions는 외부 API 호출이나 비밀 키가 필요한 HTTP 처리를 맡습니다.",
+    "say": "외부 AI 채점 키가 브라우저에 보이지 않도록 Supabase Edge Functions 뒤에서 호출하게 바꿔 주세요.",
+    "seen": "Supabase 대시보드 왼쪽 메뉴 Edge Functions, supabase/functions 폴더",
+    "code": "Deno.serve(async (req) => new Response(JSON.stringify({ ok: true })));"
+  },
+  {
+    "term": "RLS Policy",
+    "ko": "행 수준 보안 정책",
+    "meaning": "RLS가 켜진 표에서 적용할 정책이 없으면 RLS 대상 역할은 행을 읽거나 쓸 수 없습니다. 테이블 권한도 필요하며, 기존 행에는 USING, 새로 넣거나 바꾼 값에는 WITH CHECK 조건을 검사합니다.",
+    "id": "supabase",
+    "aka": [
+      "Policy",
+      "RLS 정책"
+    ],
+    "ref": [
+      "Supabase · Row Level Security",
+      "https://supabase.com/docs/guides/database/postgres/row-level-security"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "테이블의 각 행에 조회·추가·수정·삭제를 허용할 조건을 적은 SQL 규칙입니다.",
+    "example": "수학 오답노트 표에서 학생이 자기 user_id와 일치하는 오답만 읽고 고치도록 제한합니다.",
+    "contrast": "RLS는 테이블에 보안 잠금을 켜는 설정이고, RLS Policy는 잠긴 문에서 누구에게 어떤 행을 열어 줄지 적은 개별 조건입니다.",
+    "say": "오답노트에 본인 행만 조회·추가·수정할 수 있도록 SELECT·INSERT·UPDATE용 RLS Policy를 각각 설계해 주세요.",
+    "seen": "Supabase 대시보드 Authentication > Policies, SQL의 CREATE POLICY",
+    "code": "SELECT policyname, cmd, roles, qual, with_check FROM pg_policies WHERE schemaname = 'public' AND tablename = 'notes';"
+  },
+  {
+    "term": "Table Editor",
+    "ko": "수파베이스 표 편집기",
+    "meaning": "새 테이블 생성, 외래 키 연결, CSV 파일 가져오기, 행 직접 수정을 클릭으로 처리합니다. 표 상단 배지에서 RLS가 켜졌는지 바로 확인할 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "테이블 에디터",
+      "시각적 표 편집기"
+    ],
+    "ref": [
+      "Supabase · Database Overview",
+      "https://supabase.com/docs/guides/database/overview"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "SQL을 쓰지 않고 스프레드시트처럼 표·열·행을 편집하는 대시보드 화면입니다.",
+    "example": "학급 문고 도서 목록 CSV 파일을 Table Editor로 가져와 books 표를 만듭니다.",
+    "contrast": "Table Editor는 표 한 장의 구조와 행을 눈으로 고칠 때 쓰고, SQL Editor는 여러 표를 묶는 쿼리나 정책·함수를 SQL로 실행할 때 씁니다.",
+    "say": "CSV 열 이름과 맞도록 Table Editor에서 만들 테이블 열 구성과 자료형 목록을 정리해 주세요.",
+    "seen": "Supabase 대시보드 왼쪽 메뉴 Table Editor"
+  },
+  {
+    "term": "Data API",
+    "ko": "수파베이스 자동 데이터 API",
+    "meaning": "Data API를 켜면 노출 대상으로 지정한 스키마의 표·뷰·함수에 HTTP 경로가 생깁니다. 호출 역할에 부여한 권한과 표에 적용되는 RLS 정책에 따라 조회·저장 범위가 달라집니다.",
+    "id": "supabase",
+    "aka": [
+      "Supabase REST API",
+      "Auto-generated API"
+    ],
+    "ref": [
+      "Supabase · Data REST API",
+      "https://supabase.com/docs/guides/api"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "Postgres 스키마에서 별도 서버 코드 없이 자동 생성되는 REST API입니다.",
+    "example": "급식 메뉴 투표 앱에서 별도 Node 서버를 띄우지 않고 브라우저에서 바로 투표 결과를 읽고 저장합니다.",
+    "contrast": "직접 서버를 만들면 각 경로의 처리 코드를 작성합니다. Data API에서는 스키마를 바탕으로 경로를 만들고, 객체별 권한과 행별 정책을 따로 관리합니다.",
+    "say": "민감한 관리자 표가 Data API에 노출되지 않도록 별도 스키마로 분리하는 방법을 안내해 주세요.",
+    "seen": "Supabase 대시보드 Integrations > Data API, 코드의 /rest/v1/",
+    "code": "const { data, error } = await supabase.from('menus').select('id, title');"
+  },
+  {
+    "term": "PostgREST",
+    "ko": "포스트그레스트",
+    "meaning": "supabase-js의 .from().select().eq() 호출을 HTTP 요청으로 받아 SQL로 실행하고 JSON으로 돌려줍니다. PGRST로 시작하는 오류는 PostgREST에서 보낸 것으로, 잘못된 토큰이나 연결 문제도 있으므로 코드별 설명을 확인합니다.",
+    "id": "supabase",
+    "aka": [
+      "PostgREST API",
+      "PGRST"
+    ],
+    "ref": [
+      "Supabase · Data REST API",
+      "https://supabase.com/docs/guides/api"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "PostgreSQL 스키마를 REST API로 자동 변환해 주는 Supabase의 핵심 엔진입니다.",
+    "example": "받아쓰기 점수 조회에서 외래 키 관계 이름이 틀려 PostgREST의 PGRST200 오류를 만납니다.",
+    "contrast": "Postgres가 데이터를 저장하는 데이터베이스 본체라면, PostgREST는 그 앞에서 HTTP 요청을 SQL로 번역해 주는 얇은 API 계층입니다.",
+    "say": "응답에 나온 PostgREST 오류 코드를 보고 테이블 관계 이름과 select 문법을 고쳐 주세요.",
+    "seen": "API 오류 응답의 PGRST 코드, Supabase Architecture 문서"
+  },
+  {
+    "term": "supabase-js",
+    "ko": "수파베이스 자바스크립트 SDK",
+    "meaning": "createClient(url, key)로 프로젝트에 연결해 브라우저·Node·Deno에서 공통 문법으로 데이터를 다룹니다. 표를 조회하면 보통 { data, error }를 받지만 실시간 채널 구독은 콜백으로 상태를 받습니다.",
+    "id": "supabase",
+    "aka": [
+      "@supabase/supabase-js",
+      "Supabase Client"
+    ],
+    "ref": [
+      "Supabase · JavaScript Client Library",
+      "https://supabase.com/docs/reference/javascript/introduction"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "DB·Auth·Storage·Realtime·Edge Functions를 한 클라이언트로 호출하는 공식 라이브러리입니다.",
+    "example": "청소 당번 배정 웹 앱에서 supabase-js로 로그인, 당번표 조회, 실시간 체크를 모두 처리합니다.",
+    "contrast": "Next.js 서버 컴포넌트나 쿠키 기반 SSR 로그인은 @supabase/ssr 패키지를 함께 쓰고, 일반 클라이언트 앱은 supabase-js 단독으로 연결합니다.",
+    "say": "supabase-js로 당번표를 조회할 때 결과가 비어 있는 경우와 error가 있는 경우를 구분해 안내해 주세요.",
+    "seen": "package.json의 @supabase/supabase-js, import { createClient }",
+    "code": "import { createClient } from '@supabase/supabase-js';\nconst supabase = createClient(url, publishableKey);"
+  },
+  {
+    "term": "PGRST116",
+    "ko": "단일 행 조회 불일치 오류",
+    "meaning": "정확히 한 행만 기대하는 .single() 호출에서 아직 프로필이 없거나(0건) 중복 행이 있으면 PGRST116이 발생합니다. 결과가 없을 수도 있는 조회는 .maybeSingle()로 바꾸고, 중복 행은 고유 제약으로 막습니다.",
+    "id": "supabase",
+    "aka": [
+      "JSON object requested, multiple (or no) rows returned",
+      "maybeSingle 오류"
+    ],
+    "ref": [
+      "Supabase · PostgREST error codes",
+      "https://supabase.com/docs/guides/api/rest/postgrest-error-codes"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": ".single() 조회 결과가 0건이거나 2건 이상일 때 나는 PostgREST 406 오류입니다.",
+    "example": "처음 로그인한 학생의 프로필을 .single()로 불러오다가 행이 없어 PGRST116 오류로 화면이 멈춥니다.",
+    "contrast": ".single()은 반드시 1행이 있어야 성공하지만, .maybeSingle()은 0행이면 오류 대신 data를 null로 돌려줍니다.",
+    "say": "신규 사용자 프로필이 아직 없을 때 PGRST116 오류가 나지 않도록 .maybeSingle()로 분기해 주세요.",
+    "seen": "브라우저 콘솔과 네트워크 응답의 code: 'PGRST116', HTTP 406",
+    "code": "const { data, error } = await supabase.from('profiles').select('*').eq('id', uid).maybeSingle();"
+  },
+  {
+    "term": "supabase.rpc()",
+    "ko": "수파베이스 원격 함수 호출",
+    "meaning": "여러 표를 한꺼번에 갱신하거나 동시 신청 인원을 안전하게 차감하는 로직을 DB 함수로 만들어 두고 supabase.rpc('함수명', 인자)로 실행합니다. 브라우저에서 여러 쿼리를 나눠 보낼 때 생기는 중간 실패와 조작 위험을 줄입니다.",
+    "id": "supabase",
+    "aka": [
+      "Postgres RPC",
+      "Supabase RPC"
+    ],
+    "ref": [
+      "Supabase · JavaScript rpc()",
+      "https://supabase.com/docs/reference/javascript/rpc"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "데이터베이스 안에 만든 Postgres 함수를 클라이언트에서 이름으로 호출하는 메서드입니다.",
+    "example": "동아리 선착순 신청에서 정원 확인과 신청 등록을 하나의 Postgres 함수로 묶어 supabase.rpc()로 부릅니다.",
+    "contrast": ".from()은 표나 뷰로 쿼리를 시작하고, supabase.rpc()는 이름과 인자를 지정해 DB 함수를 실행합니다.",
+    "say": "선착순 자리 차감과 신청 저장이 한 번에 실행되도록 DB 함수를 만들고 supabase.rpc()로 연결해 주세요.",
+    "seen": "supabase-js 코드의 supabase.rpc('...')",
+    "code": "const { data, error } = await supabase.rpc('join_club', { p_club_id: 3 });"
+  },
+  {
+    "term": "Database Webhook",
+    "ko": "수파베이스 데이터베이스 웹훅",
+    "meaning": "트리거와 pg_net 확장을 조합해 INSERT·UPDATE·DELETE가 일어난 트랜잭션이 커밋된 뒤 HTTP 요청을 보냅니다. 저장할 때 외부 서버의 응답까지 기다리지는 않습니다.",
+    "id": "supabase",
+    "aka": [
+      "Database Webhooks",
+      "DB 웹훅"
+    ],
+    "ref": [
+      "Supabase · Database Webhooks",
+      "https://supabase.com/docs/guides/database/webhooks"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "테이블에 행 변화가 생길 때 외부 URL이나 Edge Function으로 HTTP 요청을 보냅니다.",
+    "example": "건의함 테이블에 새 글이 등록되면 교사 알림용 Edge Function으로 웹훅을 보냅니다.",
+    "contrast": "Database Triggers는 DB 안에서 SQL 함수를 바로 실행하고, Database Webhook은 DB 바깥의 HTTP 주소나 Edge Function을 호출합니다.",
+    "say": "학부모 상담 신청 행이 INSERT될 때 확인 메일 Edge Function을 부르는 Database Webhook을 설정해 주세요.",
+    "seen": "Supabase 대시보드 Database > Webhooks"
+  },
+  {
+    "term": "Postgres Extensions",
+    "ko": "포스트그레스 확장 기능",
+    "meaning": "대시보드나 CREATE EXTENSION으로 pg_cron, pg_net, pgvector 같은 확장을 켭니다. 확장마다 설치할 수 있는 스키마가 다르며 extensions에 설치해도 접근이 자동으로 차단되지는 않습니다.",
+    "id": "supabase",
+    "aka": [
+      "Database Extensions",
+      "Supabase Extensions"
+    ],
+    "ref": [
+      "Supabase · Postgres Extensions",
+      "https://supabase.com/docs/guides/database/extensions"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "기본 Postgres에 없는 예약 실행·벡터 검색·큐 같은 기능을 켜는 플러그인입니다.",
+    "example": "식물 기르기 일지 앱에서 매일 알림 예약을 쓰려고 Database > Extensions에서 pg_cron을 켭니다.",
+    "contrast": "npm 패키지는 앱 코드 폴더에 설치하지만, Postgres Extensions는 데이터베이스 서버 내부에 기능을 추가합니다.",
+    "say": "예약 실행과 비동기 HTTP 호출에 필요한 Postgres Extensions의 설치 대상 스키마와 실행 권한을 확인해 주세요.",
+    "seen": "Supabase 대시보드 Database > Extensions, SQL의 CREATE EXTENSION",
+    "code": "SELECT name, installed_version FROM pg_available_extensions WHERE name IN ('pg_cron', 'pg_net');"
+  },
+  {
+    "term": "pg_cron",
+    "ko": "수파베이스 크론 예약 확장",
+    "meaning": "Supabase에서는 Integrations > Cron이나 cron.schedule()로 작업을 예약합니다. pg_cron의 기본 시간대는 GMT이며, 이 설정에서 한국 시각 오전 7시는 전날 22시입니다. Edge Function 호출에는 pg_net 같은 HTTP 기능을 함께 씁니다.",
+    "id": "supabase",
+    "aka": [
+      "Supabase Cron",
+      "Cron"
+    ],
+    "ref": [
+      "Supabase · Cron",
+      "https://supabase.com/docs/guides/cron"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "Postgres에서 정해진 시각이나 간격으로 SQL을 실행하는 확장입니다.",
+    "example": "매일 자정마다 전날 만료된 임시 퀴즈 방 행을 자동 정리하는 작업을 pg_cron으로 예약합니다.",
+    "contrast": "Database Webhook은 행이 바뀔 때 즉시 실행되고, pg_cron은 데이터가 안 바뀌어도 정해진 시계 주기에 맞춰 실행됩니다.",
+    "say": "한국 시각 오전 7시에 만료된 초대 코드 수를 집계하도록 pg_cron의 시간대를 확인하고 예약식을 작성해 주세요.",
+    "seen": "Supabase 대시보드 Integrations > Cron, cron.schedule()",
+    "code": "SELECT jobname, schedule, active FROM cron.job WHERE jobname = 'clean-codes';"
+  },
+  {
+    "term": "pg_net",
+    "ko": "포스트그레스 비동기 HTTP 확장",
+    "meaning": "요청을 대기열에 넣고 즉시 반환하므로 트리거나 pg_cron 안에서 써도 데이터베이스 트랜잭션을 오래 붙잡지 않습니다. Supabase Database Webhooks의 내부 구현에도 쓰입니다.",
+    "id": "supabase",
+    "aka": [
+      "net.http_post",
+      "Supabase pg_net"
+    ],
+    "ref": [
+      "Supabase · pg_net",
+      "https://supabase.com/docs/guides/database/extensions/pg_net"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 2,
+    "era": "core",
+    "short": "SQL 안에서 외부 주소나 Edge Function으로 비동기 HTTP 요청을 보내는 확장입니다.",
+    "example": "pg_cron이 매일 아침 요약 리포트 생성용 Edge Function을 net.http_post로 호출합니다.",
+    "contrast": "http 확장은 응답을 기다리지만, pg_net은 요청 번호를 바로 반환하고 트랜잭션이 커밋된 뒤 전송합니다.",
+    "say": "pg_cron 작업에서 Vault에 저장한 비밀 토큰을 헤더에 실어 pg_net으로 Edge Function을 호출하게 해 주세요.",
+    "seen": "SQL의 net.http_post(), Database > Extensions 목록",
+    "code": "SELECT net.http_get(url := 'https://example.com/') AS request_id;"
+  },
+  {
+    "term": "Supabase Queues",
+    "ko": "수파베이스 메시지 큐",
+    "meaning": "작업자가 read로 읽은 메시지는 정해진 시간 동안 다른 작업자에게 보이지 않습니다. 처리를 마치고 삭제하거나 보관하지 않으면 다시 보일 수 있으므로 같은 작업이 재실행돼도 결과가 중복되지 않게 설계합니다.",
+    "id": "supabase",
+    "aka": [
+      "pgmq",
+      "Queues"
+    ],
+    "ref": [
+      "Supabase · Queues",
+      "https://supabase.com/docs/guides/queues"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "Postgres에 메시지를 저장해 작업자가 나중에 처리하게 하는 대기열입니다.",
+    "example": "30명이 동시에 제출한 서술형 과제의 AI 피드백 생성을 Supabase Queues에 쌓아 차례대로 처리합니다.",
+    "contrast": "Database Webhook은 행 변경에 맞춰 HTTP 요청을 보냅니다. Supabase Queues에서는 작업자가 메시지를 읽고 처리 결과에 따라 삭제·보관하거나 다시 시도합니다.",
+    "say": "대량 서술형 채점이 시간 초과로 끊기지 않도록 Supabase Queues에 작업을 넣고 처리하는 흐름을 짜 주세요.",
+    "seen": "Supabase 대시보드 Integrations > Queues, pgmq.send()",
+    "code": "SELECT pgmq.send('grading_jobs', '{\"submission_id\": 42}'::jsonb);"
+  },
+  {
+    "term": "Supabase Vault",
+    "ko": "수파베이스 비밀 금고",
+    "meaning": "디스크와 백업에는 암호문이 남지만 vault.decrypted_secrets 뷰를 조회할 수 있으면 누구나 원문을 읽을 수 있습니다. 필요한 서버 역할에만 조회를 허용하고 결과를 화면이나 로그에 내보내지 않습니다.",
+    "id": "supabase",
+    "aka": [
+      "Vault",
+      "vault.decrypted_secrets"
+    ],
+    "ref": [
+      "Supabase · Vault",
+      "https://supabase.com/docs/guides/database/vault"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "API 키나 토큰을 Postgres 내부에 암호화해 보관하고 SQL에서 꺼내 쓰는 확장입니다.",
+    "example": "pg_cron이 Edge Function을 부를 때 필요한 인증 토큰을 SQL에 직접 적지 않고 Supabase Vault에 저장합니다.",
+    "contrast": "Edge Function Secrets는 함수의 환경 변수로, Supabase Vault는 DB 안에서 사용합니다. 두 곳의 비밀값 모두 브라우저 코드에 넣지 않습니다.",
+    "say": "크론 SQL에 적혀 있던 비밀 헤더 값을 Supabase Vault로 옮기고 decrypted_secrets에서 조회하게 고쳐 주세요.",
+    "seen": "Supabase 대시보드 Integrations > Vault, vault.create_secret()",
+    "code": "SELECT EXISTS (SELECT 1 FROM vault.secrets WHERE name = 'cron_token') AS registered;"
+  },
+  {
+    "term": "Postgres Changes",
+    "ko": "포스트그레스 실시간 변경 구독",
+    "meaning": "표를 supabase_realtime 발행 목록에 추가합니다. INSERT·UPDATE는 읽기 권한과 RLS 정책에 따라 새 행이 전달됩니다. DELETE는 지운 행에 RLS를 적용할 수 없으며 RLS를 켠 표에서는 이전 행의 기본 키만 전달됩니다.",
+    "id": "supabase",
+    "aka": [
+      "Realtime Postgres Changes",
+      "DB 변경 구독"
+    ],
+    "ref": [
+      "Supabase · Postgres Changes",
+      "https://supabase.com/docs/guides/realtime/postgres-changes"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "특정 테이블의 INSERT·UPDATE·DELETE 변화를 실시간으로 받아 보는 Realtime 기능입니다.",
+    "example": "학급 건의판에 새 의견이 저장되면 교사 화면 목록에 즉시 한 줄이 추가됩니다.",
+    "contrast": "Postgres Changes는 등록한 표의 행 변경을 구독합니다. Broadcast는 클라이언트나 서버, DB 트리거가 보낸 특정 주제의 메시지를 받습니다.",
+    "say": "질문 게시판 표에 새 행이 들어올 때 화면에 바로 붙도록 Postgres Changes 구독을 추가해 주세요.",
+    "seen": "supabase-js의 .on('postgres_changes', ...), Realtime 문서",
+    "code": "supabase.channel('board').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'posts' }, cb).subscribe();"
+  },
+  {
+    "term": "Publication",
+    "ko": "실시간 변경 발행 목록",
+    "meaning": "Supabase에서 Postgres Changes가 작동하려면 해당 테이블을 supabase_realtime Publication에 켜 두어야 합니다. 코드와 RLS가 멀쩡한데도 실시간 이벤트가 안 올 때 가장 먼저 확인할 대시보드 설정입니다.",
+    "id": "supabase",
+    "aka": [
+      "Publications"
+    ],
+    "ref": [
+      "Supabase · Postgres Changes",
+      "https://supabase.com/docs/guides/realtime/postgres-changes"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "논리 복제나 Realtime으로 변경 사항을 내보낼 테이블과 이벤트 종류를 묶은 목록입니다.",
+    "example": "모둠 토론 앱에서 실시간 댓글이 안 떠 확인해 보니 comments 테이블이 supabase_realtime 발행에 빠져 있었습니다.",
+    "contrast": "RLS Policy는 누가 어떤 행을 볼 수 있는지 제한하고, Publication은 아예 그 테이블의 변경 이력을 실시간 파이프라인에 내보낼지 결정합니다.",
+    "say": "discussions 표의 읽기 권한과 삭제 이벤트 노출 범위를 점검한 뒤 supabase_realtime Publication에 추가할 SQL을 제안해 주세요.",
+    "seen": "Supabase 대시보드 Database > Publications, ALTER PUBLICATION",
+    "code": "SELECT tablename FROM pg_publication_tables WHERE pubname = 'supabase_realtime' AND schemaname = 'public';"
+  },
+  {
+    "term": "Realtime Channel",
+    "ko": "수파베이스 실시간 채널",
+    "meaning": "supabase.channel('방이름')으로 만들고 Broadcast, Presence, Postgres Changes 리스너를 붙입니다. 한 연결에서 여러 채널을 쓸 수 있으며, 화면을 떠날 때 removeChannel()로 정리해 불필요한 수신과 채널 한도 소모를 줄입니다.",
+    "id": "supabase",
+    "aka": [
+      "Channel",
+      "supabase.channel()"
+    ],
+    "ref": [
+      "Supabase · Realtime Concepts",
+      "https://supabase.com/docs/guides/realtime/concepts"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "같은 주제 이름으로 묶인 클라이언트들이 실시간 이벤트를 주고받는 가상 방입니다.",
+    "example": "반마다 다른 Realtime Channel 이름을 정하고 비공개 채널 정책으로 소속 반의 신호만 받게 합니다.",
+    "contrast": "같은 topic 이름이라도 공개 채널과 비공개(private) 채널은 서로 다른 별개의 채널로 취급되어 메시지가 섞이지 않습니다.",
+    "say": "수업 방 화면이 닫힐 때 열린 Realtime Channel을 removeChannel로 반드시 정리하도록 수정해 주세요.",
+    "seen": "supabase-js의 supabase.channel('room-1')",
+    "code": "const ch = supabase.channel('room:3-2', { config: { private: true } }).subscribe();\n// 화면을 떠날 때 supabase.removeChannel(ch)를 호출합니다."
+  },
+  {
+    "term": "Private Channel",
+    "ko": "수파베이스 비공개 실시간 채널",
+    "meaning": "채널 옵션에 { config: { private: true } }를 켜면 realtime.messages 표의 RLS 정책으로 송신·수신 자격을 검사합니다. 프로젝트 Realtime 설정에서 공개 채널 허용(Allow public access)을 끄면 모든 접속이 비공개 채널만 통과하도록 강제할 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "private: true",
+      "비공개 채널"
+    ],
+    "ref": [
+      "Supabase · Realtime Authorization",
+      "https://supabase.com/docs/guides/realtime/authorization"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "trend",
+    "short": "Realtime Authorization RLS 정책을 통과한 사용자만 들어갈 수 있는 보호된 채널입니다.",
+    "example": "교사용 채점 신호가 다른 반 학생에게 보이지 않도록 반 소속을 검사하는 Private Channel을 엽니다.",
+    "contrast": "공개 채널의 Broadcast와 Presence는 채널 이름과 공개 키를 아는 사람에게 열려 있습니다. 비공개 채널은 정책으로 역할과 반 소속을 확인하며, Postgres Changes는 원본 표의 권한을 따릅니다.",
+    "say": "우리 반 학생만 실시간 신호를 받을 수 있게 채널을 Private Channel로 바꾸고 정책을 추가해 주세요.",
+    "seen": "supabase.channel('...', { config: { private: true } }), Realtime Settings",
+    "code": "const ch = supabase.channel('room:3-1', { config: { private: true } });"
+  },
+  {
+    "term": "Realtime Subscription",
+    "ko": "수파베이스 실시간 구독",
+    "meaning": "콜백 인자로 SUBSCRIBED, TIMED_OUT, CHANNEL_ERROR, CLOSED 상태를 받아 연결 성공 여부와 끊김 복구를 화면에 표시합니다. React의 useEffect 안에서 구독했다면 반환 정리 함수에서 반드시 해제해야 이벤트가 두 번씩 실행되지 않습니다.",
+    "id": "supabase",
+    "aka": [
+      "Subscription",
+      ".subscribe()"
+    ],
+    "ref": [
+      "Supabase · Realtime Concepts",
+      "https://supabase.com/docs/guides/realtime/concepts"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "채널에 .subscribe()로 연결해 실시간 이벤트 수신을 시작하고 상태를 추적하는 계약입니다.",
+    "example": "협동 보드게임 화면 상단에 Realtime Subscription 상태가 SUBSCRIBED인지 초록 점으로 표시합니다.",
+    "contrast": "Channel이 모이는 방의 정의라면, Subscription은 클라이언트가 그 방에 실제로 접속해 신호를 받기 시작한 활성 연결 상태입니다.",
+    "say": "useEffect에서 건 Realtime Subscription이 CHANNEL_ERROR일 때 안내를 띄우고 언마운트 시 해제해 주세요.",
+    "seen": "supabase-js의 .subscribe((status) => ...)",
+    "code": "ch.subscribe((status) => { if (status === 'SUBSCRIBED') setReady(true); });"
+  },
+  {
+    "term": "Realtime Authorization",
+    "ko": "수파베이스 실시간 권한 제어",
+    "meaning": "SELECT 정책으로 누가 채널 메시지를 받을 수 있는지, INSERT 정책으로 누가 보낼 수 있는지를 채널 주제(realtime.topic())와 auth.uid()로 세밀하게 나눕니다. 교사만 시작 신호를 보내고 학생은 듣기만 하게 분리할 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "realtime.messages RLS",
+      "실시간 채널 권한"
+    ],
+    "ref": [
+      "Supabase · Realtime Authorization",
+      "https://supabase.com/docs/guides/realtime/authorization"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "realtime.messages 테이블의 RLS 정책으로 Broadcast와 Presence 접근을 통제하는 기능입니다.",
+    "example": "학급 회의 투표에서 교사 계정만 투표 종료 Broadcast를 보낼 수 있게 Realtime Authorization 정책을 겁니다.",
+    "contrast": "Postgres Changes는 일반 데이터 테이블의 RLS를 따르지만, Broadcast와 Presence의 비공개 채널 권한은 Realtime Authorization(realtime.messages)에서 제어합니다.",
+    "say": "Broadcast 송신은 교사 역할만 허용하고 수신은 로그인한 반 학생 모두 허용하는 Realtime Authorization SQL을 써 주세요.",
+    "seen": "SQL 정책의 realtime.messages와 realtime.topic(), 채널 설정의 private: true",
+    "code": "SELECT policyname, roles, cmd, qual, with_check FROM pg_policies WHERE schemaname = 'realtime' AND tablename = 'messages';"
+  },
+  {
+    "term": "Storage Bucket",
+    "ko": "수파베이스 스토리지 버킷",
+    "meaning": "버킷 단위로 공개 여부(Public/Private), 파일 최대 크기, 허용 MIME 타입(예: image/png만 허용)을 지정합니다. 공개용 수업 자료와 비공개 학생 과제 파일은 반드시 서로 다른 버킷으로 나눕니다.",
+    "id": "supabase",
+    "aka": [
+      "Bucket",
+      "파일 버킷"
+    ],
+    "ref": [
+      "Supabase · Storage buckets",
+      "https://supabase.com/docs/guides/storage/buckets/fundamentals"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "Supabase Storage에서 파일을 용도와 공개 규칙별로 묶는 최상위 컨테이너입니다.",
+    "example": "현장학습 사진첩에서 5MB 이하 이미지 파일만 받도록 제한한 전용 Storage Bucket을 만듭니다.",
+    "contrast": "버킷 안의 폴더 경로는 이름 규칙일 뿐이지만, Storage Bucket은 공개 모델과 용량·형식 제한이 걸리는 최상위 경계입니다.",
+    "say": "학생 음성 녹음은 10MB 이하 audio 형식만 허용하는 비공개 Storage Bucket 생성 SQL을 써 주세요.",
+    "seen": "Supabase 대시보드 Storage > Buckets, supabase.storage.from('...')",
+    "code": "const { data } = await supabase.storage.from('recordings').list('class2');"
+  },
+  {
+    "term": "Public Bucket",
+    "ko": "수파베이스 공개 버킷",
+    "meaning": "getPublicUrl()로 고정 주소를 얻어 <img> 태그에 바로 넣을 수 있고 CDN 적중률이 높습니다. 단, 읽기가 모두에게 열려 있으므로 학생 사진이나 개인정보가 담긴 과제는 절대 Public Bucket에 넣지 않으며, 업로드·삭제는 여전히 RLS 정책으로 막아야 합니다.",
+    "id": "supabase",
+    "aka": [
+      "공개 스토리지 버킷",
+      "getPublicUrl"
+    ],
+    "ref": [
+      "Supabase · Serving assets from Storage",
+      "https://supabase.com/docs/guides/storage/serving/downloads"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "파일 주소만 알면 로그인 없이 누구나 열람하고 CDN 캐시로 빠르게 받는 버킷입니다.",
+    "example": "낱말 카드 게임의 공용 삽화와 효과음 파일만 Public Bucket에 올려 빠르게 불러옵니다.",
+    "contrast": "공개 버킷에서는 주소를 아는 사람이 파일을 읽을 수 있습니다. 비공개 버킷에서는 다운로드 요청이 RLS 정책을 통과하거나 권한 있는 사용자가 발급한 서명 주소가 필요합니다.",
+    "say": "공용 게임 아이콘만 Public Bucket에 두고 학생이 올리는 제출물은 Private Bucket으로 분리해 주세요.",
+    "seen": "Supabase Storage 버킷 생성 창 Public bucket 스위치",
+    "code": "const { data } = supabase.storage.from('game-assets').getPublicUrl('card1.webp');"
+  },
+  {
+    "term": "createSignedUrl()",
+    "ko": "수파베이스 서명 주소 발급",
+    "meaning": "파일을 읽을 권한이 있는 사용자가 경로와 유효 시간(초)을 지정하면 주소를 가진 누구나 파일을 받을 수 있습니다. 서명 만료와 Smart CDN 캐시 만료는 별개여서 서명이 끝난 뒤에도 캐시된 파일이 전달될 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "createSignedUrl",
+      "Supabase Signed URL",
+      "임시 파일 링크"
+    ],
+    "ref": [
+      "Supabase · Serving assets from Storage",
+      "https://supabase.com/docs/guides/storage/serving/downloads"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Supabase Storage에서 유효 기간을 정해 다운로드 주소를 발급하는 메서드입니다.",
+    "example": "진로 포트폴리오 PDF를 비공개 버킷에 보관하고 학생 본인이 열 때만 10분짜리 Signed URL을 발급합니다.",
+    "contrast": "getPublicUrl()은 공개 버킷용 주소를 계산합니다. createSignedUrl()은 접근 권한을 확인해 임시 주소를 발급하므로 주소 자체를 다른 사람에게 노출하지 않습니다.",
+    "say": "본인이 제출한 과제만 열도록 RLS를 확인하고 createSignedUrl()로 발급한 주소가 로그에 남지 않게 해 주세요.",
+    "seen": "supabase.storage.from(...).createSignedUrl(path, 300)",
+    "code": "const { data } = await supabase.storage.from('private-hw').createSignedUrl('s01/report.pdf', 300);"
+  },
+  {
+    "term": "Storage Policies",
+    "ko": "수파베이스 스토리지 접근 정책",
+    "meaning": "비공개 버킷에서 일반 사용자에게 파일 작업을 허용하려면 storage.objects 정책이 필요합니다. 버킷 이름과 (storage.foldername(name))[1]로 첫 폴더를 확인해 로그인한 사용자의 ID와 비교합니다. 공개 버킷의 파일 다운로드는 예외입니다.",
+    "id": "supabase",
+    "aka": [
+      "storage.objects 정책",
+      "파일 RLS 정책"
+    ],
+    "ref": [
+      "Supabase · Control access to Storage files",
+      "https://supabase.com/docs/guides/storage/security/access-control"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "storage.objects 테이블에 걸어 파일 업로드·조회·삭제 권한을 통제하는 RLS 규칙입니다.",
+    "example": "시 낭송 녹음 앱에서 각 학생이 자기 ID 이름 폴더 아래에만 mp3 파일을 올리고 수정하도록 제한합니다.",
+    "contrast": "Public Bucket 설정은 읽기만 열어 줄 뿐이며, 파일 업로드·덮어쓰기·삭제 권한은 공개·비공개 버킷 모두 Storage Policies로 제어합니다.",
+    "say": "각 학생이 자기 auth.uid 폴더에만 파일을 올리고 지울 수 있는 Storage Policies SQL을 작성해 주세요.",
+    "seen": "Supabase 대시보드 Storage > Policies, storage.objects 테이블",
+    "code": "SELECT policyname, cmd, qual, with_check FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects';"
+  },
+  {
+    "term": "Project URL",
+    "ko": "수파베이스 프로젝트 주소",
+    "meaning": "기본 주소는 https://<project_ref>.supabase.co 형식입니다. Project Ref는 이 주소에 들어가는 프로젝트 식별자이며, 전체 주소는 대시보드의 Connect 창이나 Integrations > Data API에서 복사합니다.",
+    "id": "supabase",
+    "aka": [
+      "API URL",
+      "SUPABASE_URL"
+    ],
+    "ref": [
+      "Supabase · Data REST API",
+      "https://supabase.com/docs/guides/api"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "프로젝트의 REST·Auth·Storage·Realtime 요청이 향하는 고유 기본 주소입니다.",
+    "example": "알림장 웹 앱의 .env 파일에 Project URL과 Publishable Key를 짝지어 넣고 개발 서버를 켭니다.",
+    "contrast": "Project URL은 웹 브라우저와 SDK가 HTTPS로 부르는 API 입구이고, Postgres Connection String은 DB 클라이언트가 직접 붙는 서버 주소입니다.",
+    "say": "새 Supabase 프로젝트로 이전했으니 Project URL과 Publishable Key가 같은 프로젝트의 값인지 점검해 주세요.",
+    "seen": "대시보드 Connect 창과 Integrations > Data API, VITE_SUPABASE_URL",
+    "code": "const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, publishableKey);"
+  },
+  {
+    "term": "Project Pausing",
+    "ko": "무료 프로젝트 자동 일시 중지",
+    "meaning": "방학 뒤에는 수업 전에 일시 중지 여부를 확인합니다. 복원 기한 안에 대시보드에서 Resume project를 누르면 다시 사용할 수 있습니다. 유료 플랜은 활동이 적다는 이유로 자동 중지되지 않습니다.",
+    "id": "supabase",
+    "aka": [
+      "프로젝트 일시 중지",
+      "7일 비활성 중지"
+    ],
+    "ref": [
+      "Supabase · Project Pausing",
+      "https://supabase.com/docs/guides/platform/project-pausing"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "무료 플랜 프로젝트가 7일간 DB 활동이 적으면 자동으로 정지되는 정책입니다.",
+    "example": "여름방학이 끝나고 개학 날 독서 퀴즈 앱을 열었더니 Project Pausing 상태라 대시보드에서 복원합니다.",
+    "contrast": "콜드 스타트는 요청이 들어오면 서버가 기동하는 과정입니다. 일시 중지된 프로젝트는 요청만 보내서는 다시 열리지 않습니다.",
+    "say": "앱이 Project Pausing으로 멈췄을 때 무한 로딩 대신 교사 확인 안내 문구가 뜨도록 오류 처리를 추가해 주세요.",
+    "seen": "Supabase 대시보드의 일시 중지된 프로젝트와 Resume project 버튼",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Supavisor",
+    "ko": "수파바이저 연결 풀러",
+    "meaning": "Direct 연결이 IPv6 전용인 환경에서도 IPv4 네트워크로 접속할 수 있게 해 주며, Transaction 모드와 Session 모드를 선택합니다. 서버리스·엣지 함수에서는 짧은 연결을 많이 여는 Transaction 모드를 쓰고, 마이그레이션이나 GUI 도구는 Session 모드를 씁니다.",
+    "id": "supabase",
+    "aka": [
+      "Connection Pooler",
+      "Shared Pooler",
+      "Transaction Mode"
+    ],
+    "ref": [
+      "Supabase · Connect to your database",
+      "https://supabase.com/docs/guides/database/connecting-to-postgres"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "수많은 짧은 서버리스 연결을 모아 Postgres에 중계하는 Supabase 공유 풀러입니다.",
+    "example": "학교 IPv4 망에서 Prisma 마이그레이션이 접속 거부될 때 Direct 대신 Supavisor 연결 문자열로 바꿉니다.",
+    "contrast": "Data API는 브라우저에서 HTTPS로 부르지만, Supavisor는 Prisma·Drizzle·백엔드 서버가 Postgres 프로토콜로 직접 붙을 때 씁니다.",
+    "say": "Drizzle에서 쓰는 드라이버를 확인하고 Supavisor의 Transaction 모드에서 지원하지 않는 준비된 문장을 끄도록 설정해 주세요.",
+    "seen": "Supabase 대시보드 Connect 창의 Transaction pooler와 Session pooler 연결 문자열"
+  },
+  {
+    "term": "anon / authenticated",
+    "ko": "수파베이스 비로그인·로그인 역할",
+    "meaning": "브라우저에서 공개 키만 보내면 anon 역할로 조회합니다. 로그인한 사용자의 토큰을 함께 보내면 authenticated 역할을 쓰며, 정책의 TO 절에서 이 역할을 지정할 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "anon Role",
+      "authenticated Role",
+      "TO authenticated",
+      "TO anon"
+    ],
+    "ref": [
+      "Supabase · Anonymous sign-ins",
+      "https://supabase.com/docs/guides/auth/auth-anonymous"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Supabase에서 사용자 세션 유무에 따라 구분하는 두 데이터베이스 역할입니다.",
+    "example": "자리 배치표는 로그인 여부와 함께 학급 명단을 확인해 같은 반 학생만 읽도록 제한합니다.",
+    "contrast": "anon은 로그인 전의 역할이고 익명 로그인 계정은 authenticated에 속합니다. 정식 가입자만 허용하려면 is_anonymous 클레임도 확인합니다.",
+    "say": "자리 배치표의 RLS가 anon과 authenticated를 어떻게 구분하는지 보고 익명 로그인이나 다른 반 계정으로는 읽지 못하게 해 주세요.",
+    "seen": "RLS 정책 SQL의 TO anon과 TO authenticated",
+    "code": "SELECT policyname, roles, qual FROM pg_policies WHERE schemaname = 'public' AND tablename = 'seats';"
+  },
+  {
+    "term": "auth.users",
+    "ko": "수파베이스 인증 사용자 표",
+    "meaning": "보안상 Data API로 직접 노출되지 않으므로, 별명이나 반·번호처럼 화면에 보여 줄 정보는 public.profiles 표를 따로 만들어 id를 auth.users(id) 외래 키로 연결합니다. 탈퇴 시 프로필도 같이 지워지게 ON DELETE CASCADE를 짝짓습니다.",
+    "id": "supabase",
+    "aka": [
+      "auth 스키마 사용자",
+      "Auth Users"
+    ],
+    "ref": [
+      "Supabase · Users",
+      "https://supabase.com/docs/guides/auth/users"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Supabase Auth가 회원 ID·이메일·가입 정보를 보관하는 auth 스키마 내부 테이블입니다.",
+    "example": "학급 신문 편집 앱에서 기사 작성자 별명을 표시하려고 auth.users 대신 public.profiles 표를 조인합니다.",
+    "contrast": "auth.users는 인증용 내부 표입니다. 앱에서 별도로 만든 public.profiles는 필요한 열만 두고 테이블 권한과 RLS를 설정해야 안전하게 조회할 수 있습니다.",
+    "say": "auth.users와 외래 키로 연결된 public.profiles에 RLS를 켜고 같은 반에만 별명을 보여 줄 권한을 설계해 주세요.",
+    "seen": "Supabase 대시보드 Authentication > Users, SQL의 references auth.users(id)",
+    "code": "CREATE TABLE public.profiles (id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE, nickname text);\nALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;"
+  },
+  {
+    "term": "auth.jwt()",
+    "ko": "수파베이스 JWT 클레임 조회 함수",
+    "meaning": "auth.jwt()로 토큰의 is_anonymous나 app_metadata를 읽습니다. 사용자가 직접 바꿀 수 있는 user_metadata로 권한을 주지 않습니다. 서버에서 app_metadata를 변경해도 토큰이 갱신될 때까지 이전 값이 남을 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "auth.jwt",
+      "app_metadata 검사"
+    ],
+    "ref": [
+      "Supabase · Row Level Security",
+      "https://supabase.com/docs/guides/database/postgres/row-level-security"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "RLS 정책 안에서 로그인 토큰의 역할·익명 여부·메타데이터를 JSON으로 읽는 함수입니다.",
+    "example": "칭찬 도장 앱에서 app_metadata의 role이 teacher인 계정만 도장을 찍을 수 있게 RLS에 조건을 겁니다.",
+    "contrast": "auth.uid()는 본인 소유 행 확인에 쓰고, auth.jwt()는 교사 권한이나 익명 사용자 구분처럼 토큰 내부 클레임을 검사할 때 씁니다.",
+    "say": "user_metadata 대신 app_metadata에서 교사 권한을 읽도록 RLS를 (SELECT auth.jwt())로 고쳐 주세요.",
+    "seen": "RLS 정책 SQL의 (SELECT auth.jwt()) ->> 'is_anonymous'",
+    "code": "USING (((SELECT auth.jwt()) -> 'app_metadata' ->> 'role') = 'teacher')"
+  },
+  {
+    "term": "Auth Providers",
+    "ko": "수파베이스 로그인 공급자",
+    "meaning": "대시보드에서 공급자 스위치를 켜고 외부 서비스에서 발급받은 Client ID와 Client Secret을 입력해 소셜 로그인을 연결합니다. 구글 워크스페이스 학교 계정을 쓰려면 Google 공급자 설정과 허용 리디렉션 주소를 함께 맞춥니다.",
+    "id": "supabase",
+    "aka": [
+      "Sign In / Providers",
+      "OAuth Providers"
+    ],
+    "ref": [
+      "Supabase · Social sign-in",
+      "https://supabase.com/docs/guides/auth/social-login"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "이메일·Google·Kakao·GitHub 등 어떤 로그인 수단을 켤지 관리하는 인증 메뉴입니다.",
+    "example": "초등 고학년 학급 앱에서 학생이 비밀번호를 외우지 않도록 Auth Providers에서 Google 로그인을 켭니다.",
+    "contrast": "Providers에서 로그인 방법을 선택하고 Users에서 가입 계정을 관리합니다. OAuth Client Secret은 공급자 설정에만 등록하고 브라우저 코드에는 넣지 않습니다.",
+    "say": "Google 로그인을 붙일 때 Supabase Auth Providers와 Google Cloud 콘솔에 입력할 콜백 주소를 단계별로 정리해 주세요.",
+    "seen": "Supabase 대시보드 Authentication > Sign In / Providers",
+    "code": "await supabase.auth.signInWithOAuth({ provider: 'google' });"
+  },
+  {
+    "term": "Redirect URLs",
+    "ko": "인증 후 허용 이동 주소",
+    "meaning": "redirectTo가 없거나 허용되지 않으면 브라우저 요청에서는 허용된 요청 사이트의 루트 주소를 먼저 사용하고, 그마저 없으면 Site URL로 돌아갑니다. 운영 주소는 정확한 경로를 등록하고 미리보기 주소에만 필요한 범위의 와일드카드를 씁니다.",
+    "id": "supabase",
+    "aka": [
+      "redirectTo 허용 목록",
+      "추가 리디렉션 주소"
+    ],
+    "ref": [
+      "Supabase · Redirect URLs",
+      "https://supabase.com/docs/guides/auth/redirect-urls"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "소셜 로그인이나 매직 링크 확인 뒤 돌아갈 수 있도록 허용해 둔 웹 주소 목록입니다.",
+    "example": "Cloudflare Pages에 배포한 뒤 구글 로그인을 눌렀더니 localhost로 이동해 Redirect URLs에 운영 주소를 추가합니다.",
+    "contrast": "Redirect URLs는 이동을 허용할 주소 목록이고, Site URL은 사용할 수 있는 다른 주소가 없을 때의 기본값입니다.",
+    "say": "로컬과 배포 도메인 모두 로그인 콜백이 성공하도록 redirectTo 계산과 Redirect URLs 등록 목록을 맞춰 주세요.",
+    "seen": "Supabase 대시보드 Authentication > URL Configuration",
+    "code": "await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + '/callback' } });"
+  },
+  {
+    "term": "Email Templates",
+    "ko": "수파베이스 인증 메일 서식",
+    "meaning": "기본 영어 문구를 한국어 안내로 바꾸고 {{ .ConfirmationURL }}이나 6자리 인증 번호 {{ .Token }} 변수를 넣어 발송합니다. 학교 메일 보안 필터가 확인 링크를 미리 열어 토큰이 소비되는 문제가 생기면 링크 대신 6자리 OTP 코드 방식({{ .Token }})으로 전환합니다.",
+    "id": "supabase",
+    "aka": [
+      "인증 이메일 템플릿",
+      "ConfirmationURL"
+    ],
+    "ref": [
+      "Supabase · Email templates",
+      "https://supabase.com/docs/guides/auth/auth-email-templates"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "가입 확인·매직 링크·비밀번호 재설정 메일의 제목과 HTML 본문을 편집하는 메뉴입니다.",
+    "example": "학부모 가입 확인 메일이 영어로 발송되어 Email Templates에서 한국어 안내와 6자리 코드 표기로 고칩니다.",
+    "contrast": "Email Templates는 메일 내용과 형식을 정하고, Custom SMTP는 그 메일을 실제로 배달할 발송 서버를 연결합니다.",
+    "say": "메일 보안 검사가 링크를 먼저 열어도 가입할 수 있도록 Email Templates에 {{ .Token }}을 넣고 앱에 인증 번호 입력과 verifyOtp 처리를 추가해 주세요.",
+    "seen": "Supabase 대시보드 Authentication > Email Templates",
+    "code": "<p>인증 번호: <strong>{{ .Token }}</strong></p>"
+  },
+  {
+    "term": "Custom SMTP",
+    "ko": "사용자 지정 메일 발송 서버",
+    "meaning": "Supabase 기본 발송 서버는 프로젝트 팀에 속한 주소로만 인증 메일을 보냅니다. 학생·학부모에게 보내려면 외부 SMTP 서버를 연결하거나 Send Email Hook으로 직접 발송을 처리합니다.",
+    "id": "supabase",
+    "aka": [
+      "커스텀 SMTP",
+      "외부 메일 서버 연결"
+    ],
+    "ref": [
+      "Supabase · Send emails with custom SMTP",
+      "https://supabase.com/docs/guides/auth/auth-smtp"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "기본 메일 서버의 한도를 넘기 위해 Resend·SES 같은 외부 메일 서버를 연결하는 설정입니다.",
+    "example": "체험 학습 앱에서 학부모에게 가입 확인 메일이 가지 않아 기본 발송 서버의 수신자 제한을 확인하고 Custom SMTP를 연결합니다.",
+    "contrast": "기본 내장 SMTP는 개발자 본인 테스트용이고, Custom SMTP는 실제 사용자에게 안정적으로 인증 메일을 보내기 위한 운영 설정입니다.",
+    "say": "Custom SMTP 없이도 수업에서 바로 쓸 수 있게 이메일 인증 대신 Google 로그인이나 익명 코드 입장으로 바꿔 주세요.",
+    "seen": "Supabase Auth의 사용자 지정 SMTP 설정, supabase/config.toml의 [auth.email.smtp]",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Auth Hooks",
+    "ko": "수파베이스 인증 훅",
+    "meaning": "허용된 학교 이메일 도메인만 가입시키거나(Before User Created), 로그인할 때 사용자 역할 표를 읽어 JWT에 교사·학생 권한 클레임을 자동으로 심을 수 있습니다(Custom Access Token).",
+    "id": "supabase",
+    "aka": [
+      "Custom Access Token Hook",
+      "Before User Created Hook"
+    ],
+    "ref": [
+      "Supabase · Auth Hooks",
+      "https://supabase.com/docs/guides/auth/auth-hooks"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "가입 직전 검사나 토큰 발급 시점에 Postgres 함수·HTTP 엔드포인트를 끼워 넣는 기능입니다.",
+    "example": "학교 공식 도메인(@school.go.kr) 이메일만 가입을 허용하도록 Before User Created Auth Hooks를 겁니다.",
+    "contrast": "Database Triggers는 표의 변경 전이나 후에 실행할 수 있습니다. Auth Hooks는 가입이나 토큰 발급 등 인증 절차의 특정 시점에 실행합니다.",
+    "say": "user_roles 표의 역할을 JWT에 실어 주도록 Custom Access Token용 Auth Hooks SQL 함수를 작성해 주세요.",
+    "seen": "Supabase 대시보드 Authentication > Hooks"
+  },
+  {
+    "term": "CAPTCHA Protection",
+    "ko": "수파베이스 봇 방지 캡차",
+    "meaning": "익명 로그인이나 공개 가입이 열린 앱에 자동화 스크립트가 가짜 계정을 대량 생성하는 남용을 막습니다. 대시보드에서 Turnstile 비밀 키를 등록하고 화면 SDK 호출에 captchaToken을 함께 넘깁니다.",
+    "id": "supabase",
+    "aka": [
+      "Bot and Abuse Protection",
+      "Auth CAPTCHA"
+    ],
+    "ref": [
+      "Supabase · Enable CAPTCHA Protection",
+      "https://supabase.com/docs/guides/auth/auth-captcha"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "가입·로그인·익명 로그인 요청에 Turnstile이나 hCaptcha 검증을 붙이는 보호 설정입니다.",
+    "example": "외부에 공개한 학급 퀴즈 연습 사이트에서 익명 계정 도배를 막으려고 Cloudflare Turnstile CAPTCHA Protection을 켭니다.",
+    "contrast": "Auth Rate Limits는 요청 횟수를 제한하고 CAPTCHA는 자동 요청을 가려내는 데 도움을 줍니다. 브라우저에는 사이트 키를 쓰고 비밀 키는 Supabase 인증 설정에만 등록합니다.",
+    "say": "익명 로그인 호출에 Turnstile 토큰을 붙여 CAPTCHA Protection을 통과하도록 로그인 컴포넌트를 수정해 주세요.",
+    "seen": "Supabase Auth의 Bot and Abuse Protection > Enable CAPTCHA protection, 코드의 captchaToken",
+    "code": "await supabase.auth.signInAnonymously({ options: { captchaToken } });"
+  },
+  {
+    "term": "JWT Signing Keys",
+    "ko": "수파베이스 JWT 서명 키",
+    "meaning": "비대칭 방식에서는 Auth가 개인 키로 서명하고 외부 서버는 JWKS에 있는 공개 키로 검증합니다. 대칭 방식은 서명과 검증에 같은 비밀 키를 쓰며 공개 검증 키가 없습니다.",
+    "id": "supabase",
+    "aka": [
+      "Asymmetric JWT Keys",
+      "Legacy JWT Secret"
+    ],
+    "ref": [
+      "Supabase · JWT Signing Keys",
+      "https://supabase.com/docs/guides/auth/signing-keys"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 2,
+    "era": "trend",
+    "short": "Supabase Auth가 발급하는 JWT에 서명할 때 쓰는 키입니다.",
+    "example": "별도 Hono 백엔드에서 Supabase 로그인 토큰을 검증할 때 Legacy 비밀키 대신 JWT Signing Keys 공개 키를 불러옵니다.",
+    "contrast": "Publishable Key는 화면 코드에 둘 수 있고 Secret Key는 서버 전용입니다. JWT 서명용 개인 키와 공유 비밀 키도 화면에 넣지 않으며 비대칭 방식의 검증용 공개 키만 공개합니다.",
+    "say": "외부 API 서버가 Legacy JWT Secret 대신 Supabase의 JWT Signing Keys JWKS 주소로 토큰을 검증하게 바꿔 주세요.",
+    "seen": "Supabase 대시보드 JWT Signing Keys, /auth/v1/.well-known/jwks.json"
+  },
+  {
+    "term": "Auth Rate Limits",
+    "ko": "수파베이스 인증 요청 속도 제한",
+    "meaning": "기본 메일 서버의 발송 한도는 프로젝트 전체에서 시간당 2통입니다. 다른 요청에는 IP별 또는 사용자별 제한도 있어 같은 학교망에서 요청이 몰리면 429 오류가 날 수 있습니다. 기본 서버의 발송 한도는 설정만으로 올릴 수 없습니다.",
+    "id": "supabase",
+    "aka": [
+      "over_email_send_rate_limit",
+      "over_request_rate_limit"
+    ],
+    "ref": [
+      "Supabase · Auth Rate Limits",
+      "https://supabase.com/docs/guides/auth/rate-limits"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "가입·로그인·인증 메일 등 요청별로 일정 시간 동안 허용하는 횟수입니다.",
+    "example": "컴퓨터실 학생 28명이 동시에 가입 버튼을 눌렀다가 Auth Rate Limits에 걸려 429 오류 화면을 봅니다.",
+    "contrast": "앱 코드 버그와 달리 Auth Rate Limits는 짧은 시간의 요청 집중을 막는 플랫폼 보호 장치이므로 대시보드 설정이나 로그인 방식을 조정해 풉니다.",
+    "say": "인증 요청에서 429 over_request_rate_limit이 나오면 자동 재시도를 멈추고 기다렸다가 다시 시도하도록 안내해 주세요.",
+    "seen": "Supabase 대시보드 Authentication > Rate Limits, 429 오류 응답",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Identity Linking",
+    "ko": "수파베이스 계정 수단 연결",
+    "meaning": "같은 이메일의 로그인 수단을 자동으로 연결할 수 있습니다. 익명 계정에 Google 로그인을 직접 연결하려면 수동 연결을 켜고 그 계정으로 로그인한 상태에서 linkIdentity()를 호출합니다. 이미 다른 사용자에게 연결된 계정은 별도로 처리해야 합니다.",
+    "id": "supabase",
+    "aka": [
+      "계정 연동",
+      "익명 계정 정식 전환"
+    ],
+    "ref": [
+      "Supabase · Identity Linking",
+      "https://supabase.com/docs/guides/auth/auth-identity-linking"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "같은 이메일 로그인 수단을 한 계정에 합치거나 익명 사용자를 정식 계정으로 전환합니다.",
+    "example": "타자 연습 앱을 익명으로 체험하던 학생이 기록을 보존하려고 구글 계정을 Identity Linking으로 붙입니다.",
+    "contrast": "새로 가입(signUp)하면 다른 user_id가 생겨 기존 익명 기록과 끊어지지만, Identity Linking은 같은 user_id에 로그인 수단만 덧붙입니다.",
+    "say": "익명 로그인 학생이 Google 계정을 연결할 때 수동 연결 설정을 확인하고 이미 다른 계정에 연결된 경우 기존 기록을 보존하도록 처리해 주세요.",
+    "seen": "supabase.auth.linkIdentity(), Auth Identity 문서",
+    "code": "await supabase.auth.linkIdentity({ provider: 'google' });"
+  },
+  {
+    "term": "Image Transformations",
+    "ko": "수파베이스 이미지 실시간 변환",
+    "meaning": "getPublicUrl이나 createSignedUrl에 transform: { width, height, quality } 옵션을 넘기면 휴대폰 고화질 사진도 썸네일 크기로 줄여 전송량을 아낍니다. Pro 플랜 이상에서 활성화할 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "Storage Image Transformations",
+      "이미지 리사이징"
+    ],
+    "ref": [
+      "Supabase · Storage Image Transformations",
+      "https://supabase.com/docs/guides/storage/serving/image-transformations"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "Storage에 올린 원본 이미지를 요청할 때 원하는 크기와 품질로 즉석 변환해 내려 줍니다.",
+    "example": "작품 전시 목록에서 4MB 원본 대신 너비 400px 썸네일만 불러오도록 Image Transformations 옵션을 붙입니다.",
+    "contrast": "브라우저에서 올리기 전에 canvas로 줄이는 전처리와 달리, Image Transformations는 원본을 그대로 두고 보여 줄 때 서버가 크기를 바꿉니다.",
+    "say": "무료 플랜에서는 Image Transformations가 꺼져 있으니 업로드 전에 브라우저에서 이미지를 1200px 이하로 줄여 올려 주세요.",
+    "seen": "Supabase 대시보드 Storage > Settings, getPublicUrl transform 옵션",
+    "code": "supabase.storage.from('art').getPublicUrl('a.jpg', { transform: { width: 400, quality: 75 } });",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Resumable Uploads",
+    "ko": "대용량 파일 이어 올리기",
+    "meaning": "교실 무선망이 끊겨도 서버가 받은 지점부터 다시 전송할 수 있습니다. Supabase에서는 큰 파일을 보내거나 진행률이 필요할 때 tus-js-client 등을 사용해 TUS 엔드포인트로 올립니다.",
+    "id": "supabase",
+    "aka": [
+      "TUS Upload",
+      "청크 업로드"
+    ],
+    "ref": [
+      "Supabase · Resumable uploads",
+      "https://supabase.com/docs/guides/storage/uploads/resumable-uploads"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "전송이 끊기면 서버가 받은 지점부터 이어 올릴 수 있는 TUS 업로드 방식입니다.",
+    "example": "역할극 발표 영상(30MB)을 제출할 때 와이파이가 끊겨도 다시 이어 올라가도록 Resumable Uploads를 적용합니다.",
+    "contrast": "작은 사진은 표준 업로드인 .upload()로 보낼 수 있습니다. 이어 올리기는 큰 파일이나 연결이 불안정한 상황에 유용합니다.",
+    "say": "10MB 넘는 발표 영상 제출에 진행률 바와 끊김 복구가 되도록 tus-js-client 기반 Resumable Uploads로 바꿔 주세요.",
+    "seen": "Supabase Storage Resumable Uploads 문서, tus-js-client"
+  },
+  {
+    "term": "Smart CDN",
+    "ko": "수파베이스 스마트 CDN",
+    "meaning": "Pro 이상에서는 파일 변경 정보가 CDN 거점에 전달돼 캐시가 자동으로 갱신됩니다. 반영에 시간이 걸릴 수 있고 브라우저 캐시는 별도로 남으므로, 바로 교체해야 하는 그림은 새 파일명을 씁니다.",
+    "id": "supabase",
+    "aka": [
+      "Storage Smart CDN",
+      "자동 캐시 재검증"
+    ],
+    "ref": [
+      "Supabase · Smart CDN",
+      "https://supabase.com/docs/guides/storage/cdn/smart-cdn"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 2,
+    "era": "trend",
+    "short": "Storage 파일이 수정·삭제되면 전 세계 CDN 캐시를 자동으로 갱신해 주는 기능입니다.",
+    "example": "학급 시간표 이미지를 같은 이름으로 덮어썼는데 학생 화면에 옛 파일이 남아 Smart CDN 차이를 확인합니다.",
+    "contrast": "기본 CDN은 cacheControl 만료 시간이 끝날 때까지 옛 파일을 줄 수 있지만, Smart CDN은 원본 변경 시 엣지 캐시를 자동 재검증합니다.",
+    "say": "무료 플랜에서도 이미지 교체 직후 바로 새 그림이 보이도록 업로드 파일명에 타임스탬프를 붙여 저장해 주세요.",
+    "seen": "Supabase Storage 문서의 Smart CDN, 서명 주소의 expiresIn과 응답의 cacheControl",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Edge Function Secrets",
+    "ko": "엣지 함수 비밀 환경 변수",
+    "meaning": "로컬 실행 때는 supabase/functions/.env에서 읽고, 운영 배포 때는 대시보드 Edge Functions > Secrets나 supabase secrets set 명령으로 등록합니다. 함수 코드에서는 Deno.env.get('키이름')으로 읽어 브라우저에 비밀값이 새지 않게 합니다.",
+    "id": "supabase",
+    "aka": [
+      "supabase secrets set",
+      "Function Secrets"
+    ],
+    "ref": [
+      "Supabase · Edge Functions Secrets",
+      "https://supabase.com/docs/guides/functions/secrets"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "서버에서 실행하는 Edge Function이 외부 API 키 등을 읽는 환경 변수입니다.",
+    "example": "교사가 공개 수업 자료를 검색하는 도구에서 검색 API 키를 Edge Function Secrets에 등록합니다.",
+    "contrast": "프런트엔드의 VITE_ 변수는 빌드 시 브라우저 코드에 박히지만, Edge Function Secrets는 서버 엣지 런타임 내부에서만 읽을 수 있습니다.",
+    "say": "AI API 키를 프런트 코드에서 빼고 Edge Function Secrets의 Deno.env.get으로만 읽도록 옮겨 주세요.",
+    "seen": "Supabase 대시보드 Edge Functions > Secrets, supabase/functions/.env",
+    "code": "const apiKey = Deno.env.get('SEARCH_API_KEY');"
+  },
+  {
+    "term": "verify_jwt",
+    "ko": "엣지 함수 JWT 검증 설정",
+    "meaning": "기본값은 true입니다. 호환성을 위해 API 키만 보낸 요청도 통과할 수 있어 로그인 전용 함수는 내부에서 사용자 토큰과 작업 권한을 다시 확인합니다. 외부 웹훅을 받으려고 이 설정을 끄면 함수 안에서 발신자의 서명을 검증합니다.",
+    "id": "supabase",
+    "aka": [
+      "--no-verify-jwt",
+      "Edge Function JWT 검증"
+    ],
+    "ref": [
+      "Supabase · Authorization headers",
+      "https://supabase.com/docs/guides/functions/auth-headers"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Edge Function 실행 전 플랫폼이 요청의 인증 정보를 검사할지 정하는 설정입니다.",
+    "example": "외부 설문 서비스 웹훅을 받는 Edge Function이 401을 내서 verify_jwt를 끄고 대신 웹훅 서명 검사를 붙입니다.",
+    "contrast": "verify_jwt는 함수에 도달하기 전의 검사입니다. 공개 키는 화면 코드에 둘 수 있지만 로그인 증명으로 쓸 수 없고, 서버용 Secret Key는 화면에 두면 안 됩니다.",
+    "say": "채점 함수의 verify_jwt를 유지하고 함수 안에서도 사용자 JWT와 교사 권한을 확인해 공개 키만 보낸 요청은 거부해 주세요.",
+    "seen": "supabase/config.toml의 verify_jwt = true, 배포 옵션 --no-verify-jwt",
+    "code": "[functions.grade-quiz]\nverify_jwt = true"
+  },
+  {
+    "term": "supabase.functions.invoke()",
+    "ko": "수파베이스 엣지 함수 호출 메서드",
+    "meaning": "직접 fetch로 긴 함수 주소와 apikey·Authorization 헤더를 조립하지 않아도 현재 로그인한 사용자 세션을 실어 POST 요청을 보냅니다. 함수 쪽에서 CORS 프리플라이트(OPTIONS) 응답을 돌려주어야 브라우저 호출이 성공합니다.",
+    "id": "supabase",
+    "aka": [
+      "functions.invoke",
+      "Edge Function 호출"
+    ],
+    "ref": [
+      "Supabase · Securing Edge Functions",
+      "https://supabase.com/docs/guides/functions/auth"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Edge Function을 호출하며 로그인 상태라면 세션 JWT를 함께 보내는 SDK 메서드입니다.",
+    "example": "독후감 요약 버튼을 누르면 supabase.functions.invoke('summarize')로 엣지 함수를 호출합니다.",
+    "contrast": "supabase.rpc()는 DB 안의 Postgres 함수를 부르고, supabase.functions.invoke()는 Deno 런타임의 Edge Function을 부릅니다.",
+    "say": "직접 fetch로 키를 붙이던 코드를 supabase.functions.invoke() 호출과 오류 처리로 정리해 주세요.",
+    "seen": "supabase-js 코드의 supabase.functions.invoke('함수명', { body })",
+    "code": "const { data, error } = await supabase.functions.invoke('summarize', { body: { text } });"
+  },
+  {
+    "term": "Supabase Advisors",
+    "ko": "수파베이스 보안·성능 진단기",
+    "meaning": "Studio에서 Security Advisor, Performance Advisor, Health Advisor로 나뉘며 CLI(supabase db advisors)나 MCP 도구로도 실행합니다. 수업 공개 전 Security Advisor의 빨간 경고(특히 RLS 미활성 표)가 0건인지 확인하는 습관이 사고를 막습니다.",
+    "id": "supabase",
+    "aka": [
+      "Advisors",
+      "Security Advisor",
+      "Performance Advisor",
+      "Health Advisor"
+    ],
+    "ref": [
+      "Supabase · Advisors",
+      "https://supabase.com/docs/guides/telemetry/advisors"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 5,
+    "era": "trend",
+    "short": "RLS 누락, 빠진 인덱스, 오류 급증 같은 프로젝트 위험을 자동 점검하는 대시보드 메뉴입니다.",
+    "example": "학급 앱 배포 직전 Supabase Advisors를 열어 RLS가 꺼진 임시 테이블 경고를 발견하고 즉시 잠급니다.",
+    "contrast": "Logs Explorer가 이미 일어난 요청 기록을 뒤져 보는 도구라면, Supabase Advisors는 설정과 스키마에 숨은 결함을 미리 찾아 알려 주는 진단기입니다.",
+    "say": "Supabase Advisors에서 보고된 Security와 Performance 경고 목록을 보고 수정 마이그레이션을 만들어 주세요.",
+    "seen": "Supabase 대시보드 왼쪽 메뉴 Advisors (Security / Performance / Health)"
+  },
+  {
+    "term": "Logs Explorer",
+    "ko": "수파베이스 로그 탐색기",
+    "meaning": "시간 범위와 서비스 종류를 골라 4xx·5xx 오류 원인을 추적하고, Explorer에서 SQL로 느린 쿼리나 실패 요청을 집계합니다. 브라우저 화면에 뭉뚱그려진 오류만 나올 때 실제 서버 측 실패 사유를 확인하는 첫 출발점입니다.",
+    "id": "supabase",
+    "aka": [
+      "Logs",
+      "Logs in Studio"
+    ],
+    "ref": [
+      "Supabase · Logs in Studio",
+      "https://supabase.com/docs/guides/telemetry/logs"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "API Gateway·Postgres·Auth·Storage·Edge Functions 기록을 한곳에서 검색하는 메뉴입니다.",
+    "example": "학생 로그인만 500 오류가 날 때 Logs Explorer에서 Auth 로그를 열어 트리거 SQL 오류를 찾아냅니다.",
+    "contrast": "브라우저의 Network 탭에서는 요청과 응답 본문, 헤더, 소요 시간을 봅니다. Logs Explorer에서는 Postgres·Auth·함수의 서버 측 기록도 검색합니다.",
+    "say": "방금 실패한 요청의 원인을 찾으려는데 Logs Explorer에서 어느 로그 종류와 검색어로 필터링하면 좋을지 알려 주세요.",
+    "seen": "Supabase 대시보드 왼쪽 메뉴 Logs"
+  },
+  {
+    "term": "Log Drains",
+    "ko": "수파베이스 로그 외부 전송",
+    "meaning": "대시보드 기본 보관 기간보다 길게 감사 기록을 남기거나 외부 관측 도구에서 경보를 걸 때 사용합니다. Pro, Team, Enterprise 플랜에서 Project Settings > Log Drains로 설정합니다.",
+    "id": "supabase",
+    "aka": [
+      "로그 드레인",
+      "외부 로그 내보내기"
+    ],
+    "ref": [
+      "Supabase · Log Drains",
+      "https://supabase.com/docs/guides/telemetry/log-drains"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 2,
+    "era": "core",
+    "short": "Supabase 스택 로그를 외부 모니터링 서비스나 S3 저장소로 자동 전달하는 기능입니다.",
+    "example": "학교 전체 행사 사이트의 접속과 오류 기록을 장기 보관하려고 S3로 Log Drains를 연결합니다.",
+    "contrast": "Logs Explorer는 대시보드 안에서 단기 로그를 직접 검색하고, Log Drains는 로그를 외부 저장소나 분석 도구로 계속 흘려보냅니다.",
+    "say": "무료 플랜에서는 Log Drains를 못 쓰니 핵심 관리 작업만 DB의 audit_logs 표에 직접 기록하도록 바꿔 주세요.",
+    "seen": "Supabase 대시보드 Project Settings > Log Drains",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Supabase Branching",
+    "ko": "수파베이스 브랜칭",
+    "meaning": "GitHub 연동으로 프리뷰 브랜치를 자동 생성하거나 대시보드에서 직접 만듭니다. 기본적으로 운영 데이터와 파일은 복사되지 않으므로 테스트 자료를 준비해 새 테이블 구조와 RLS 정책을 확인합니다.",
+    "id": "supabase",
+    "aka": [
+      "Branching",
+      "Preview Branch"
+    ],
+    "ref": [
+      "Supabase · Branching",
+      "https://supabase.com/docs/guides/deployment/branching"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "Supabase 프로젝트에 별도의 시험 환경을 만드는 기능입니다.",
+    "example": "새 채점 항목 열을 추가하기 전에 PR을 열어 Supabase Branching 프리뷰 DB에서 깨지지 않는지 확인합니다.",
+    "contrast": "로컬 Docker 실행은 내 PC 안에서만 시험하고, Supabase Branching은 클라우드에 PR 전용 프리뷰 인스턴스를 띄워 배포 미리보기와 연결합니다.",
+    "say": "운영 DB를 직접 바꾸지 말고 마이그레이션 파일을 PR에 담아 Supabase Branching으로 먼저 검증할 절차를 정리해 주세요.",
+    "seen": "Supabase 대시보드 상단 Branch 전환 메뉴, GitHub PR 코멘트"
+  },
+  {
+    "term": "Supabase CLI",
+    "ko": "수파베이스 명령줄 도구",
+    "meaning": "supabase init으로 프로젝트 설정을 만들고 supabase start로 로컬에 Postgres·Auth·Storage·Studio 전체를 띄워 운영 데이터를 건드리지 않고 개발합니다. 검증이 끝나면 supabase db push와 functions deploy로 원격에 반영합니다.",
+    "id": "supabase",
+    "aka": [
+      "npx supabase",
+      "supabase start"
+    ],
+    "ref": [
+      "Supabase · Supabase CLI",
+      "https://supabase.com/docs/guides/local-development/cli/getting-started"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "로컬 스택 실행, 마이그레이션 적용, 타입 생성, Edge Function 배포를 수행하는 공식 CLI입니다.",
+    "example": "방학 과제 앱의 새 테이블 구조를 로컬에서 시험하려고 Supabase CLI로 로컬 DB를 띄우고 마이그레이션을 확인합니다.",
+    "contrast": "대시보드는 웹 화면에서 클릭으로 운영 DB를 직접 수정하지만, Supabase CLI는 스키마와 설정을 코드 파일로 남겨 Git으로 추적합니다.",
+    "say": "대시보드에서 손으로 표를 고치지 말고 Supabase CLI 마이그레이션 파일로 만들어 로컬에서 먼저 검증해 주세요.",
+    "seen": "터미널 명령 supabase start / db push / functions deploy",
+    "code": "npx supabase init && npx supabase start"
+  },
+  {
+    "term": "supabase/config.toml",
+    "ko": "수파베이스 로컬 설정 파일",
+    "meaning": "supabase init 명령으로 생성되며 site_url, additional_redirect_urls, 버킷 크기 제한, 함수별 verify_jwt 같은 설정을 Git에 함께 기록합니다. 값을 바꾼 뒤에는 supabase stop 후 다시 start해야 로컬 스택에 반영됩니다.",
+    "id": "supabase",
+    "aka": [
+      "config.toml",
+      "supabase/config.jsonc"
+    ],
+    "ref": [
+      "Supabase · Supabase CLI config",
+      "https://supabase.com/docs/guides/local-development/cli/config"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "로컬 개발 환경의 Auth·Storage·API·Edge Function 옵션을 코드로 선언하는 설정 파일입니다.",
+    "example": "로컬 시험에서 익명 로그인과 리디렉션 주소를 켜려고 supabase/config.toml의 auth 항목을 수정합니다.",
+    "contrast": ".env 파일은 API 키 같은 비밀값을 담고, supabase/config.toml은 포트·리디렉션·함수 검증 같은 프로젝트 구조 설정을 담습니다.",
+    "say": "로컬 개발에서도 익명 로그인과 5MB 업로드 제한이 같게 돌도록 supabase/config.toml 항목을 맞춰 주세요.",
+    "seen": "저장소 내 supabase/config.toml 파일",
+    "code": "[auth]\nsite_url = \"http://localhost:5173\""
+  },
+  {
+    "term": "Declarative Database Schema",
+    "ko": "선언형 데이터베이스 스키마",
+    "meaning": "supabase/schemas의 최종 정의를 고치고 CLI로 이전 이력과 비교해 변경 SQL을 생성합니다. db schema declarative 명령에는 pg-delta 엔진이 필요하며 생성된 파일은 적용 전에 검토합니다.",
+    "id": "supabase",
+    "aka": [
+      "Declarative Schema",
+      "supabase/schemas"
+    ],
+    "ref": [
+      "Supabase · Declarative database schemas",
+      "https://supabase.com/docs/guides/local-development/declarative-database-schemas"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "테이블의 최종 모습만 SQL 파일에 적어 두면 마이그레이션을 자동 추출하는 관리 방식입니다.",
+    "example": "학급 달력 앱의 테이블 정의를 한 파일에서 관리하려고 Declarative Database Schema 폴더로 정리합니다.",
+    "contrast": "명령형 마이그레이션은 변경 순서를 사람이 직접 SQL로 쓰지만, Declarative Database Schema는 원하는 최종 상태를 선언하면 도구가 차이를 계산합니다.",
+    "say": "supabase/schemas 폴더에 최종 테이블 정의를 정리하고 Declarative Database Schema 방식으로 마이그레이션을 뽑아 주세요.",
+    "seen": "supabase/schemas/*.sql, supabase db schema declarative sync --no-apply"
+  },
+  {
+    "term": "Generated Types",
+    "ko": "수파베이스 자동 생성 타입",
+    "meaning": "CLI의 supabase gen types typescript나 대시보드 다운로드로 database.types.ts를 만들고 createClient<Database>()에 넘기면 오타 난 열 이름이나 잘못된 자료형을 실행 전에 잡아 줍니다. 테이블 구조를 바꿀 때마다 다시 생성합니다.",
+    "id": "supabase",
+    "aka": [
+      "supabase gen types",
+      "Database TypeScript Types"
+    ],
+    "ref": [
+      "Supabase · Generating TypeScript Types",
+      "https://supabase.com/docs/guides/api/rest/generating-types"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "실제 Postgres 스키마를 읽어 TypeScript 테이블·열·함수 타입 파일을 자동 생성합니다.",
+    "example": "봉사 기록 표의 열 이름을 hours에서 minutes로 바꾼 뒤 Generated Types를 다시 뽑아 틀린 코드를 한 번에 찾습니다.",
+    "contrast": "사람이 손으로 적은 interface는 DB와 금방 어긋나지만, Generated Types는 실제 데이터베이스 구조에서 그대로 뽑아 일치시킵니다.",
+    "say": "마이그레이션 반영 후 Generated Types를 새로 생성해 createClient<Database> 제네릭에 연결해 주세요.",
+    "seen": "npx supabase gen types typescript, database.types.ts",
+    "code": "npx supabase gen types typescript --local"
+  },
+  {
+    "term": "Supabase MCP Server",
+    "ko": "수파베이스 MCP 서버",
+    "meaning": "AI가 스키마와 로그를 조회하고 보안·성능 경고를 확인할 수 있습니다. 시험용 프로젝트로 범위를 제한하고 필요한 도구만 읽기 전용으로 연결합니다. 이 모드에서도 조회 결과에 학생 정보나 비밀값이 포함되지 않도록 주의합니다.",
+    "id": "supabase",
+    "aka": [
+      "Supabase MCP",
+      "get_advisors MCP"
+    ],
+    "ref": [
+      "Supabase · Model Context Protocol (MCP)",
+      "https://supabase.com/docs/guides/getting-started/mcp"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "trend",
+    "short": "Claude Code·Cursor·Codex 같은 AI 도구가 Supabase 프로젝트에 직접 연결하는 표준 서버입니다.",
+    "example": "안전 점검표 앱의 RLS 경고를 AI와 함께 고치려고 읽기 전용으로 Supabase MCP Server를 연결합니다.",
+    "contrast": "Supabase CLI는 개발자가 터미널 명령으로 실행하는 도구이고, Supabase MCP Server는 AI 에이전트가 도구 호출 규격(MCP)으로 직접 붙는 통로입니다.",
+    "say": "시험용 Supabase 프로젝트만 읽기 전용으로 연결해 MCP Server에서 실제 행을 읽지 않고 표 구조와 Advisors 경고만 확인해 주세요.",
+    "seen": "Supabase 대시보드 MCP 설정 창, .mcp.json"
+  },
+  {
+    "term": "Cloud Firestore",
+    "ko": "클라우드 파이어스토어",
+    "meaning": "JSON과 비슷한 문서를 컬렉션에 담고 웹·모바일 SDK로 실시간 변경을 받아 봅니다. Standard 버전에서는 문서 읽기·쓰기·삭제 외에도 쿼리에 따라 인덱스 항목 읽기가 청구될 수 있어 필요한 범위만 조회합니다.",
+    "id": "firebase",
+    "aka": [
+      "Firestore",
+      "파이어스토어"
+    ],
+    "ref": [
+      "Firebase · Cloud Firestore",
+      "https://firebase.google.com/docs/firestore"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "문서와 컬렉션 계층으로 저장하고 실시간·오프라인 동기화를 지원하는 Firebase 주력 DB입니다.",
+    "example": "학급 칭찬 나무 앱에서 학생별 칭찬 기록을 Cloud Firestore 문서로 저장하고 교실 화면에 즉시 반영합니다.",
+    "contrast": "Firebase Realtime Database는 하나의 큰 JSON 트리 구조이고, Cloud Firestore는 컬렉션·문서 계층과 복합 조건 쿼리에 강합니다.",
+    "say": "Cloud Firestore에서 학생별 활동 이력이 길어져도 문서 크기 한도를 넘지 않도록 하위 컬렉션을 설계해 주세요.",
+    "seen": "Firebase 콘솔 Build > Firestore Database",
+    "code": "const snap = await getDoc(doc(db, 'classes', '3-1'));",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Firebase Auth",
+    "ko": "파이어베이스 인증",
+    "meaning": "로그인한 사용자마다 고유 uid와 서명된 ID 토큰을 발급하며, 이 정보가 Cloud Firestore와 Cloud Storage Security Rules의 request.auth 객체로 자동 전달됩니다. 콘솔의 Authorized domains 목록에 배포 도메인을 넣어야 소셜 로그인이 막히지 않습니다.",
+    "id": "firebase",
+    "aka": [
+      "Firebase Authentication",
+      "파이어베이스 로그인"
+    ],
+    "ref": [
+      "Firebase · Authentication",
+      "https://firebase.google.com/docs/auth"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "Google·이메일·익명 로그인과 ID 토큰 검증을 제공하는 Firebase 인증 서비스입니다.",
+    "example": "학년 협동 탐구 프로젝트에서 Google 학교 계정으로 로그인하도록 Firebase Auth를 연결합니다.",
+    "contrast": "Supabase Auth는 Postgres의 auth 스키마와 RLS에 연동되고, Firebase Auth는 ID 토큰을 통해 Firebase Security Rules와 연동됩니다.",
+    "say": "Google 로그인과 로그아웃 버튼을 만들고 로그인 상태에 따라 화면을 분기하도록 Firebase Auth를 붙여 주세요.",
+    "seen": "Firebase 콘솔 Build > Authentication, getAuth()",
+    "code": "const auth = getAuth(app);\nawait signInWithPopup(auth, new GoogleAuthProvider());"
+  },
+  {
+    "term": "Cloud Storage for Firebase",
+    "ko": "파이어베이스 클라우드 스토리지",
+    "meaning": "사진·녹음·PDF 원본을 버킷에 저장하고 Storage Security Rules에서 업로드할 경로와 파일 크기·형식을 제한합니다. Cloud Storage for Firebase를 사용하려면 Blaze 요금제가 필요하며 무료 사용량은 따로 적용됩니다.",
+    "id": "firebase",
+    "aka": [
+      "Firebase Storage",
+      "파이어베이스 파일 저장소"
+    ],
+    "ref": [
+      "Firebase · Cloud Storage",
+      "https://firebase.google.com/docs/storage"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "이미지·음성·영상 같은 큰 파일을 Google Cloud 버킷에 저장하고 규칙으로 보호합니다.",
+    "example": "미술 전시회 웹 앱에서 고화질 작품 사진은 Cloud Storage for Firebase에 올리고 작품 설명만 Firestore에 남깁니다.",
+    "contrast": "Cloud Firestore는 텍스트·숫자·경로 같은 구조화 문서를 저장하고, Cloud Storage for Firebase는 사진·영상·문서 파일 자체를 저장합니다.",
+    "say": "학생이 5MB 이하 이미지만 자기 uid 경로에 올릴 수 있게 Cloud Storage for Firebase 업로드 코드와 규칙을 작성해 주세요.",
+    "seen": "Firebase 콘솔 Build > Storage, getStorage()",
+    "code": "const fileRef = ref(storage, `works/${uid}/drawing.png`);\nawait uploadBytes(fileRef, file);",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Cloud Functions",
+    "ko": "파이어베이스 클라우드 함수",
+    "meaning": "브라우저에 두면 위험한 점수 검증, 외부 AI API 호출, 관리자 권한 부여 로직을 Google Cloud 관리 환경에서 Node.js나 Python으로 실행합니다. 무료 Spark 플랜에서는 배포할 수 없어 결제 계정을 연결한 Blaze 플랜이 필요합니다.",
+    "id": "firebase",
+    "aka": [
+      "Cloud Functions for Firebase",
+      "Firebase Functions"
+    ],
+    "ref": [
+      "Firebase · Cloud Functions",
+      "https://firebase.google.com/docs/functions"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "HTTP 요청, Firestore 변경, 예약 일정에 반응해 실행되는 Firebase 서버리스 함수입니다.",
+    "example": "서술형 과제 제출 문서가 생성되면 서버에서 채점 API를 호출하도록 Cloud Functions로 분리합니다.",
+    "contrast": "브라우저에서 실행하는 코드는 사용자가 바꿀 수 있습니다. 서버 함수에서 비밀 키를 보관하고 호출자의 로그인 여부와 권한, 입력값을 확인한 뒤 점수를 저장합니다.",
+    "say": "클라이언트에서 바로 쓰던 AI 채점 키를 서버로 옮기도록 Cloud Functions 엔드포인트 코드를 작성해 주세요.",
+    "seen": "Firebase 콘솔 Build > Functions, functions/src/index.ts",
+    "code": "export const hello = onRequest((req, res) => { res.json({ ok: true }); });",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Firebase Hosting",
+    "ko": "파이어베이스 호스팅",
+    "meaning": "firebase deploy --only hosting으로 설정한 공개 폴더의 빌드 결과를 배포합니다. firebase.json의 rewrites 규칙으로 SPA 새로고침 때의 404 오류를 막거나 요청을 Cloud Functions에 넘길 수 있습니다.",
+    "id": "firebasehosting",
+    "aka": [
+      "파이어베이스 웹 배포",
+      "firebase deploy --only hosting"
+    ],
+    "ref": [
+      "Firebase · Hosting",
+      "https://firebase.google.com/docs/hosting"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "정적 웹 앱과 SPA를 글로벌 CDN과 자동 HTTPS 주소로 빠르게 배포하는 서비스입니다.",
+    "example": "Vite로 만든 구구단 연습 웹 게임을 Firebase Hosting에 올려 web.app 주소로 반 학생에게 공유합니다.",
+    "contrast": "Firebase Hosting은 빌드된 정적 파일과 SPA 배포에 맞고, Next.js 같은 서버 렌더링(SSR) 풀스택 앱은 Firebase App Hosting이 맡습니다.",
+    "say": "React Router 경로에서 새로고침해도 404가 나지 않도록 Firebase Hosting용 firebase.json rewrites 설정을 추가해 주세요.",
+    "seen": "Firebase 콘솔 Build > Hosting, *.web.app 도메인",
+    "code": "{ \"hosting\": { \"public\": \"dist\", \"rewrites\": [{ \"source\": \"**\", \"destination\": \"/index.html\" }] } }"
+  },
+  {
+    "term": "Firebase App Hosting",
+    "ko": "파이어베이스 앱 호스팅",
+    "meaning": "Blaze 요금제가 필요합니다. GitHub 연동에서 자동 배포를 켜면 지정한 브랜치에 새 커밋을 푸시할 때 Cloud Build로 빌드하고 Cloud Run과 CDN을 통해 제공합니다.",
+    "id": "firebasehosting",
+    "aka": [
+      "App Hosting",
+      "Firebase SSR 호스팅"
+    ],
+    "ref": [
+      "Firebase · App Hosting",
+      "https://firebase.google.com/docs/app-hosting"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "Next.js·Angular 같은 동적 풀스택 웹 앱을 GitHub 연동으로 자동 빌드·배포하는 서비스입니다.",
+    "example": "Next.js로 만든 학급 포트폴리오 사이트에서 검토가 끝난 변경을 배포 브랜치에 합칠 때만 자동 배포합니다.",
+    "contrast": "Firebase Hosting은 정적 파일 중심이고, Firebase App Hosting은 Next.js 서버 컴포넌트와 API 라우트를 포함한 풀스택 웹 앱 배포 전용입니다.",
+    "say": "Next.js 앱을 Firebase App Hosting에 올릴 때 필요한 apphosting.yaml 환경 변수 구성을 정리해 주세요.",
+    "seen": "Firebase 콘솔 Build > App Hosting, apphosting.yaml",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Firebase SQL Connect",
+    "ko": "파이어베이스 SQL 커넥트",
+    "meaning": "기존 이름인 Firebase Data Connect에서 발전한 관계형 데이터 계층으로, 스키마와 쿼리를 정의하면 웹·모바일용 타입 안전 SDK를 자동 생성하고 Firebase Auth 권한 검사를 함께 묶습니다.",
+    "id": "firebase",
+    "aka": [
+      "Firebase Data Connect",
+      "파이어베이스 PostgreSQL"
+    ],
+    "ref": [
+      "Firebase · SQL Connect",
+      "https://firebase.google.com/docs/data-connect"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "Cloud SQL PostgreSQL 위에 GraphQL 스키마로 타입 안전 SDK를 생성하는 관계형 DB 서비스입니다.",
+    "example": "학교 전체 도서 대출·반납·연체처럼 복잡한 관계 집계가 필요한 앱에서 Firestore 대신 Firebase SQL Connect를 검토합니다.",
+    "contrast": "Cloud Firestore는 문서·컬렉션 기반 NoSQL이고, Firebase SQL Connect는 표·외래 키·조인을 지원하는 관리형 PostgreSQL 기반입니다.",
+    "say": "표 간 조인과 외래 키 제약이 많은 학사 관리 앱에서 Cloud Firestore와 Firebase SQL Connect 중 어느 쪽이 맞는지 비교해 주세요.",
+    "seen": "Firebase 콘솔 Build > SQL Connect (구 Data Connect)"
+  },
+  {
+    "term": "Remote Config",
+    "ko": "파이어베이스 원격 구성",
+    "meaning": "앱에 기본값을 넣고 콘솔에서 공지 문구나 힌트 표시 여부를 정합니다. 앱이 값을 가져와 활성화해야 변경이 적용되며 캐시 때문에 이전 값이 쓰일 수도 있습니다. 앱에서 읽을 수 있으므로 비밀번호나 비밀 키를 넣지 않습니다.",
+    "id": "firebase",
+    "aka": [
+      "Firebase Remote Config",
+      "원격 기능 설정"
+    ],
+    "ref": [
+      "Firebase · Remote Config",
+      "https://firebase.google.com/docs/remote-config"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "앱을 다시 배포하지 않고 콘솔에서 설정값과 기능 스위치를 원격 변경하는 서비스입니다.",
+    "example": "수학 대결 게임의 제한 시간을 1분에서 1분 30초로 바꿀 때 코드 재배포 없이 Remote Config 값만 수정합니다.",
+    "contrast": "빌드할 때 포함한 설정을 바꾸려면 다시 빌드해야 합니다. Remote Config는 다시 배포하지 않고도 값을 가져와 다음 라운드 시작처럼 원하는 시점에 적용할 수 있습니다.",
+    "say": "대회 안내 배너와 힌트 버튼 노출 여부를 코드 수정 없이 켜고 끌 수 있게 Remote Config 기본값을 연결해 주세요.",
+    "seen": "Firebase 콘솔 Run > Remote Config, fetchAndActivate()",
+    "code": "await fetchAndActivate(remoteConfig);\nconst hintOn = getBoolean(remoteConfig, 'show_hint');"
+  },
+  {
+    "term": "App Check",
+    "ko": "파이어베이스 앱 체크",
+    "meaning": "보호할 서비스에 적용을 강제하면 App Check 토큰이 없거나 유효하지 않은 요청을 거부합니다. 모든 남용이나 과금을 막지는 못하므로 사용자별 접근 규칙과 사용량도 점검합니다. 개발용 디버그 토큰은 배포 코드에 넣지 않습니다.",
+    "id": "firebase",
+    "aka": [
+      "Firebase App Check",
+      "정식 앱 검증"
+    ],
+    "ref": [
+      "Firebase · App Check",
+      "https://firebase.google.com/docs/app-check"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "앱이나 기기의 검증 토큰을 이용해 백엔드에 대한 무단 요청을 줄이는 기능입니다.",
+    "example": "외부 링크로 공개한 학급 퀴즈 앱의 무료 읽기 한도가 봇 요청으로 소진되지 않도록 App Check를 강제 적용합니다.",
+    "contrast": "Firebase Auth는 사용자 신원을 확인하고, App Check는 앱이나 기기에서 제출한 증명을 확인합니다. 사용자가 어떤 데이터를 읽을 수 있는지는 별도 권한 검사로 결정합니다.",
+    "say": "reCAPTCHA Enterprise로 App Check를 초기화하고 로컬 디버그 토큰이 배포 파일이나 저장소에 포함되지 않게 해 주세요.",
+    "seen": "Firebase 콘솔의 App Check, 웹 SDK의 initializeAppCheck()",
+    "code": "initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(siteKey), isTokenAutoRefreshEnabled: true });"
+  },
+  {
+    "term": "Firebase Cloud Messaging",
+    "ko": "파이어베이스 클라우드 메시징",
+    "meaning": "사용자에게 알림 권한을 받고 발급된 기기 토큰을 저장해 두면, 서버나 Cloud Functions가 과제 마감이나 새 공지를 푸시 알림으로 전송합니다. 웹에서는 Service Worker(firebase-messaging-sw.js)를 함께 등록해야 백그라운드 알림을 받습니다.",
+    "id": "firebase",
+    "aka": [
+      "FCM",
+      "파이어베이스 푸시 알림"
+    ],
+    "ref": [
+      "Firebase · Cloud Messaging",
+      "https://firebase.google.com/docs/cloud-messaging"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "웹 브라우저와 Android·iOS 앱으로 푸시 알림과 데이터 메시지를 보내는 서비스입니다.",
+    "example": "학부모 알림장 PWA에서 긴급 가정통신문이 올라오면 Firebase Cloud Messaging으로 푸시 알림을 보냅니다.",
+    "contrast": "Firestore onSnapshot은 리스너가 연결된 동안 데이터 변경을 전달합니다. Firebase Cloud Messaging은 앱이 앞에 열려 있지 않아도 권한과 기기 설정에 따라 알림을 표시할 수 있습니다.",
+    "say": "알림 권한을 허용한 사용자 토큰을 저장해 두었다가 새 공지 등록 시 Firebase Cloud Messaging으로 알리게 구성해 주세요.",
+    "seen": "Firebase 콘솔 Run > Messaging, firebase-messaging-sw.js"
+  },
+  {
+    "term": "Firebase AI Logic",
+    "ko": "파이어베이스 AI 로직",
+    "meaning": "제공자를 선택해 앱에서 모델을 호출하며, App Check 적용 여부를 따로 설정합니다. Gemini Developer API를 선택하면 만 18세 미만을 대상으로 하거나 이들이 이용할 가능성이 있는 앱에는 쓸 수 없습니다.",
+    "id": "firebase",
+    "aka": [
+      "Vertex AI in Firebase",
+      "Firebase Gemini SDK"
+    ],
+    "ref": [
+      "Firebase · AI Logic",
+      "https://firebase.google.com/docs/ai-logic"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "앱에서 Firebase의 프록시를 거쳐 Gemini 모델을 호출하는 SDK입니다.",
+    "example": "성인 교사만 접근하는 수업 준비 도구에서 교사가 직접 쓴 영어 예문의 난이도를 검토합니다.",
+    "contrast": "Gemini Developer API의 비밀 키는 브라우저 코드에 넣지 않습니다. Firebase AI Logic은 프록시를 거쳐 키를 숨기며, App Check를 별도로 설정하고 강제하면 무단 요청을 줄일 수 있습니다.",
+    "say": "성인 교사 전용 수업 준비 도구에서만 Firebase AI Logic으로 예문을 검토하고 학생용 앱에는 이 기능을 넣지 않도록 분리해 주세요.",
+    "seen": "웹 코드의 import { getAI, getGenerativeModel } from 'firebase/ai'",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Subcollection",
+    "ko": "파이어스토어 하위 컬렉션",
+    "meaning": "댓글이나 출석 기록을 하위 컬렉션의 개별 문서로 저장하면 상위 문서에 목록 전체를 담지 않아도 됩니다. SDK의 deleteDoc()으로 상위 문서를 지우면 하위 컬렉션은 남지만, Firebase 콘솔에서 문서를 삭제하면 하위 데이터도 삭제됩니다.",
+    "id": "firebase",
+    "aka": [
+      "서브컬렉션",
+      "중첩 컬렉션"
+    ],
+    "ref": [
+      "Firebase · Cloud Firestore Data model",
+      "https://firebase.google.com/docs/firestore/data-model"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "특정 문서 아래에 중첩해 두는 컬렉션으로, 끝없이 늘어나는 목록을 분리할 때 씁니다.",
+    "example": "학급 회의 앱에서 발언을 messages 하위 컬렉션에 한 건씩 저장해 회의 문서가 계속 커지지 않게 합니다.",
+    "contrast": "문서 안에 배열을 두면 문서를 읽을 때 배열도 함께 받습니다. 하위 컬렉션에서는 최신 발언 몇 건만 골라 읽을 수 있습니다.",
+    "say": "게시글 문서 안의 comments 배열을 문서 용량 제한에 걸리지 않게 Subcollection 구조로 옮겨 주세요.",
+    "seen": "Firestore 경로 classes/{classId}/submissions/{subId}",
+    "code": "const subRef = collection(db, 'classes', classId, 'submissions');"
+  },
+  {
+    "term": "Collection Group Query",
+    "ko": "컬렉션 그룹 통합 조회",
+    "meaning": "collectionGroup(db, 'submissions')로 반별 제출물을 모을 수 있습니다. 필터나 정렬을 쓰면 해당 범위의 인덱스가 필요합니다. 웹·모바일 SDK에서는 규칙 버전 2로 검색 범위에 맞는 읽기 조건을 정합니다.",
+    "id": "firebase",
+    "aka": [
+      "collectionGroup()",
+      "하위 컬렉션 일괄 검색"
+    ],
+    "ref": [
+      "Firebase · Perform simple and compound queries",
+      "https://firebase.google.com/docs/firestore/query-data/queries"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "경로와 상관없이 ID가 같은 모든 컬렉션의 문서를 함께 검색하는 쿼리입니다.",
+    "example": "담당 교사가 여러 반의 submissions 문서에서 채점이 끝나지 않은 제출물을 찾아 모읍니다.",
+    "contrast": "collection()은 한 경로를 지정합니다. Collection Group Query는 최상위와 하위 컬렉션 중 ID가 일치하는 곳을 모두 대상으로 합니다.",
+    "say": "모든 모둠 아래의 tasks 하위 컬렉션에서 미완료 항목만 모아 보도록 Collection Group Query로 작성해 주세요.",
+    "seen": "firebase/firestore의 collectionGroup(db, 'name')",
+    "code": "const q = query(collectionGroup(db, 'tasks'), where('done', '==', false));"
+  },
+  {
+    "term": "onSnapshot",
+    "ko": "파이어스토어 실시간 감시 리스너",
+    "meaning": "처음에는 현재 결과를, 이후에는 결과가 바뀔 때마다 새 스냅샷을 콜백에 전달합니다. onSnapshot()이 반환한 함수로 화면을 떠날 때 구독을 해제하면 불필요한 읽기와 통신을 줄일 수 있습니다.",
+    "id": "firebase",
+    "aka": [
+      "onSnapshot()",
+      "실시간 스냅샷 구독"
+    ],
+    "ref": [
+      "Firebase · Get realtime updates",
+      "https://firebase.google.com/docs/firestore/query-data/listen"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "문서나 쿼리 결과가 바뀔 때마다 콜백을 실행해 화면을 자동 갱신하는 메서드입니다.",
+    "example": "모둠별 점수판 화면에서 새 점수가 입력되면 즉시 순위가 바뀌도록 onSnapshot 리스너를 겁니다.",
+    "contrast": "getDoc·getDocs는 요청한 시점에 한 번만 읽고 끝나지만, onSnapshot은 구독을 끊을 때까지 실시간 변경을 계속 받습니다.",
+    "say": "useEffect 안에서 등록한 onSnapshot의 반환 함수를 정리 함수로 돌려주어 화면 이동 시 구독이 끊기게 고쳐 주세요.",
+    "seen": "firebase/firestore의 onSnapshot(q, (snap) => ...)",
+    "code": "useEffect(() => onSnapshot(doc(db, 'rooms', roomId), (s) => setRoom(s.data())), [roomId]);"
+  },
+  {
+    "term": "Offline Persistence",
+    "ko": "파이어스토어 오프라인 지속 저장",
+    "meaning": "웹에서는 영구 저장이 기본으로 꺼져 있습니다. persistentLocalCache()를 켜면 세션이 끝나도 자료가 기기에 남으므로 공용 기기에서는 민감한 기록을 영구 저장하지 않습니다. 같은 문서를 여러 곳에서 고치면 나중에 반영된 쓰기가 앞선 값을 덮어쓸 수 있습니다.",
+    "id": "firebase",
+    "aka": [
+      "오프라인 캐시",
+      "persistentLocalCache"
+    ],
+    "ref": [
+      "Firebase · Access data offline",
+      "https://firebase.google.com/docs/firestore/manage-data/enable-offline"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "인터넷이 끊겨도 로컬 캐시에서 읽고 쓰기를 이어 가다 재연결 시 자동 동기화합니다.",
+    "example": "학생이 자기 기기로 운동장 생태 관찰 일지를 쓸 때 연결이 끊겨도 기록을 보관하도록 설정합니다.",
+    "contrast": "브라우저 localStorage는 수동으로 저장·동기화를 짜야 하지만, Offline Persistence는 Firestore SDK가 캐시와 재연결 업로드를 자동 처리합니다.",
+    "say": "개인 기기에서만 동의 후 Firestore Offline Persistence를 켜고 공용 태블릿에서는 메모리 캐시만 사용해 주세요.",
+    "seen": "initializeFirestore의 persistentLocalCache / persistentMultipleTabManager",
+    "code": "const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });"
+  },
+  {
+    "term": "Server Timestamp",
+    "ko": "파이어스토어 서버 기준 시각",
+    "meaning": "new Date()로 클라이언트 시각을 넣으면 기기 시계가 틀리거나 조작된 태블릿의 제출 순서가 뒤바뀌지만, serverTimestamp()를 넣으면 서버가 일관된 시각을 채웁니다. 로컬 캐시 직후에는 값이 잠시 null일 수 있으므로 화면 표시 시 빈 값 처리를 함께 둡니다.",
+    "id": "firebase",
+    "aka": [
+      "serverTimestamp()",
+      "FieldValue.serverTimestamp"
+    ],
+    "ref": [
+      "Firebase · Add data to Cloud Firestore",
+      "https://firebase.google.com/docs/firestore/manage-data/add-data"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "학생 기기 시계 대신 Firestore 서버가 요청을 받은 정확한 시각을 기록하는 표시자입니다.",
+    "example": "선착순 퀴즈 제출 순서가 태블릿 시계 오차로 엇갈리지 않도록 제출 시각을 Server Timestamp로 기록합니다.",
+    "contrast": "Date.now()는 기기 시각을, serverTimestamp()는 서버가 변경을 받은 시각을 씁니다. 전송 지연이나 오프라인 대기 때문에 학생이 실제로 버튼을 누른 순서와 다를 수 있습니다.",
+    "say": "제출 시각 필드를 new Date() 대신 Server Timestamp로 저장하고 로딩 중 null일 때의 표시도 처리해 주세요.",
+    "seen": "firebase/firestore의 serverTimestamp()",
+    "code": "await addDoc(collection(db, 'answers'), { uid, text, createdAt: serverTimestamp() });"
+  },
+  {
+    "term": "Batched Write",
+    "ko": "파이어스토어 일괄 원자 쓰기",
+    "meaning": "writeBatch(db)에 여러 set·update·delete 작업을 담은 뒤 commit() 한 번으로 반영하며, 중간에 일부만 저장되어 데이터가 어긋나는 상태를 막습니다. 기존 값을 읽지 않는 순수 쓰기 묶음이므로 오프라인 상태에서도 동작합니다.",
+    "id": "firebase",
+    "aka": [
+      "writeBatch()",
+      "배치 쓰기"
+    ],
+    "ref": [
+      "Firebase · Transactions and batched writes",
+      "https://firebase.google.com/docs/firestore/manage-data/transactions"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "여러 문서의 생성·수정·삭제를 하나로 묶어 전부 성공하거나 전부 취소되게 실행합니다.",
+    "example": "새 단원 퀴즈 20문항을 한 번에 등록할 때 일부만 들어가고 멈추지 않도록 Batched Write로 묶어 저장합니다.",
+    "contrast": "Firestore Transaction은 현재 값을 읽고 조건을 검사한 뒤 쓰지만, Batched Write는 읽기 없이 여러 쓰기만 한 번에 원자적으로 반영합니다.",
+    "say": "좌석 이동 시 두 학생의 자리 문서를 동시에 바꾸다 반쪽만 저장되지 않도록 Batched Write로 묶어 주세요.",
+    "seen": "firebase/firestore의 writeBatch(db) / batch.commit()",
+    "code": "const batch = writeBatch(db).update(seatA, { owner: 'B' }).update(seatB, { owner: 'A' });\nawait batch.commit();"
+  },
+  {
+    "term": "Firestore Transaction",
+    "ko": "파이어스토어 읽기-쓰기 트랜잭션",
+    "meaning": "runTransaction() 안에서 tx.get()으로 최신 잔여 인원이나 포인트를 확인하고 tx.update()로 바꾸면, 두 학생이 동시에 눌러도 정원 초과나 포인트 누락이 생기지 않습니다. 모든 읽기는 쓰기보다 먼저 배치해야 하며 오프라인에서는 실패합니다.",
+    "id": "firebase",
+    "aka": [
+      "runTransaction()",
+      "트랜잭션 갱신"
+    ],
+    "ref": [
+      "Firebase · Transactions and batched writes",
+      "https://firebase.google.com/docs/firestore/manage-data/transactions"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "현재 문서 값을 읽은 뒤 그 값에 기반해 안전하게 수정하고 충돌 시 자동 재시도합니다.",
+    "example": "정원이 5명인 과학 동아리에 10명이 동시에 신청 버튼을 눌러도 5명만 통과하도록 Firestore Transaction으로 처리합니다.",
+    "contrast": "Batched Write는 현재 값을 읽지 않고 생성·수정·삭제를 묶습니다. Firestore Transaction은 읽은 문서가 바뀌면 다시 시도하고, 충돌이 계속되면 실패할 수 있습니다.",
+    "say": "잔여 수량이 0 이하로 떨어지지 않도록 현재 수량을 읽고 차감하는 로직을 Firestore Transaction으로 바꿔 주세요.",
+    "seen": "firebase/firestore의 runTransaction(db, async (tx) => ...)",
+    "code": "await runTransaction(db, async tx => { const s = await tx.get(ref); const left = s.data()?.left;\nif (typeof left !== 'number' || !Number.isInteger(left) || left <= 0) throw new Error('신청 불가'); tx.update(ref, { left: left - 1 }); });"
+  },
+  {
+    "term": "increment()",
+    "ko": "파이어스토어 원자적 숫자 증감",
+    "meaning": "모듈형 웹 SDK는 increment(1), 이름공간 방식은 FieldValue.increment(1)로 서버에 증가분을 보냅니다. 여러 사용자의 변경이 한꺼번에 들어와도 각각의 증가분을 더합니다. 음수로 차감할 수 있고 필드가 없거나 숫자가 아니면 지정한 값이 들어갑니다.",
+    "id": "firebase",
+    "aka": [
+      "FieldValue.increment()",
+      "서버 숫자 더하기"
+    ],
+    "ref": [
+      "Firebase · Add data to Cloud Firestore",
+      "https://firebase.google.com/docs/firestore/manage-data/add-data"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "문서를 먼저 읽지 않고 서버에서 숫자 필드에 지정한 값을 안전하게 더하거나 뺍니다.",
+    "example": "학급 장기자랑 응원 버튼을 여러 학생이 동시에 눌러도 횟수가 빠지지 않도록 increment(1)을 씁니다.",
+    "contrast": "단순 누적에는 increment()를 씁니다. 잔여 수량을 확인한 뒤에만 차감하려면 트랜잭션 안에서 현재 값을 읽고 판단합니다.",
+    "say": "응원 횟수를 score + 1로 덮어쓰지 말고 동시 클릭에도 누락이 없게 increment(1)로 고쳐 주세요.",
+    "seen": "firebase/firestore의 increment(1)",
+    "code": "await updateDoc(doc(db, 'polls', 'lunch'), { votes: increment(1) });"
+  },
+  {
+    "term": "DocumentSnapshot",
+    "ko": "파이어스토어 단일 문서 스냅샷",
+    "meaning": "실제 필드 객체는 .data() 메서드로 꺼내며, 문서가 존재하지 않으면 .data()가 undefined를 반환하므로 반드시 .exists()로 먼저 확인해야 합니다. 문서 ID는 .id 속성으로 따로 읽습니다.",
+    "id": "firebase",
+    "aka": [
+      "docSnap",
+      "문서 조회 결과"
+    ],
+    "ref": [
+      "Firebase · Get data with Cloud Firestore",
+      "https://firebase.google.com/docs/firestore/query-data/get-data"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "getDoc()이나 단일 문서 onSnapshot()이 돌려주는 특정 시점의 문서 결과 객체입니다.",
+    "example": "학생 프로필 문서를 불러온 뒤 DocumentSnapshot의 exists()가 거짓이면 최초 가입 안내 화면으로 보냅니다.",
+    "contrast": "DocumentSnapshot은 문서 1건의 존재 여부와 값을 담고, QuerySnapshot은 여러 문서 스냅샷 목록을 담습니다.",
+    "say": "getDoc 결과를 바로 구조 분해하지 말고 DocumentSnapshot의 exists()를 먼저 검사해 빈 화면 오류를 막아 주세요.",
+    "seen": "docSnap.exists(), docSnap.data(), docSnap.id",
+    "code": "const snap = await getDoc(doc(db, 'students', uid));\nif (snap.exists()) showProfile(snap.data()); else showSignup();"
+  },
+  {
+    "term": "QuerySnapshot",
+    "ko": "파이어스토어 쿼리 결과 스냅샷",
+    "meaning": ".docs 배열이나 .forEach()로 각 문서를 순회하고, .empty와 .size로 비어 있는지와 개수를 확인합니다. 실시간 리스너에서는 .docChanges()로 추가·수정·삭제된 항목만 골라 화면에 부분 반영할 수 있습니다.",
+    "id": "firebase",
+    "aka": [
+      "querySnapshot",
+      "목록 조회 결과"
+    ],
+    "ref": [
+      "Firebase · Get data with Cloud Firestore",
+      "https://firebase.google.com/docs/firestore/query-data/get-data"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "getDocs()나 컬렉션 onSnapshot()이 돌려주는 0건 이상 문서 스냅샷 묶음 객체입니다.",
+    "example": "제출 완료 목록에서 QuerySnapshot.empty가 참이면 아직 제출한 학생이 없다는 안내를 띄웁니다.",
+    "contrast": "DocumentSnapshot은 단일 문서 1건이고, QuerySnapshot은 조건에 맞는 문서 여러 건과 메타데이터를 감싼 묶음입니다.",
+    "say": "getDocs로 받은 QuerySnapshot을 id와 data()가 합쳐진 배열로 변환하고 empty일 때 안내 문구를 보여 주세요.",
+    "seen": "querySnapshot.docs, querySnapshot.empty, querySnapshot.forEach()",
+    "code": "const qs = await getDocs(q);\nconst rows = qs.docs.map(d => ({ ...d.data(), id: d.id }));"
+  },
+  {
+    "term": "Security Rules",
+    "ko": "파이어베이스 보안 규칙",
+    "meaning": "Firestore 웹·모바일 SDK의 요청은 서버에서 규칙을 검사합니다. 테스트 모드의 만료 조건이 있는 규칙은 그때까지 누구나 접근할 수 있으므로 실제 자료를 넣기 전에 교체합니다. Firestore 서버 SDK는 이 규칙을 우회하며 IAM으로 접근을 제어합니다.",
+    "id": "firebase",
+    "aka": [
+      "Firebase Security Rules",
+      "Firestore Rules",
+      "firestore.rules"
+    ],
+    "ref": [
+      "Firebase · Cloud Firestore Security Rules",
+      "https://firebase.google.com/docs/firestore/security/get-started"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "Firebase에서 클라이언트의 데이터 접근과 쓰려는 값을 검사하는 규칙입니다.",
+    "example": "학급 설문을 시험할 때 규칙의 허용 기한이 지나 permission-denied가 발생해 본인 응답만 읽는 조건을 작성합니다.",
+    "contrast": "Supabase에서는 표에 RLS 정책을 설정합니다. Firebase에서는 제품별로 규칙을 작성하며 Firestore의 문서 경로와 Realtime Database의 JSON 경로는 문법이 다릅니다.",
+    "say": "Firestore 테스트 규칙을 문서 ID와 로그인 UID가 같은 본인 응답만 읽는 조건으로 바꾸고 비로그인·다른 계정의 접근이 거부되는지 에뮬레이터에서 확인해 주세요.",
+    "seen": "Firebase 콘솔 Firestore > Rules 탭, firestore.rules 파일",
+    "code": "match /answers/{uid} { allow get: if request.auth != null && request.auth.uid == uid; }"
+  },
+  {
+    "term": "match",
+    "ko": "보안 규칙 경로 지정 블록",
+    "meaning": "match /diaries/{studentId}에서 중괄호 안의 값은 해당 문서의 ID로, 안쪽 allow 조건에서 비교합니다. {document=**}는 여러 깊이의 경로를 가리키지만 접근 허용 여부는 일치하는 allow 조건들이 결정합니다.",
+    "id": "firebase",
+    "aka": [
+      "match 문",
+      "Security Rules match"
+    ],
+    "ref": [
+      "Firebase · Structure Cloud Firestore Security Rules",
+      "https://firebase.google.com/docs/firestore/security/rules-structure"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Firestore 보안 규칙에서 조건을 검사할 문서 경로를 지정하는 블록입니다.",
+    "example": "학생별 일기장 경로 /diaries/{studentId}에 match 블록을 걸어 경로의 studentId와 로그인 uid를 대조합니다.",
+    "contrast": "match는 규칙이 적용될 문서 주소를 골라 내고, 그 안의 allow는 해당 문서에 어떤 동작을 허용할지 조건을 적습니다.",
+    "say": "전체 경로에 걸린 {document=**} match 블록을 컬렉션별 개별 match 블록으로 안전하게 쪼개 주세요.",
+    "seen": "firestore.rules의 match /collection/{docId} { ... }",
+    "code": "match /diaries/{studentId} { allow get: if request.auth != null && request.auth.uid == studentId; }"
+  },
+  {
+    "term": "allow",
+    "ko": "보안 규칙 동작 허용 문장",
+    "meaning": "read는 get(단건 읽기)과 list(목록 조회)로, write는 create·update·delete로 세분화해 적을 수 있습니다. 일치하는 allow 조건이 하나도 참이 아니면 기본값은 모두 거부(deny)입니다.",
+    "id": "firebase",
+    "aka": [
+      "allow 문",
+      "allow read write"
+    ],
+    "ref": [
+      "Firebase · Structure Cloud Firestore Security Rules",
+      "https://firebase.google.com/docs/firestore/security/rules-structure"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "match로 고른 문서에 대해 read·write 또는 세부 동작을 언제 허용할지 적는 규칙 문장입니다.",
+    "example": "과제 제출은 허용하되 제출 후 삭제는 막으려고 write 대신 allow create, update만 열어 둡니다.",
+    "contrast": "allow write 하나로 묶으면 삭제까지 모두 열리므로, 생성·수정·삭제 권한이 다를 때는 create·update·delete로 나눠 적습니다.",
+    "say": "제출자 본인만 과제를 만들고 수정하도록 allow create, update 조건을 작성하고 다른 규칙이 삭제를 허용하는지도 확인해 주세요.",
+    "seen": "firestore.rules의 match /submissions/{uid} 안에 있는 allow create, update: if …",
+    "code": "allow create, update: if request.auth != null && request.auth.uid == uid && request.resource.data.ownerId == uid;"
+  },
+  {
+    "term": "request.auth",
+    "ko": "보안 규칙 요청자 인증 객체",
+    "meaning": "로그인하지 않은 요청에서는 request.auth가 null이므로 먼저 request.auth != null을 검사해야 규칙 평가 오류를 피합니다. request.auth.uid로 본인 소유를 확인하고, request.auth.token으로 이메일 인증 여부나 Custom Claims를 확인합니다.",
+    "id": "firebase",
+    "aka": [
+      "request.auth.uid",
+      "request.auth.token"
+    ],
+    "ref": [
+      "Firebase · Write conditions for Security Rules",
+      "https://firebase.google.com/docs/firestore/security/rules-conditions"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "Firestore 규칙에서 요청자의 UID와 토큰 정보를 담고 비로그인 시 null인 값입니다.",
+    "example": "독서 토론방 글쓰기에서 로그인한 사용자만 작성하도록 request.auth != null 조건을 겁니다.",
+    "contrast": "Supabase RLS의 auth.uid() 함수와 같은 역할을 Firebase Security Rules에서는 request.auth.uid 속성으로 씁니다.",
+    "say": "비로그인 요청에서 null 참조 오류가 나지 않게 request.auth != null 검사를 앞세워 Firestore 규칙을 보강해 주세요.",
+    "seen": "firestore.rules의 if request.auth != null && request.auth.uid == uid",
+    "code": "allow read: if request.auth != null && request.auth.uid == resource.data.ownerId;"
+  },
+  {
+    "term": "resource.data",
+    "ko": "보안 규칙 기존 저장 문서 데이터",
+    "meaning": "기존 문서의 ownerId나 visibility 등을 확인합니다. 규칙은 검색 결과에서 금지된 행을 빼 주지 않으므로 목록을 조회할 때는 조건에 맞는 문서만 반환될 수 있도록 쿼리 범위를 제한합니다.",
+    "id": "firebase",
+    "aka": [
+      "resource.data 필드",
+      "기존 문서 값"
+    ],
+    "ref": [
+      "Firebase · Write conditions for Security Rules",
+      "https://firebase.google.com/docs/firestore/security/rules-conditions"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Firestore 보안 규칙에서 기존 문서의 필드 값을 읽는 객체입니다.",
+    "example": "visibility가 public인 학급 전시 작품만 열람하도록 allow read 조건에 resource.data.visibility를 검사합니다.",
+    "contrast": "resource.data는 DB에 이미 들어 있던 값이고, request.resource.data는 클라이언트가 방금 새로 쓰려는 값입니다.",
+    "say": "resource.data.classId 조건이 있는 규칙에 맞춰 클라이언트 쿼리에도 동일한 where('classId', '==', myClass)를 붙여 주세요.",
+    "seen": "firestore.rules의 resource.data.ownerId",
+    "code": "function isPublished() { return resource.data.visibility == 'public'; }"
+  },
+  {
+    "term": "request.resource.data",
+    "ko": "보안 규칙 신규·수정 요청 데이터",
+    "meaning": "점수가 0~100 범위인지, 글자 수가 너무 길지 않은지, 학생이 자기 role 필드를 teacher로 몰래 바꿔 쓰지 못하게 막는지 서버 규칙에서 검증합니다. 부분 수정(update) 때도 수정이 적용된 뒤의 최종 문서 모양이 담깁니다.",
+    "id": "firebase",
+    "aka": [
+      "request.resource",
+      "들어오는 문서 검증"
+    ],
+    "ref": [
+      "Firebase · Write conditions for Security Rules",
+      "https://firebase.google.com/docs/firestore/security/rules-conditions"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Firestore 규칙에서 생성·수정이 반영된 뒤의 문서 전체를 나타내는 값입니다.",
+    "example": "퀴즈 제출 규칙에서 학생이 자기 점수를 9999점으로 조작해 올리지 못하게 request.resource.data.score 범위를 제한합니다.",
+    "contrast": "resource.data에는 기존 값이, request.resource.data에는 변경 후 값이 있습니다. 점수 범위를 검사해도 정답 여부까지 증명할 수 없으므로 성적은 신뢰할 수 있는 서버에서 계산합니다.",
+    "say": "본인 프로필 수정 규칙에서 request.resource.data와 resource.data를 비교해 별명 외의 필드는 추가·삭제·수정할 수 없게 해 주세요.",
+    "seen": "firestore.rules의 request.resource.data.score <= 100",
+    "code": "function validScore() { let score = request.resource.data.score; return score is int && score >= 0 && score <= 100; }"
+  },
+  {
+    "term": "Custom Claims",
+    "ko": "파이어베이스 사용자 맞춤 권한 클레임",
+    "meaning": "권한 정보가 로그인 토큰 자체에 서명되어 들어 있으므로 Security Rules에서 매번 별도 사용자 문서를 get()으로 읽어 추가 읽기 비용을 내지 않고도 교사·관리자 여부를 즉시 판별합니다. 변경 후에는 클라이언트에서 ID 토큰을 새로 고쳐야 즉시 반영됩니다.",
+    "id": "firebase",
+    "aka": [
+      "Custom User Claims",
+      "토큰 역할 클레임"
+    ],
+    "ref": [
+      "Firebase · Control Access with Custom Claims",
+      "https://firebase.google.com/docs/auth/admin/custom-claims"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "Firebase Admin SDK로 사용자 ID 토큰에 teacher 같은 역할 표식을 심어 규칙에서 검사합니다.",
+    "example": "학년 교사 계정에 { role: 'teacher' } Custom Claims를 부여해 모든 반 과제 채점 규칙을 통과하게 합니다.",
+    "contrast": "규칙에서 별도 문서를 get()으로 읽으면 추가 읽기 비용이 생길 수 있습니다. Custom Claims는 토큰에서 바로 확인하며 권한을 설정하는 Admin SDK 코드는 서버에만 둡니다.",
+    "say": "서버에서 교사 계정을 확인한 뒤 기존 Custom Claims를 보존하며 role을 추가하는 방법과 새 토큰으로 검증하는 절차를 작성해 주세요.",
+    "seen": "서버의 setCustomUserClaims(), Firestore 규칙의 request.auth.token.role",
+    "code": "const user = await getAuth().getUser(uid);\nconst isTeacher = user.customClaims?.role === 'teacher';"
+  },
+  {
+    "term": "Firebase Local Emulator Suite",
+    "ko": "파이어베이스 로컬 에뮬레이터 모음",
+    "meaning": "firebase emulators:start로 로컬 서버와 웹 관리 UI를 띄워 Security Rules 거절 여부, 가상 학생 가입, Cloud Functions 동작을 무료 한도 소모 없이 반복 검증합니다. 클라이언트 코드가 connectFirestoreEmulator()로 실제 에뮬레이터 포트에 붙었는지 반드시 확인합니다.",
+    "id": "firebase",
+    "aka": [
+      "Firebase Emulator",
+      "로컬 에뮬레이터"
+    ],
+    "ref": [
+      "Firebase · Local Emulator Suite",
+      "https://firebase.google.com/docs/emulator-suite"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "운영 데이터를 건드리지 않고 내 컴퓨터에서 Auth·Firestore·Functions·Hosting을 시험하는 도구입니다.",
+    "example": "새 학기 출석부 보안 규칙을 운영 DB에 올리기 전 Firebase Local Emulator Suite에서 가상 학생 두 명으로 시험합니다.",
+    "contrast": "demo-로 시작하는 시험 프로젝트는 에뮬레이터가 없는 서비스에 요청하면 실패합니다. 실제 프로젝트 ID를 쓰면 연결하지 않은 서비스로 보낸 요청이 운영 자원에 도달할 수 있습니다.",
+    "say": "개발 모드에서는 demo-class 프로젝트를 쓰고 Auth와 Firestore를 각각 로컬 에뮬레이터에 연결해 주세요.",
+    "seen": "터미널 명령 firebase emulators:start, http://localhost:4000",
+    "code": "firebase emulators:start --project demo-class --only auth,firestore"
+  },
+  {
+    "term": "Firebase CLI",
+    "ko": "파이어베이스 명령줄 도구",
+    "meaning": "npm i -g firebase-tools 또는 npx firebase-tools로 사용하며, firebase deploy --only firestore:rules처럼 필요한 부분만 골라 배포할 수 있습니다. 로그인 계정과 현재 선택된 프로젝트(firebase use)가 운영인지 시험용인지 배포 전에 확인합니다.",
+    "id": "firebase",
+    "aka": [
+      "firebase-tools",
+      "firebase deploy"
+    ],
+    "ref": [
+      "Firebase · Firebase CLI reference",
+      "https://firebase.google.com/docs/cli"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "터미널에서 Firebase 프로젝트 초기화, 에뮬레이터 실행, 규칙·함수·호스팅 배포를 수행합니다.",
+    "example": "수정한 보안 규칙만 안전하게 반영하려고 Firebase CLI로 firestore:rules 대상만 골라 배포합니다.",
+    "contrast": "Firebase 콘솔은 웹에서 바로 눌러 수정하지만, Firebase CLI는 규칙과 설정을 코드 저장소에서 버전 관리하며 일관되게 배포합니다.",
+    "say": "Firebase CLI에서 현재 프로젝트를 확인하고 Firestore 규칙과 인덱스만 배포하는 명령을 실행 없이 정리해 주세요.",
+    "seen": "터미널 명령 firebase init / use / deploy",
+    "code": "npx firebase-tools use"
+  },
+  {
+    "term": "firebase.json",
+    "ko": "파이어베이스 프로젝트 설정 파일",
+    "meaning": "firebase init을 실행한 Firebase 프로젝트 폴더에 만들어지고 firebase deploy와 emulators:start가 이 파일을 기준으로 동작합니다. 초기화를 다시 하면 선택한 서비스의 기존 설정이 기본값으로 덮어써질 수 있습니다.",
+    "id": "firebase",
+    "aka": [
+      "Firebase 설정 파일"
+    ],
+    "ref": [
+      "Firebase · Configure Hosting behavior",
+      "https://firebase.google.com/docs/hosting/full-config"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Hosting 폴더, 보안 규칙 파일 경로, Functions 소스, 에뮬레이터 포트를 선언하는 루트 파일입니다.",
+    "example": "Firestore 규칙 파일과 에뮬레이터 포트를 팀원과 똑같이 맞추려고 firebase.json을 저장소에 함께 커밋합니다.",
+    "contrast": "firebase.json은 비밀값이 없는지 확인한 뒤 버전 관리합니다. 서비스 계정 비밀 키 파일은 저장소에 올리거나 브라우저 코드에 포함하지 않습니다.",
+    "say": "Hosting 경로를 dist로 지정하고 Firestore 규칙과 에뮬레이터 포트를 함께 담은 firebase.json을 작성해 주세요.",
+    "seen": "Firebase 프로젝트 폴더의 firebase.json",
+    "code": "{ \"firestore\": { \"rules\": \"firestore.rules\" }, \"hosting\": { \"public\": \"dist\" } }"
+  },
+  {
+    "term": "Firebase Config Object",
+    "ko": "파이어베이스 앱 연결 설정 객체",
+    "meaning": "initializeApp(firebaseConfig)에 넘기는 Firebase apiKey는 설계상 공개 값으로 브라우저 코드에 들어가도 되며, 진짜 데이터 보호는 Security Rules와 App Check가 맡습니다. 단, 같은 키에 지도 등 다른 유료 Google API 권한을 섞지 않고 API 제한을 유지합니다.",
+    "id": "firebase",
+    "aka": [
+      "firebaseConfig",
+      "Firebase API Key"
+    ],
+    "ref": [
+      "Firebase · Learn about using and managing API keys",
+      "https://firebase.google.com/docs/projects/api-keys"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "브라우저 앱이 어느 Firebase 프로젝트에 연결할지 식별하는 apiKey·projectId 설정 묶음입니다.",
+    "example": "웹 앱 코드에 Firebase apiKey가 보여 유출 사고인지 걱정하다가 Firebase Config Object는 공개 식별자이며 Security Rules를 점검해야 함을 확인합니다.",
+    "contrast": "Firebase Config Object의 apiKey는 화면 코드에 두어도 되지만, Firebase Admin SDK의 서비스 계정 비밀 키(serviceAccountKey.json)는 절대 브라우저나 공개 저장소에 넣으면 안 됩니다.",
+    "say": "Firebase Config Object는 클라이언트 환경 변수로 분리하되 실제 보안이 지켜지도록 Firestore Security Rules를 함께 점검해 주세요.",
+    "seen": "Firebase 콘솔 프로젝트 설정 > 내 앱의 const firebaseConfig = { ... }",
+    "code": "const app = initializeApp(firebaseConfig);"
+  },
+  {
+    "term": "Firebase Admin SDK",
+    "ko": "파이어베이스 서버 관리자 SDK",
+    "meaning": "서버에서 ID 토큰을 검증하고 사용자 권한을 설정하거나 여러 계정을 관리합니다. 실제 권한은 서비스 계정 등에 부여한 권한에 따라 달라집니다. 가능한 경우 별도의 키 파일 없이 실행 환경의 기본 인증 정보를 사용합니다.",
+    "id": "firebase",
+    "aka": [
+      "firebase-admin",
+      "Admin SDK"
+    ],
+    "ref": [
+      "Firebase · Add the Firebase Admin SDK",
+      "https://firebase.google.com/docs/admin/setup"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "신뢰할 수 있는 서버에서 계정·토큰·데이터를 관리하는 Firebase SDK입니다.",
+    "example": "학년 초 학생 계정 120개를 일괄 등록하고 반별 권한을 넣는 내부 스크립트에 Firebase Admin SDK를 씁니다.",
+    "contrast": "브라우저용 앱 설정은 화면 코드에 둘 수 있지만 Admin SDK와 서비스 계정 비밀 키는 서버 전용입니다. Firestore 서버 SDK는 Security Rules를 우회하므로 IAM 권한과 호출자의 작업 권한을 확인해야 합니다.",
+    "say": "교사 권한 부여 스크립트가 브라우저 번들에 섞이지 않도록 서버 전용 폴더에서 Firebase Admin SDK로 작성해 주세요.",
+    "seen": "package.json의 firebase-admin, serviceAccountKey.json",
+    "code": "import { initializeApp } from 'firebase-admin/app';\ninitializeApp();"
+  },
+  {
+    "term": "Callable Function",
+    "ko": "파이어베이스 호출형 클라우드 함수",
+    "meaning": "httpsCallable()은 요청 본문 처리를 맡고 함수에서 전달된 토큰을 검증합니다. 로그인이 필요한 함수는 request.auth와 역할을 직접 확인해야 합니다. App Check 토큰이 없는 요청도 거부하려면 enforceAppCheck를 켭니다.",
+    "id": "firebase",
+    "aka": [
+      "onCall",
+      "httpsCallable"
+    ],
+    "ref": [
+      "Firebase · Call functions from your app",
+      "https://firebase.google.com/docs/functions/callable"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "호출할 때 사용 가능한 인증·App Check 토큰을 SDK가 함께 보내는 함수입니다.",
+    "example": "방과후 출석 마감 버튼을 눌렀을 때 교사 권한을 확인하고 출석 통계를 확정하는 Callable Function을 둡니다.",
+    "contrast": "onRequest HTTP 함수는 외부 웹훅이나 일반 URL 호출에 쓰고, Callable Function(onCall)은 내 Firebase 앱 화면에서 로그인 사용자 정보를 그대로 넘길 때 씁니다.",
+    "say": "출석 마감용 Callable Function에서 App Check를 강제하고 request.auth.token.role이 교사인 경우에만 처리해 주세요.",
+    "seen": "firebase-functions/v2/https의 onCall, 클라이언트의 httpsCallable()",
+    "code": "export const checkTeacher = onCall({ enforceAppCheck: true }, req => {\nif (req.auth?.token.role !== 'teacher') throw new HttpsError('permission-denied', '교사만 가능합니다.'); return { ok: true }; });"
+  },
+  {
+    "term": "Firestore Trigger",
+    "ko": "파이어스토어 변경 반응 함수",
+    "meaning": "onDocumentCreated 등으로 감시할 문서 경로와 사건 종류를 지정합니다. 같은 사건이 여러 번 전달되거나 순서가 바뀔 수 있어 중복을 걸러야 합니다. 변경을 감시하는 함수가 같은 문서를 다시 쓸 때는 반복 실행을 막을 조건도 필요합니다.",
+    "id": "firebase",
+    "aka": [
+      "onDocumentCreated",
+      "onDocumentWritten",
+      "Cloud Firestore Triggers"
+    ],
+    "ref": [
+      "Firebase · Cloud Firestore triggers",
+      "https://firebase.google.com/docs/functions/firestore-events"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "core",
+    "short": "특정 경로의 Firestore 문서가 생성·수정·삭제될 때 자동 실행되는 Cloud Function입니다.",
+    "example": "학생이 과제를 제출하면 같은 제출 ID를 이미 집계했는지 확인한 뒤 반별 제출 건수를 갱신합니다.",
+    "contrast": "Callable Function은 사용자가 버튼을 눌러 직접 호출하지만, Firestore Trigger는 문서가 바뀌는 사건에 반응해 백그라운드에서 자동 실행됩니다.",
+    "say": "submissions/{docId}를 감시하는 onDocumentCreated에서 같은 제출 사건이 다시 전달돼도 집계가 한 번만 늘도록 처리해 주세요.",
+    "seen": "firebase-functions/v2/firestore의 onDocumentCreated / onDocumentWritten",
+    "code": "export const onSubmit = onDocumentCreated('submissions/{id}', event =>\n  countSubmissionOnce(event.id, event.params.id));"
+  },
+  {
+    "term": "onAuthStateChanged",
+    "ko": "파이어베이스 로그인 상태 감시자",
+    "meaning": "브라우저를 새로고침한 직후에는 auth.currentUser가 잠시 null일 수 있으므로, onAuthStateChanged 관찰자가 첫 응답을 줄 때까지 로딩 상태를 유지한 뒤 로그인 화면과 앱 화면을 나눕니다. 구독 해제 함수를 반환하므로 컴포넌트 정리 시 함께 호출합니다.",
+    "id": "firebase",
+    "aka": [
+      "Auth State Observer",
+      "로그인 상태 리스너"
+    ],
+    "ref": [
+      "Firebase · Manage Users in Firebase",
+      "https://firebase.google.com/docs/auth/web/manage-users"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "페이지 새로고침 뒤 로그인 복원과 로그인·로그아웃 전환을 감지하는 Firebase Auth 함수입니다.",
+    "example": "새로고침할 때마다 로그인 화면이 잠깐 깜빡이는 현상을 없애려고 onAuthStateChanged로 초기 인증 확인을 기다립니다.",
+    "contrast": "auth.currentUser는 호출 순간의 값만 즉시 읽지만, onAuthStateChanged는 초기 세션 복원과 이후 로그아웃까지 상태 변화를 계속 알려 줍니다.",
+    "say": "auth.currentUser를 바로 검사하지 말고 onAuthStateChanged의 첫 콜백이 끝날 때까지 로딩 화면을 보여 주게 고쳐 주세요.",
+    "seen": "firebase/auth의 onAuthStateChanged(auth, (user) => ...)",
+    "code": "useEffect(() => onAuthStateChanged(auth, (u) => { setUser(u); setReady(true); }), []);"
+  },
+  {
+    "term": "Download URL",
+    "ko": "파이어베이스 파일 다운로드 주소",
+    "meaning": "getDownloadURL(fileRef)로 얻은 주소를 <img>나 <audio> 태그에 넣어 파일을 표시합니다. 발급된 URL에는 액세스 토큰이 들어 있어 URL을 아는 사람은 Storage Security Rules와 무관하게 열 수 있으므로, 비공개 학생 파일 주소를 공개 게시판에 노출하지 않습니다.",
+    "id": "firebase",
+    "aka": [
+      "getDownloadURL()",
+      "Storage Download URL"
+    ],
+    "ref": [
+      "Firebase · Download files with Cloud Storage",
+      "https://firebase.google.com/docs/storage/web/download-files"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Cloud Storage for Firebase 파일에 접근할 수 있는 토큰 포함 HTTPS 주소를 가져옵니다.",
+    "example": "음악 감상 수업에서 녹음 파일을 올린 직후 getDownloadURL로 얻은 Download URL을 재생기에 연결합니다.",
+    "contrast": "Supabase의 createSignedUrl()은 서명의 유효 기간을 지정합니다. Firebase의 getDownloadURL()은 취소할 수 있는 장기 토큰이 든 주소를 제공하므로 주소를 공유하면 접근도 공유됩니다.",
+    "say": "학생 사진의 Download URL을 공유하지 않도록 파일 경로만 저장하고 Storage 규칙과 getBlob()으로 본인만 내려받게 해 주세요.",
+    "seen": "firebase/storage의 getDownloadURL(ref(storage, path))",
+    "code": "const url = await getDownloadURL(ref(storage, 'audio/clip1.mp3'));"
+  },
+  {
+    "term": "Spark Plan / Blaze Plan",
+    "ko": "파이어베이스 무료·종량 요금제",
+    "meaning": "Spark에서는 제품별 무료 한도에 닿으면 해당 제품의 사용이 제한될 수 있고 Cloud Functions 배포처럼 결제 계정이 필요한 기능은 이용할 수 없습니다. Blaze에서도 무료 사용량이 있는 제품이 있지만 과금 기준은 제품별로 다릅니다.",
+    "id": "firebase",
+    "aka": [
+      "Spark Plan",
+      "Blaze Plan",
+      "Firebase 요금제"
+    ],
+    "ref": [
+      "Firebase · Pricing plans",
+      "https://firebase.google.com/docs/projects/billing/firebase-pricing-plans"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 5,
+    "era": "core",
+    "short": "결제 계정 없이 쓰는 Spark와 결제 계정을 연결해 사용량에 따라 내는 Blaze입니다.",
+    "example": "Cloud Functions를 배포하려다 요금제 오류를 만나 Blaze Plan으로 바꾸면서 월 5달러 예산 경보를 함께 설정합니다.",
+    "contrast": "Spark는 유료 사용량에 대한 청구가 없습니다. Blaze에서는 설정한 예산의 알림만 받아서는 지출이 자동으로 차단되지 않습니다.",
+    "say": "Spark Plan 무료 할당량 안에서 학급 앱을 운영할 수 있게 Cloud Functions 없이 클라이언트와 Security Rules만으로 가능한 범위를 구분해 주세요.",
+    "seen": "Firebase 콘솔 왼쪽 하단 요금제 배지 (Spark / Blaze)",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Firestore TTL",
+    "ko": "파이어스토어 문서 자동 만료 정책",
+    "meaning": "컬렉션 그룹에서 만료 기준으로 쓸 필드를 정합니다. 만료 직후에도 실제로 지워질 때까지는 조회될 수 있으며 하위 컬렉션은 함께 지워지지 않습니다. TTL 삭제는 무료 사용량에 포함되지 않습니다.",
+    "id": "firebase",
+    "aka": [
+      "Time to Live Policy",
+      "문서 자동 삭제 정책"
+    ],
+    "ref": [
+      "Firebase · Manage data retention with TTL policies",
+      "https://firebase.google.com/docs/firestore/ttl"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 3,
+    "era": "trend",
+    "short": "특정 타임스탬프 필드가 만료된 문서를 Firestore가 자동으로 삭제해 주는 보관 기한 정책입니다.",
+    "example": "수업이 끝난 뒤 만료된 연습 방을 자동 정리하되, 마감 시각 이후의 입장은 별도 권한 검사로 막습니다.",
+    "contrast": "Firestore TTL은 오래된 문서를 정리합니다. 특정 시각부터 열람을 막으려면 접근 규칙에서 만료 시각도 검사합니다.",
+    "say": "임시 방의 expireAt을 기준으로 Firestore TTL을 설정하고 만료 뒤 삭제를 기다리는 동안에도 접속을 거부할 규칙을 작성해 주세요.",
+    "seen": "Google Cloud 콘솔의 Firestore Databases에서 데이터베이스 선택 후 Time-to-live",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Cloudflare R2",
+    "ko": "클라우드플레어 R2 객체 저장소",
+    "meaning": "학교 행사 사진, 웹 게임용 GLB 모델, 오디오 에셋을 여러 학생이 반복 내려받아도 데이터 반출 요금이 붙지 않아 비용 예측이 쉽습니다. Workers 코드에서는 바인딩(env.BUCKET)으로, 외부 도구나 SDK에서는 S3 호환 API로 접근합니다.",
+    "id": "r2",
+    "aka": [
+      "R2",
+      "R2 Storage"
+    ],
+    "ref": [
+      "Cloudflare · R2",
+      "https://developers.cloudflare.com/r2/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 5,
+    "era": "core",
+    "short": "송신 대역폭 요금(egress fee) 없이 대용량 이미지·영상·3D 파일을 보관하는 S3 호환 저장소입니다.",
+    "example": "3D 교실 탐험 웹 게임의 GLB 모델과 배경음 파일을 송신 요금 걱정 없이 Cloudflare R2에 올려 배포합니다.",
+    "contrast": "일반 클라우드 객체 저장소는 다운로드 트래픽마다 반출 요금이 쌓일 수 있지만, Cloudflare R2는 송신 대역폭 요금을 부과하지 않습니다.",
+    "say": "용량이 큰 3D 모델과 음원 자산을 정적 빌드 폴더에서 빼고 Cloudflare R2 바인딩으로 내려 주게 바꿔 주세요.",
+    "seen": "Cloudflare 대시보드 R2 Object Storage, wrangler.jsonc의 r2_buckets",
+    "code": "const obj = await env.ASSETS_BUCKET.get('models/room.glb');"
+  },
+  {
+    "term": "R2 Bucket",
+    "ko": "R2 객체 저장 버킷",
+    "meaning": "실제 폴더 계층 대신 키 이름(예: class1/photo.webp)으로 평탄하게 관리하며, 버킷별로 CORS 허용 출처와 객체 자동 만료(Lifecycle) 규칙을 겁니다. wrangler.jsonc의 r2_buckets 항목으로 Worker에 바인딩해 읽고 씁니다.",
+    "id": "r2",
+    "aka": [
+      "r2_buckets",
+      "R2 파일 버킷"
+    ],
+    "ref": [
+      "Cloudflare · R2 Buckets",
+      "https://developers.cloudflare.com/r2/buckets/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "core",
+    "short": "Cloudflare R2에서 파일 객체를 보관하고 공개 여부·CORS·수명 주기를 설정하는 최상위 단위입니다.",
+    "example": "학생 과제는 비공개 R2 Bucket에 두고, 공용 게임 리소스만 별도의 공개 버킷에 저장합니다.",
+    "contrast": "D1 데이터베이스가 표 행을 SQL로 저장한다면, R2 Bucket은 그림·PDF·오디오 같은 파일 덩어리를 키 이름으로 보관합니다.",
+    "say": "submissions 버킷을 Worker에 바인딩하고 본인 파일만 올릴 수 있게 서명 주소를 발급한 뒤 수업 앱 출처에 맞는 CORS 규칙도 작성해 주세요.",
+    "seen": "Cloudflare 대시보드 R2 > Create bucket, wrangler.jsonc r2_buckets",
+    "code": "{ \"r2_buckets\": [{ \"binding\": \"FILES\", \"bucket_name\": \"class-files\" }] }"
+  },
+  {
+    "term": "R2 Public Bucket",
+    "ko": "R2 공개 버킷 설정",
+    "meaning": "기본적으로 비공개이며 개발용 r2.dev와 사용자 도메인 공개를 따로 설정합니다. 실제 수업에 사용할 도메인에 접근 제한을 걸어도 r2.dev가 켜져 있으면 그 주소로 우회할 수 있으므로 두 경로를 함께 확인합니다.",
+    "id": "r2",
+    "aka": [
+      "r2.dev",
+      "R2 커스텀 도메인 공개"
+    ],
+    "ref": [
+      "Cloudflare · R2 Public buckets",
+      "https://developers.cloudflare.com/r2/buckets/public-buckets/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "core",
+    "short": "기본 비공개 상태인 R2 버킷 파일을 커스텀 도메인이나 개발용 r2.dev 주소로 공개하는 설정입니다.",
+    "example": "웹 게임의 공용 스프라이트 시트를 빠르게 내려 주려고 커스텀 도메인으로 R2 Public Bucket을 연결합니다.",
+    "contrast": "R2 Public Bucket은 주소만 알면 누구나 읽는 공용 자산용이고, 비공개 학생 제출물은 공개를 끈 채 Worker 검사나 R2 Presigned URL로만 엽니다.",
+    "say": "개발용 r2.dev 주소 대신 커스텀 도메인으로 R2 Public Bucket 자산을 참조하도록 환경 변수와 이미지 주소를 정리해 주세요.",
+    "seen": "Cloudflare 대시보드의 R2 버킷 Settings > Public Development URL 또는 Custom Domains"
+  },
+  {
+    "term": "R2 Presigned URL",
+    "ko": "R2 기간 한정 서명 주소",
+    "meaning": "Worker가 사용자의 권한을 확인한 뒤 R2 S3 API 도메인의 특정 파일과 작업에 서명한 주소를 발급합니다. 서명용 비밀 키는 서버에만 두고 브라우저에는 주소만 전달합니다. 사용자 도메인에는 쓸 수 없으며 브라우저에서 다른 출처로 업로드하려면 CORS 설정도 필요합니다.",
+    "id": "r2",
+    "aka": [
+      "R2 직접 업로드 URL",
+      "R2 서명 링크"
+    ],
+    "ref": [
+      "Cloudflare · R2 Presigned URLs",
+      "https://developers.cloudflare.com/r2/api/s3/presigned-urls/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "core",
+    "short": "API 비밀 키를 노출하지 않고 비공개 R2 파일에 제한된 시간만 업로드·다운로드를 허용하는 주소입니다.",
+    "example": "학생이 20MB 과학 실험 영상을 올릴 때 Worker 메모리 한도를 피하려고 R2 Presigned URL을 발급해 브라우저에서 직접 업로드합니다.",
+    "contrast": "R2 Public Bucket은 버킷 전체를 계속 공개하지만, R2 Presigned URL은 특정 파일 하나에만 짧은 만료 시간과 지정된 작업(업로드 또는 읽기)을 허용합니다.",
+    "say": "Worker가 로그인과 제출 권한을 확인한 뒤 학생별 경로에만 5분간 PUT을 허용하는 R2 Presigned URL을 발급하도록 구현해 주세요.",
+    "seen": "AWS SDK S3 getSignedUrl(), R2 S3 API 문서"
+  },
+  {
+    "term": "Durable Objects",
+    "ko": "클라우드플레어 듀러블 오브젝트",
+    "meaning": "같은 방의 요청과 WebSocket을 한 객체에서 처리합니다. 외부 요청의 응답을 기다리는 동안 다른 처리가 끼어들 수 있으므로 먼저 받은 답을 확정하는 작업은 나누지 않습니다. 인스턴스가 다시 만들어져도 필요한 값은 전용 저장소에 남깁니다.",
+    "id": "durableobjects",
+    "aka": [
+      "Durable Object",
+      "DO"
+    ],
+    "ref": [
+      "Cloudflare · What are Durable Objects?",
+      "https://developers.cloudflare.com/durable-objects/concepts/what-are-durable-objects/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "core",
+    "short": "같은 네임스페이스의 같은 ID에 요청을 모아 상태와 저장소를 관리하는 Worker입니다.",
+    "example": "OX 퀴즈에서 반마다 별도 객체를 두고 서버가 먼저 접수한 답을 한 번만 기록합니다.",
+    "contrast": "일반 Worker는 같은 방의 요청도 다른 인스턴스에서 처리할 수 있습니다. Durable Objects는 같은 객체 ID로 요청을 모으지만 메모리의 값은 재시작하면 사라집니다.",
+    "say": "방 코드별로 하나의 Durable Objects 인스턴스가 참가자 목록과 문제 순서를 관리하도록 Worker 바인딩과 클래스를 만들어 주세요.",
+    "seen": "wrangler.jsonc의 durable_objects, env.ROOMS.idFromName()",
+    "code": "const id = env.QUIZ_ROOM.idFromName(roomCode);\nreturn env.QUIZ_ROOM.get(id).fetch(request);"
+  },
+  {
+    "term": "Durable Object Alarm",
+    "ko": "듀러블 오브젝트 예약 알람",
+    "meaning": "객체가 잠들어도 예약은 유지되며 한 객체에서 새 알람을 설정하면 기존 예약을 바꿉니다. 실행이 늦어지거나 실패 후 다시 실행될 수 있으므로 제출 시에도 마감 시각을 확인하고 같은 라운드를 두 번 마감하지 않게 합니다.",
+    "id": "durableobjects",
+    "aka": [
+      "setAlarm()",
+      "DO Alarm"
+    ],
+    "ref": [
+      "Cloudflare · Durable Objects Alarms",
+      "https://developers.cloudflare.com/durable-objects/api/alarms/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 3,
+    "era": "core",
+    "short": "특정 Durable Object 인스턴스를 지정한 미래 시각에 깨워 alarm() 핸들러를 실행하는 타이머입니다.",
+    "example": "실시간 낱말 맞히기 방에서 출제 30초 뒤 자동으로 다음 문제로 넘어가도록 Durable Object Alarm을 예약합니다.",
+    "contrast": "Cron Trigger는 Worker 전체에 정한 일정에 따라 실행합니다. Durable Object Alarm은 개별 객체가 다음 실행 시각을 코드로 지정합니다.",
+    "say": "라운드 마감 시각을 저장해 늦은 제출을 거부하고 Durable Object Alarm이 재시도돼도 결과가 한 번만 확정되도록 구현해 주세요.",
+    "seen": "this.ctx.storage.setAlarm(), Durable Object 클래스의 alarm() 메서드",
+    "code": "await this.ctx.storage.setAlarm(Date.now() + 30_000);"
+  },
+  {
+    "term": "Durable Object SQLite Storage",
+    "ko": "듀러블 오브젝트 내장 SQLite 저장소",
+    "meaning": "방 안에서 this.ctx.storage.sql.exec()로 참가자와 투표 기록을 읽고 씁니다. 여러 변경을 한꺼번에 확정하려면 SQL에 BEGIN을 쓰지 않고 this.ctx.storage.transactionSync() 안에서 실행합니다. 새 클래스는 new_sqlite_classes로 등록합니다.",
+    "id": "durableobjects",
+    "aka": [
+      "SQLite-backed Durable Objects",
+      "ctx.storage.sql"
+    ],
+    "ref": [
+      "Cloudflare · SQLite-backed Durable Object Storage",
+      "https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 3,
+    "era": "trend",
+    "short": "각 Durable Object 인스턴스 내부에 강하게 일관된 전용 SQLite 데이터베이스를 내장하는 기능입니다.",
+    "example": "협동 마피아 게임 방의 역할 배정과 투표 기록을 방별 Durable Object SQLite Storage에 영속 보관합니다.",
+    "contrast": "Cloudflare D1은 여러 Worker가 함께 조회하는 공용 SQL DB이고, Durable Object SQLite Storage는 특정 방 인스턴스 하나만 독점하는 초저지연 내장 SQLite입니다.",
+    "say": "wrangler.jsonc에 new_sqlite_classes 마이그레이션을 선언하고 방 상태를 Durable Object SQLite Storage에 저장하게 바꿔 주세요.",
+    "seen": "this.ctx.storage.sql.exec(), wrangler.jsonc의 new_sqlite_classes",
+    "code": "this.ctx.storage.sql.exec('INSERT INTO votes (uid, choice) VALUES (?, ?)', uid, choice);"
+  },
+  {
+    "term": "WebSocket Hibernation API",
+    "ko": "듀러블 오브젝트 웹소켓 절전 API",
+    "meaning": "this.ctx.acceptWebSocket(server)으로 연결을 등록하고 webSocketMessage()로 메시지를 받습니다. 절전 조건을 충족하면 연결을 유지한 채 객체가 메모리에서 내려갑니다. 메시지나 알람 등으로 다시 깨어날 때 필요한 방 상태는 저장소에서 복원합니다.",
+    "id": "durableobjects",
+    "aka": [
+      "Hibernation WebSocket API",
+      "acceptWebSocket()"
+    ],
+    "ref": [
+      "Cloudflare · Durable Objects WebSockets",
+      "https://developers.cloudflare.com/durable-objects/best-practices/websockets/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 3,
+    "era": "trend",
+    "short": "학생 연결을 끊지 않은 채 유휴 상태의 Durable Object를 메모리에서 재워 실행 요금을 줄이는 API입니다.",
+    "example": "50분 수업 내내 열어 두는 교실 전광판 방의 활성 시간 과금을 줄이려고 WebSocket Hibernation API로 전환합니다.",
+    "contrast": "표준 WebSocket(addEventListener)은 연결이 열려 있는 동안 인스턴스를 계속 깨워 두지만, WebSocket Hibernation API는 유휴 시간에 절전해 비용을 크게 아낍니다.",
+    "say": "WebSocket Hibernation API로 전환하고 객체가 깨어났을 때 저장된 방 상태와 연결별 참가자 정보를 복원해 주세요.",
+    "seen": "this.ctx.acceptWebSocket(), webSocketMessage()",
+    "code": "this.ctx.acceptWebSocket(server);"
+  },
+  {
+    "term": "D1 Prepared Statement",
+    "ko": "D1 매개변수 바인딩 준비 문장",
+    "meaning": "문자열 템플릿으로 SQL을 이어 붙이지 않고 env.DB.prepare('... WHERE id = ?').bind(id)로 분리해 SQL 인젝션을 막습니다. D1은 현재 익명 자리표시자(?)와 번호형(?1)을 지원하며, .first()·.all()·.run()으로 결과를 받습니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "db.prepare().bind()",
+      "D1 쿼리 바인딩"
+    ],
+    "ref": [
+      "Cloudflare · D1 Prepared statements",
+      "https://developers.cloudflare.com/d1/worker-api/prepared-statements/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "core",
+    "short": "SQL 문장의 물음표(?) 자리에 .bind()로 사용자 값을 안전하게 끼워 실행하는 D1 기본 API입니다.",
+    "example": "학생이 검색창에 따옴표가 든 책 제목을 입력해도 오류가 나지 않도록 D1 Prepared Statement로 조회합니다.",
+    "contrast": "문자열 합치기 SQL은 입력값 때문에 쿼리가 깨지거나 공격당할 수 있지만, D1 Prepared Statement는 SQL 문법과 데이터를 완전히 분리합니다.",
+    "say": "D1 Prepared Statement에서 검색어와 학급 ID는 bind()로 넘기고 정렬할 열 이름은 미리 정한 목록에서만 고르게 해 주세요.",
+    "seen": "env.DB.prepare('SELECT ... WHERE id = ?').bind(id).first()",
+    "code": "const row = await env.DB.prepare('SELECT score FROM quiz WHERE student_id = ?').bind(sid).first();"
+  },
+  {
+    "term": "D1 Batch",
+    "ko": "D1 일괄 트랜잭션 실행",
+    "meaning": "env.DB.batch([stmt1, stmt2])에 넘긴 문장 중 하나라도 실패하면 앞선 변경까지 모두 되돌아가며, D1이 트랜잭션을 직접 관리하므로 SQL 안에 BEGIN·COMMIT을 따로 적지 않습니다. 네트워크 왕복 횟수도 한 번으로 줄어듭니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "env.DB.batch()",
+      "D1 배치 쿼리"
+    ],
+    "ref": [
+      "Cloudflare · D1 Worker API",
+      "https://developers.cloudflare.com/d1/worker-api/d1-database/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "core",
+    "short": "여러 D1 준비 문장을 한 번의 네트워크 호출과 하나의 원자적 트랜잭션으로 묶어 실행합니다.",
+    "example": "퀴즈 제출 시 답안 저장과 총점 갱신을 D1 Batch로 묶어 둘 중 하나만 반영되는 사고를 막습니다.",
+    "contrast": "await stmt.run()을 여러 번 따로 호출하면 중간 실패 시 일부만 남고 왕복도 늘어나지만, D1 Batch는 전부 성공하거나 전부 취소됩니다.",
+    "say": "답안 저장과 총점 갱신을 D1 Batch로 묶고 갱신 대상이 없을 때도 일부만 저장되지 않게 제약 조건을 설계해 주세요.",
+    "seen": "env.DB.batch([...])",
+    "code": "const answers = env.DB.prepare('SELECT id FROM answers WHERE uid = ?').bind(uid);\nconst [rows, total] = await env.DB.batch([answers, env.DB.prepare('SELECT score FROM totals WHERE uid = ?').bind(uid)]);"
+  },
+  {
+    "term": "D1 Migrations",
+    "ko": "D1 스키마 마이그레이션",
+    "meaning": "wrangler d1 migrations create로 번호가 붙은 SQL 파일을 만들고, --local로 로컬에서 먼저 시험한 뒤 --remote로 운영 D1에 적용합니다. 적용된 파일 이력이 d1_migrations 표에 기록되어 같은 변경이 중복 실행되지 않습니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "wrangler d1 migrations",
+      "D1 마이그레이션"
+    ],
+    "ref": [
+      "Cloudflare · D1 Migrations",
+      "https://developers.cloudflare.com/d1/reference/migrations/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "core",
+    "short": "migrations 폴더의 SQL 파일 순서대로 로컬과 원격 D1 데이터베이스 구조를 변경하는 기능입니다.",
+    "example": "출석부 D1에 지각 사유 열을 추가할 때 D1 Migrations 파일을 만들어 로컬 검증 후 운영 DB에 반영합니다.",
+    "contrast": "wrangler d1 execute로 직접 실행한 SQL은 마이그레이션 적용 목록에 자동 등록되지 않습니다. D1 Migrations는 어떤 파일을 적용했는지 DB에 기록하고, 파일을 Git에 커밋하면 변경 내용도 추적할 수 있습니다.",
+    "say": "새 테이블 생성 SQL을 migrations 폴더의 D1 Migrations 파일로 만들고 로컬·원격 적용 명령을 package.json에 추가해 주세요.",
+    "seen": "migrations/0001_init.sql, wrangler d1 migrations apply",
+    "code": "npx wrangler d1 migrations apply class-db --local"
+  },
+  {
+    "term": "D1 Time Travel",
+    "ko": "D1 시점 되돌리기 복구",
+    "meaning": "항상 켜져 있으며 추가 비용 없이 변경 북마크가 자동 기록되므로, WHERE 없는 DELETE나 잘못된 마이그레이션을 실행했더라도 사고 직전 시점으로 되돌릴 수 있습니다. 복원 전 현재 상태의 북마크도 반환해 다시 앞 시점으로 돌아갈 여지를 남깁니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "Time Travel",
+      "D1 Bookmark Restore"
+    ],
+    "ref": [
+      "Cloudflare · D1 Time Travel",
+      "https://developers.cloudflare.com/d1/reference/time-travel/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "trend",
+    "short": "별도 설정 없이 무료 7일·유료 30일 이내의 임의 분 시점으로 D1을 복원하는 자동 백업 기능입니다.",
+    "example": "실수로 전체 학생 점수 행을 비워 버렸을 때 사고 5분 전 북마크를 찾아 D1 Time Travel로 복구합니다.",
+    "contrast": "수동 백업은 저장한 시점의 사본입니다. D1 Time Travel은 보관 기간 안의 시점으로 DB 전체를 되돌리므로 이후의 정상 변경도 함께 영향을 받습니다.",
+    "say": "D1에 위험한 일괄 수정 SQL을 돌리기 전에 현재 D1 Time Travel 북마크를 확인하고 복구 명령을 기록해 주세요.",
+    "seen": "wrangler d1 time-travel info / restore",
+    "code": "npx wrangler d1 time-travel info class-db",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "D1 Read Replication",
+    "ko": "D1 전역 읽기 복제와 세션 API",
+    "meaning": "복제본을 켜도 코드에서 env.DB.withSession()을 써야 읽기 요청이 가까운 복제본으로 분산됩니다. 방금 글을 쓴 사용자가 새로고침했을 때 복제 지연 때문에 자기 글이 안 보이는 현상을 막으려고 세션 북마크 토큰을 이어서 넘깁니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "D1 Sessions API",
+      "withSession()"
+    ],
+    "ref": [
+      "Cloudflare · D1 Read Replication",
+      "https://developers.cloudflare.com/d1/best-practices/read-replication/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 2,
+    "era": "trend",
+    "short": "전 세계 가까운 복제본에서 D1 읽기를 빠르게 처리하고 Sessions API로 일관성을 맞추는 기능입니다.",
+    "example": "해외 교류 학교와 함께 쓰는 퀴즈 사이트에서 조회 지연을 줄이려고 D1 Read Replication과 withSession()을 적용합니다.",
+    "contrast": "기본 env.DB 쿼리는 항상 주(Primary) 지역 하나에서 처리되고, D1 Read Replication은 withSession()을 통해 가까운 복제본에서 읽기를 분산합니다.",
+    "say": "방금 저장한 응답이 다음 조회에서 누락되지 않도록 D1 Read Replication의 withSession 북마크 전달 구조를 짜 주세요.",
+    "seen": "Cloudflare 대시보드 D1 Read Replication, env.DB.withSession()",
+    "code": "const session = env.DB.withSession(previousBookmark ?? 'first-primary');\nconst results = await session.prepare('SELECT id FROM responses WHERE uid = ?').bind(uid).all(); const bookmark = session.getBookmark();"
+  },
+  {
+    "term": "KV Namespace",
+    "ko": "워커스 KV 네임스페이스",
+    "meaning": "wrangler kv namespace create로 만들고 wrangler.jsonc의 kv_namespaces에 바인딩 이름과 ID를 지정합니다. 로컬 개발에서는 preview_id를 생략할 수 있습니다. 실제 원격 저장소로 시험할 때는 운영용과 다른 네임스페이스를 지정합니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "kv_namespaces",
+      "KV 저장소 단위"
+    ],
+    "ref": [
+      "Cloudflare · KV Namespaces",
+      "https://developers.cloudflare.com/kv/concepts/kv-namespaces/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "core",
+    "short": "Cloudflare Workers KV에서 키-값 데이터를 앱이나 용도별로 분리해 묶는 저장 단위입니다.",
+    "example": "주간 낱말 문제 캐시와 교실 공지 문구를 섞지 않으려고 용도별 KV Namespace를 따로 바인딩합니다.",
+    "contrast": "Workers KV가 서비스 전체 이름이라면, KV Namespace는 그 안에서 앱이나 기능별로 격리해 쓰는 개별 키-값 저장소입니다.",
+    "say": "시험용 Worker와 운영용 Worker가 각각 다른 KV Namespace ID에 연결되도록 환경별로 QUIZ_CACHE 바인딩을 설정해 주세요.",
+    "seen": "Cloudflare 대시보드 Workers KV, wrangler.jsonc의 kv_namespaces",
+    "code": "const quiz = await env.QUIZ_CACHE.get('weekly-quiz');"
+  },
+  {
+    "term": "KV Expiration",
+    "ko": "워커스 KV 자동 만료 설정",
+    "meaning": "expirationTtl은 지금부터 만료까지의 초 단위 시간으로 최소 60초입니다. expiration은 만료할 시각을 유닉스 시간(초)으로 지정합니다. 만료 설정만으로 누군가 한 번 쓴 코드를 다시 사용하지 못하게 할 수는 없습니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "expirationTtl",
+      "KV TTL"
+    ],
+    "ref": [
+      "Cloudflare · Write KV pairs",
+      "https://developers.cloudflare.com/kv/api/write-key-value-pairs/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 3,
+    "era": "core",
+    "short": "Workers KV에 값을 쓸 때 expirationTtl이나 expiration을 지정해 시간이 지나면 자동 삭제합니다.",
+    "example": "학급 안내판에서 날씨 API 응답을 10분 동안만 재사용하도록 expirationTtl을 600으로 설정합니다.",
+    "contrast": "만료를 지정하지 않은 KV 키는 수동 delete() 전까지 계속 남지만, KV Expiration을 걸면 유효 기간 종료 후 자동으로 사라집니다.",
+    "say": "날씨 API 호출 횟수를 줄이도록 Workers KV에 응답을 저장하고 expirationTtl을 600초로 지정해 주세요.",
+    "seen": "Workers 코드의 env.KV.put(key, value, { expirationTtl: 600 })",
+    "code": "await env.KV.put('weather', JSON.stringify(weather), { expirationTtl: 600 });",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "Cloudflare Queues",
+    "ko": "클라우드플레어 메시지 큐",
+    "meaning": "생산자가 메시지 저장을 확인하고 접수 응답을 보내면 소비자가 나중에 작업합니다. 같은 메시지가 다시 올 수 있어 제출 ID로 중복을 확인합니다. 재시도 한도에 이른 메시지는 별도 실패 대기열을 설정하지 않으면 삭제됩니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "Queues",
+      "Workers Queues"
+    ],
+    "ref": [
+      "Cloudflare · Queues",
+      "https://developers.cloudflare.com/queues/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 3,
+    "era": "trend",
+    "short": "Worker의 요청 처리와 백그라운드 작업을 분리하는 메시지 대기열입니다.",
+    "example": "학년 전체 활동 보고서 PDF 생성을 요청 응답에서 분리해 Cloudflare Queues로 백그라운드 처리합니다.",
+    "contrast": "HTTP 요청 안에서 처리하면 호출자가 결과를 기다립니다. 큐에 보낼 때는 접수와 실제 처리 성공을 구분해 화면에 표시합니다.",
+    "say": "서술형 채점 작업을 Cloudflare Queues에 넣고 중복 전달이나 재시도 한도 초과로 채점 결과가 누락되거나 두 번 저장되지 않게 해 주세요.",
+    "seen": "Cloudflare 대시보드 Queues, wrangler.jsonc의 queues.producers / consumers",
+    "code": "await env.GRADE_QUEUE.send({ submissionId });"
+  },
+  {
+    "term": "Cloudflare Vectorize",
+    "ko": "클라우드플레어 벡터 데이터베이스",
+    "meaning": "교과서 안내문이나 학교 규정집을 임베딩 벡터로 변환해 저장해 두고, 질문과 의미가 가장 가까운 문단을 찾아 AI 답변의 근거로 넘깁니다. 실제 긴 본문은 D1이나 R2에 두고 Vectorize에는 벡터와 문서 ID·메타데이터를 보관하는 조합을 씁니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "Vectorize",
+      "Workers 벡터 DB"
+    ],
+    "ref": [
+      "Cloudflare · Vectorize",
+      "https://developers.cloudflare.com/vectorize/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 3,
+    "era": "trend",
+    "short": "Workers에서 질문과 가까운 임베딩 벡터를 찾을 수 있는 분산형 벡터 DB입니다.",
+    "example": "학사 일정과 학교 생활 규정 PDF에서 관련 조항을 찾는 교사용 Q&A 챗봇 검색 계층으로 Cloudflare Vectorize를 붙입니다.",
+    "contrast": "D1은 정확한 단어 일치와 표 집계에 쓰고, Cloudflare Vectorize는 표현이 달라도 뜻이 비슷한 문장을 찾는 벡터 유사도 검색에 씁니다.",
+    "say": "학교 안내 문단 ID와 임베딩을 Cloudflare Vectorize에 넣고 질문 시 상위 5개 문단만 D1에서 꺼내 오게 연결해 주세요.",
+    "seen": "Cloudflare 대시보드 Vectorize, wrangler.jsonc의 vectorize 바인딩",
+    "code": "const matches = await env.VEC_INDEX.query(embedding, { topK: 5 });"
+  },
+  {
+    "term": "Cloudflare Hyperdrive",
+    "ko": "클라우드플레어 하이퍼드라이브",
+    "meaning": "엣지 Worker가 매 요청마다 먼 지역의 Postgres와 TCP·TLS 연결을 새로 맺는 지연을 전역 연결 풀링과 읽기 쿼리 캐시로 줄여 줍니다. 기존 Supabase나 Neon Postgres 데이터를 옮기지 않고 Cloudflare Workers 백엔드에서 빠르게 조회할 때 씁니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "Hyperdrive",
+      "Workers DB 연결 가속기"
+    ],
+    "ref": [
+      "Cloudflare · Hyperdrive",
+      "https://developers.cloudflare.com/hyperdrive/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 2,
+    "era": "trend",
+    "short": "Workers에서 외부 Postgres·MySQL 연결과 조회를 가속하는 풀링 서비스입니다.",
+    "example": "프런트 API는 Cloudflare Workers에 두고 기존 Supabase Postgres를 빠르게 읽으려고 Cloudflare Hyperdrive 바인딩을 연결합니다.",
+    "contrast": "D1은 Cloudflare 자체 내장 SQLite DB이고, Cloudflare Hyperdrive는 Supabase 같은 외부 PostgreSQL·MySQL 서버로의 연결을 빠르게 중계합니다.",
+    "say": "Workers에서 Supabase Postgres에 직접 붙을 때 연결 지연이 줄도록 Cloudflare Hyperdrive 바인딩 설정을 추가해 주세요.",
+    "seen": "Cloudflare 대시보드 Hyperdrive, wrangler.jsonc의 hyperdrive 바인딩",
+    "code": "const sql = postgres(env.HYPERDRIVE.connectionString);"
+  },
+  {
+    "term": "Workers Static Assets",
+    "ko": "워커스 정적 자산 통합 배포",
+    "meaning": "Cloudflare는 신규 정적 사이트와 풀스택 앱을 기존 Cloudflare Pages 대신 Static Assets가 포함된 Cloudflare Workers로 시작하라고 안내합니다. wrangler.jsonc의 assets 항목에 빌드 폴더를 지정하면 정적 파일 서빙과 API·데이터 바인딩을 한곳에서 관리합니다.",
+    "id": "workersstatic",
+    "aka": [
+      "Workers Assets",
+      "Static Assets"
+    ],
+    "ref": [
+      "Cloudflare · Workers Static Assets",
+      "https://developers.cloudflare.com/workers/static-assets/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 4,
+    "era": "trend",
+    "short": "HTML·CSS·JS 정적 파일과 백엔드 Worker·D1·R2·KV 바인딩을 한 프로젝트로 통합 배포하는 기능입니다.",
+    "example": "React 퀴즈 화면과 D1 점수 API를 따로 배포하지 않고 Workers Static Assets로 한 번에 올립니다.",
+    "contrast": "기존 Cloudflare Pages는 별도 Pages Functions 설정을 썼지만, Workers Static Assets는 표준 Worker 기능(Durable Objects·Queues·Cron 등)을 그대로 함께 씁니다.",
+    "say": "Vite 빌드 결과물과 D1 API Worker를 한 프로젝트로 배포하도록 wrangler.jsonc에 Workers Static Assets 설정을 추가해 주세요.",
+    "seen": "wrangler.jsonc의 \"assets\"와 \"directory\" 설정",
+    "code": "{ \"assets\": { \"directory\": \"./dist\", \"not_found_handling\": \"single-page-application\" } }"
+  },
+  {
+    "term": "Site URL",
+    "ko": "인증 후 기본 이동 주소",
+    "meaning": "Supabase가 가입 확인이나 비밀번호 재설정 뒤에 사용할 기본 주소입니다. 배포한 뒤에도 개발용 주소가 남아 있으면 인증 메일을 누른 학생이 자기 기기의 localhost로 이동할 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "site_url",
+      "기본 리디렉션 주소"
+    ],
+    "ref": [
+      "Supabase · Redirect URLs",
+      "https://supabase.com/docs/guides/auth/redirect-urls"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "인증 후 돌아갈 다른 허용 주소가 없을 때 쓰는 앱 주소입니다.",
+    "example": "학급 소식지 비밀번호 재설정 메일을 휴대폰에서 열었더니 개발용 주소가 떠서 Site URL을 확인합니다.",
+    "contrast": "Project URL은 Supabase 서버를 호출하는 주소입니다. Site URL에는 로그인한 사람이 돌아올 앱의 주소를 넣습니다.",
+    "say": "비밀번호 재설정 메일이 배포한 앱으로 돌아오도록 Site URL 설정과 메일 서식의 링크를 점검해 주세요.",
+    "seen": "Supabase Authentication > URL Configuration의 Site URL, 로컬 설정의 auth.site_url",
+    "code": "[auth]\nsite_url = \"http://localhost:5173\""
+  },
+  {
+    "term": "Private Bucket",
+    "ko": "수파베이스 비공개 버킷",
+    "meaning": "새 버킷의 기본 설정입니다. 앱에서 직접 내려받을 때는 storage.objects의 읽기 정책이 적용됩니다. 서명 주소를 발급하면 주소를 받은 사람도 파일을 열 수 있습니다.",
+    "id": "supabase",
+    "aka": [
+      "비공개 파일 저장소",
+      "비공개 스토리지 버킷"
+    ],
+    "ref": [
+      "Supabase · Storage buckets",
+      "https://supabase.com/docs/guides/storage/buckets/fundamentals"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Supabase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "파일을 내려받을 때도 접근 권한을 확인하는 Supabase 버킷입니다.",
+    "example": "개별 발음 연습 녹음을 비공개 버킷에 두고 녹음한 학생과 담당 교사만 듣도록 설정합니다.",
+    "contrast": "공개 버킷은 파일 주소를 알면 누구나 내려받을 수 있습니다. 비공개 버킷의 파일은 getPublicUrl()로 주소를 만들어도 공개되지 않습니다.",
+    "say": "발음 녹음을 Private Bucket에 저장하고 다른 반 학생이 경로를 알아도 내려받을 수 없는지 시험해 주세요.",
+    "seen": "Supabase Storage의 비공개 버킷과 storage.from('voice').download(path)",
+    "code": "const { data, error } = await supabase.storage.from('voice').download(path);"
+  },
+  {
+    "term": "Authorized Domains",
+    "ko": "파이어베이스 인증 허용 도메인",
+    "meaning": "배포 주소가 바뀌면 인증에 사용하는 도메인이 목록에 있는지 확인합니다. 새 프로젝트는 localhost가 자동으로 포함되지 않을 수 있으므로 로컬 시험과 운영 설정을 구분합니다.",
+    "id": "firebase",
+    "aka": [
+      "승인된 도메인",
+      "auth/unauthorized-domain"
+    ],
+    "ref": [
+      "Firebase · Email link authentication",
+      "https://firebase.google.com/docs/auth/web/email-link-auth"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Firebase Authentication에서 로그인에 사용할 수 있도록 등록한 도메인 목록입니다.",
+    "example": "교실 알림판을 새 학교 도메인으로 옮긴 뒤 Google 로그인 팝업이 거부되어 허용 목록을 확인합니다.",
+    "contrast": "Authorized Domains는 로그인에 쓰는 사이트를 제한합니다. 특정 학교 학생만 가입시키려면 계정의 소속을 별도로 확인해야 합니다.",
+    "say": "Google 로그인에서 auth/unauthorized-domain이 뜨니 현재 호스트와 Firebase Authorized Domains에서 확인할 값을 대조해 주세요.",
+    "seen": "Firebase 콘솔 Authentication > Settings > Authorized Domains > Add Domain",
+    "code": "const host = window.location.hostname;",
+    "checked": "2026.12.22"
+  },
+  {
+    "term": "permission-denied",
+    "ko": "파이어스토어 접근 권한 오류",
+    "meaning": "웹 앱에서는 로그인 완료 여부, 요청한 경로와 작업, 보안 규칙을 차례로 확인합니다. 한 문서는 읽히는데 목록만 거부된다면 규칙에서 허용하지 않은 문서까지 조회할 가능성이 있는지 살핍니다.",
+    "id": "firebase",
+    "aka": [
+      "Missing or insufficient permissions",
+      "권한 부족",
+      "Firestore 권한 거부"
+    ],
+    "ref": [
+      "Firebase · FirestoreErrorCode",
+      "https://firebase.google.com/docs/reference/js/firestore"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Firebase 기능",
+    "star": 4,
+    "era": "core",
+    "short": "Firestore가 요청한 작업을 허용하지 않을 때 받는 오류 코드입니다.",
+    "example": "학생이 자기 독서 기록은 열 수 있지만 반 전체의 목록을 요청하면 permission-denied를 받습니다.",
+    "contrast": "조건에 맞는 문서가 없어도 허용된 쿼리는 빈 결과를 돌려줍니다. 권한을 거부한 경우에는 결과 대신 오류가 옵니다.",
+    "say": "Firestore permission-denied가 나는 목록 쿼리를 에뮬레이터에서 재현하고 읽기 권한을 넓히지 않고 본인 기록만 조회하도록 고쳐 주세요.",
+    "seen": "Firebase 웹 SDK 예외의 error.code === 'permission-denied'",
+    "code": "try { await getDocs(q); } catch (error) { if (error.code !== 'permission-denied') throw error; showAccessDenied(); }"
+  },
+  {
+    "term": "Dead Letter Queue",
+    "ko": "처리에 실패한 메시지 대기열",
+    "meaning": "Cloudflare Queues에서는 소비자 설정에 실패 메시지를 보낼 큐를 지정합니다. 지정하지 않으면 재시도 한도에 도달한 메시지는 삭제됩니다. 따로 받은 메시지도 보관 기간 안에 확인해야 합니다.",
+    "id": "cloudflareworkers",
+    "aka": [
+      "DLQ",
+      "dead_letter_queue",
+      "실패 큐"
+    ],
+    "ref": [
+      "Cloudflare · Dead Letter Queues",
+      "https://developers.cloudflare.com/queues/configuration/dead-letter-queues/"
+    ],
+    "group": "백엔드·데이터",
+    "sub": "Cloudflare 데이터 서비스",
+    "star": 3,
+    "era": "core",
+    "short": "재시도 한도에 이른 메시지를 따로 받아 두는 대기열입니다.",
+    "example": "보고서 생성에 반복해서 실패한 제출 건만 모아 파일 형식을 확인한 뒤 다시 처리합니다.",
+    "contrast": "일반 재시도는 원래 큐에서 작업을 다시 시도합니다. 실패 대기열로 넘어간 메시지는 별도 소비자나 복구 절차가 필요합니다.",
+    "say": "보고서 생성에 실패한 작업을 Dead Letter Queue로 보내고 제출 ID로 중복을 확인한 뒤 다시 처리하게 해 주세요.",
+    "seen": "wrangler.jsonc의 queues.consumers 항목에 있는 dead_letter_queue",
+    "code": "{ \"queues\": { \"consumers\": [{ \"queue\": \"reports\", \"dead_letter_queue\": \"reports-failed\" }] } }"
   }
 ]
