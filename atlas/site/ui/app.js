@@ -1,6 +1,6 @@
 'use strict'
 const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목적별 찾기',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',recommend:'상황별 추천'}
-const narrow=matchMedia('(max-width: 999px)')
+const narrow=matchMedia('(max-width: 1023px)')
 let pathNow='',clean,previousFocus,toastTimer,lastQuery='',entryKey='',navPos=0,sequence=0
 const nav=$('#nav'),main=$('#main'),bar=$('#bar'),modal=$('#find')
 function side(key,c,o,sub){
@@ -8,18 +8,18 @@ function side(key,c,o,sub){
  nav.innerHTML=`<div class="brand"><a href="#/" data-home>${mark}<span><b>Play-X Studio</b><small>School-X</small></span></a><button aria-label="목차 닫기" data-action="menu">${icon('x')}</button></div><nav aria-label="분야 탐색" class="navlinks"><div class="primary">${entry('home','house','가이드 홈',key==='home')}${entry('contents','list-tree','전체 목차',key==='contents')}${entry('paths','route','목적별 찾기',key==='paths')}${entry('recommend','list-ordered','상황별 추천',key==='recommend')}${entry('lexicon','library-big','용어 백과',key==='lexicon')}${entry('compare','columns-2','도구 비교',key==='compare')}${entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>')}</div>${groups.map(([name,a,b])=>`<section><h2>${name}</h2>${cats.slice(a,b).map(d=>{
   const active=c?.id===d.id
   return `<a href="#topic/${d.id}" ${active?'aria-current="page"':''}>${groupIcon(d)}<span>${d.name}</span>${d.id==='lab'?'<em>준비 중</em>':''}</a>${active?`<div class="subnav">${allSubs(d.id).map((t,i)=>link(route(d,i),t,t===o?.sub||sub===i+1?'current':'')).join('')}</div>`:''}`
- }).join('')}</section>`).join('')}<section>${entry('scenes','circle-play','시연 모아 보기',key==='scenes')}${entry('sources','book-open','자료와 출처',key==='sources')}</section></nav>`
+ }).join('')}</section>`).join('')}<section>${entry('scenes','circle-play','시연 모아 보기',key==='scenes')}${entry('sources','book-open','자료와 출처',key==='sources')}</section></nav><div class="px-side-foot"><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
  const sc=nav.querySelector('nav');sc.scrollTop=navPos
  const current=sc.querySelector('a[aria-current]')
  if(current){const rect=current.getBoundingClientRect();if(rect.bottom>sc.getBoundingClientRect().bottom||rect.top<sc.getBoundingClientRect().top)sc.scrollTop+=rect.top-sc.getBoundingClientRect().top-85}
- bar.innerHTML=`<button class="bare" data-action="menu" aria-label="목차 열기 또는 접기" aria-controls="nav">${icon('panel-left',21)}</button><div class="crumb">${link('home','Play-X Studio','smallbrand')}<span class="deskcrumb">${link('home','가이드북')}${icon('chevron-right',15)}${c?link('topic/'+c.id,c.name):esc(shell[key]||'가이드 홈')}${o?icon('chevron-right',15)+'<b>'+esc(o.name)+'</b>':''}</span></div><button class="searchbtn" aria-haspopup="dialog" data-action="search" aria-keyshortcuts="Control+K Meta+K">${icon('search',17)}<span>개념과 도구 검색</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><button class="bare mapBtn" data-map aria-label="빠른 이동과 최근 글">${icon('list-tree',20)}</button><button class="askTop" data-ask="" aria-label="가이드북에 질문">${icon('message-circle',18)}<span>질문</span></button><button class="bare font" data-action="font" aria-label="본문 글자 크게" aria-pressed="${document.body.classList.contains('large')}">${icon('a-large-small',22)}</button>`
+ bar.innerHTML=`<button class="bare" data-action="menu" aria-label="목차 열기 또는 접기" aria-controls="nav">${icon('panel-left',20)}</button><div class="crumb">${link('home','Play-X Studio','smallbrand')}</div>${levelSwitcherHTML()}<button class="searchbtn" aria-haspopup="dialog" data-action="search" aria-keyshortcuts="Control+K Meta+K">${icon('search',16)}<span>개념과 도구 검색</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><button class="bare mapBtn" data-map aria-label="빠른 이동과 최근 글">${icon('list-tree',20)}</button><button class="askTop" data-ask="" aria-label="가이드북에 질문">${icon('message-circle',18)}<span>질문</span></button><button class="bare font" data-action="font" aria-label="본문 글자 크게" aria-pressed="${document.body.classList.contains('large')}">${icon('a-large-small',20)}</button>`
 }
 function article(o){
  const e=o.essay,group=cat(o.cat),next=o.next.map(item)
  const pair=PAIRS.findIndex(([,ids])=>ids.includes(o.id))
  const media=o.id==='vibe'?'':conceptIds.includes(o.id)?window.PX_CONCEPTS?.html(o.id)||visualFallback(o):nativeStage(o)|| (o.id==='serverapi'?flow():galleries[o.id]?galleryHTML(o.id):o.id==='station'?trainHTML():stageHTML(o))
  return `<article>
- <div class="subline">${o.archived?link('contents','참고 · 지원 종료'):link('topic/'+o.cat,group.name)+icon('chevron-right',14)+link('topic/'+o.cat+'/'+o.slug,o.sub)}</div>
+ 
  ${pageIntro(o.name,o.lead)}${shortTerms(o)}
  <div class="actions">${e?`<button data-action="deepen" class="soft bright">${icon('book-open-text',17)}심화 읽기</button>`:''}${pair<0?'':link('compare/'+pair+'/'+o.id,icon('columns-2',17)+'비교하기','soft')}${bookmark(o.id,true)}${askChip(o)}<button class="soft copyurl" aria-label="글 주소 복사" data-articlelink>${icon("link",17)}</button></div>
  ${o.archived?'<p class="warning">지원 종료 · 신규 사용 비추천</p>':''}
@@ -51,10 +51,11 @@ function references(){
  return pageIntro('자료와 출처','원문과 예제를 분야별로 모았습니다. 각 글에서 실제로 참고한 자료를 따로 확인할 수 있습니다.')+referenceSearch()+`<div id="refCategories"><div class="info"><h2>자료를 읽는 기준</h2><p>기능과 제약은 공식 문서에서, 코드 구조는 GitHub 예제에서 확인합니다. Reddit 토론은 점검할 문제를 찾는 데 사용했습니다. 추천 순위는 특정 조건을 둔 편집 판단입니다.</p><p>2026년 12월 21일 편집 · 중복을 제외한 링크 ${masterRefs.length}개</p></div>${cats.slice(0,-1).map(d=>{
  const r=[...new Map(members(d.id).flatMap(o=>PX_REFS[o.id]).map(v=>[v[1],v])).values()]
  return `<details class="refgroup"><summary>${groupIcon(d)}${d.name} <small>${r.length}</small>${icon('chevron-down',17)}</summary>${refsHTML(r)}</details>`
- }).join('')}<details class="refgroup"><summary>용어 백과 원문 <small>${glossaryRefs.length}</small>${icon('chevron-down',17)}</summary>${refsHTML(glossaryRefs)}</details></div><details class="refgroup"><summary>제작 자산과 라이선스 ${icon('chevron-down',17)}</summary><p>오리지널 3D 모형과 렌더, 장르 시연, 브랜드 표식은 Play-X Studio 가이드용으로 제작했습니다. Unity와 Epic Games의 그림은 각 제작사의 공개 사례입니다. Godot 문서 그림은 CC BY 3.0 조건으로 크기를 조정하고 WebP로 변환했습니다. 아이콘은 Lucide를 사용합니다. 서체는 Freesentation입니다.</p>${refsHTML([['Freesentation 서체 안내','https://freesentation.blog/freesentation']])}${PX_LICENSES.map(([n,h])=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+h+'">'+esc(n)+'</a>').join('')}</details>`
+ }).join('')}<details class="refgroup"><summary>용어 백과 원문 <small>${glossaryRefs.length}</small>${icon('chevron-down',17)}</summary>${refsHTML(glossaryRefs)}</details></div><details class="refgroup"><summary>제작 자산과 라이선스 ${icon('chevron-down',17)}</summary><p>오리지널 3D 모형과 렌더, 장르 시연, 브랜드 표식은 Play-X Studio 가이드용으로 제작했습니다. Unity와 Epic Games의 그림은 각 제작사의 공개 사례입니다. Godot 문서 그림은 CC BY 3.0 조건으로 크기를 조정하고 WebP로 변환했습니다. 아이콘은 Lucide를 사용합니다. 서체는 Pretendard(OFL-1.1) 기반 파생 서브셋입니다. 기획·제작: 박준효 · 찰떡쌤.</p>${refsHTML([['Pretendard 서체 (OFL-1.1)','https://github.com/orioncactus/pretendard']])}${PX_LICENSES.map(([n,h])=>'<a class="ref" target="_blank" rel="noopener noreferrer" href="'+h+'">'+esc(n)+'</a>').join('')}</details>`
 }
 function savedPage(){
- return pageIntro('보관함','이 기기의 브라우저에 저장한 글입니다.')+(saved.size?`<div class="rows">${[...saved].reverse().map(i=>row(item(i),true)).join('')}</div>`:`<div class="empty">${icon('bookmark',32)}<h2>아직 보관한 글이 없습니다</h2><p>본문이나 목차에서 책갈피를 누르면 여기에 모입니다.</p>${textAction('contents','전체 목차 둘러보기')}</div>`)
+ const emptySpot=ART['t2-empty-saved']?`<img class="px-empty-spot" src="${ART['t2-empty-saved']}" width="220" height="124" loading="lazy" decoding="async" alt="">`:icon('bookmark',24)
+ return pageIntro('보관함','이 기기의 브라우저에 저장한 글입니다.')+(saved.size?`<div class="rows">${[...saved].reverse().map(i=>row(item(i),true)).join('')}</div>`:`<div class="empty">${emptySpot}<h2>아직 보관한 글이 없습니다</h2><p>본문이나 목차에서 책갈피를 누르면 여기에 모입니다.</p>${textAction('contents','전체 목차 둘러보기')}</div>`)
 }
 function say(s){$('#toast').textContent=s;$('#toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('on'),1900)}
 function drawer(open){
@@ -74,19 +75,23 @@ function saveVisit(state,url){
 }
 let revision=0
 async function render(){
- const cycle=++revision
  if(location.hash==='#main'){main.focus();return}
+ const cycle=++revision
  const path=location.hash==='#/'?'home':location.hash.slice(1)||'home'
  let [key,x,y,z]=path.split('/')
  if(pathNow===path&&!main.hasAttribute('aria-busy'))return
  readingMemory.remember();closeUtility(false)
  const current=history.state?.playx
  const browserKey=window.navigation?.currentEntry?.key
- entryKey=browserKey||(current?.path===path?current.key:Date.now()+'-'+(++sequence))
- if(current?.key!==entryKey&&(!browserKey||pendingContext!=null))saveVisit({playx:{path,key:entryKey},context:pendingContext})
+ const prevIdx=typeof current?.idx==='number'?current.idx:null
+ const nextIdx=browserKey?window.navigation?.currentEntry?.index:(current?.path===path&&prevIdx!=null?prevIdx:++sequence)
+ entryKey=browserKey||(current?.path===path?current.key:Date.now()+'-'+nextIdx)
+ if(current?.key!==entryKey&&(!browserKey||pendingContext!=null))saveVisit({...(history.state&&typeof history.state==='object'?history.state:{}),playx:{path,key:entryKey,idx:nextIdx},context:pendingContext})
  pendingContext=null
  $('#toast').classList.remove('on')
  if(modal.open)modal.close()
+ closeFollowDialog()
+ closeLevelPopover(false)
  if(narrow.matches)drawer(false)
  if(document.querySelector('.navlinks'))navPos=$('.navlinks').scrollTop
  clean?.();clean=null
@@ -112,10 +117,24 @@ async function render(){
  }catch(err){fault=true}
  if(cycle!==revision)return
  main.removeAttribute('aria-busy')
+ const isGate=shouldShowGate(key)
+ const prevPath=pathNow
+ document.body.classList.toggle('gate-open',isGate)
+ renderTabBar(key,isGate)
  side(key,c,o,subgroup(c,y))
- document.title=(o?.name||c?.name||shell[key])+' · Play-X Studio'
+ document.title=(isGate?'시작 수준 선택':(o?.name||c?.name||shell[key]))+' · Play-X Studio'
+ if(isGate){
+  main.innerHTML=levelGateHTML()
+  main.className='gate'
+  if(prevPath)main.focus({preventScroll:true})
+  pathNow=path
+  window.scrollTo(0,0)
+  if(narrow.matches)nav.inert=true
+  return
+ }
+ const crumb=fault||missing?'':breadcrumbHTML(key,c,o,subgroup(c,y))
  const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},recommend:()=>decisionPage(x),paths:()=>pageIntro('목적별 찾기','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
- main.innerHTML=(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())+`<footer><span>School-X　/　Play-X Studio</span>${PX_RELEASE?'':'<a class="textlink" href="review/index.html">PRD와 조사 보고서</a>'}${textAction('sources','자료와 출처')}</footer>`
+ main.innerHTML=crumb+(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())+`<footer><span>School-X　/　Play-X Studio</span>${footerCreators()}${PX_RELEASE?'':'<a class="textlink" href="review/index.html">PRD와 조사 보고서</a>'}${textAction('sources','자료와 출처')}</footer>`
  main.className=fault||missing?'lost':o?'reading':key
  if(fault||missing){
   pathNow=path;if(narrow.matches)nav.inert=true;main.focus();window.scrollTo(0,0)
@@ -136,9 +155,10 @@ async function render(){
   location.hash='compare/'+compareSelect.value+'/'+a+'/'+b
  }
  clean=$('.principle')?window.PX_CONCEPTS.mount($('.principle')):$('.nativeStage')?mountNative($('.nativeStage')):$('.exhibit')?mountGallery():$('.train')?mountTrain():mountMedia($('.demo'))
- if(o){const drop=clean,unwatch=mountReader(o);clean=()=>{drop?.();unwatch()}}
+ if(o){const drop=clean,dropRail=mountRails(),unwatch=mountReader(o);clean=()=>{drop?.();dropRail();unwatch()}}else{const drop=clean,dropRail=mountRails();clean=()=>{drop?.();dropRail()}}
 
  if(pathNow)main.focus({preventScroll:true})
+ animatePanelEnter(main,!prevPath||prevPath===path)
  pathNow=path
  readingMemory.restore(entryKey,path)
  if(o)readingMemory.schedule()
@@ -185,7 +205,7 @@ function openFinder(){
   const termHits=q.length>1?indexTerms.filter(t=>t!==term&&t.exact.some(w=>w.startsWith(q))).sort((a,b)=>(b.star||0)-(a.star||0)).slice(0,4):[]
   const termList=termHits.length?'<p>용어 백과</p>'+termHits.map(t=>link('lexicon/'+encodeURIComponent(t.term),icon('library-big',19)+`<span><strong>${esc(t.term)} · ${esc(t.ko)}</strong><small>${esc(t.group)} · ${esc(t.short||'')}</small></span>`+icon('arrow-up-right',16))).join(''):''
   const task=findTasks(q)
-  const empty=q&&!results.length&&!task?'<div class="topics">'+fieldList()+'</div>':''
+  const empty=q&&!results.length&&!task?(ART['t2-empty-search']?`<img class="px-empty-spot" src="${ART['t2-empty-search']}" width="180" height="101" loading="lazy" decoding="async" alt="">`:'')+'<div class="topics">'+fieldList()+'</div>':''
   $('#results').innerHTML=`${cue}${task}<p aria-live="polite">${['메시','메쉬'].includes(q)?'표면 구조와 생성 서비스 두 가지 뜻이 있습니다. ':''}${q?(results.length?'검색 결과 '+results.length+'건':task?'처음 시작하기':'일치하는 글이 없습니다. 가까운 주제를 선택할 수 있습니다.'):'주요 항목'}</p>${page.map(hit).join('')}${termList}${empty}${results.some(o=>o.id==='legacy')?'<p>보관된 자료 · 신규 사용 비추천</p>'+hit(item('legacy')):''}${textAction('contents','전체 목차')}</div>`
  }
  input.oninput=update;update()
@@ -202,12 +222,21 @@ document.addEventListener('click',async e=>{
   }
   if(a.classList.contains('skip')){e.preventDefault();main.focus();main.scrollIntoView();return}
   if(modal.open)modal.close()
+  if(!a.hasAttribute('data-follow-channel'))closeFollowDialog()
+ closeLevelPopover(false)
   if(a.hash&&a.hash===location.hash){e.preventDefault();if(narrow.matches&&document.body.classList.contains('hasNav'))drawer(false);window.scrollTo(0,0)}
   return
  }
  if(e.target===modal)closeFinder()
+ if(levelMenuOpen&&!e.target.closest('.px-level-wrap'))closeLevelPopover(false)
  if(!b)return
  const {action,rank,save}=b.dataset
+ if(b.dataset.chooseLevel==='expert'){setLevel('expert');pathNow='';if(location.hash&&location.hash!=='#home'&&location.hash!=='#/')location.hash='home';else render();return}
+ if(b.dataset.levelReset!=null){clearLevelAndOpenGate();return}
+ if(b.dataset.levelToggle!=null){levelMenuOpen=!levelMenuOpen;const pop=document.getElementById('levelPopover');if(pop)pop.hidden=!levelMenuOpen;b.setAttribute('aria-expanded',String(levelMenuOpen));return}
+ if(b.dataset.gateToggle){const k=b.dataset.gateToggle,panel=document.getElementById('gate-panel-'+k),open=panel?.hidden;if(panel){panel.hidden=!open;b.setAttribute('aria-expanded',String(open));setDisclosureState(k,open)};return}
+ if(b.dataset.openFollow!=null){openFollowDialog(b);return}
+ if(b.dataset.followOptout!=null){followStore.markOptOut();b.closest('.px-follow-inline')?.remove();say('이후 이 안내 카드를 표시하지 않습니다.');return}
  if(b.dataset.flow!=null){const i=+b.dataset.flow;$('.flow').outerHTML=flow(i);$('.flow [data-flow="'+i+'"]').focus({preventScroll:true});return}
  if(rank!=null){
   if(pathNow.startsWith('recommend')){location.hash='recommend/'+rank;return}
@@ -242,6 +271,7 @@ document.addEventListener('click',async e=>{
 $('#veil').onclick=()=>drawer(false)
 document.addEventListener('keydown',e=>{
  if(e.target.closest('#utility'))return
+ if(e.key==='Escape'&&levelMenuOpen){e.preventDefault();closeLevelPopover(true);return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'||e.key==='/'&&!modal.open&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();openFinder();return}
  if(modal.open){
   if(e.isComposing||e.keyCode===229)return

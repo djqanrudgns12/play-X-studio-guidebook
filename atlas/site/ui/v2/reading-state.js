@@ -68,7 +68,7 @@ function showUtility(kind,title,html){
  const grip=utility.querySelector('.grip')
  let active
  grip.onpointerdown=e=>{
-  if(e.target.closest('button')||!matchMedia('(min-width:700px)').matches)return
+  if(e.target.closest('button')||!matchMedia('(min-width:768px)').matches)return
   const rect=utility.getBoundingClientRect()
   active=[e.clientX-rect.left,e.clientY-rect.top];grip.setPointerCapture(e.pointerId)
  }

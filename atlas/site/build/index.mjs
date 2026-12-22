@@ -1,4 +1,5 @@
 import {compactCoast} from './coast.mjs'
+import {BRAND_ICONS} from '../media/brand-icons.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath,pathToFileURL} from 'node:url'
@@ -8,19 +9,22 @@ import {build,transformSync} from 'esbuild'
 import {assemble} from '../content/library.mjs'
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'))
 const release=process.argv.includes('--public'),root=release?'../pages-v2':'../Play-X-Guide'
+const FONT_SOURCE='variable'
 const askEndpoint=!release||process.argv.includes('--with-ask')
 const read=p=>fs.readFileSync(p,'utf8'),json=p=>JSON.parse(read(p))
 const out=p=>root+'/'+p,write=(p,s)=>fs.writeFileSync(out(p),s),copy=(p,f)=>fs.copyFileSync(p,out(f))
+if(release&&path.basename(path.resolve(root))==='pages-v2')fs.rmSync(root,{recursive:true,force:true})
 const filenames=['entries','styles','fonts','engines','images','models','scripts','licenses']
 for(const folder of release?filenames:[...filenames,'offline'])fs.mkdirSync(out(folder),{recursive:true})
 const preview=process.argv.includes('--draft')&&!release
 const include=(p,def)=>preview&&!fs.existsSync(p)?def:read(p)
 const data=assemble(),icons={},art={},widths={},chapters=[],entries={},refs={}
 const target='es2020',compiler={charset:'utf8',target,minify:true,legalComments:'inline'}
-const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/plates','app','v2/reading-state','v2/ask'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
+const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/plates','v2/follow','v2/shell','app','v2/reading-state','v2/ask'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
 const extra=json('site/content/fieldnotes.json'),terms=JSON.parse(include('site/content/v2/terms.json',read('site/content/lexicon.json')))
 const practice=JSON.parse(include('site/content/v2/practice.json','{}'))
 const termGroups=JSON.parse(include('site/content/v2/lexicon-groups.json','[]'))
+const creators=JSON.parse(include('site/content/v2/creators.json','[]'))
 const conceptJs=include('site/ui/v2/concepts.js','window.PX_CONCEPTS={html(){return ""}}')
 if(!preview&&(terms.length<110||new Set(terms.map(t=>t.term)).size!==terms.length||terms.some(t=>!t.group||!t.example||!t.contrast)||Object.keys(practice).length<21))throw Error('용어 또는 실무 원고를 확인합니다.')
 
@@ -57,6 +61,7 @@ data.items=chapters
 // 목록과 검색에 쓰는 요약만 첫 화면에 싣고, 뜻·예시·차이·요청 문장은 용어를 펼칠 때 lexicon.js로 받습니다.
 data.terms=terms.map(({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short}))
 data.termGroups=termGroups.length?termGroups:undefined
+data.creators=creators
 const lexicon=Object.fromEntries(terms.map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1]]]))
 // Ubuntu 24.04의 ImageMagick 6은 convert를 제공합니다.
 const imageCommand=process.platform==='linux'&&spawnSync('magick',['-version']).error?.code==='ENOENT'?'convert':'magick'
@@ -101,7 +106,19 @@ for(const name of ['pixi','excalibur','konva','rapier','babylon']){
  copy('node_modules/'+pkg+'/'+(name==='excalibur'?'LICENSE.md':name==='babylon'?'license.md':'LICENSE'),'licenses/'+name+'.txt')
 }
 const licenses=fs.readdirSync(out('licenses')).map(n=>[n,'licenses/'+n])
-const iconNames=new Set([...data.cats.map(c=>c.icon),'flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
+// Tier-1 (144x144) · Tier-2 (480w) 3D 에셋 패키지: 원본 폴더는 assets/와 분리하고 파일명에 내용 해시 포함
+const tierDir='site/media/tier'
+if(fs.existsSync(tierDir)){
+ for(const f of fs.readdirSync(tierDir).filter(f=>/^t[12]-[a-z0-9-]+\.png$/.test(f)).sort()){
+  const key=f.slice(0,-4),src=path.join(tierDir,f)
+  const hash8=createHash('sha256').update(fs.readFileSync(src)).digest('hex').slice(0,8)
+  const dest='images/'+key+'-'+hash8+'.webp'
+  const resize=key.startsWith('t1-')?'144x144':'480x>'
+  execFileSync(imageCommand,[src,'-resize',resize,'-strip','-quality','82',out(dest)])
+  art[key]=dest
+ }
+}
+const iconNames=new Set([...data.cats.map(c=>c.icon),'users','flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
 for(const name of iconNames){
  const f='node_modules/lucide/dist/esm/icons/'+name+'.mjs'
  const list=(await import(pathToFileURL(path.resolve(f)).href)).default
@@ -119,17 +136,32 @@ write('scripts/refs.js','window.PX_REFS='+JSON.stringify(refs)+';window.PX_LICEN
 write('scripts/concepts.js',transformSync(conceptJs,compiler).code)
 write('scripts/lexicon.js','window.PX_LEXICON='+JSON.stringify(lexicon)+';')
 write('scripts/reader.js',transformSync(ui+';adapt();render()',{...compiler,minifyIdentifiers:false}).code)
-const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,entries,ui,optics,conceptJs,include('site/ui/v2/concepts.css',''),read('site/ui/v2/book.css')])).digest('hex').slice(0,12)
-const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
+const tokensCss=read('site/ui/tokens.css')
+const baseCss=['style','edition','reading'].map(f=>read('site/ui/'+f+'.css')).join('\n')+'\n'+read('site/ui/v2/book.css')
+const viewsCss=include('site/ui/v2/concepts.css','')
+const demosCss=read('site/ui/optics.css')
+const shellCss=include('site/ui/v2/shell.css','')
+const componentsCss=include('site/ui/v2/components.css','')
+const indexTemplate=read('site/ui/index.html')
+const notFoundTemplate=read('site/ui/not-found.html')
+const metaDesc='School-X 교사를 위한 게임 제작 가이드북. 장르와 엔진, 시각 제작, 웹과 서버 도구를 실제 장면과 비교합니다.'
+const corpus=JSON.stringify([data,lexicon,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
+execFileSync('uv',['run','--with','fonttools[woff]==4.69.1','--with','brotli==1.2.1','python','site/build/fonts.py',path.resolve(root),'--source',FONT_SOURCE],{input:corpus,stdio:['pipe','inherit','inherit']})
+const fontHash=createHash('sha256').update(fs.readFileSync(out('fonts/ui.woff2'))).digest('hex').slice(0,12)
+const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,BRAND_ICONS,fontHash])).digest('hex').slice(0,12)
+const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,BRAND_ICONS,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
 write('scripts/catalog.js','Object.assign(window,'+JSON.stringify(index)+')')
-execFileSync('uv',['run','--with','fonttools[woff]','--with','brotli','python','site/build/fonts.py',path.resolve(root)],{stdio:'inherit'})
-const font=[400,500,600,700].map(w=>'@font-face{font-family:Freesentation;src:url(../fonts/'+w+'.woff2?v='+version+') format("woff2");font-weight:'+w+';font-display:swap}').join('')
-const styles=font+['style','edition','reading'].map(f=>read('site/ui/'+f+'.css')).join('\n')+'\n'+read('site/ui/optics.css')+'\n'+read('site/ui/v2/book.css')+'\n'+include('site/ui/v2/concepts.css','')
+const layerOrder='@layer reset, tokens, base, shell, components, views, demos;'
+const fontFace='@font-face{font-family:"PX Guide";src:url(../fonts/ui.woff2?v='+fontHash+') format("woff2");font-weight:400 700;font-display:swap}'
+const baseLayer='body{font-synthesis-weight:none}'
+const inputLayer='input,textarea,select,input::placeholder,textarea::placeholder,.turn .question{font-family:var(--px-font-input)}'
+const styles=`${layerOrder}\n${fontFace}\n@layer tokens{\n${tokensCss}\n}\n@layer base{\n${baseLayer}\n${baseCss}\n}\n@layer shell{\n${shellCss}\n}\n@layer components{\n${componentsCss}\n${inputLayer}\n}\n@layer views{\n${viewsCss}\n}\n@layer demos{\n${demosCss}\n}`
 write('styles/guide.css',transformSync(styles,{loader:'css',minify:true,charset:'utf8'}).code)
+const fontPreload='<link rel="preload" as="font" type="font/woff2" href="fonts/ui.woff2?v='+fontHash+'" crossorigin>'
 const tags=['catalog','reader'].map(k=>'<script src="scripts/'+k+'.js?v='+version+'" defer></script>').join('')
-const html=read('site/ui/index.html').replace('<style>/*STYLE*/</style>','<meta name="description" content="School-X 교사를 위한 게임 제작 가이드북. 장르와 엔진, 시각 제작, 웹과 서버 도구를 실제 장면과 비교합니다."><link rel="stylesheet" href="styles/guide.css?v='+version+'">'+tags).replace('<!--BUNDLE-->','')
+const html=indexTemplate.replace('<style>/*STYLE*/</style>','<meta name="description" content="'+metaDesc+'">'+fontPreload+'<link rel="stylesheet" href="styles/guide.css?v='+version+'">'+tags).replace('<!--BUNDLE-->','')
 write('index.html',html)
-write('404.html',read('site/ui/not-found.html').replace('{{HOME}}',release?'/':'index.html'))
+write('404.html',notFoundTemplate.replace('{{HOME}}',release?'/':'index.html'))
 copy('site/build/headers.txt','_headers')
 write('robots.txt','User-agent: *\nDisallow: /\n')
 console.log(JSON.stringify({root,version,articles:chapters.length,refs:new Set(Object.values(refs).flat().map(r=>r[1])).size,terms:terms.length,studies:Object.keys(extra).length,practice:Object.keys(practice).length,rankings:data.choices.length,icons:iconNames.size}))

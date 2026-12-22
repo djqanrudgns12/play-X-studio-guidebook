@@ -4,9 +4,18 @@ const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
 const root = path.resolve(__dirname,'../..')
-const base = 'https://play-x-studio.pages.dev/'
-const build = fs.readFileSync(path.join(root,'pages-v2/index.html'),'utf8').match(/catalog\.js\?v=([a-f0-9]+)/)[1]
-const output = process.argv[2]
+const rawArgs = process.argv.slice(2)
+let base = process.env.PX_CHECK_BASE || 'https://play-x-studio.pages.dev/'
+let dir = process.env.PX_CHECK_DIR || path.join(root,'pages-v2')
+const posArgs = []
+for(let i=0;i<rawArgs.length;i++){
+  if(rawArgs[i]==='--base'&&rawArgs[i+1]){base=rawArgs[++i];continue}
+  if(rawArgs[i]==='--dir'&&rawArgs[i+1]){dir=path.resolve(rawArgs[++i]);continue}
+  posArgs.push(rawArgs[i])
+}
+if(!base.endsWith('/'))base+='/'
+const build = fs.readFileSync(path.join(dir,'index.html'),'utf8').match(/catalog\.js\?v=([a-f0-9]+)/)[1]
+const output = posArgs[0]
 const run = async (type,width,height) => {
   const name = type===chromium&&width<600?'chromium-mobile':type.name()
   const browser = await type.launch({args:type===chromium?['--enable-unsafe-swiftshader']:[]})
@@ -14,6 +23,7 @@ const run = async (type,width,height) => {
   const errors = [], posts = [], routes = []
   try {
     const p = await browser.newPage({viewport:{width,height},locale:'ko-KR',reducedMotion:'reduce'})
+    await p.addInitScript(()=>{try{localStorage.setItem('px-guide-level',JSON.stringify('expert'))}catch{}})
     p.setDefaultTimeout(16500)
     p.on('pageerror',e=>errors.push(e.message.slice(0,160)))
     p.on('console',e=>{ if(e.type()==='error')errors.push(e.text().slice(0,160)) })
@@ -84,11 +94,28 @@ const run = async (type,width,height) => {
     process.exitCode=1
   } finally {clearTimeout(limit);await browser.close()}
 }
+const runFreshGate = async () => {
+  const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']})
+  try {
+    const p = await browser.newPage({viewport:{width:1440,height:900},locale:'ko-KR',reducedMotion:'reduce'})
+    await p.goto(base)
+    await p.waitForFunction(()=>document.body.classList.contains('gate-open')&&document.querySelector('.px-gate-cta'))
+    await p.click('[data-gate-toggle="beginner"]')
+    await p.waitForSelector('#gate-panel-beginner:not([hidden])')
+    for(const id of ['vibe','introgenre','station']) assert(await p.locator('#gate-panel-beginner a[href="#read/'+id+'"]').count()===1)
+    await p.click('.px-gate-cta')
+    await p.waitForFunction(()=>!document.body.classList.contains('gate-open')&&pathNow==='home')
+    const p2 = await browser.newPage({viewport:{width:1440,height:900},locale:'ko-KR',reducedMotion:'reduce'})
+    await p2.goto(base+'#read/station')
+    await p2.waitForFunction(()=>!document.body.classList.contains('gate-open')&&pathNow==='read/station')
+    console.log(JSON.stringify({name:'fresh-gate-and-deeplink',build,ok:true}))
+  } finally {await browser.close()}
+}
 ;(async()=>{
   if(output)fs.mkdirSync(output,{recursive:true})
-  const browsers=process.argv.slice(3)
+  const browsers=posArgs.slice(1)
   assert(browsers.every(n=>['chromium','chromium-mobile','webkit'].includes(n)),'검사 대상 브라우저가 올바르지 않습니다.')
-  if(!browsers.length||browsers.includes('chromium'))await run(chromium,1440,900)
+  if(!browsers.length||browsers.includes('chromium')){await run(chromium,1440,900);await runFreshGate()}
   if(!browsers.length||browsers.includes('chromium-mobile'))await run(chromium,360,740)
   if(!browsers.length||browsers.includes('webkit'))await run(webkit,390,844)
 })().catch(e=>{console.error(e.message);process.exitCode=1})

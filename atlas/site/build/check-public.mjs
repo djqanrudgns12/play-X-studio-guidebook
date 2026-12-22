@@ -22,7 +22,7 @@ walk()
 const raw = read('scripts/catalog.js')
 const start = 'Object.assign(window,'
 assert(raw.startsWith(start) && raw.endsWith(')'), '목차 파일의 형식을 확인합니다.')
-const {DATA, ART, SOURCES, PX_VERSION, PX_RELEASE, PX_ASK_ENDPOINT} = JSON.parse(raw.slice(start.length, -1))
+const {DATA, ART, SOURCES, BRAND_ICONS, PX_VERSION, PX_RELEASE, PX_ASK_ENDPOINT} = JSON.parse(raw.slice(start.length, -1))
 assert.equal(PX_RELEASE, true, '내부 검토본입니다.')
 assert.equal(PX_ASK_ENDPOINT, false, '공개 가이드북의 질문은 기기 안에서 처리합니다.')
 assert.match(PX_VERSION, /^[a-f0-9]{12}$/)
@@ -30,17 +30,66 @@ const html = read('index.html')
 for (const path of ['scripts/catalog.js', 'scripts/reader.js', 'styles/guide.css']) {
   assert(html.includes(path + '?v=' + PX_VERSION), '시작 화면의 빌드가 다릅니다. ' + path)
 }
+const headersExpected = readFileSync(fileURLToPath(new URL('./headers.txt', import.meta.url)), 'utf8').replace(/\r\n/g, '\n').trim()
+assert.equal(read('_headers').replace(/\r\n/g, '\n').trim(), headersExpected, '_headers가 기준 headers.txt와 다릅니다.')
 assert.match(read('_headers'), /Content-Security-Policy: .*frame-ancestors 'none'/)
 assert.match(read('robots.txt'), /^Disallow: \/$/m)
+
+const guideCss = read('styles/guide.css')
+assert(guideCss.includes('--px-accent:'), 'guide.css에 --px-accent 토큰이 포함되어야 합니다.')
+const fontFaces = [...guideCss.matchAll(/@font-face\{[^}]*\}/g)].map(m => m[0])
+assert.equal(fontFaces.length, 1, 'guide.css의 @font-face는 정확히 1개여야 합니다. 실제 ' + fontFaces.length)
+assert(/font-family:\s*["']?PX Guide["']?/.test(fontFaces[0]), '@font-face 패밀리는 PX Guide여야 합니다.')
+const cssFontMatch = fontFaces[0].match(/url\(\.\.\/(fonts\/ui\.woff2\?v=([a-f0-9]{12}))\)/)
+assert(cssFontMatch, '@font-face URL 형식이 올바르지 않습니다: ' + fontFaces[0])
+const preloadMatch = html.match(/<link[^>]*rel="preload"[^>]*href="(fonts\/ui\.woff2\?v=([a-f0-9]{12}))"[^>]*>/)
+assert(preloadMatch, 'index.html에 fonts/ui.woff2 preload가 누락되었습니다.')
+assert.equal(preloadMatch[1], cssFontMatch[1], 'preload와 @font-face의 글꼴 URL/해시가 다릅니다.')
+const uiFontSize = lstatSync(join(root, 'fonts/ui.woff2')).size
+assert(uiFontSize <= 360000, 'fonts/ui.woff2 크기 상한 초과: ' + uiFontSize)
 
 const expected = new Set(['index.html', '404.html', 'robots.txt', '_headers', 'styles/guide.css',
   'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/lexicon.js',
   'models/station.glb', 'models/coast.glb'])
 for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','phaser','pixi','planck','rapier','space'])
   expected.add('engines/' + engine + '.js')
-for (const weight of [400,500,600,700]) expected.add('fonts/' + weight + '.woff2')
-for (const name of ['Freesentation-OFL','Godot-docs-CC-BY-3.0','babylon','excalibur','konva','lucide','matter-js','phaser','pixi','planck','rapier','three'])
+expected.add('fonts/ui.woff2')
+for (const name of ['Pretendard-OFL','Godot-docs-CC-BY-3.0','simple-icons-CC0','babylon','excalibur','konva','lucide','matter-js','phaser','pixi','planck','rapier','three'])
   expected.add('licenses/' + name + '.txt')
+// Tier-1 (7종) · Tier-2 (4종) 에셋 및 용량 예산 검사
+const t1Keys = ['t1-beginner','t1-intermediate','t1-expert','t1-theory','t1-deploy','t1-2d','t1-3d']
+let t1Total = 0
+for (const k of t1Keys) {
+  assert.match(ART[k] || '', /^images\/t1-[a-z0-9-]+-[a-f0-9]{8}\.webp$/, 'Tier-1 키/파일명 오류: ' + k)
+  const sz = lstatSync(join(root, ART[k])).size
+  assert(sz <= 10240, 'Tier-1 개당 용량 초과: ' + k + ' ' + sz)
+  t1Total += sz
+}
+assert(t1Total <= 61440, 'Tier-1 합계 용량 초과: ' + t1Total)
+const t2Keys = ['t2-empty-saved','t2-empty-search','t2-quiz-complete','t2-creator-studio']
+let t2Total = 0
+for (const k of t2Keys) {
+  assert.match(ART[k] || '', /^images\/t2-[a-z0-9-]+-[a-f0-9]{8}\.webp$/, 'Tier-2 키/파일명 오류: ' + k)
+  const sz = lstatSync(join(root, ART[k])).size
+  assert(sz <= 40960, 'Tier-2 개당 용량 초과: ' + k + ' ' + sz)
+  t2Total += sz
+}
+assert(t2Total <= 163840, 'Tier-2 합계 용량 초과: ' + t2Total)
+// SNS 브랜드 아이콘 3종 및 creators.json 검증
+for (const b of ['instagram','threads','youtube']) assert(BRAND_ICONS?.[b], 'BRAND_ICONS 누락: ' + b)
+assert(Array.isArray(DATA.creators) && DATA.creators.length === 2, 'creators 2명 필수')
+assert.deepEqual(DATA.creators.map(c => c.name), ['박준효', '찰떡쌤'], '공식 크레딧 이름 불일치')
+const allowedHosts = new Set(['www.instagram.com', 'www.threads.com', 'www.youtube.com'])
+let channelCount = 0
+for (const person of DATA.creators) {
+  for (const ch of person.channels || []) {
+    const u = new URL(ch.url)
+    assert.equal(u.protocol, 'https:', '채널 URL은 https여야 합니다: ' + ch.url)
+    assert(allowedHosts.has(u.hostname), '허용되지 않은 채널 도메인: ' + u.hostname)
+    channelCount++
+  }
+}
+assert.equal(channelCount, 5, '검증된 채널 수는 5개여야 합니다.')
 for (const path of [...Object.values(ART), ...Object.values(SOURCES).flatMap(s => s.split(',').map(v => v.trim().split(' ')[0]))]) {
   assert.match(path, /^images\/[a-z0-9-]+\.webp$/)
   expected.add(path)

@@ -1,6 +1,12 @@
 # 이 작업 폴더에는 비공개 검토 자료도 있습니다. 공개용 빌드에 쓰는 경로만 추적합니다.
 /*
 !/.gitignore
+!/AGENTS.md
+!/CLAUDE.md
+!/GEMINI.md
+!/design.md
+!/wiki/
+/wiki/_private/
 !/.github/
 !/wrangler.toml
 !/atlas/
@@ -48,6 +54,8 @@
 !/atlas/site/build/fonts.py
 !/atlas/site/build/headers.txt
 !/atlas/site/build/check-public.mjs
+!/atlas/site/build/verify-design-tokens.mjs
+!/atlas/site/build/lint-wiki.mjs
 
 /docs/*
 !/docs/evidence/
@@ -58,10 +66,7 @@
 /prototype/assets/*
 !/prototype/assets/fonts/
 /prototype/assets/fonts/*
-!/prototype/assets/fonts/Freesentation-4Regular.woff2
-!/prototype/assets/fonts/Freesentation-5Medium.woff2
-!/prototype/assets/fonts/Freesentation-6SemiBold.woff2
-!/prototype/assets/fonts/Freesentation-7Bold.woff2
+!/prototype/assets/fonts/PretendardVariable.woff2
 
 .DS_Store
 .env*

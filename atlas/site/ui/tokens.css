@@ -1,0 +1,223 @@
+/* Play-X Studio Clarity Pro v1.0 · 3계층 시맨틱 CSS 토큰 (단일 진실원)
+ * 계층 1: 원시값(--px-raw-*)
+ * 계층 2: 시맨틱(--px-bg-*, --px-text-*, --px-line-*, --px-accent-*, --px-fs-*, --px-radius-*)
+ * 계층 3: 컴포넌트(--px-sidebar-w, --px-topbar-h, --px-tabbar-h, --px-utility-*, --px-touch-min)
+ *
+ * 브레이크포인트 단일 기준 (Phase 1에서 JS matchMedia와 빌드 단일 생성 예정):
+ *   xs: 320–479px | sm: 480–767px | md: 768–1023px | lg: 1024–1279px | xl: 1280px+
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ── 계층 1: 원시값 (Raw Primitives) ─────────────────────────── */
+  --px-raw-white: #ffffff;
+  --px-raw-gray-25: #fafbfc;
+  --px-raw-gray-50: #f7f7f8;
+  --px-raw-gray-100: #f4f5f7;
+  --px-raw-gray-150: #eef0f3;
+  --px-raw-gray-200: #e5e8eb;
+  --px-raw-gray-300: #d1d6db;
+  --px-raw-gray-400: #8b95a1;
+  --px-raw-gray-500: #626d7a;
+  --px-raw-gray-700: #4e5968;
+  --px-raw-gray-900: #191f28;
+
+  --px-raw-blue-50: #e8f3ff;
+  --px-raw-blue-100: #d3e7ff;
+  --px-raw-blue-500: #3182f6;
+  --px-raw-blue-600: #1b64da;
+  --px-raw-blue-700: #1552b8;
+
+  --px-raw-green-50: #e6f6f0;
+  --px-raw-green-700: #0f7b58;
+  --px-raw-amber-50: #fff4e5;
+  --px-raw-amber-700: #b25e09;
+  --px-raw-red-50: #ffeeee;
+  --px-raw-red-700: #c9372c;
+
+  --px-raw-radius-6: 6px;
+  --px-raw-radius-10: 10px;
+  --px-raw-radius-14: 14px;
+  --px-raw-radius-20: 20px;
+  --px-raw-radius-28: 28px;
+  --px-raw-radius-full: 9999px;
+
+  --px-raw-space-1: 4px;
+  --px-raw-space-2: 8px;
+  --px-raw-space-3: 12px;
+  --px-raw-space-4: 16px;
+  --px-raw-space-5: 20px;
+  --px-raw-space-6: 24px;
+  --px-raw-space-8: 32px;
+  --px-raw-space-10: 40px;
+  --px-raw-space-12: 48px;
+
+  --px-raw-shadow-float: 0 8px 24px rgba(15, 23, 42, 0.08);
+  --px-raw-shadow-sheet: 0 20px 48px rgba(15, 23, 42, 0.14);
+  --px-raw-shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+  /* ── 계층 2: 시맨틱 (Semantic Tokens) ────────────────────────── */
+  /* 표면 (60%) */
+  --px-bg-canvas: var(--px-raw-white);
+  --px-bg-grouped: var(--px-raw-gray-100);
+  --px-bg-sidebar: var(--px-raw-gray-50);
+  --px-bg-elevated: var(--px-raw-white);
+  --px-bg-subtle: var(--px-raw-gray-150);
+  --px-bg-topbar: rgba(255, 255, 255, 0.88);
+  --px-bg-scrim: rgba(25, 31, 40, 0.36);
+  --px-bg-hover: rgba(25, 31, 40, 0.04);
+  --px-bg-active-row: var(--px-raw-blue-50);
+
+  /* 텍스트 (30%) — WCAG AA 대비 실측 검증 */
+  --px-text-primary: var(--px-raw-gray-900);
+  --px-text-secondary: var(--px-raw-gray-700);
+  --px-text-muted: var(--px-raw-gray-500);       /* 흰색 5.27:1 · 그룹 4.83:1 · 선택 4.69:1 */
+  --px-text-placeholder: var(--px-raw-gray-400); /* placeholder·비활성 전용 */
+  --px-text-on-accent: var(--px-raw-white);
+
+  /* 구분선 */
+  --px-line-hairline: var(--px-raw-gray-200);
+  --px-line-strong: var(--px-raw-gray-300);
+
+  /* 강조색 (10%) — AA 대비 이원화 */
+  --px-accent: var(--px-raw-blue-600);           /* 텍스트/채움 CTA 전용 (5.3:1+) */
+  --px-accent-hover: var(--px-raw-blue-700);
+  --px-accent-bright: var(--px-raw-blue-500);    /* 비텍스트(포커스 링·진행선) 전용 */
+  --px-accent-soft: var(--px-raw-blue-50);
+  --px-accent-border: rgba(27, 100, 218, 0.28);
+
+  /* 상태색 */
+  --px-success: var(--px-raw-green-700);
+  --px-success-soft: var(--px-raw-green-50);
+  --px-warning: var(--px-raw-amber-700);
+  --px-warning-soft: var(--px-raw-amber-50);
+  --px-danger: var(--px-raw-red-700);
+  --px-danger-soft: var(--px-raw-red-50);
+
+  /* 시연 · 도해 · 다크 스테이지 시맨틱 토큰 (Phase 3 전면 이관용) */
+  --px-surface-tint: #f2f6fc;
+  --px-surface-stage: #122036;
+  --px-surface-stage-alt: #101932;
+  --px-surface-stage-sky: #90cdd7;
+  --px-surface-stage-deep: #0c3858;
+  --px-surface-dark-pill: rgba(16, 42, 68, 0.88);
+  --px-surface-white-glass: rgba(255, 255, 255, 0.92);
+  --px-line-dark: #1f4169;
+  --px-line-white-soft: rgba(255, 255, 255, 0.35);
+  --px-text-on-dark: #e6f0fb;
+  --px-text-on-dark-muted: #bae4fe;
+  --px-tone-teal: #0d8a7e;
+  --px-tone-teal-soft: #e6f6f0;
+  --px-tone-purple: #7658c1;
+  --px-tone-purple-soft: #f3efff;
+  --px-tone-orange: #b8581d;
+  --px-tone-orange-soft: #fff4e5;
+  --px-tone-gold: #a86000;
+  --px-tone-star-empty: #c2cbd6;
+  --px-tone-slate: #4a6fa1;
+  --px-selection: #cde7ff;
+  --px-shadow-dialog: 0 24px 64px rgba(15, 34, 49, 0.24);
+  --px-shadow-badge: 0 2px 6px rgba(18, 102, 218, 0.22);
+
+  /* 그림자 (높이 3단: 평면 → 헤어라인 → 플로팅) */
+  --px-shadow-card: var(--px-raw-shadow-card);
+  --px-shadow-float: var(--px-raw-shadow-float);
+  --px-shadow-sheet: var(--px-raw-shadow-sheet);
+
+  /* 동심원 곡률 (R_in = max(6px, R_out - pad)) */
+  --px-radius-xs: var(--px-raw-radius-6);
+  --px-radius-sm: var(--px-raw-radius-10);
+  --px-radius-md: var(--px-raw-radius-14);
+  --px-radius-lg: var(--px-raw-radius-20);
+  --px-radius-xl: var(--px-raw-radius-28);
+  --px-radius-full: var(--px-raw-radius-full);
+
+  /* 서체 & 8단계 타이포 스케일 (Pretendard v1.3.9 OFL-1.1 예약 이름 준수 단일 가변 파생 서브셋 "PX Guide" · 굵기 400/500/600/700 고정) */
+  /* CSS 내 "Pretendard" 이름 비사용: Safari 로컬 폰트 차단 및 OS 간 편차 제거 */
+  --px-font-ui: "PX Guide", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  /* 한글 IME 조합 중 혼합 서체·기준선 흔들림 방지용 시스템 우선 스택 */
+  --px-font-input: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --px-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --px-font-scale: 1;
+
+  --px-fw-regular: 400;
+  --px-fw-medium: 500;
+  --px-fw-semibold: 600;
+  --px-fw-bold: 700;
+
+  --px-fs-display: calc(40px * var(--px-font-scale));
+  --px-fs-title1: calc(32px * var(--px-font-scale));
+  --px-fs-title2: calc(24px * var(--px-font-scale));
+  --px-fs-title3: calc(20px * var(--px-font-scale));
+  --px-fs-body-l: calc(18px * var(--px-font-scale));
+  --px-fs-body: calc(16px * var(--px-font-scale));
+  --px-fs-label: calc(15px * var(--px-font-scale));
+  --px-fs-caption: calc(13px * var(--px-font-scale));
+
+  --px-lh-display: 1.2;
+  --px-lh-title: 1.3;
+  --px-lh-body-l: 1.72;
+  --px-lh-body: 1.6;
+  --px-lh-label: 1.35;
+  --px-lh-caption: 1.45;
+
+  /* 모션 (잔상 0% GPU 합성 전용) */
+  --px-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --px-dur-press: 80ms;
+  --px-dur-hover: 120ms;
+  --px-dur-panel: 190ms;
+  --px-dur-sheet: 220ms;
+
+  /* ── 계층 3: 컴포넌트 치수 (Component Tokens) ────────────────── */
+  --px-sidebar-w: 256px;
+  --px-topbar-h: 64px;
+  --px-tabbar-h: 56px;
+  --px-rail-w: 208px;
+  --px-read-max: 720px;
+  --px-page-pad: 24px;
+  --px-col-gap: 24px;
+  --px-utility-ask-w: 400px;
+  --px-utility-map-w: 336px;
+  --px-touch-min: 44px;
+  --px-blur-chrome: 12px;
+  --px-icon-stroke: 1.6;
+  --px-crumb-max: 12em;
+}
+
+@media (max-width: 1279px) {
+  :root {
+    --px-sidebar-w: 248px;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --px-sidebar-w: 280px;
+    --px-topbar-h: 60px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --px-topbar-h: 56px;
+    --px-page-pad: 20px;
+    --px-fs-display: calc(30px * var(--px-font-scale));
+    --px-fs-title1: calc(26px * var(--px-font-scale));
+    --px-fs-title2: calc(20px * var(--px-font-scale));
+    --px-fs-title3: calc(18px * var(--px-font-scale));
+    --px-fs-body-l: calc(17px * var(--px-font-scale));
+  }
+}
+
+@media (max-width: 479px) {
+  :root {
+    --px-page-pad: 16px;
+  }
+}
+
+/* 향후 v2 다크 모드 확장 슬롯 (12종 엔진 캔버스/SVG 테마화 완료 후 활성화)
+.dark {
+  color-scheme: dark;
+}
+*/

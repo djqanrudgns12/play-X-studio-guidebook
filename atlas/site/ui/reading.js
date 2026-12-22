@@ -78,6 +78,7 @@ function loadLexicon(){
   const near=q?terms.filter(t=>!exact.includes(t)&&[t.term,t.ko,...(t.aka||[])].some(hit)).sort((a,b)=>(hit(b.term)||hit(b.ko))-(hit(a.term)||hit(a.ko))||order(a,b)):[]
   const lead=[...exact,...near].slice(0,Math.max(8,exact.length))
   let html=`<p class="fine" role="status">${terms.length?(narrowed?terms.length.toLocaleString('ko-KR')+'개 용어를 찾았습니다.':'전체 '+terms.length.toLocaleString('ko-KR')+'개 용어'):'일치하는 용어가 없습니다. 다른 단어로 검색하거나 조건을 바꿀 수 있습니다.'}</p>`
+  if(!terms.length&&ART['t2-empty-search'])html+=`<img class="px-empty-spot" src="${ART['t2-empty-search']}" width="200" height="113" loading="lazy" decoding="async" alt="">`
   if(!narrowed)html+=termMap(groups)
   if(lead.length)html+=`<section class="section termExact">${subTitle('바로 찾은 용어')}${rows(lead)}</section>`
   html+=groups.map((g,gi)=>{

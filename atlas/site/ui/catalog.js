@@ -1,7 +1,7 @@
 'use strict'
 const $=s=>document.querySelector(s)
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-const icon=window.icon=(name,size=19)=>`<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`
+const icon=window.icon=(name,size=19)=>`<svg class="icon" aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]||''}</svg>`
 const mark=`<svg aria-hidden="true" viewBox="0 0 44 44" width="40" height="40"><defs><linearGradient id="blue" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#54c5ff"/><stop offset="1" stop-color="#1265ea"/></linearGradient></defs><path d="M4 7.5Q4 2 9 4L37 19Q42 22 37 25L9 40Q4 42 4 36Z" fill="url(#blue)"/><path d="M4 33V17L15 23.2 32 16.3 37 19Q42 22 37 25L9 40Q4 42 4 36Z" fill="#1743d0"/><path d="M4 7.5Q4 2 9 4L29 14.7 19 20 4 12Z" fill="#67daff"/><path d="m12 13 16 9-16 9z" fill="white"/></svg>`
 const image=(name,alt='',className='')=>{
  const source=SOURCES[name]&&!['arrival','platform','coast'].includes(name)?' srcset="'+SOURCES[name]+'" sizes="'+(name==='station'?'(max-width:640px) 96vw, 810px':(['cradle','server'].includes(name)?'300px':'(max-width:820px) 92vw, 870px'))+'"':''
@@ -88,7 +88,7 @@ const picks=[
  ['cradle','matter','물리 엔진과 충돌','Matter.js 충돌 시연'],
  ['server','serverapi','점수를 저장하는 위치','기기와 서버의 차이']]
 function picker(){
- return `<div class="picks">${picks.map(([art,id,title,line])=>`<div class="pick">${link('read/'+id,`<div class="thumb">${image(art)}</div><h3>${title}</h3><p>${line}</p>`)}${bookmark(id)}</div>`).join('')}</div>`
+ return `<div class="picks">${picks.map(([art,id,title,line])=>`<div class="pick">${link('read/'+id,`<div class="thumb">${image(art)}</div>`)}<div class="pick-head">${link('read/'+id,`<h3>${title}</h3><p>${line}</p>`)}${bookmark(id)}</div></div>`).join('')}</div>`
 }
 function survey(){
  const cols=[['웹 기술',10281,[['React',41.5],['Next.js',20.6],['FastAPI',18.5],['Vue.js',17.2],['Svelte',7.8],['Hono',2.8]]],['클라우드와 개발 인프라',10889,[['AWS',41.8],['Vite',28.1],['Cloudflare',24.6],['Firebase',11.1],['Supabase',6.9]]]]

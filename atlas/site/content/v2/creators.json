@@ -1,0 +1,42 @@
+[
+  {
+    "name": "박준효",
+    "channels": [
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "handle": "@odnaw.t",
+        "url": "https://www.instagram.com/odnaw.t/"
+      },
+      {
+        "platform": "threads",
+        "label": "Threads",
+        "handle": "@odnaw.t",
+        "url": "https://www.threads.com/@odnaw.t?hl=ko"
+      }
+    ]
+  },
+  {
+    "name": "찰떡쌤",
+    "channels": [
+      {
+        "platform": "instagram",
+        "label": "Instagram",
+        "handle": "@chaltteokteacher",
+        "url": "https://www.instagram.com/chaltteokteacher/"
+      },
+      {
+        "platform": "threads",
+        "label": "Threads",
+        "handle": "@chaltteokteach",
+        "url": "https://www.threads.com/@chaltteokteach?hl=ko"
+      },
+      {
+        "platform": "youtube",
+        "label": "YouTube",
+        "handle": "찰떡쌤",
+        "url": "https://www.youtube.com/channel/UCjv6N0MMoHqUd_5Ze8AE_9w"
+      }
+    ]
+  }
+]
