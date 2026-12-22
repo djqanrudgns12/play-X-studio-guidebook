@@ -2,7 +2,6 @@
 // 토스페이먼츠 Clarity × Stripe 결정 스펙 × Before/After 클리닉 하이브리드 전역 UI (ADR-0006 · ADR-0007)
 // 중첩 테두리 0 · 광학 좌측 정렬 · 4-kind 맞춤 렌더 · 3축 반응형(@container · 높이/방향 · 5단 폭)
 
-const HYBRID_STEP_ICONS=['target','wrench','send','play','rotate-ccw','shield-check']
 const HYBRID_KIND_BY_CAT={basics:'do',design:'concept',mechanics:'do',art:'concept',engine:'tool',frontend:'tool',platform:'tool',backend:'service',deploy:'service'}
 const QUICK_SPECS={
  do:[['time','clock-3','예상 소요'],['prep','folder-open','준비물'],['output','file-check','끝나면 남는 것']],
@@ -26,69 +25,100 @@ function formatYearMonth(ym){
  return y&&m?`${y}년 ${Number(m)}월`:ym
 }
 
-function renderStepCategory(c,group){
- const subs=allSubs(c.id)
- const triageList=DATA.triage?.[c.id]||[]
- const activeGroup=+group||0
- const tabs=`<nav class="px-step-rail px-fold-tabs" aria-label="단계별 이동">${['전체',...subs].map((t,i)=>{
-  const slug=i?c.subs[i-1][0]:''
-  const count=i?members(c.id).filter(o=>o.sub===t).length:members(c.id).length
-  const chosen=activeGroup===i
-  return link('topic/'+c.id+(slug?'/'+slug:''),`${i?`<span class="px-sr-num">${i}</span>`:''}<span>${esc(t)}</span><small>${count}</small>`,chosen?'chosen':'')
- }).join('')}<button type="button" class="px-tabs-toggle" aria-expanded="false" data-tabs-toggle>전체 단계 펼치기</button></nav>`
+// 목록 줄 아래의 한 줄 판단: 글의 빠른 요약(quick)에서 성격에 맞는 칸 하나만 읽습니다.
+const ROW_FACTS={free:'무료로 되는 것',pick:'고를 때',decide:'정할 값'}
+// 분야마다 그 화면에서 가장 먼저 필요한 고르기 방법을 앞에 둡니다. 한 가지뿐이면 전환 단추를 그리지 않습니다.
+const ENTRY_VIEWS={
+ basics:['triage'],design:['triage'],mechanics:['triage','scene'],art:['route','triage'],
+ engine:['route','scene','triage'],frontend:['route','triage'],platform:['route','triage'],
+ backend:['reach','route','triage'],deploy:['span','route','triage']
+}
+const ENTRY_LABELS={triage:'막힌 증상',scene:'시연',route:'상황별 추천',reach:'공유 범위',span:'관리 범위'}
+const ENTRY_SCENES={
+ mechanics:[['pointer','konva'],['jump','platformer'],['body','matter'],['collision','excalibur'],['joint','planck']],
+ engine:[['arcade','arcade'],['matter','matter'],['excalibur','excalibur'],['konva','konva'],['pixi','pixi'],['rapier','rapier'],['babylon','babylon'],['box2d','planck']]
+}
 
- const triageHtml=!activeGroup&&triageList.length?`<section class="px-triage" aria-labelledby="triageHeading">
+function triageBody(list){
+ return `<div class="px-triage-grid" role="group" aria-label="증상 선택">${list.map((t,i)=>`<button type="button" class="px-triage-btn" data-triage-idx="${i}" aria-pressed="${i===0}"><span class="px-triage-dot" aria-hidden="true"></span><span>${esc(t.label)}</span></button>`).join('')}</div>
+  <div class="px-triage-rx" aria-live="polite"></div>`
+}
+
+function entryView(c,view){
+ if(view==='triage')return triageBody(DATA.triage[c.id])
+ if(view==='route'){
+  const list=routeChoices[c.id]
+  return ranked(list[0],list)+`<p class="px-entry-more">${textAction('recommend/'+list[0],'전체 '+list.length+'개 상황 보기')}</p>`
+ }
+ if(view==='reach')return flow(0)
+ if(view==='span')return `<p class="px-entry-note">번호가 커질수록 직접 바꿀 수 있는 범위와 관리할 일이 함께 늘어납니다.</p>
+  <ol class="px-spectrum-grid">${c.subs.map(([slug,title,about],i)=>`<li>${link('topic/'+c.id+'/'+slug,`<span class="px-sp-no">${i+1}</span><b>${esc(title)}</b><small>${esc(about)}</small>`)}</li>`).join('')}</ol>`
+ return `<div class="px-scene-strip">${ENTRY_SCENES[c.id].map(([id,img])=>{
+  const o=item(id)
+  return link('read/'+id,`<img width="580" height="298" loading="lazy" decoding="async" src="${ART[img]}" alt=""><span><b>${esc(o.name)}</b>${icon('play',13)}</span>${o.obs?`<small>${esc(o.obs)}</small>`:''}`)
+ }).join('')}</div>`
+}
+
+// 분야 첫 화면의 고르기 상자. 바이브 코딩은 증상만, 나머지는 분야에 맞는 방법을 단추로 전환합니다.
+function renderEntryBox(c){
+ const views=ENTRY_VIEWS[c.id].filter(v=>v!=='triage'||DATA.triage?.[c.id]?.length)
+ if(!views.length)return ''
+ const single=views.length===1
+ return `<section class="px-triage px-entry" aria-labelledby="entryHeading">
   <div class="px-triage-head">
-   <h2 id="triageHeading">${icon('stethoscope',18)} 지금 막힌 증상에서 바로 시작합니다</h2>
-   <span class="px-triage-hint">증상을 고르면 원인과 바로 열 글을 보여 줍니다</span>
+   <h2 id="entryHeading">${single?icon('stethoscope',18)+' 지금 막힌 증상에서 바로 시작합니다':icon('compass',18)+' 지금 상황에서 바로 시작합니다'}</h2>
+   <span class="px-triage-hint">${single?'증상을 고르면 원인과 바로 열 글을 보여 줍니다':'찾는 방법을 바꿔 가며 필요한 글을 고릅니다'}</span>
   </div>
-  <div class="px-triage-grid" role="group" aria-label="증상 선택">${triageList.map((t,i)=>`<button type="button" class="px-triage-btn" data-triage-idx="${i}" aria-pressed="${i===0}"><span class="px-triage-dot" aria-hidden="true"></span><span>${esc(t.label)}</span></button>`).join('')}</div>
-  <div class="px-triage-rx" aria-live="polite"></div>
- </section>`:''
+  ${single?'':`<div class="px-utabs px-entry-tabs" role="group" aria-label="찾는 방법">${views.map((v,i)=>`<button type="button" data-entry="${v}" aria-pressed="${!i}">${ENTRY_LABELS[v]}</button>`).join('')}</div>`}
+  ${views.map((v,i)=>`<div class="px-entry-view is-${v}" data-entry-view="${v}"${i?' hidden':''}>${entryView(c,v)}</div>`).join('')}
+ </section>`
+}
+
+const rowFact=o=>o.fact?`<span class="px-row-fact"><b>${ROW_FACTS[o.fact[0]]}</b><span>${esc(o.fact[1])}</span></span>`:''
+
+function topicRow(o,label,steps){
+ const tag=o.badge?`<em class="px-row-tag">${esc(o.badge)}</em>`:''
+ if(steps)return `<div class="px-step-row">${link('read/'+o.id,`<span class="px-row-idx">${label}</span><span class="px-row-body"><strong>${esc(o.name)}${flagBadges(o)}${tag}</strong><small>${esc(o.lead)}</small></span>${icon('chevron-right',17)}`)}${bookmark(o.id)}</div>`
+ const live=o.demo||conceptIds.includes(o.id)?`<em class="px-row-tag is-live">${icon('play',12)}시연</em>`:''
+ return `<div class="px-step-row">${link('read/'+o.id,`<span class="px-row-body"><strong>${esc(o.name)}${flagBadges(o)}${live}${tag}</strong><small>${esc(o.depth==='C'&&o.scope?o.scope:o.lead)}</small>${rowFact(o)}</span>${icon('chevron-right',17)}`)}${bookmark(o.id)}</div>`
+}
+
+// 9개 분야가 함께 쓰는 첫 화면: 이동 단추 → 고르기 상자 → 묶음 띠(설명 · 판단 문장 · 글 목록)
+function renderTopicCategory(c,group){
+ const subs=allSubs(c.id),all=members(c.id),activeGroup=+group||0,steps=c.steps
+ const numbered=steps||c.id==='deploy'
+ const pair=steps?-1:PAIRS.findIndex(([,ids])=>ids.some(i=>item(i).cat===c.id))
+ const tabs=`<nav class="px-step-rail px-fold-tabs" aria-label="${steps?'단계별 이동':'묶음별 이동'}">${['전체',...subs].map((t,i)=>{
+  const slug=i?c.subs[i-1][0]:''
+  const count=i?all.filter(o=>o.sub===t).length:all.length
+  return link('topic/'+c.id+(slug?'/'+slug:''),`${i&&numbered?`<span class="px-sr-num">${i}</span>`:''}<span>${esc(t)}</span><small>${count}</small>`,activeGroup===i?'chosen':'')
+ }).join('')}<button type="button" class="px-tabs-toggle" aria-expanded="false" data-tabs-toggle>전체 ${steps?'단계':'주제'} 펼치기</button></nav>`
 
  const bands=subs.map((s,i)=>{
   if(activeGroup&&i!==activeGroup-1)return ''
-  const subset=members(c.id).filter(o=>o.sub===s)
-  const [,,about,done]=c.subs[i]
+  const subset=all.filter(o=>o.sub===s)
+  const [,,about,guide,mark]=c.subs[i]
+  const live=steps?0:subset.filter(o=>o.demo||conceptIds.includes(o.id)).length
+  const scenes=subset[0].en?`<div class="genregrid">${subset.map(o=>link('read/'+o.id,`<div>${image(o.id,o.name+' 원리 시연 정지 화면')}<span>${icon('play',14)} 0:08</span></div><h3>${o.name} <small>${o.en}</small></h3>${rowFact(o)}`)).join('')}</div><p class="fine">원리 시연 정지 화면 · Canvas 2D · Play-X Studio · 2026.12.21</p>`:''
   return `<section class="px-step-band${activeGroup?' is-single':''}">
    <div class="px-step-spine" aria-hidden="true">
-    <span class="px-spine-num">${i+1}</span>
+    <span class="px-spine-num">${numbered?i+1:icon(mark,15)}</span>
     <span class="px-spine-line"></span>
    </div>
-   <div class="px-step-grid">
+   <div class="px-step-grid${scenes?' is-scenes':''}">
     <div class="px-step-info">
-     <div class="px-step-kicker">${icon(HYBRID_STEP_ICONS[i]||'list-checks',15)}<span>${i+1}단계 · ${subset.length}편</span></div>
+     <div class="px-step-kicker">${numbered?icon(mark,15):''}<span>${steps?`${i+1}단계 · `:''}${subset.length}편${live?` · 시연 ${live}편`:''}</span></div>
      <h2>${esc(s)}</h2>
      <p class="px-step-about">${esc(about)}</p>
-     ${done?`<p class="px-step-gate">${icon('circle-check',16)}<span><b>다음 단계 기준</b>${esc(done)}</span></p>`:''}
+     <p class="px-step-gate${steps?'':' is-when'}">${icon(steps?'circle-check':'compass',16)}<span><b>${steps?'다음 단계 기준':'이럴 때 봅니다'}</b>${esc(guide)}</span></p>
     </div>
-    <div class="px-step-rows">${subset.map((o,j)=>`<div class="px-step-row">${link('read/'+o.id,`<span class="px-row-idx">${i+1}.${j+1}</span><span class="px-row-body"><strong>${esc(o.name)}${flagBadges(o)}${o.badge?`<em class="px-row-tag">${esc(o.badge)}</em>`:''}</strong><small>${esc(o.lead)}</small></span>${icon('chevron-right',17)}`)}${bookmark(o.id)}</div>`).join('')}</div>
+    ${scenes?`<div class="px-step-scenes">${scenes}</div>`:`<div class="px-step-rows">${subset.map((o,j)=>topicRow(o,`${i+1}.${j+1}`,steps)).join('')}</div>`}
    </div>
   </section>`
  }).join('')
 
- return `<div class="category px-step-cat">${pageIntro(c.name,c.lead)}${tabs}${triageHtml}<div class="px-step-flow">${bands}</div></div>`
-}
-
-// ADR-0007 일반 8개 분야 진입 패널 (기존 데이터 재활용 · 분야당 1개)
-function renderCategoryEntryPanel(c,group){
- if(+group)return ''
- if(c.id==='backend'){
-  return `<div class="px-cat-entry">${flow(0)}</div>`
- }
- if(c.id==='deploy'){
-  return `<section class="px-cat-entry px-deploy-spectrum" aria-label="관리 범위 5단계">
-   <div class="px-ce-head"><h2>누가 서버를 관리합니까?</h2><span>오른쪽으로 갈수록 자유도와 관리 부담이 함께 커집니다</span></div>
-   <ol class="px-spectrum-grid">${c.subs.map(([slug,title,about],i)=>`<li>${link('topic/deploy/'+slug,`<span class="px-sp-no">${i+1}</span><b>${esc(title)}</b><small>${esc(about)}</small>`)}</li>`).join('')}</ol>
-  </section>${taskRoute(c,group)}`
- }
- if(c.id==='mechanics'){
-  return `<section class="px-cat-entry px-mech-menu" aria-label="게임 기능 6묶음">
-   <div class="px-ce-head"><h2>붙일 기능부터 고릅니다</h2><span>순서대로 따라 할 필요 없이 지금 필요한 기능만 열어 봅니다</span></div>
-   <div class="px-mech-grid">${c.subs.map(([slug,title,about],i)=>`${link('topic/mechanics/'+slug,`<span class="px-mech-num">0${i+1}</span><span><b>${esc(title)}</b><small>${esc(about)}</small></span>${icon('chevron-right',16)}`)}`).join('')}</div>
-  </section>`
- }
- return taskRoute(c,group)
+ const checked=c.checked?`<p class="px-topic-checked">${icon('clock-3',15)}<span><b>무료 한도와 요금 확인일</b> ${c.checked[0]===c.checked[1]?c.checked[0]:c.checked.join(' ~ ')} · 학기를 시작하기 전에 각 글의 공식 문서에서 다시 확인합니다.</span></p>`:''
+ return `<div class="category px-step-cat">${pageIntro(c.name,c.lead,pair===-1?'':link('compare/'+pair,icon('columns-2',17)+'비교하기','soft'))}${checked}${tabs}${activeGroup?'':renderEntryBox(c)}<div class="px-step-flow">${bands}</div></div>`
 }
 
 function renderHybridBanners(o){
@@ -319,8 +349,18 @@ function mountHybrid(o,c){
   foldBtn.onclick=()=>{
    const open=foldNav.classList.toggle('is-open')
    foldBtn.setAttribute('aria-expanded',String(open))
-   foldBtn.textContent=open?'접기':(foldNav.classList.contains('px-step-rail')?'전체 단계 펼치기':'전체 주제 펼치기')
+   foldBtn.textContent=open?'접기':(foldNav.getAttribute('aria-label')==='단계별 이동'?'전체 단계 펼치기':'전체 주제 펼치기')
   }
+ }
+
+ // 분야 첫 화면의 찾는 방법 전환
+ const entryBox=main.querySelector('.px-entry')
+ if(entryBox){
+  const picks=[...entryBox.querySelectorAll('[data-entry]')],views=[...entryBox.querySelectorAll('[data-entry-view]')]
+  picks.forEach(b=>{b.onclick=()=>{
+   picks.forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+   views.forEach(v=>{v.hidden=v.dataset.entryView!==b.dataset.entry})
+  }})
  }
 
  // 1. 상위 탭 증상 진단 바

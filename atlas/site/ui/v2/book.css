@@ -45,19 +45,14 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 #main .heading h2{font-size:23px}
 #main .heading{flex-wrap:wrap}
 #main .section{margin-top:36px}
-#main .smalltabs,.chooseTabs{display:flex;flex-wrap:wrap;gap:7px;max-width:100%}
-#main .smalltabs a,#main .chooseTabs button{min-height:40px;padding:7px 15px;font-weight:var(--px-fw-medium);font-size:16px;border-radius:10px;line-height:1.4;white-space:normal;text-align:left}
-#main .smalltabs a:not(.chosen),#main .chooseTabs button[aria-pressed=false]{background:var(--soft);color:var(--px-line-dark)}
+#main .chooseTabs{display:flex;flex-wrap:wrap;gap:7px;max-width:100%}
+#main .chooseTabs button{min-height:40px;padding:7px 15px;font-weight:var(--px-fw-medium);font-size:16px;border-radius:10px;line-height:1.4;white-space:normal;text-align:left}
+#main .chooseTabs button[aria-pressed=false]{background:var(--soft);color:var(--px-line-dark)}
 #main .row a{padding:15px 2px;min-height:68px}
 #main .row small{line-height:1.47;margin-top:3px}
 #main .row strong{font-size:18px;font-weight:var(--px-fw-semibold);letter-spacing:-.02em}
 #main .rows{border-color:var(--px-bg-subtle)}
-#main .shelf{margin:30px 0 15px;padding:23px 25px 8px;background:linear-gradient(123deg,var(--px-surface-tint) 0%,var(--px-surface-tint) 62%);border:1px solid var(--px-raw-blue-100);border-radius:18px}
-#main .shelf .tabs button[aria-pressed=false]{background:white;box-shadow:inset 0 0 0 1px var(--px-raw-blue-100)}
-#main .shelf .heading{margin-bottom:14px}
-#main .shelf .heading h2{font-size:20px}
 #main .ranking{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);align-items:start;gap:clamp(22px,3vw,54px);border-block:1px solid var(--line);padding:23px 0;margin:17px 0 0}
-#main .shelf .ranking{border-bottom:none;padding:20px 0 12px}
 #main .ranking p{font-size:calc(var(--prose) - 1px);color:var(--px-line-dark);line-height:1.6;margin-top:10px}
 #main .ranking .qtext :is(h2,h3){font-size:21px;line-height:1.45}
 #main .ranking ol{display:block;margin:0;padding:0;list-style:none}
@@ -129,24 +124,23 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 .panelScroll [data-clear-history]{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px}
 #utility button:focus-visible,.rank button:focus-visible{outline:3px solid var(--px-accent);outline-offset:-3px}
 @media(min-width:1280px){#main{max-width:1280px}#main .row a{padding:14px 0}.navlinks a{font-size:17px;min-height:37px}}
-@media(max-width:1279px){#main .ranking{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}#main .shelf{padding:18px}.starts a{gap:9px}.starts a>svg:last-child{display:none}#main .rankline small{font-size:16px}}
+@media(max-width:1279px){#main .ranking{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}.starts a{gap:9px}.starts a>svg:last-child{display:none}#main .rankline small{font-size:16px}}
 @media(max-width:1023px){#bar{gap:9px;padding-inline:3vw}:root{--navH:60px}#main .row a{padding:15px 0}#main .ranking{gap:18px}#main .ranking .rankline> a>div{display:block}.ranking .rankline .vstars{margin-left:10px}}
-@media(max-width:767px){#main .ranking{grid-template-columns:minmax(0,1fr);gap:15px}#main .shelf{padding:16px 15px 4px}#main .ranking .qtext :is(h2,h3){font-size:19px}#main .ranking .rankline> a>div{display:grid}.ranking .rankline .vstars{margin:0}.starts a{font-size:15px}.starts a b{font-size:16px}.starts a small{display:none}.starts{padding:12px 0;margin-bottom:17px}.starts a{justify-content:center;padding:5px}.starts a>svg:first-child{width:19px}.starts a:first-child{padding-left:0}.starts a:last-child{padding-right:0}
+@media(max-width:767px){#main .ranking{grid-template-columns:minmax(0,1fr);gap:15px}#main .ranking .qtext :is(h2,h3){font-size:19px}#main .ranking .rankline> a>div{display:grid}.ranking .rankline .vstars{margin:0}.starts a{font-size:15px}.starts a b{font-size:16px}.starts a small{display:none}.starts{padding:12px 0;margin-bottom:17px}.starts a{justify-content:center;padding:5px}.starts a>svg:first-child{width:19px}.starts a:first-child{padding-left:0}.starts a:last-child{padding-right:0}
  #main .heading h2{font-size:21px}#main .resume{max-width:100%;font-size:14px}.homeHead{flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}
  #main.home .cover h2{font-size:31px}#main.home .lead p{font-size:17px}
  .rankReturn{gap:8px}.rankReturn strong{flex-direction:column;gap:1px;align-items:flex-end}
  #bar .searchbtn{width:40px;min-height:42px;min-width:40px;padding:0;justify-content:center;background:none;border:0}#bar .searchbtn span{display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#bar .searchbtn kbd{display:none}
  #bar .bare{min-width:38px}#bar{gap:5px}
  #main .situation{display:block;font-size:16px}#main .situation select{display:block;width:100%;margin-top:7px}
- #main .smalltabs a,#main .chooseTabs button{font-size:15px;padding:7px 10px}
- #main .shelf .heading h2{font-size:18px}
+ #main .chooseTabs button{font-size:15px;padding:7px 10px}
 }
 @media(max-width:767px){
  #utility,#utility[data-mode]{inset:auto 8px max(8px,env(safe-area-inset-bottom)) 8px;width:auto;max-height:calc(100vh - 22px);max-height:calc(100dvh - 22px)}
  #utility .grip{cursor:auto;padding:5px 12px 5px 18px}#utility .grip span svg{display:none}
 }
 @media(max-width:479px){
- #main .otherAreas{grid-template-columns:1fr}#main .shelf{margin:22px 0 10px}
+ #main .otherAreas{grid-template-columns:1fr}
  .starts a{flex-direction:column;gap:6px;text-align:center;min-height:63px}.starts a b{font-size:15px;letter-spacing:-.02em}.starts a>svg:first-child{width:21px}
  #main .dictRow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}#wordFilter{height:46px;padding:7px 10px}
  #main .ranking .rankline a{gap:8px;grid-template-columns:22px minmax(0,1fr) 13px}
@@ -184,7 +178,7 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 #main .publish.fieldcase>.tabs{color:var(--ink)}
 #main .ranking .qtext .textlink{padding:6px 0;display:inline-flex;width:auto;font-size:16px;margin-bottom:0;font-weight:var(--px-fw-medium)}
 #main .ranking .qtext .textlink svg{margin:0}
-@media(max-width:479px){.demoGrid{grid-template-columns:1fr 1fr;gap:18px 12px}.demoGrid b{font-size:16px}.demoGrid small{font-size:14px}#main .shelf .heading{padding:0}#main .ranking .qtext .textlink{margin-top:5px}#main .ranking{padding-top:15px}#main .ranking .rankline> a>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1px 8px}#main .rankline small{width:100%}}
+@media(max-width:479px){.demoGrid{grid-template-columns:1fr 1fr;gap:18px 12px}.demoGrid b{font-size:16px}.demoGrid small{font-size:14px}#main .ranking .qtext .textlink{margin-top:5px}#main .ranking{padding-top:15px}#main .ranking .rankline> a>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1px 8px}#main .rankline small{width:100%}}
 
 
 #main .term summary b{letter-spacing:.005em;font-variant-numeric:tabular-nums}

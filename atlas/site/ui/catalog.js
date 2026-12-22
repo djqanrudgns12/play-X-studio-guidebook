@@ -173,16 +173,7 @@ function pathways(){
 }
 function category(c,group){
  if(c.id==='lab')return pageIntro('실험실',c.lead)+`<div class="empty">${icon('flask-conical',32)}<h2>실험실</h2><p>분과원이 직접 만든 실험은 조작 전후의 차이와 재현 방법, 작은 화면과 키보드에서의 동작을 확인한 뒤 수록합니다.</p>${textAction('read/matter','가이드에 수록된 물리 시연 보기')}</div>`
- if(c.steps&&typeof renderStepCategory==='function')return renderStepCategory(c,group)
- const subs=allSubs(c.id),pair=PAIRS.findIndex(([,ids])=>ids.some(i=>item(i).cat===c.id))
- const entryPanel=typeof renderCategoryEntryPanel==='function'?renderCategoryEntryPanel(c,group):taskRoute(c,group)
- return `<div class="category">${pageIntro(c.name,c.lead,pair===-1?'':link('compare/'+pair,icon('columns-2',17)+'비교하기','soft'))}<nav class="tabs smalltabs${subs.length>=4?' px-fold-tabs':''}" aria-label="하위 영역">${['전체',...subs].map((t,i)=>link('topic/'+c.id+(i?'/'+c.subs[i-1][0]:''),(i&&c.steps?i+'. ':'')+t,+group===i?'chosen':'')).join('')}${subs.length>=4?'<button type="button" class="px-tabs-toggle" aria-expanded="false" data-tabs-toggle>전체 주제 펼치기</button>':''}</nav>
- ${entryPanel}${subs.map((s,i)=>{
- if(+group&&i!==+group-1)return ''
- const subset=members(c.id).filter(o=>o.sub===s)
- const [,,about,done]=c.subs[i]
- return `<section class="section">${subTitle((c.steps?`<span class="stepno">${i+1}단계</span>`:'')+s,`<small>${subset.length}편</small>`)}<p class="subabout">${esc(about)}</p>${done?`<p class="subdone">${icon('circle-check',18)}<span><b>다음으로 넘어가는 기준</b> ${esc(done)}</span></p>`:''}${subset[0].en?`<div class="genregrid">${subset.map(o=>link('read/'+o.id,`<div>${image(o.id,o.name+' 원리 시연 정지 화면')}<span>${icon('play',14)} 0:08</span></div><h3>${o.name} <small>${o.en}</small></h3>`)).join('')}</div><p class="fine">원리 시연 정지 화면 · Canvas 2D · Play-X Studio · 2026.12.21</p>`:`<div class="rows">${subset.map(o=>row(o)).join('')}</div>`}</section>`
- }).join('')}</div>`
+ return renderTopicCategory(c,group)
 }
 function flow(index=0){
  const [label,title,detail,path]=DATA.routes[index]

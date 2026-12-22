@@ -1929,4 +1929,12 @@ export const extras = {
  }
 }
 
-export const triage = []
+// 탭 첫 화면의 증상 고르기: [글, 그 글의 함정 번호]. 문장은 글의 함정에서 읽어 한 곳에만 둡니다.
+export const triage = [
+  ['godot', 1],
+  ['gdevelop', 0],
+  ['phaser', 1],
+  ['three', 1],
+  ['twine', 0],
+  ['matter', 0]
+]

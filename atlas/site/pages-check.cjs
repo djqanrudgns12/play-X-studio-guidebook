@@ -315,13 +315,54 @@ const runFreshGate = async () => {
     await p3.waitForFunction(()=>pathNow==='read/scope'&&!document.querySelector('main.lost'))
     assert.equal(scopeHits,2,'로더 재시도 네트워크 재요청 실패: '+scopeHits)
     await p3.unroute('**/entries/scope.js*')
-    // 일반 분야 상위 탭 진입 패널(deploy 관리 5단계 · mechanics 기능 6묶음 · backend 공유 4단계)
+    // 분야 첫 화면 9개: 묶음 띠, 증상 고르기, 글마다 한 줄, 찾는 방법 전환이 모두 채워져 있어야 합니다.
+    const topicIds=await p3.evaluate(()=>DATA.cats.filter(c=>c.subs.length).map(c=>c.id))
+    assert.equal(topicIds.length,9,'분야 수')
+    for(const width of [1440,390]){
+      await p3.setViewportSize({width,height:900})
+      for(const id of topicIds){
+        await p3.goto(base+'#topic/'+id)
+        await p3.waitForFunction(k=>pathNow==='topic/'+k&&document.querySelector('.px-step-band'),id)
+        const shown=await p3.evaluate(k=>{
+          const c=cat(k),q=s=>[...document.querySelectorAll('#main '+s)]
+          return {bands:q('.px-step-band').length,subs:c.subs.length,links:new Set(q('.px-step-band a[href^="#read/"]').map(a=>a.hash)).size,articles:members(k).length,
+            guides:q('.px-step-gate').filter(e=>e.textContent.trim().length>20).length,facts:q('.px-row-fact').length,withFact:c.steps?0:members(k).filter(o=>o.fact).length,
+            symptoms:q('.px-triage-btn').length,lost:DATA.triage[k].filter(s=>item(s.target)?.cat!==k||!s.cause||!s.action).length,
+            services:!!q('.px-topic-checked').length===!!c.checked,over:document.documentElement.scrollWidth-innerWidth,empty:/undefined|\[object/.test(q('.category')[0].innerText)}
+        },id)
+        const label=id+' '+width+' '+JSON.stringify(shown)
+        assert.equal(shown.bands,shown.subs,'묶음 띠 수 '+label)
+        assert.equal(shown.links,shown.articles,'글 목록 누락 '+label)
+        assert.equal(shown.guides,shown.subs,'판단 문장 누락 '+label)
+        assert.equal(shown.facts,shown.withFact,'글 한 줄 요약 누락 '+label)
+        assert(shown.symptoms===6&&!shown.lost,'증상 고르기 '+label)
+        assert(shown.services&&!shown.empty&&shown.over<=1,'확인일·빈 값·가로 넘침 '+label)
+        // 찾는 방법을 모두 눌러 보고, 한 번에 하나만 보이며 내용이 비지 않는지 봅니다.
+        const picks=p3.locator('.px-entry-tabs button')
+        for(let i=0;i<await picks.count();i++){
+          await picks.nth(i).click()
+          const views=await p3.evaluate(()=>[...document.querySelectorAll('[data-entry-view]')].filter(v=>v.offsetHeight>0).map(v=>[v.dataset.entryView,v.querySelectorAll('a,button').length]))
+          assert(views.length===1&&views[0][0]===await picks.nth(i).getAttribute('data-entry')&&views[0][1]>=4,'찾는 방법 전환 '+label+JSON.stringify(views))
+          assert(await p3.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'찾는 방법 가로 넘침 '+label)
+        }
+        if(await picks.count())await p3.click('.px-entry-tabs [data-entry="triage"]')
+        await p3.locator('.px-triage-btn').nth(5).click()
+        const target=await p3.evaluate(k=>DATA.triage[k][5].target,id)
+        assert.equal(await p3.locator('.px-triage-rx a').getAttribute('href'),'#read/'+target,'증상에서 여는 글 '+label)
+      }
+    }
+    await p3.setViewportSize({width:1440,height:900})
+    // 상황별 추천은 상자 안에서 다른 상황으로 바꿔도 그 자리에서 바뀝니다.
+    await p3.goto(base+'#topic/engine')
+    await p3.waitForFunction(()=>pathNow==='topic/engine'&&document.querySelectorAll('.px-entry .chooseTabs button').length>=4)
+    await p3.locator('.px-entry .chooseTabs button').nth(1).click()
+    await p3.waitForFunction(()=>document.querySelectorAll('.px-entry .chooseTabs button')[1]?.getAttribute('aria-pressed')==='true'&&document.querySelectorAll('.px-entry .rankline').length>=2)
     await p3.goto(base+'#topic/deploy')
     await p3.waitForFunction(()=>pathNow==='topic/deploy'&&document.querySelectorAll('.px-spectrum-grid li').length===5)
     await p3.goto(base+'#topic/mechanics')
-    await p3.waitForFunction(()=>pathNow==='topic/mechanics'&&document.querySelectorAll('.px-mech-grid a').length===6)
+    await p3.waitForFunction(()=>pathNow==='topic/mechanics'&&document.querySelectorAll('.px-scene-strip a').length>=5)
     await p3.goto(base+'#topic/backend')
-    await p3.waitForFunction(()=>pathNow==='topic/backend'&&document.querySelectorAll('.px-cat-entry .flow button').length>=4)
+    await p3.waitForFunction(()=>pathNow==='topic/backend'&&document.querySelectorAll('.px-entry .flow button').length>=4)
     // Phase 5: 오류 메시지 사전 (#errors · #errors/<slug>) + ⌘K 오류 문구 붙여넣기 정규화 매칭
     await p3.goto(base+'#lexicon')
     await p3.waitForFunction(()=>pathNow==='lexicon')

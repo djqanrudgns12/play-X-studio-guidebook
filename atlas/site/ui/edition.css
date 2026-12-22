@@ -37,7 +37,7 @@
 .comparison .duo img.compimg{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:13px}
 #main .resources{margin-top:30px}.resources .ref:last-child{margin-bottom:12px}
 #deeper{scroll-margin-top:calc(var(--navH) + 20px)}.essay summary span{line-height:1.4}
-.twopoints{align-items:stretch}.twopoints p{line-height:1.68}.navlinks a span{line-height:1.34}.category .smalltabs{row-gap:9px}
+.twopoints{align-items:stretch}.twopoints p{line-height:1.68}.navlinks a span{line-height:1.34}
 #results a small{line-height:1.38}#find{max-height:min(76vh,680px);max-height:min(76dvh,680px)}
 #results{overscroll-behavior:contain;max-height:calc(76dvh - 72px)}
 @media(min-width:1024px) and (max-width:1279px){.miniature{left:40%}.cover{min-height:294px}.lead{padding:25px 0 25px 28px}.lead p{font-size:16px}.lead h2{font-size:31px}}

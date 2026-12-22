@@ -56,11 +56,6 @@ const introCards=[['topic/basics','list-checks','바이브 코딩 6단계','만�
 function startLinks(){
  return `<div class="starts">${introCards.map(([path,i,title,sub])=>link(path,icon(i,23)+`<span><b>${title}</b><small>${sub}</small></span>`+icon('chevron-right',16))).join('')}</div>`
 }
-function taskRoute(c,group){
- const groups=routeChoices[c.id]
- if(!groups||group)return ''
- return `<section class="shelf">${subTitle('어떤 상황입니까?',textAction('recommend/'+groups[0],'전체 '+groups.length+'개 상황'))}${ranked(groups[0],groups)}</section>`
-}
 function promptCard(o){
  const example=o.practice?.prompt||o.prompt||o.project?.prompt
  if(!example)return ''

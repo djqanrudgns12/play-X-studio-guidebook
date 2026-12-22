@@ -19,6 +19,8 @@ const filenames=['entries','styles','fonts','engines','images','models','scripts
 for(const folder of release?filenames:[...filenames,'offline'])fs.mkdirSync(out(folder),{recursive:true})
 const preview=process.argv.includes('--draft')&&!release
 const include=(p,def)=>preview&&!fs.existsSync(p)?def:read(p)
+// 목록 줄에 붙일 이름표: 그 글에만 있는 부품(오해 풀이 · 요청 사례 · 이름 있는 비교표)만 적습니다.
+const moduleTag=o=>o.extras?.clinic?(o.extras.clinic.mode==='myth'?'오해와 실제':'클리닉'):o.extras?.panel?.rail||''
 const data=assemble(),icons={},art={},widths={},chapters=[],entries={},refs={}
 const target='es2020',compiler={charset:'utf8',target,minify:true,legalComments:'inline'}
 const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/hybrid','v2/plates','v2/follow','v2/footer','v2/shell','app','v2/reading-state','v2/chat-store','v2/chat-search','v2/chat','v2/pet'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
@@ -86,14 +88,21 @@ for(const o of data.items){
  const flags=[]
  if(o.extras?.meta?.sunset)flags.push('sunset')
  if(o.extras?.meta?.notice?.kind)flags.push(o.extras.meta.notice.kind)
- const chap={id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay,badge:o.extras?.badge||''}
+ const chap={id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay,badge:o.extras?.badge||moduleTag(o)}
  if(o.extras?.depth)chap.depth=o.extras.depth
+ const fact=['free','pick','decide'].find(k=>o.extras?.quick?.[k])
+ if(fact)chap.fact=[fact,o.extras.quick[fact]]
  if(o.extras?.scope)chap.scope=o.extras.scope
  if(o.extras?.observe?.[0])chap.obs=o.extras.observe[0].control+' · '+stripMarkup(o.extras.observe[0].see)
  if(flags.length)chap.flags=flags
  chapters.push(chap)
 }
 data.items=chapters
+// 서비스 글이 여럿인 분야는 무료 한도와 요금을 언제 확인했는지 탭 첫 화면에 적습니다.
+for(const c of data.cats){
+ const days=[...new Set(Object.values(entries).filter(o=>o.cat===c.id&&o.extras?.kind==='service').map(o=>o.extras.meta?.checked).filter(Boolean))].sort()
+ if(days.length)c.checked=[days[0],days.at(-1)]
+}
 // 용어는 첫 화면에 싣지 않습니다. 글에 보일 용어는 글 파일에 넣고, 전체 요약(terms.js)은 백과·검색·질문을 열 때,
 // 뜻·예시·차이·요청 문장은 용어를 펼칠 때 분야별 파일(lexicon-0.js부터)로 받습니다.
 const termList=terms.map(termCard)
@@ -200,7 +209,7 @@ if(fs.existsSync(brandDir)){
   ]
  },null,2)+'\n')
 }
-const iconNames=new Set([...data.cats.map(c=>c.icon),'users','square','flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files','wrench','send','shield-check','circle-x','stethoscope','terminal','refresh-cw','sliders-horizontal','file-check','life-buoy','sparkles',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
+const iconNames=new Set([...data.cats.flatMap(c=>[c.icon,...c.subs.map(s=>s[4])]),'users','square','flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files','wrench','send','shield-check','circle-x','stethoscope','terminal','refresh-cw','sliders-horizontal','file-check','life-buoy','sparkles',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
 for(const name of iconNames){
  const f='node_modules/lucide/dist/esm/icons/'+name+'.mjs'
  const list=(await import(pathToFileURL(path.resolve(f)).href)).default

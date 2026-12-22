@@ -34,7 +34,7 @@ code_refs:
 | 구분 | 대상 필드 | 규칙 |
 | --- | --- | --- |
 | **강조 허용 (`rich`)** | `howto.steps[][1]`, `howto.traps[][1]`, `essay[][1]`, `clinic.intro`, `cases[].bugs[]`, `cases[].verify[]`, `cases[].whyBody`, `builder.intro`, `builder.slots[].miss`, `builder.ready`, `panel.intro`, `panel.rows[][1..]`, `checks[][1]`, `trapsDetail[].cause/fix/verify`, `promptCheck`, `stepTriage[].cause/action` · **신규** `observe[].see`, `traps[].cause/fix/verify`, `meta.notice.text` | 한 항목당 `**강조**` 1~2개. 짝이 맞지 않으면 빌드 실패. |
-| **Plain-Only (`esc`, 마크업 금지)** | `name`, `lead`, `fit`, `risk`, `prompt`, `howto.steps[][0]`, `howto.traps[][0]`, `tree.mjs` 제목·설명·통과기준, `badge`, `quick.*`, `clinic.title`, `cases[].label/bad/good/whyTitle`, `builder.title/rail/fallback`, `slots[].label/text`, `panel.title/rail`, `panel.cols[]`, `panel.rows[][0]`, `checks[][0]`, `stepTriage[].label` · **신규** `kind`, `depth`, `scope`, `meta.version`, `meta.checked`, `meta.sunset.*`, `observe[].control`, `traps[].symptom` | `**`·`` ` ``가 있으면 빌드가 실패합니다. 목록·비교·복사문·색인에 기호가 새는 사고를 막습니다. |
+| **Plain-Only (`esc`, 마크업 금지)** | `name`, `lead`, `fit`, `risk`, `prompt`, `howto.steps[][0]`, `howto.traps[][0]`, `tree.mjs` 제목·설명·판단 문장, `badge`, `quick.*`, `clinic.title`, `cases[].label/bad/good/whyTitle`, `builder.title/rail/fallback`, `slots[].label/text`, `panel.title/rail`, `panel.cols[]`, `panel.rows[][0]`, `checks[][0]`, `stepTriage[].label` · **신규** `kind`, `depth`, `scope`, `meta.version`, `meta.checked`, `meta.sunset.*`, `observe[].control`, `traps[].symptom` | `**`·`` ` ``가 있으면 빌드가 실패합니다. 목록·비교·복사문·색인에 기호가 새는 사고를 막습니다. |
 
 - 신규 키는 **기본적으로 마크업 금지**이고, 위 표의 강조 허용 칸만 예외입니다.
 - **금지 글리프**: 서브셋 서체에 없는 이모지·원문자(`[✅❌⚠①②③④⑤]`)는 모든 필드에서 빌드 오류입니다. 상태·번호는 Lucide 인라인 SVG와 일반 숫자(`1`, `1.1`)로 표현합니다.
@@ -66,6 +66,12 @@ code_refs:
 | `meta` | 신규 | `{ version?, checked, sunset?, notice? }` | 4.4절 |
 | `observe` | 신규 | `[{ control, see }]` 3개 이하 | `concept` 시연 관찰 포인트. `control`은 시연 화면에 실제로 있는 조작부 이름과 같아야 하며 브라우저 검사가 확인 |
 | `traps` | 신규 | `[{ symptom, cause, fix, verify, link? }]` | `howto`가 **없는** 글의 독립 트러블슈터. `howto`가 있는 글은 `howto.traps` + `trapsDetail`을 씁니다 |
+
+### 3.3 분야 첫 화면에 쓰는 문장
+- `tree.mjs`의 소분류는 `[id, 이름, 글 목록, 이 묶음에서 얻는 것, 판단 문장, 아이콘]`입니다. 판단 문장은 순서가 있는 분야에서 "여기까지 됐으면 다음으로"를, 나머지 분야에서 **독자가 지금 놓인 상황**을 한 문장으로 적습니다.
+  - 좋은 예: "완성한 웹 퀴즈를 교실 PC에 설치해 실행하려고 합니다."
+  - 나쁜 예: "데스크톱 앱 도구를 알아봅니다."(누가 언제 보는지 없음)
+- `fields/<분야>.mjs`의 `triage`는 `['글 id', 함정 번호]` 6개입니다. 글 밖에서 읽어도 뜻이 통하는 함정을 고르고, 묶음마다 하나 이상 고르게 넣습니다.
 
 ## 4. 글 성격(`kind`) × 깊이(`depth`)
 ### 4.1 `quick` 세 칸: `kind`별 고정 키

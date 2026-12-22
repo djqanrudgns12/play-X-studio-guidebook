@@ -1576,8 +1576,7 @@ body.gate-open #siteFooter.px-footer {
   font-size: var(--px-fs-body);
 }
 
-#main .howto .howdone,
-#main .subdone {
+#main .howto .howdone {
   display: flex;
   align-items: flex-start;
   gap: var(--px-raw-space-2);
@@ -1592,8 +1591,7 @@ body.gate-open #siteFooter.px-footer {
   font-size: var(--px-fs-body);
 }
 
-#main .howdone svg,
-#main .subdone svg {
+#main .howdone svg {
   flex: none;
   margin-top: 4px;
   color: var(--px-success);
@@ -1666,33 +1664,6 @@ body.gate-open #siteFooter.px-footer {
 }
 
 /* 분야 화면 · 소분류 설명과 단계 표시 */
-#main .stepno {
-  margin-right: var(--px-raw-space-2);
-  color: var(--px-accent);
-}
-
-#main .subabout {
-  margin: 0 0 var(--px-raw-space-2);
-  color: var(--px-text-secondary);
-  font-size: var(--px-fs-body);
-}
-
-#main .subdone {
-  margin: 0 0 var(--px-raw-space-3);
-  color: var(--px-text-secondary);
-  font-size: var(--px-fs-label);
-}
-
-#main .subdone svg {
-  margin-top: 2px;
-}
-
-#main .subdone b {
-  margin-right: var(--px-raw-space-1);
-  color: var(--px-text-primary);
-  font-weight: var(--px-fw-semibold);
-}
-
 @media (max-width: 767px) {
   #main .howto {
     padding: var(--px-raw-space-5) var(--px-raw-space-4);
@@ -2149,12 +2120,210 @@ body.gate-open #siteFooter.px-footer {
   flex: none;
 }
 
+/* 4-1. 순서가 없는 8개 분야: 고르기 상자의 전환 단추 · 판단 문장 · 한 줄 요약 · 시연 표시 */
+.px-entry-tabs {
+  margin: 0 0 var(--px-raw-space-5);
+}
+
+.px-entry-view[hidden] {
+  display: none;
+}
+
+.px-entry-note {
+  margin-bottom: var(--px-raw-space-3);
+  font-size: var(--px-fs-label);
+  line-height: 1.55;
+  color: var(--px-text-secondary);
+}
+
+.px-entry-more {
+  margin-top: var(--px-raw-space-4);
+  padding-top: var(--px-raw-space-2);
+  border-top: 1px solid var(--px-line-hairline);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.px-entry-more a {
+  min-height: var(--px-touch-min);
+}
+
+#main .px-entry .ranking {
+  border-block: 0;
+  padding: 0;
+  margin-top: var(--px-raw-space-5);
+}
+
+#main .px-entry .ranking .rankline + .rankline {
+  border-top-color: var(--px-line-hairline);
+}
+
+#main .px-entry .chooseTabs button {
+  min-height: var(--px-touch-min);
+  font-size: var(--px-fs-label);
+}
+
+#main .px-entry .tabs button[aria-pressed="false"] {
+  background: var(--px-bg-canvas);
+  color: var(--px-text-primary);
+}
+
+.px-entry .flow {
+  margin: 0;
+}
+
+.px-entry .flow h2 {
+  font-size: var(--px-fs-callout);
+  font-weight: var(--px-fw-bold);
+  margin-bottom: var(--px-raw-space-3);
+}
+
+.px-scene-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(148px, 100%), 1fr));
+  gap: var(--px-raw-space-3);
+}
+
+.px-scene-strip a {
+  display: block;
+  min-width: 0;
+  padding: var(--px-raw-space-2) var(--px-raw-space-2) var(--px-raw-space-3);
+  border-radius: var(--px-radius-md);
+  background: var(--px-bg-canvas);
+  border: 1px solid transparent;
+  transition: border-color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-scene-strip a:hover {
+  border-color: var(--px-accent);
+}
+
+.px-scene-strip img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.95;
+  object-fit: cover;
+  border-radius: var(--px-radius-sm);
+}
+
+.px-scene-strip span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--px-raw-space-2);
+  margin-top: var(--px-raw-space-2);
+  color: var(--px-accent);
+}
+
+.px-scene-strip b {
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+}
+
+.px-scene-strip small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--px-fs-caption);
+  line-height: 1.5;
+  color: var(--px-text-secondary);
+}
+
+.px-topic-checked {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--px-raw-space-2);
+  font-size: var(--px-fs-label);
+  line-height: 1.55;
+  color: var(--px-text-secondary);
+}
+
+.px-topic-checked svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--px-accent);
+}
+
+.px-topic-checked b {
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+}
+
+.px-step-gate.is-when {
+  background: var(--px-bg-grouped);
+}
+
+.px-step-gate.is-when svg,
+.px-step-gate.is-when b {
+  color: var(--px-accent);
+}
+
+.px-row-tag.is-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--px-bg-grouped);
+  color: var(--px-text-secondary);
+}
+
+.px-row-body .px-flag-tag {
+  margin-left: 0;
+}
+
+.px-row-fact {
+  display: flex;
+  align-items: baseline;
+  gap: var(--px-raw-space-2);
+  margin-top: var(--px-raw-space-1);
+  font-size: var(--px-fs-caption);
+  line-height: 1.5;
+  color: var(--px-text-secondary);
+}
+
+.px-row-fact b {
+  flex: none;
+  font-weight: var(--px-fw-semibold);
+  color: var(--px-accent);
+}
+
+.px-step-scenes .genregrid {
+  gap: var(--px-raw-space-5) var(--px-raw-space-4);
+}
+
+.px-step-scenes .genregrid h3 {
+  margin: var(--px-raw-space-2) 0 0;
+  font-size: var(--px-fs-body);
+}
+
+@media (min-width: 768px) {
+  .px-scene-strip {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .px-step-scenes .genregrid {
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  }
+}
+
 /* Stripe 2단은 1280px 이상 넓은 화면에서만 적용 (칸당 충분한 폭 확보) */
 @media (min-width: 1280px) {
   .px-step-grid {
     grid-template-columns: minmax(260px, 37%) minmax(0, 1fr);
     gap: var(--px-raw-space-8);
     align-items: start;
+  }
+
+  /* 글이 많은 묶음에서 제목과 판단 문장이 목록을 따라 내려옵니다. */
+  .px-step-grid:not(.is-scenes) .px-step-info {
+    position: sticky;
+    top: calc(var(--px-topbar-h) + var(--px-raw-space-5));
+  }
+
+  /* 시연 그림이 있는 묶음은 그림이 작아지지 않도록 한 열로 둡니다. */
+  .px-step-grid.is-scenes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--px-raw-space-5);
   }
 }
 
@@ -3103,38 +3272,7 @@ body.gate-open #siteFooter.px-footer {
   }
 }
 
-/* 일반 분야 진입 패널 (배포 관리 5단계 · 기능 6묶음) */
-.px-cat-entry {
-  margin: var(--px-raw-space-5) 0 var(--px-raw-space-6);
-}
-
-.px-deploy-spectrum,
-.px-mech-menu {
-  padding: var(--px-raw-space-5) var(--px-raw-space-6);
-  border-radius: var(--px-radius-lg);
-  background: var(--px-bg-grouped);
-}
-
-.px-ce-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--px-raw-space-2);
-  margin-bottom: var(--px-raw-space-4);
-}
-
-.px-ce-head h2 {
-  font-size: var(--px-fs-title3);
-  font-weight: var(--px-fw-bold);
-  color: var(--px-text-primary);
-}
-
-.px-ce-head span {
-  font-size: var(--px-fs-caption);
-  color: var(--px-text-muted);
-}
-
+/* 배포 분야 고르기: 관리 범위 5단계 */
 .px-spectrum-grid {
   list-style: none;
   margin: 0;
@@ -3187,61 +3325,6 @@ body.gate-open #siteFooter.px-footer {
   font-size: var(--px-fs-caption);
   color: var(--px-text-secondary);
   line-height: 1.45;
-}
-
-.px-mech-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--px-raw-space-2);
-}
-
-.px-mech-grid a {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: var(--px-raw-space-3);
-  min-height: var(--px-touch-min);
-  padding: var(--px-raw-space-3) var(--px-raw-space-4);
-  border-radius: var(--px-radius-md);
-  background: var(--px-bg-canvas);
-  border: 1px solid var(--px-line-hairline);
-  text-align: left;
-  transition: border-color var(--px-dur-hover) var(--px-ease);
-}
-
-.px-mech-grid a:hover {
-  border-color: var(--px-accent);
-}
-
-.px-mech-num {
-  flex: none;
-  font-size: var(--px-fs-caption);
-  font-weight: var(--px-fw-bold);
-  font-variant-numeric: tabular-nums;
-  color: var(--px-accent);
-  padding-top: 2px;
-}
-
-.px-mech-grid b {
-  display: block;
-  font-size: var(--px-fs-label);
-  font-weight: var(--px-fw-semibold);
-  color: var(--px-text-primary);
-}
-
-.px-mech-grid small {
-  display: block;
-  margin-top: 2px;
-  font-size: var(--px-fs-caption);
-  color: var(--px-text-secondary);
-  line-height: 1.45;
-}
-
-.px-mech-grid a > svg {
-  margin-left: auto;
-  color: var(--px-text-placeholder);
-  flex: none;
-  align-self: center;
 }
 
 /* #compare 최상단 versus 결정 요약 */
@@ -3391,10 +3474,6 @@ body.gate-open #siteFooter.px-footer {
   .px-spectrum-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .px-mech-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 767px) {
@@ -3447,13 +3526,7 @@ body.gate-open #siteFooter.px-footer {
     padding: var(--px-raw-space-4);
   }
 
-  .px-deploy-spectrum,
-  .px-mech-menu {
-    padding: var(--px-raw-space-4);
-  }
-
-  .px-spectrum-grid,
-  .px-mech-grid {
+  .px-spectrum-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -4092,7 +4165,7 @@ body.gate-open #siteFooter.px-footer {
   .px-chk-box,
   .px-inline-toc button,
   .px-spectrum-grid li a,
-  .px-mech-grid a,
+  .px-scene-strip a,
   .px-lex-switch a,
   .px-err-pill,
   .px-err-row,
