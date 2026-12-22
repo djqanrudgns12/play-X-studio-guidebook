@@ -325,6 +325,13 @@ const runFreshGate = async () => {
     // Phase 5: 오류 메시지 사전 (#errors · #errors/<slug>) + ⌘K 오류 문구 붙여넣기 정규화 매칭
     await p3.goto(base+'#lexicon')
     await p3.waitForFunction(()=>pathNow==='lexicon')
+    // 다른 용어의 별칭과 이름이 겹쳐도 주소에 적은 용어가 맨 앞에서 펼쳐집니다.
+    for(const term of ['Git','Commit','HEAD']){
+      await p3.goto(base+'#lexicon/'+term)
+      await p3.waitForFunction(n=>document.querySelector('.termExact details.term')?.dataset.term===n&&document.querySelector('.termExact details.term').open,term)
+    }
+    await p3.goto(base+'#lexicon')
+    await p3.waitForFunction(()=>pathNow==='lexicon')
     await p3.click('.px-lex-switch a[href="#errors"]')
     await p3.waitForFunction(()=>pathNow==='errors'&&window.PX_ERRORS&&document.querySelectorAll('.px-err-row').length>=60)
     const errTotal=await p3.locator('.px-err-row').count()
