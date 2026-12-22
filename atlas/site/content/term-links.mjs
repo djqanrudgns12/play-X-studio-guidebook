@@ -6,7 +6,10 @@ const star=t=>t.star||3
 export function keyTerms(entry,terms){
  const matches=terms.filter(t=>t.id===entry.id)
  const context=plain([entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' '))
- const named=t=>t.term.length>1&&(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
+ // pass·static·let처럼 소문자 한 낱말인 문법 용어는 보통 낱말과 겹치므로, 글에서 코드로 적었을 때만 잇습니다.
+ const raw=[entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' ')].join(' ')
+ const keyword=t=>t.group==='프로그래밍 기초'&&/^[a-z]+$/.test(t.term)
+ const named=t=>t.term.length>1&&(!keyword(t)||raw.includes('`'+t.term+'`'))&&(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
   ||(t.ko.length>1&&context.includes(t.ko)))
  const said=new Set(terms.filter(named))
  for(const t of said)if(t.id!==entry.id&&star(t)>=3)matches.push(t)
@@ -23,4 +26,4 @@ const inLead=(sentence,word)=>{
  return k>=0&&!/[a-z]/.test(s.charAt(k-1)+s.charAt(k+a.length))
 }
 // 첫 문장에 나온 용어 두 개는 제목 아래에서 바로 풀이합니다.
-export const leadTerms=(o,terms)=>terms.filter(t=>star(t)>=3&&[t.term,...t.aka].some(a=>a&&a.length>1&&a.length<32&&inLead(o.lead,a))&&t.term.toLowerCase()!==o.name.toLowerCase()).sort((a,b)=>(b.id===o.id)-(a.id===o.id)||(b.star||0)-(a.star||0)).slice(0,2).map(t=>[t.term,t.short])
+export const leadTerms=(o,terms)=>terms.filter(t=>star(t)>=3&&!(t.group==='프로그래밍 기초'&&/^[a-z]+$/.test(t.term))&&[t.term,...t.aka].some(a=>a&&a.length>1&&a.length<32&&inLead(o.lead,a))&&t.term.toLowerCase()!==o.name.toLowerCase()).sort((a,b)=>(b.id===o.id)-(a.id===o.id)||(b.star||0)-(a.star||0)).slice(0,2).map(t=>[t.term,t.short])
