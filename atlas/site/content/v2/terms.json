@@ -17788,7 +17788,7 @@
   {
     "term": "Pixel",
     "ko": "픽셀(화소)",
-    "meaning": "디지털 화면이나 래스터 이미지를 격자 형태로 나눌 때 하나의 색을 담는 최소 단위입니다. 가로와 세로 픽셀 수가 많을수록 선과 글자가 또렷해집니다.",
+    "meaning": "픽셀은 화면이나 그림을 격자로 나눴을 때 색을 담는 한 칸입니다. 같은 크기로 보여 줄 때 원본에 픽셀이 많으면 가는 선을 더 세밀하게 표현할 수 있습니다.",
     "id": "raster",
     "aka": [
       "화소",
@@ -17806,7 +17806,8 @@
     "short": "화면을 이루는 가장 작은 색상 점 단위",
     "example": "32x32 픽셀 크기로 학급 퀴즈 앱의 캐릭터 아이콘을 그립니다.",
     "contrast": "벡터의 수학적 도형과 달리 픽셀은 크게 확대하면 계단 모양이 보입니다.",
-    "say": "캐릭터 아이콘을 32x32 Pixel 크기로 선명하게 그려 주세요."
+    "say": "캐릭터 아이콘을 32x32 Pixel 크기로 선명하게 그려 주세요.",
+    "seen": "그림판 크기 조정의 픽셀 단위"
   },
   {
     "term": "Resolution",
@@ -17827,13 +17828,14 @@
     "era": "core",
     "short": "화면이나 이미지의 가로·세로 픽셀 수",
     "example": "교실 전자칠판에 맞춰 게임 캔버스 해상도를 1920x1080으로 잡습니다.",
-    "contrast": "해상도는 전체 픽셀 개수이고, 화면 비율은 가로와 세로의 비율만 뜻합니다.",
-    "say": "게임 기준 Resolution을 1280x720으로 고정하고 비율에 맞게 늘려 주세요."
+    "contrast": "해상도는 가로와 세로의 픽셀 수이고, 화면 비율은 두 수의 비입니다. 1280×720과 1920×1080은 모두 16:9입니다.",
+    "say": "게임 기준 Resolution을 1280x720으로 고정하고 비율에 맞게 늘려 주세요.",
+    "seen": "Blender 출력 설정의 Resolution X·Y"
   },
   {
     "term": "SVG",
     "ko": "확장 가능 벡터 그래픽",
-    "meaning": "점의 색 대신 선, 원, 곡선의 수학 좌표를 XML 텍스트로 기록하는 웹 표준 벡터 이미지 형식입니다. 전자칠판이나 고해상도 모니터로 아무리 확대해도 글자와 도형 선이 전혀 깨지지 않고 파일 크기도 작습니다.",
+    "meaning": "점과 선, 곡선을 XML로 기록해 브라우저가 표시 크기에 맞춰 그리는 그림 형식입니다. 같은 아이콘을 버튼과 전자칠판에서 크기만 바꿔 쓸 수 있습니다.",
     "id": "svg",
     "aka": [
       "Scalable Vector Graphics",
@@ -17850,10 +17852,11 @@
     "sub": "2D 그래픽",
     "star": 5,
     "era": "core",
-    "short": "확대해도 깨지지 않는 수학 좌표 기반 벡터 이미지",
+    "short": "선과 도형을 XML로 기록하는 웹 벡터 이미지 형식",
     "example": "게임 안의 하트 아이콘, 지도 화살표, 도형 버튼을 SVG로 넣으면 휴대폰부터 86인치 전자칠판까지 테두리가 한결같이 선명합니다.",
-    "contrast": "사진이나 복잡한 붓질 그림에는 적합하지 않으며, 수천 개 SVG 도형을 매 프레임 움직이면 브라우저 DOM 재계산 부담 때문에 Canvas 2D나 WebGL보다 훨씬 느려집니다.",
-    "say": "아이콘이 고해상도에서도 선명하게 인라인 SVG로 바꿔 주세요."
+    "contrast": "사진은 JPEG 같은 래스터 형식이 알맞습니다. SVG도 경로가 많아지면 파일이 커지고 화면을 다시 그리는 시간이 늘 수 있습니다.",
+    "say": "아이콘이 고해상도에서도 선명하게 인라인 SVG로 바꿔 주세요.",
+    "seen": "아이콘 파일 .svg와 웹 화면의 <svg> 태그"
   },
   {
     "term": "Blend Mode",
@@ -17870,17 +17873,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "위아래 겹친 레이어의 색을 섞는 계산 방식",
     "example": "마법 이펙트 스프라이트에 Add 블렌드 모드를 적용해 밝게 빛나게 합니다.",
     "contrast": "투명도(Alpha)는 덮어쓰는 비율만 바꾸고, 블렌드 모드는 색 계산식 자체를 바꿉니다.",
-    "say": "폭발 이펙트 레이어의 Blend Mode를 Add로 바꿔 빛나게 해 주세요."
+    "say": "폭발 이펙트 레이어의 Blend Mode를 Add로 바꿔 빛나게 해 주세요.",
+    "seen": "그림 편집기의 레이어 혼합 모드 Multiply"
   },
   {
     "term": "Pivot / Anchor Point",
     "ko": "피벗 / 기준점",
-    "meaning": "스프라이트, UI 요소, 3D 모델이 회전하거나 배치될 때 기준이 되는 점입니다. 캐릭터는 발바닥 중앙에, 회전하는 문은 경첩 끝에 두어야 어색하지 않습니다.",
+    "meaning": "피벗은 물체를 돌리거나 크기를 바꿀 때 중심이 되는 점입니다. 앵커는 도구에 따라 그림의 기준점이나 부모 영역 안에서 배치할 위치를 가리킵니다.",
     "id": "sprites",
     "aka": [
       "Origin",
@@ -17888,17 +17892,18 @@
       "중심점"
     ],
     "ref": [
-      "Unity 매뉴얼 · Sprite Editor Pivot",
-      "https://docs.unity3d.com/Manual/index.html"
+      "Unity UI · Rect Transform (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.ugui@2.0/manual/class-RectTransform.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "오브젝트가 위치·회전·크기 변환할 때 중심이 되는 기준 좌표",
-    "example": "캐릭터 스프라이트 기준점을 발밑(0.5, 1)으로 맞춰 바닥 타일에 정확히 서게 합니다.",
-    "contrast": "좌표(Position)는 화면 속 위치이고, 피벗은 오브젝트 자체의 어느 지점을 그 좌표에 맞출지 정합니다.",
-    "say": "캐릭터 스프라이트의 Pivot을 발바닥 중앙(origin 0.5, 1)으로 맞춰 주세요."
+    "short": "그림을 돌리거나 부모 영역에 배치할 때 쓰는 기준점",
+    "example": "Unity에서 출석부 표지의 피벗을 왼쪽 모서리에 두어 책처럼 열리게 합니다.",
+    "contrast": "Unity UI의 Anchors는 부모 사각형에서 잡는 기준이고 Pivot은 요소 자체에서 잡는 회전 중심입니다.",
+    "say": "Unity에서 문짝의 Pivot을 경첩이 달린 왼쪽 변 가운데로 옮겨 주세요.",
+    "seen": "Unity Rect Transform의 Pivot과 Anchors"
   },
   {
     "term": "Pixel Art",
@@ -17920,7 +17925,8 @@
     "short": "작은 격자 위의 픽셀을 하나씩 찍어 그리는 화풍",
     "example": "수업용 RPG 게임의 주인공과 몬스터를 16x16 픽셀 아트로 제작합니다.",
     "contrast": "일반 래스터 그림은 픽셀이 안 보이게 그리지만, 픽셀 아트는 점의 형태를 살립니다.",
-    "say": "레트로 분위기 나게 캐릭터를 16x16 Pixel Art 스타일로 그려 주세요."
+    "say": "레트로 분위기 나게 캐릭터를 16x16 Pixel Art 스타일로 그려 주세요.",
+    "seen": "도트 게임 설정 pixelArt: true"
   },
   {
     "term": "RGB / HSL",
@@ -17943,7 +17949,8 @@
     "short": "화면에 색을 숫자로 지정하는 대표 두 모델",
     "example": "버튼에 마우스를 올릴 때 HSL의 명도만 10% 낮춰 호버 색을 만듭니다.",
     "contrast": "RGB는 기기가 빛을 섞는 방식이고, HSL은 사람이 색을 고르기 쉬운 표기입니다.",
-    "say": "테마 색상 팔레트를 RGB / HSL 값으로 함께 정리해 주세요."
+    "say": "테마 색상 팔레트를 RGB / HSL 값으로 함께 정리해 주세요.",
+    "seen": "CSS 색상 함수 rgb()와 hsl()"
   },
   {
     "term": "Sprite",
@@ -17956,8 +17963,8 @@
       "캐릭터 걷기 그림을 바꿀 때 발이 떨리고 미끄러져요"
     ],
     "ref": [
-      "Godot · 2D 스프라이트 애니메이션",
-      "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html"
+      "Godot Engine · Sprite2D (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/classes/class_sprite2d.rst"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
@@ -17965,35 +17972,37 @@
     "era": "core",
     "short": "2D 화면에 배치해 움직이는 독립 그림 조각",
     "example": "학생 캐릭터의 서 있기, 걷기, 점프 그림을 각각 스프라이트로 교체하면 키보드 입력에 맞춰 자세가 바뀝니다.",
-    "contrast": "스프라이트마다 발밑 기준점(피벗)과 여백 크기를 통일하지 않으면 자세가 바뀔 때 캐릭터가 공중으로 들썩입니다.",
-    "say": "플레이어 Sprite 크기를 64px로 맞추고 배경 위에 올려 주세요."
+    "contrast": "Sprite는 화면에서 따로 움직이는 그림 하나입니다. Sprite Sheet는 그 그림으로 쓸 여러 프레임을 한 이미지에 담은 파일입니다.",
+    "say": "플레이어 Sprite 크기를 64px로 맞추고 배경 위에 올려 주세요.",
+    "seen": "Phaser의 this.add.sprite(x, y, 'hero')"
   },
   {
     "term": "Texture Atlas",
     "ko": "텍스처 아틀라스",
-    "meaning": "UI 아이콘·배경 조각·3D 소품 텍스처 여러 장을 하나의 큰 이미지 파일로 합친 자원입니다. 텍스처를 갈아 끼우는 횟수를 줄여 드로 콜과 로딩 시간을 크게 낮춥니다.",
+    "meaning": "여러 그림을 한 텍스처에 모으고 각각의 위치와 크기를 기록합니다. 아이콘을 바꿔 그릴 때 같은 텍스처를 계속 쓸 수 있습니다.",
     "id": "sprites",
     "aka": [
       "아틀라스",
       "이미지 묶음"
     ],
     "ref": [
-      "Unity Manual · Sprite Atlas",
-      "https://docs.unity3d.com/Manual/class-SpriteAtlas.html"
+      "Aseprite · Sprite Sheet, Texture Atlases (영어)",
+      "https://aseprite.org/docs/sprite-sheet/"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "여러 이미지를 큰 한 장에 모아 묶은 텍스처",
     "example": "학급 보드게임의 카드 아이콘 40개를 한 장의 텍스처 아틀라스로 묶습니다.",
-    "contrast": "스프라이트 시트는 보통 한 캐릭터의 동작 프레임이고, 텍스처 아틀라스는 잡다한 자원을 모읍니다.",
-    "say": "아이콘 이미지를 한 장의 Texture Atlas와 좌표 JSON으로 합쳐 주세요."
+    "contrast": "Sprite Sheet는 여러 그림이 들어 있는 이미지에, Texture Atlas는 각 그림의 영역을 찾아 쓰는 방식에 초점을 둡니다. 같은 파일을 두 용도로 쓸 수 있습니다.",
+    "say": "아이콘 이미지를 한 장의 Texture Atlas와 좌표 JSON으로 합쳐 주세요.",
+    "seen": "Phaser의 this.load.atlas()와 좌표 JSON"
   },
   {
     "term": "Vector Graphics",
     "ko": "벡터 그래픽",
-    "meaning": "픽셀 배열 대신 좌표·곡선·채우기 공식으로 도형을 기록하는 그래픽 방식입니다. 아무리 확대하거나 축소해도 경계가 깨지지 않고 용량이 작습니다.",
+    "meaning": "점의 위치와 선, 곡선, 채우기 정보로 모양을 기록합니다. 표시할 크기에 맞춰 도형을 다시 그리므로 같은 로고를 작은 배지와 큰 현수막에 쓸 수 있습니다.",
     "id": "svg",
     "aka": [
       "벡터 이미지",
@@ -18010,12 +18019,13 @@
     "short": "점과 선의 수학 식으로 그리는 이미지 방식",
     "example": "학급 배지와 지도 아이콘을 벡터 그래픽으로 만들어 큰 화면에서도 깔끔히 띄웁니다.",
     "contrast": "래스터는 픽셀마다 색을 저장하고, 벡터 그래픽은 도형 공식을 저장합니다.",
-    "say": "퀴즈 보상 배지 아이콘을 확대해도 안 깨지게 Vector Graphics로 만들어 주세요."
+    "say": "퀴즈 보상 배지 아이콘을 확대해도 안 깨지게 Vector Graphics로 만들어 주세요.",
+    "seen": "로고를 SVG 벡터 그래픽으로 내보내는 옵션"
   },
   {
     "term": "9-Slice",
     "ko": "9분할 UI 스케일링(9슬라이스)",
-    "meaning": "이미지를 가로·세로 3등분해 9조각으로 나눈 뒤, 네 귀퉁이는 원형 그대로 두고 변과 중앙만 늘리는 기법입니다. 버튼이나 대화창 크기가 바뀌어도 테두리가 찌그러지지 않습니다.",
+    "meaning": "그림에 가로와 세로 경계선을 두 개씩 그어 아홉 칸으로 나눕니다. 모서리는 그대로 두고 변은 한 방향으로, 중앙은 두 방향으로 늘리거나 반복합니다.",
     "id": "sprites",
     "aka": [
       "9-patch",
@@ -18030,15 +18040,16 @@
     "sub": "2D 그래픽",
     "star": 3,
     "era": "core",
-    "short": "모서리는 유지하고 가운데만 늘리는 이미지 기법",
+    "short": "네 모서리는 유지하고 변과 가운데를 늘리거나 반복하는 기법",
     "example": "길이가 다른 퀴즈 선택지 버튼에 9슬라이스를 적용해 둥근 모서리를 유지합니다.",
     "contrast": "일반 확대는 모서리까지 함께 뭉개지지만, 9슬라이스는 테두리 굵기를 지킵니다.",
-    "say": "대화창 패널 배경을 9-Slice로 적용해 길어져도 모서리가 안 깨지게 해 주세요."
+    "say": "대화창 패널 배경을 9-Slice로 적용해 길어져도 모서리가 안 깨지게 해 주세요.",
+    "seen": "Unity Sprite Renderer의 Draw Mode → Sliced"
   },
   {
     "term": "Alpha Channel",
     "ko": "알파 채널(투명도)",
-    "meaning": "이미지의 빨강·초록·파랑(RGB) 색 정보에 더해 각 픽셀이 얼마나 투명한지를 0부터 1까지 저장하는 네 번째 채널입니다. 캐릭터나 나무 주위의 네모난 흰 배경을 지워 게임 화면 위에 자연스럽게 얹으려면 알파 채널이 필수입니다.",
+    "meaning": "RGBA 그림에서 RGB는 색을, 알파는 그 색의 불투명도를 나타냅니다. 0부터 1까지로 나타내면 0은 완전 투명, 1은 완전 불투명입니다.",
     "id": "imageai",
     "aka": [
       "알파 채널",
@@ -18053,56 +18064,59 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
-    "star": 3,
+    "star": 4,
     "era": "core",
-    "short": "픽셀마다 투명도를 0~1로 저장하는 네 번째 색 채널",
+    "short": "픽셀마다 얼마나 불투명한지 나타내는 채널",
     "example": "생성 AI가 만든 캐릭터 PNG에서 배경 픽셀의 알파 값을 0으로 비우면 교실 배경 위에 캐릭터 윤곽만 깔끔하게 겹쳐집니다.",
-    "contrast": "JPG 형식은 알파 채널을 지원하지 않아 투명 배경으로 저장해도 흰색이나 검은색 사각형으로 채워지며, 반투명 겹침이 많으면 렌더링 부담(오버드로)이 커집니다.",
-    "say": "배경이 투명하게 빠지도록 Alpha Channel이 포함된 PNG로 저장해 주세요."
+    "contrast": "PNG는 알파를 저장할 수 있지만 일반 JPEG에는 알파 채널이 없습니다. JPEG로 바꿀 때는 투명한 부분을 채울 배경색을 정합니다.",
+    "say": "배경이 투명하게 빠지도록 Alpha Channel이 포함된 PNG로 저장해 주세요.",
+    "seen": "PNG 배경을 지울 때 보이는 알파 채널"
   },
   {
     "term": "Aseprite",
     "ko": "에이스프라이트",
-    "meaning": "레이어, 타임라인, 어니언 스키닝, 팔레트 관리, JSON 스프라이트 시트 내보내기 기능을 갖춘 대표적인 픽셀 아트 전용 그래픽 에디터입니다.",
+    "meaning": "픽셀 단위로 그림을 그리고 타임라인에서 동작을 만든 뒤 스프라이트 시트와 JSON으로 내보내는 편집기입니다. 공식 정식 배포판은 유료이며 소스 코드로 직접 빌드해 쓸 수도 있습니다.",
     "id": "pixel",
     "aka": [
       "도트 툴",
       "픽셀 아트 에디터"
     ],
     "ref": [
-      "Aseprite 공식 문서",
-      "https://www.aseprite.org/docs/"
+      "Aseprite FAQ · Licensing & Commercial (영어)",
+      "https://aseprite.org/faq/"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
     "star": 3,
     "era": "core",
-    "short": "픽셀 아트와 도트 애니메이션 스프라이트 시트 제작 도구",
+    "short": "도트 그림과 애니메이션을 만들어 스프라이트 시트로 내보내는 편집기",
     "example": "2D 횡스크롤 주인공의 걷기 6프레임 도트를 Aseprite로 그려 스프라이트 시트로 뽑습니다.",
-    "contrast": "일반 이미지 편집기는 사진 보정 중심이고, Aseprite는 픽셀 단위 도트 애니메이션에 최적화됩니다.",
-    "say": "Aseprite에서 내보낸 JSON과 PNG 스프라이트 시트를 Phaser 애니메이션으로 불러와 주세요."
+    "contrast": "Aseprite 원본 파일을 이어서 편집할 때는 Aseprite를 씁니다. 도트 그림을 처음 그리는 학생은 무료 웹 편집기 Piskel for Kids로 실습할 수 있습니다.",
+    "say": "Aseprite에서 내보낸 JSON과 PNG 스프라이트 시트를 Phaser 애니메이션으로 불러와 주세요.",
+    "seen": "도트 원본 .aseprite와 Export Sprite Sheet"
   },
   {
     "term": "Color Space",
     "ko": "색 공간",
-    "meaning": "숫자 값과 실제 눈에 보이는 색을 일대일로 연결하는 약속 체계입니다. 작업 환경과 출력 기기의 색 공간이 다르면 색이 물 빠지거나 지나치게 진해 보입니다.",
+    "meaning": "같은 RGB 값이라도 색 공간에 따라 다른 색으로 나타날 수 있습니다. Three.js에서 일반적인 sRGB PNG로 만든 기본색과 발광색은 SRGBColorSpace로 지정합니다. 법선·거칠기·금속성처럼 수치를 담은 맵은 NoColorSpace로 둡니다.",
     "id": "raster",
     "aka": [
       "컬러 스페이스",
       "색역"
     ],
     "ref": [
-      "Color space - Glossary · MDN (영어)",
-      "https://developer.mozilla.org/en-US/docs/Glossary/Color_space"
+      "Three.js · Color Management (영어)",
+      "https://threejs.org/manual/pages/color-management.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
     "star": 3,
     "era": "core",
-    "short": "표현할 수 있는 색 범위와 수치 기준 체계",
+    "short": "색상 숫자를 어떤 색으로 해석할지 정하는 기준",
     "example": "3D 엔진의 조명 계산을 리니어 색 공간으로 바꿔 그림자가 자연스럽게 떨어지게 합니다.",
-    "contrast": "RGB·HSL은 색을 적는 좌표 방식이고, 색 공간은 그 좌표가 가리키는 실제 색 영역입니다.",
-    "say": "렌더러의 Color Space를 sRGB 출력에 맞게 설정해 주세요."
+    "contrast": "색역은 표현할 수 있는 색의 범위입니다. 색 공간은 그 범위에서 숫자와 색을 연결하는 방법까지 정합니다.",
+    "say": "Three.js의 Color Space 설정을 살펴보고 기본색 PNG와 거칠기 맵을 용도에 맞게 구분해 주세요.",
+    "seen": "Blender Image Texture의 Color Space"
   },
   {
     "term": "Parallax",
@@ -18126,29 +18140,31 @@
     "short": "배경 층별 이동 속도를 달리해 깊이를 만드는 시차 기법",
     "example": "주인공이 오른쪽으로 달릴 때 하늘 층은 0.2배, 건물 층은 0.5배, 발판 층은 1.0배 속도로 움직여 입체 거리감을 만듭니다.",
     "contrast": "배경 장식 효과이므로 전경 장애물과 속도가 다른 배경 층의 명도 대비를 낮추지 않으면 학생이 밟을 수 있는 발판과 배경을 헷갈립니다.",
-    "say": "먼 산은 천천히, 앞 나무는 빠르게 흐르도록 Parallax 배경을 넣어 주세요."
+    "say": "먼 산은 천천히, 앞 나무는 빠르게 흐르도록 Parallax 배경을 넣어 주세요.",
+    "seen": "Godot Parallax2D의 scroll_scale"
   },
   {
     "term": "PixiJS",
     "ko": "픽시제이에스",
-    "meaning": "WebGL과 WebGPU를 활용해 브라우저에서 초고속 2D 그래픽·파티클·인터랙티브 콘텐츠를 렌더링하는 라이브러리입니다. 물리·게임 규칙보다는 순수 2D 렌더링 성능에 집중합니다.",
+    "meaning": "브라우저에서 WebGL이나 WebGPU로 그래픽을 그리는 엔진입니다. v8에서는 const app = new Application()으로 만든 뒤 await app.init({ width: 800, height: 600 })이 끝나야 캔버스를 쓸 수 있습니다.",
     "id": "pixi",
     "aka": [
       "Pixi",
       "2D WebGL 렌더러"
     ],
     "ref": [
-      "PixiJS 공식 문서",
-      "https://pixijs.com/"
+      "PixiJS · v8 Migration Guide (영어)",
+      "https://pixijs.com/8.x/guides/migrations/v8"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
     "star": 3,
     "era": "core",
-    "short": "GPU 가속으로 수많은 2D 스프라이트를 빠르게 그리는 웹 엔진",
-    "example": "수천 개 입자가 움직이는 과학 시뮬레이션 화면을 PixiJS로 60FPS로 그립니다.",
-    "contrast": "Phaser는 물리·오디오·씬까지 갖춘 게임 프레임워크이고, PixiJS는 초고속 2D 렌더링에 특화됩니다.",
-    "say": "Canvas 2D가 느려지니 파티클 렌더링 부분을 PixiJS로 교체해 주세요."
+    "short": "웹 게임의 스프라이트와 입자를 그리는 그래픽 엔진",
+    "example": "과학 수업에서 온도에 따라 입자의 움직임이 달라지는 모습을 PixiJS로 그립니다.",
+    "contrast": "Phaser에는 장면과 물리 관리 기능이 포함됩니다. PixiJS로 그림을 그릴 때는 충돌 판정과 게임 규칙을 별도로 구성할 수 있습니다.",
+    "say": "PixiJS v8에 맞게 생성자의 옵션을 app.init()으로 옮기고 초기화가 끝난 뒤 app.canvas를 붙여 주세요.",
+    "seen": "import { Application } from 'pixi.js'"
   },
   {
     "term": "sRGB",
@@ -18160,22 +18176,23 @@
       "Standard RGB"
     ],
     "ref": [
-      "color() CSS function - CSS · MDN (영어)",
-      "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color"
+      "Three.js · Color Management (영어)",
+      "https://threejs.org/manual/pages/color-management.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
     "star": 3,
     "era": "core",
     "short": "웹과 일반 모니터에서 기본으로 쓰는 색 공간",
-    "example": "Three.js 캔버스 출력이 너무 어둡게 보여 텍스처 색 공간을 sRGB로 지정합니다.",
-    "contrast": "Linear 색 공간은 물리 조명 계산용이고, sRGB는 화면에 최종 출력할 때 씁니다.",
-    "say": "불러온 텍스처가 바래 보이지 않게 sRGB 색 공간으로 지정해 주세요."
+    "example": "Three.js r152부터는 배지의 기본색 PNG에 예전 texture.encoding = THREE.sRGBEncoding 대신 texture.colorSpace = THREE.SRGBColorSpace를 씁니다.",
+    "contrast": "Three.js는 일반적인 웹 색상과 화면 출력에 sRGB를 쓰고 조명을 계산할 때는 선형 sRGB를 씁니다.",
+    "say": "직접 불러온 기본색 PNG에만 THREE.SRGBColorSpace를 지정하고 법선 맵은 그대로 둬 주세요.",
+    "seen": "Three.js 재질의 THREE.SRGBColorSpace"
   },
   {
     "term": "OKLCH",
     "ko": "지각 균일 색 공간(OKLCH)",
-    "meaning": "밝기(L)·채도(C)·색상(H)을 사람 시각 기준으로 균일하게 나눈 최신 색 공간입니다. 색상을 바꿔도 체감 밝기가 일정하게 유지돼 접근성 대비를 지키기 쉽습니다.",
+    "meaning": "L은 지각 명도, C는 색의 선명한 정도, H는 색상각을 나타냅니다. L을 유지하고 H를 바꾸면 비슷한 밝기의 색을 고르기 좋습니다.",
     "id": "",
     "aka": [
       "오케이엘씨에이치",
@@ -18187,12 +18204,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
-    "star": 2,
+    "star": 3,
     "era": "trend",
-    "short": "사람 눈의 밝기 감각에 맞춘 최신 CSS 색 공간",
-    "example": "교과별 색상 태그를 OKLCH로 지정해 노랑과 파랑의 글자 대비를 똑같이 맞춥니다.",
-    "contrast": "HSL은 같은 명도여도 노랑이 파랑보다 훨씬 밝게 보이지만, OKLCH는 체감 밝기가 같습니다.",
-    "say": "버튼 상태별 테마 색상을 OKLCH 기준으로 균일하게 만들어 주세요."
+    "short": "사람이 느끼는 밝기를 고려해 색을 지정하는 색 공간",
+    "example": "교과 태그의 배경색을 OKLCH로 고른 뒤 각 배경에서 흰 글자의 대비를 따로 검사합니다.",
+    "contrast": "HSL과 OKLCH는 명도 계산 방식이 다릅니다. OKLCH의 L이 같아도 글자와 배경의 대비까지 같다는 뜻은 아닙니다.",
+    "say": "버튼 상태별 테마 색상을 OKLCH 기준으로 균일하게 만들어 주세요.",
+    "seen": "CSS 테마 색상 oklch(65% 0.2 240)"
   },
   {
     "term": "Raster",
@@ -18212,25 +18230,26 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "작은 픽셀 점 격자에 색을 담아 표현하는 그림 방식",
     "example": "64×64 픽셀 아이콘을 전자칠판 전체 크기로 늘리면 픽셀 경계가 흐릿해지거나 거친 사각형 블록이 드러납니다.",
     "contrast": "수학 선과 곡선으로 그려 확대해도 선명한 벡터(SVG)와 대비되며, 픽셀 아트처럼 도트를 의도적으로 또렷하게 보여 주려면 보간을 끄는 설정(image-rendering: pixelated)이 필요합니다.",
-    "say": "로고는 벡터로 두고 배경 일러스트만 Raster 이미지로 최적화해 주세요."
+    "say": "로고는 벡터로 두고 배경 일러스트만 Raster 이미지로 최적화해 주세요.",
+    "seen": "그림 편집기의 레이어 래스터화 명령"
   },
   {
     "term": "Signed Distance Field",
     "ko": "부호 거리장(SDF)",
-    "meaning": "각 픽셀에 색 대신 도형 경계까지의 최단 거리를 안쪽(음수)·바깥쪽(양수)으로 기록하는 방식입니다. 글꼴이나 2D 도형을 크게 확대해도 매끄럽고 외곽선·그림자를 셰이더로 쉽게 얹습니다.",
+    "meaning": "글자나 도형의 경계까지 거리와 안팎을 구분할 정보를 저장합니다. 셰이더는 이 값으로 윤곽을 다시 그려 확대할 때도 가장자리를 매끄럽게 보이게 합니다.",
     "id": "shader",
     "aka": [
       "SDF",
       "거리장"
     ],
     "ref": [
-      "Wikipedia · Signed distance function",
-      "https://en.wikipedia.org/wiki/Signed_distance_function"
+      "Unity TextMesh Pro · About SDF fonts (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.textmeshpro@3.2/manual/FontAssetsSDF.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
@@ -18239,7 +18258,8 @@
     "short": "경계까지의 거리를 픽셀 값으로 저장하는 기법",
     "example": "게임 내 말풍선 글자가 확대돼도 깨지지 않게 SDF 폰트 텍스처를 사용합니다.",
     "contrast": "일반 비트맵 글꼴은 확대하면 흐려지지만, SDF는 경계선을 날카롭게 복원합니다.",
-    "say": "확대해도 글자가 선명하도록 Signed Distance Field 폰트를 적용해 주세요."
+    "say": "확대해도 글자가 선명하도록 Signed Distance Field 폰트를 적용해 주세요.",
+    "seen": "TextMesh Pro 글꼴 생성기의 SDF 모드"
   },
   {
     "term": "Y-Sort",
@@ -18253,61 +18273,64 @@
       "캐릭터가 나무 뒤로 갔는데 앞으로 튀어나와 보여요"
     ],
     "ref": [
-      "Godot · 아이소메트릭과 정렬 예제",
-      "https://github.com/godotengine/godot-demo-projects/blob/master/2d/isometric/README.md"
+      "Godot Engine · CanvasItem (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/classes/class_canvasitem.rst"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "2D에서 발밑 세로 좌표로 앞뒤 그리기 순서를 정함",
     "example": "캐릭터가 나무 기둥 위쪽으로 걸어가면 나뭇잎 뒤에 가려지고, 나무 아래쪽으로 내려오면 나무 앞으로 자연스럽게 나옵니다.",
     "contrast": "고정 레이어 순서만으로는 앞뒤 교차를 표현할 수 없으며, 정렬 기준점을 그림 중앙이 아니라 발밑과 나무 밑동에 맞추지 않으면 엉뚱한 위치에서 앞뒤가 바뀝니다.",
-    "say": "캐릭터가 나무 앞뒤를 자연스럽게 지나가도록 Y-Sort를 켜 주세요."
+    "say": "캐릭터가 나무 앞뒤를 자연스럽게 지나가도록 Y-Sort를 켜 주세요.",
+    "seen": "Godot 노드의 Y Sort Enabled 체크 상자"
   },
   {
     "term": "Dithering",
     "ko": "디더링",
-    "meaning": "사용할 수 있는 색 수가 적을 때 서로 다른 색 픽셀을 패턴처럼 교차 배치해 중간 톤처럼 보이게 하는 기법입니다. 과거 8비트·16비트 게임의 필수 기법이었고 지금은 레트로 연출에 씁니다.",
+    "meaning": "제한된 색을 서로 이웃한 픽셀에 섞어 놓아 멀리서 중간색처럼 보이게 합니다. 노을처럼 색이 서서히 바뀌는 곳에서 띠가 생기는 현상을 줄입니다.",
     "id": "pixel",
     "aka": [
       "점묘 혼합",
       "디더"
     ],
     "ref": [
-      "Wikipedia · Dither",
-      "https://en.wikipedia.org/wiki/Dither"
+      "Blender Manual · Post Processing, Dither (영어)",
+      "https://docs.blender.org/manual/en/latest/render/output/properties/post_processing.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
-    "star": 1,
+    "star": 3,
     "era": "legacy",
     "short": "제한된 색의 점을 섞어 중간색을 표현하는 기법",
     "example": "16색 팔레트 픽셀 아트 하늘에 디더링을 넣어 부드러운 노을을 표현합니다.",
     "contrast": "그라데이션 블러는 새 중간색을 만들지만, 디더링은 기존 색 점의 배치로 착시를 줍니다.",
-    "say": "밤하늘 배경에 레트로 느낌의 Dithering 패턴을 넣어 주세요."
+    "say": "밤하늘 배경에 레트로 느낌의 Dithering 패턴을 넣어 주세요.",
+    "seen": "Blender 출력 후처리의 Dither 설정"
   },
   {
     "term": "Three.js",
     "ko": "쓰리제이에스",
-    "meaning": "복잡한 WebGL·WebGPU 저수준 코드를 감추고 씬, 카메라, 조명, 메시, 재질, GLB 로더를 직관적인 객체로 제공하는 웹 3D 그래픽 라이브러리입니다.",
+    "meaning": "브라우저에서 장면과 카메라를 구성하고 3D 물체를 그리는 자바스크립트 라이브러리입니다. 장면을 바꿀 때는 더 이상 쓰지 않는 geometry, material, texture 각각에 dispose()를 호출합니다. 다른 장면이 쓰는 자원은 남겨 둡니다.",
     "id": "three",
     "aka": [
       "Three",
       "웹 3D 라이브러리"
     ],
     "ref": [
-      "Three.js 공식 문서",
-      "https://threejs.org/docs/"
+      "Three.js · Creating a scene (영어)",
+      "https://threejs.org/manual/pages/creating-a-scene.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "웹 브라우저에서 3D 씬을 구현하는 대표 JavaScript 라이브러리",
     "example": "태양계 공전 시뮬레이션이나 3D 교실 미로 게임을 Three.js로 웹에서 바로 띄웁니다.",
-    "contrast": "WebGL은 GPU를 직접 다루는 저수준 표준이고, Three.js는 그 위를 편하게 감싼 라이브러리입니다.",
-    "say": "Three.js로 GLB 캐릭터를 불러오고 방향광과 바닥 그림자를 추가해 주세요."
+    "contrast": "Scene과 Mesh는 three에서 가져옵니다. OrbitControls는 three/addons/controls/OrbitControls.js에서, GLTFLoader는 three/addons/loaders/GLTFLoader.js에서 따로 가져옵니다.",
+    "say": "Three.js의 three/addons/loaders/GLTFLoader.js에서 GLTFLoader를 가져와 GLB 캐릭터를 띄우고 바닥에 그림자를 넣어 주세요.",
+    "seen": "웹 3D 예제 import * as THREE from 'three'"
   },
   {
     "term": "Transform",
@@ -18324,12 +18347,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "물체의 위치·회전·크기를 묶어 관리하는 정보",
     "example": "교실 책상 모델 위에 연필을 자식으로 붙여 책상 트랜스폼을 옮길 때 같이 이동하게 합니다.",
     "contrast": "메시는 물체의 생김새 데이터이고, 트랜스폼은 그 물체가 어디에 어떻게 놓였는지입니다.",
-    "say": "캐릭터 Transform의 위치를 원점으로 초기화하고 크기를 1.5배로 바꿔 주세요."
+    "say": "캐릭터 Transform의 위치를 원점으로 초기화하고 크기를 1.5배로 바꿔 주세요.",
+    "seen": "Unity Inspector의 Transform 컴포넌트"
   },
   {
     "term": "Coordinate System",
@@ -18352,12 +18376,13 @@
     "short": "공간에서 X·Y·Z 축 방향을 정한 기준 규칙",
     "example": "Blender에서 내보낸 3D 모델이 웹에서 90도 눕길래 Y-up 좌표계로 변환합니다.",
     "contrast": "좌표계는 축의 방향 약속이고, 좌표는 그 규칙 위에서 찍은 구체적 숫자입니다.",
-    "say": "Three.js의 오른손 Y-up Coordinate System 기준으로 모델 방향을 맞춰 주세요."
+    "say": "Three.js의 오른손 Y-up Coordinate System 기준으로 모델 방향을 맞춰 주세요.",
+    "seen": "Canvas 좌표계 설명의 왼쪽 위 원점 (0, 0)"
   },
   {
     "term": "Mesh",
     "ko": "메시",
-    "meaning": "점(꼭짓점), 선, 삼각형 면으로 엮어 만든 3D 물체의 입체 껍데기입니다. 게임 화면에 보이는 3D 캐릭터와 건물은 모두 이 메시 위에 재질을 입혀 그려집니다.",
+    "meaning": "꼭짓점을 모서리로 잇고 면을 만들어 물체의 모양을 나타냅니다. 같은 메시에 다른 재질을 입혀 나무나 쇠처럼 보이게 할 수 있습니다.",
     "id": "mesh",
     "aka": [
       "메시",
@@ -18371,24 +18396,27 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "점·선·삼각형 면으로 엮은 3D 물체의 껍데기",
-    "example": "3D 뷰어에서 와이어프레임 보기를 켜면 둥근 등대 지붕이 실제로는 수십 개의 삼각형 메시로 이어져 있음이 보입니다.",
-    "contrast": "AI로 3D 모델을 만들어 주는 웹 서비스 Meshy와 발음이 같지만, 메시는 모든 3D 도구가 공통으로 다루는 입체 구조 개념입니다.",
-    "say": "배경 바위 Mesh의 삼각형 수를 절반으로 줄여 가볍게 해 주세요."
+    "short": "꼭짓점과 모서리, 면으로 나타낸 3D 모형의 표면",
+    "example": "등대 모형을 와이어프레임으로 보면 둥근 지붕 메시 하나가 여러 면으로 나뉜 모습이 보입니다.",
+    "contrast": "메시는 물체의 형태를, 재질은 그 표면에 색과 빛이 나타나는 방식을 정합니다.",
+    "say": "배경 바위 Mesh의 삼각형 수를 절반으로 줄여 가볍게 해 주세요.",
+    "seen": "Three.js의 new THREE.Mesh()"
   },
   {
     "term": "Polygon",
     "ko": "폴리곤(다각형 면)",
-    "meaning": "3D 모델의 표면을 이루는 최소 단위인 삼각형·사각형 평면 조각입니다. 폴리곤 수가 많을수록 곡선이 매끄러워지지만, 지나치게 많으면 학생용 크롬북이나 태블릿에서 3D 화면이 무거워집니다.",
+    "meaning": "3D 메시를 이루는 다각형 한 면을 가리키며 Blender에서는 Face라고 부릅니다. 삼각형과 사각형, 그보다 꼭짓점이 많은 면도 쓸 수 있습니다.",
     "id": "mesh",
     "aka": [
       "폴리곤",
       "트라이앵글",
       "삼각형 면 수",
       "Low Poly",
-      "3D 모델 면 수 최적화"
+      "3D 모델 면 수 최적화",
+      "Face",
+      "페이스(면)"
     ],
     "ref": [
       "Blender · 메시 구조(꼭짓점·변·면)",
@@ -18396,12 +18424,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "3D 모델 표면을 이루는 최소 단위 삼각·사각 면",
-    "example": "웹 3D 교구 모델의 폴리곤을 12만 면에서 8천 면으로 줄이면 겉모양은 거의 같으면서도 브라우저 로딩과 회전이 부드러워집니다.",
-    "contrast": "AI 3D 생성 도구가 뽑은 고밀도 모델은 작은 소품 하나에 수십만 폴리곤이 들어가기 쉬워, 게임에 바로 넣지 말고 면 수 정리(리토폴로지·데시메이트)를 거쳐야 합니다.",
-    "say": "웹에서 버벅이지 않게 캐릭터의 Polygon 수를 1만 개 아래로 줄여 주세요."
+    "short": "세 개 이상의 꼭짓점을 이어 만든 다각형 면",
+    "example": "Blender의 Face 선택 모드에서 교실 모형의 벽면을 골라 안쪽에서 보이도록 법선 방향을 맞춥니다.",
+    "contrast": "폴리곤 수와 렌더링할 삼각형 수는 다를 수 있습니다. 사각형 한 면을 삼각형으로 나누면 두 개가 됩니다.",
+    "say": "웹에서 버벅이지 않게 캐릭터의 Polygon 수를 1만 개 아래로 줄여 주세요.",
+    "seen": "모델 경량화 도구의 Polygon Count 표시"
   },
   {
     "term": "Vector",
@@ -18424,7 +18453,8 @@
     "short": "크기와 방향을 함께 나타내는 숫자 묶음",
     "example": "플레이어에서 목표 지점까지의 방향 벡터를 정규화해 일정 속도로 이동시킵니다.",
     "contrast": "스칼라는 속력처럼 크기만 있고, 벡터는 어느 쪽으로 얼마나 가는지 방향을 포함합니다.",
-    "say": "총알이 마우스 방향 Vector를 정규화해서 일정 속도로 날아가게 해 주세요."
+    "say": "총알이 마우스 방향 Vector를 정규화해서 일정 속도로 날아가게 해 주세요.",
+    "seen": "Godot 이동 코드 Vector2.RIGHT와 velocity"
   },
   {
     "term": "Vertex",
@@ -18442,12 +18472,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "3D 모델을 이루는 공간 속 꼭짓점 하나",
     "example": "깃발 메시의 버텍스 높이를 시간마다 흔들어 바람에 펄럭이게 만듭니다.",
     "contrast": "버텍스는 점 하나이고, 버텍스 세 개 이상을 이어 만든 면이 폴리곤입니다.",
-    "say": "깃발 메시의 오른쪽 Vertex만 바람에 흔들리도록 셰이더를 짜 주세요."
+    "say": "깃발 메시의 오른쪽 Vertex만 바람에 흔들리도록 셰이더를 짜 주세요.",
+    "seen": "Blender 편집 모드의 Vertex Select"
   },
   {
     "term": "World Space / Local Space",
@@ -18465,12 +18496,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "전체 장면 기준 좌표와 부모 물체 기준 좌표",
     "example": "캐릭터 손에 쥔 깃발은 로컬 공간에서 고정해 두고 캐릭터만 월드 공간에서 이동시킵니다.",
     "contrast": "월드 공간은 지도 위 절대 위치이고, 로컬 공간은 내 몸 앞뒤좌우 기준입니다.",
-    "say": "자동차 전진을 World Space / Local Space 중 Local 앞방향 기준으로 구현해 주세요."
+    "say": "자동차 전진을 World Space / Local Space 중 Local 앞방향 기준으로 구현해 주세요.",
+    "seen": "Unity Transform의 position과 localPosition"
   },
   {
     "term": "Edge",
@@ -18493,12 +18525,13 @@
     "short": "두 버텍스를 직선으로 연결한 메시의 선분",
     "example": "주사위 모델의 모서리 에지에 베벨을 넣어 빛이 은은하게 반사되게 만듭니다.",
     "contrast": "버텍스는 점, 에지는 두 점을 잇는 선, 페이스는 에지들이 둘러싼 면입니다.",
-    "say": "큐브 모델의 날카로운 Edge를 살짝 둥글게 깎아 주세요."
+    "say": "큐브 모델의 날카로운 Edge를 살짝 둥글게 깎아 주세요.",
+    "seen": "Blender 편집 모드의 Edge Select"
   },
   {
     "term": "Euler Angle",
     "ko": "오일러 각",
-    "meaning": "물체의 회전을 X·Y·Z 세 축을 기준으로 각각 몇 도 돌렸는지 직관적으로 표현하는 방식입니다. 편집기 인스펙터에서 값을 입력할 때 편하지만, 축이 겹치면 짐벌 락이 생길 수 있습니다.",
+    "meaning": "축을 어떤 순서로 얼마나 돌리는지로 자세를 나타냅니다. 같은 각도라도 회전 순서가 바뀌면 결과가 달라질 수 있습니다. Unity Inspector는 도, Three.js의 Euler는 라디안을 씁니다.",
     "id": "mesh",
     "aka": [
       "오일러 회전",
@@ -18512,33 +18545,11 @@
     "sub": "3D 기초",
     "star": 3,
     "era": "core",
-    "short": "X·Y·Z 축 회전 각도를 도 단위로 적는 방식",
-    "example": "카메라를 아래로 30도 숙이기 위해 오일러 각의 X 회전값을 -30으로 입력합니다.",
+    "short": "축별 회전 각도와 순서로 자세를 나타내는 방식",
+    "example": "Three.js에서 태양계 모형을 Y축으로 90도 돌리려고 rotation.y에 Math.PI / 2를 넣습니다.",
     "contrast": "오일러 각은 사람이 읽기 쉽고, 쿼터니언은 3D 회전 보간과 축 겹침 방지에 유리합니다.",
-    "say": "문 오브젝트의 Y축 Euler Angle을 0도에서 90도까지 부드럽게 돌려 주세요."
-  },
-  {
-    "term": "Face",
-    "ko": "페이스(면)",
-    "meaning": "3D 모델의 겉면을 채워 실제로 눈에 보이고 빛을 반사하는 다각형 면입니다. 모델링 도구에서는 사각형 페이스로 작업하고, GPU는 화면에 그릴 때 삼각형으로 쪼개 처리합니다.",
-    "id": "mesh",
-    "aka": [
-      "면",
-      "표면",
-      "Triangle / Quad"
-    ],
-    "ref": [
-      "Blender Manual · Mesh Structure",
-      "https://docs.blender.org/manual/en/latest/modeling/meshes/structure.html"
-    ],
-    "group": "그래픽·렌더링",
-    "sub": "3D 기초",
-    "star": 3,
-    "era": "core",
-    "short": "세 개 이상의 에지가 닫혀 이루는 표면 조각",
-    "example": "방 안쪽 벽의 페이스가 뒤집혀 투명하게 보여 면의 법선 방향을 반전합니다.",
-    "contrast": "에지는 윤곽선만 이루고, 페이스는 색과 텍스처가 입혀지는 실제 표면입니다.",
-    "say": "투명하게 뚫려 보이는 상자 안쪽 Face의 방향을 바깥쪽으로 뒤집어 주세요."
+    "say": "문 오브젝트의 Y축 Euler Angle을 0도에서 90도까지 부드럽게 돌려 주세요.",
+    "seen": "Three.js 회전 코드 new THREE.Euler()"
   },
   {
     "term": "Quaternion",
@@ -18555,12 +18566,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "축 겹침 없이 3D 회전을 계산하는 4숫자 표현",
-    "example": "비행기가 공중에서 360도 회전할 때 쿼터니언으로 계산해 화면이 꼬이지 않게 합니다.",
+    "example": "비행기가 오른쪽으로 선회할 때 현재 자세와 목표 자세 사이를 Quaternion.Slerp로 부드럽게 연결합니다.",
     "contrast": "오일러 각은 직관적이지만 축이 겹칠 수 있고, 쿼터니언은 내부 계산과 보간에 안전합니다.",
-    "say": "비행기 회전을 오일러 대신 Quaternion 보간(slerp)으로 바꿔 주세요."
+    "say": "비행기 회전을 오일러 대신 Quaternion 보간(slerp)으로 바꿔 주세요.",
+    "seen": "Unity 회전 보간 코드 Quaternion.Slerp()"
   },
   {
     "term": "React Three Fiber",
@@ -18572,8 +18584,8 @@
       "리액트 3D"
     ],
     "ref": [
-      "React Three Fiber 공식 문서",
-      "https://r3f.docs.pmnd.rs/"
+      "React Three Fiber · Introduction (영어)",
+      "https://r3f.docs.pmnd.rs/getting-started/introduction"
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
@@ -18582,7 +18594,8 @@
     "short": "Three.js 3D 장면을 React 컴포넌트로 선언해 짜는 렌더러",
     "example": "React UI 버튼과 연동되는 3D 도형 전개도 앱을 React Three Fiber로 제작합니다.",
     "contrast": "순수 Three.js는 명령형으로 씬에 객체를 추가하고, R3F는 React 컴포넌트 트리로 씬을 선언합니다.",
-    "say": "이 Three.js 큐브 예제를 React Three Fiber 컴포넌트 구조로 옮겨 주세요."
+    "say": "이 Three.js 큐브 예제를 React Three Fiber 컴포넌트 구조로 옮겨 주세요.",
+    "seen": "React 화면의 @react-three/fiber와 <Canvas>"
   },
   {
     "term": "Topology",
@@ -18600,17 +18613,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "3D 모델의 정점과 면이 연결·배치된 구조",
     "example": "AI로 생성한 3D 캐릭터의 엉킨 토폴로지를 정리해 무릎이 자연스럽게 굽혀지게 합니다.",
     "contrast": "폴리곤 수는 면의 개수만 따지고, 토폴로지는 면의 배열 품질과 흐름을 따집니다.",
-    "say": "애니메이션할 캐릭터의 팔꿈치 Topology를 사각형 루프 위주로 정리해 주세요."
+    "say": "애니메이션할 캐릭터의 팔꿈치 Topology를 사각형 루프 위주로 정리해 주세요.",
+    "seen": "Blender에서 관절 변형을 고치는 리토폴로지 작업"
   },
   {
     "term": "3D Gaussian Splatting",
     "ko": "3D 가우시안 스플래팅",
-    "meaning": "사진 여러 장에서 장면을 복원할 때 삼각형 메시 대신 색과 투명도를 가진 3D 가우시안 타원체(스플랫)를 배치해 빠르게 렌더링하는 최신 기술입니다. 실사 같은 학교 공간을 웹에서 부드럽게 둘러보는 데 쓰입니다.",
+    "meaning": "여러 방향에서 찍은 사진으로 장면을 복원해 작은 타원체의 위치와 크기, 색, 투명도를 저장합니다. 보는 방향에 맞춰 이들을 화면에 겹쳐 그립니다.",
     "id": "three",
     "aka": [
       "가우시안 스플래팅",
@@ -18618,17 +18632,18 @@
       "스플랫"
     ],
     "ref": [
-      "Wikipedia · Gaussian splatting",
-      "https://en.wikipedia.org/wiki/Gaussian_splatting"
+      "PlayCanvas · Gaussian Splatting (영어)",
+      "https://developer.playcanvas.com/user-manual/gaussian-splatting/"
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 2,
+    "star": 3,
     "era": "trend",
-    "short": "수많은 반투명 3D 타원체로 실사를 실시간 복원하는 기법",
+    "short": "색과 투명도를 가진 작은 타원체를 겹쳐 3D 장면을 그리는 기법",
     "example": "교실과 학교 정원을 스마트폰으로 촬영해 가우시안 스플래팅으로 웹 가상 투어를 만듭니다.",
-    "contrast": "전통 3D 메시는 삼각형과 텍스처로 그리지만, 가우시안 스플래팅은 수십만 개의 부드러운 점 구름으로 그립니다.",
-    "say": "촬영한 3D Gaussian Splatting(.splat) 파일을 Three.js 뷰어에 띄워 주세요."
+    "contrast": "스플랫에는 삼각형 메시처럼 충돌 검사에 바로 쓸 표면이 없습니다. 걸어 다니는 장면에는 보이지 않는 충돌 상자를 배치하거나 별도 충돌 메시를 만듭니다.",
+    "say": "3D Gaussian Splatting 뷰어가 지원하는 .splat, .ply, .spz 형식을 확인하고 용량이 큰 정원 장면은 압축본으로 불러오게 해 주세요.",
+    "seen": "PlayCanvas의 GSplat 컴포넌트와 .ply 장면"
   },
   {
     "term": "Gimbal Lock",
@@ -18640,8 +18655,8 @@
       "회전축 겹침"
     ],
     "ref": [
-      "Wikipedia · Gimbal lock",
-      "https://en.wikipedia.org/wiki/Gimbal_lock"
+      "Unity · Rotation and orientation (영어)",
+      "https://docs.unity.com/en-us/engine/6000.0/manual/working-with-gameobjects/gameobject-fundamentals/rotation-orientation/quaternion-and-euler-rotations-in-unity"
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
@@ -18650,12 +18665,13 @@
     "short": "오일러 회전 중 두 축이 겹쳐 한 방향이 잠기는 현상",
     "example": "카메라를 수직 아래로 90도 내렸더니 좌우 회전이 꼬여 짐벌 락을 의심합니다.",
     "contrast": "단순한 회전 각도 제한과 달리 짐벌 락은 오일러 각 표현 자체의 수학적 한계입니다.",
-    "say": "카메라를 수직으로 볼 때 Gimbal Lock이 생기지 않게 쿼터니언으로 고쳐 주세요."
+    "say": "카메라를 수직으로 볼 때 Gimbal Lock이 생기지 않게 쿼터니언으로 고쳐 주세요.",
+    "seen": "카메라 회전이 꼬일 때 나오는 짐벌 락 진단"
   },
   {
     "term": "Matrix",
     "ko": "변환 행렬(매트릭스)",
-    "meaning": "숫자를 격자(주로 4x4)로 배열해 위치 이동, 회전, 크기 조절, 카메라 투영을 곱셈 한 번으로 합쳐 계산하는 도구입니다. GPU는 수만 개 버텍스에 변환 행렬을 병렬로 곱해 화면 좌표를 구합니다.",
+    "meaning": "숫자를 행과 열로 배열한 표입니다. 3D에서는 이동과 회전, 크기 변환을 4×4 행렬로 표현해 순서대로 곱하고 그 결과를 여러 꼭짓점에 씁니다.",
     "id": "webgl",
     "aka": [
       "행렬",
@@ -18663,22 +18679,23 @@
       "MVP Matrix"
     ],
     "ref": [
-      "Godot Docs · Matrices and transforms",
-      "https://docs.godotengine.org/en/stable/tutorials/math/matrices_and_transforms.html"
+      "MDN · Matrix math for the web (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/Matrix_math_for_the_web"
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
     "star": 2,
     "era": "core",
-    "short": "이동·회전·크기와 투영을 한 번에 계산하는 수표",
+    "short": "숫자를 행과 열로 배열해 위치와 방향 등을 변환하는 표",
     "example": "3D 객체의 월드 좌표를 구하려고 부모와 자식의 변환 행렬을 차례로 곱합니다.",
     "contrast": "벡터는 점이나 방향 하나이고, 행렬은 그 벡터를 이동·회전·투영시키는 변환 규칙입니다.",
-    "say": "커스텀 버텍스 셰이더에서 모델·뷰·투영 Matrix 곱 순서를 수정해 주세요."
+    "say": "커스텀 버텍스 셰이더에서 모델·뷰·투영 Matrix 곱 순서를 수정해 주세요.",
+    "seen": "Three.js 물체의 matrixWorld와 Matrix4"
   },
   {
     "term": "Billboard",
     "ko": "빌보드",
-    "meaning": "3D 공간에 놓인 2D 그림판이 카메라가 어느 각도로 돌아가든 항상 정면을 바라보도록 자동 회전시키는 기법입니다. 머리 위 이름표, 먼 나무, 반짝이는 불꽃처럼 3D 모델로 만들면 무거운 요소에 가볍게 씁니다.",
+    "meaning": "그림을 붙인 평면을 카메라 쪽으로 돌립니다. 이름표처럼 글자가 계속 보여야 할 때나 멀리 있는 나무를 간단히 그릴 때 씁니다.",
     "id": "billboard",
     "aka": [
       "빌보드 스프라이트",
@@ -18687,22 +18704,23 @@
       "Three.js Sprite"
     ],
     "ref": [
-      "Three.js · Sprite(빌보드) 문서",
-      "https://threejs.org/docs/pages/Sprite.html"
+      "Microsoft Direct3D · Billboarding (영어)",
+      "https://learn.microsoft.com/en-us/windows/win32/direct3d9/billboarding"
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 1,
+    "star": 3,
     "era": "core",
-    "short": "3D 공간의 2D 판이 늘 카메라 정면을 보게 돌리는 기법",
-    "example": "3D 교실 지도를 어느 방향으로 돌려도 학생 아바타 머리 위 말풍선과 나무 그림이 납작하게 옆면으로 보이지 않고 항상 정면으로 읽힙니다.",
-    "contrast": "완전한 3D 메시와 달리 옆면이나 뒷면 모양이 없으므로, 카메라가 바로 위에서 수직으로 내려다보는 시점에서는 그림이 바닥에 누운 것처럼 부자연스러워집니다.",
-    "say": "캐릭터 머리 위 이름표가 늘 정면을 보게 Billboard 처리를 해 주세요."
+    "short": "3D 공간에서 카메라 쪽으로 돌려 보여 주는 평면 그림",
+    "example": "학교 지도에서 이름표는 위에서도 읽히게 하고 나무 그림은 줄기가 똑바로 서 있게 합니다.",
+    "contrast": "구형 빌보드는 카메라 높이에 맞춰 기울어집니다. 원통형은 세로축만 중심으로 돌아 나무가 눕지 않지만 바로 위에서는 얇은 옆면만 보일 수 있습니다.",
+    "say": "Godot에서 아바타 이름표에는 일반 Billboard를 쓰고 나무에는 Y축만 도는 Fixed Y를 설정해 주세요.",
+    "seen": "Godot 재질의 Billboard Mode → Fixed Y"
   },
   {
     "term": "Z-Buffer",
     "ko": "깊이 버퍼",
-    "meaning": "3D 화면의 픽셀마다 카메라로부터 얼마나 떨어져 있는지 깊이(Z) 값을 기록해 가까운 물체가 먼 물체를 자동으로 가리도록 판정하는 메모리입니다. 이 버퍼 덕분에 3D 물체를 그리는 순서와 상관없이 앞뒤가 맞게 겹칩니다.",
+    "meaning": "각 화면 위치에서 깊이 검사에 사용할 값을 저장하는 버퍼입니다. 새로 그릴 부분의 깊이와 저장된 값을 비교해 벽 뒤의 물체처럼 가려진 부분을 걸러 냅니다.",
     "id": "depth",
     "aka": [
       "Depth Buffer",
@@ -18717,12 +18735,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
-    "star": 1,
+    "star": 2,
     "era": "core",
     "short": "픽셀별 깊이를 기록해 가까운 물체가 먼 물체를 가리는 장치",
     "example": "벽 뒤에 서 있는 캐릭터의 깊이 값이 벽보다 커서 GPU가 가려진 캐릭터 픽셀을 자동으로 버리고 벽만 화면에 남깁니다.",
-    "contrast": "포스터와 벽면처럼 두 3D 면을 완전히 같은 좌표에 겹쳐 두면 깊이 값 정밀도가 싸워 화면이 지글지글 깜빡이는 Z-파이팅(Z-Fighting)이 생기며, 반투명 물체는 뒤에서 앞으로 정렬해 그려야 합니다.",
-    "say": "겹친 벽면이 깜빡이는 Z-Buffer 충돌을 없애도록 간격을 띄워 주세요."
+    "contrast": "같은 깊이로 겹친 면이 번갈아 보이는 현상을 Z-fighting이라고 합니다. 반투명한 면은 깊이 검사 외에 색을 섞는 순서도 고려합니다.",
+    "say": "겹친 벽면이 깜빡이는 Z-Buffer 충돌을 없애도록 간격을 띄워 주세요.",
+    "seen": "WebGL의 DEPTH_BUFFER_BIT와 깊이 검사"
   },
   {
     "term": "Material",
@@ -18739,17 +18758,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "3D 표면의 색·질감·광택 설정을 묶은 자원",
     "example": "미로 게임의 벽 메시에 벽돌 텍스처와 거친 표면 값을 넣은 재질을 입힙니다.",
     "contrast": "텍스처는 표면에 붙는 이미지 파일이고, 재질은 텍스처와 빛 반응 설정을 모두 묶은 묶음입니다.",
-    "say": "바닥 큐브의 Material 색상을 연한 회색으로 바꾸고 반사를 줄여 주세요."
+    "say": "바닥 큐브의 Material 색상을 연한 회색으로 바꾸고 반사를 줄여 주세요.",
+    "seen": "Unity 메시의 Materials 슬롯"
   },
   {
     "term": "Fragment Shader",
     "ko": "프래그먼트 셰이더(픽셀 셰이더)",
-    "meaning": "도형이 화면 픽셀 조각(프래그먼트)으로 쪼개진 뒤, 각 픽셀마다 텍스처·조명·효과를 계산해 최종 색을 결정하는 GPU 프로그램입니다. 피격 깜빡임, 외곽선, 물결 효과 대부분을 여기서 만듭니다.",
+    "meaning": "도형을 화면에 옮길 때 생기는 작은 조각을 프래그먼트라고 합니다. 프래그먼트 셰이더는 각 조각에 쓸 색을 계산하며 화면에 남는 색은 깊이 검사와 색 혼합에도 영향을 받습니다.",
     "id": "shader",
     "aka": [
       "픽셀 셰이더",
@@ -18761,12 +18781,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "화면의 각 픽셀 최종 색상을 계산하는 셰이더",
+    "short": "도형을 그릴 때 생기는 조각마다 색 등을 계산하는 셰이더",
     "example": "캐릭터가 데미지를 입을 때 프래그먼트 셰이더로 전체 픽셀을 0.1초간 하얗게 칠합니다.",
     "contrast": "버텍스 셰이더는 꼭짓점 위치를 옮기고, 프래그먼트 셰이더는 안쪽 픽셀 색을 칠합니다.",
-    "say": "피격 시 스프라이트가 하얗게 빛나는 Fragment Shader를 만들어 주세요."
+    "say": "피격 시 스프라이트가 하얗게 빛나는 Fragment Shader를 만들어 주세요.",
+    "seen": "WebGL 셰이더 코드 gl.FRAGMENT_SHADER"
   },
   {
     "term": "Metallic",
@@ -18784,17 +18805,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "표면이 금속인지 비금속인지 지정하는 재질 값",
     "example": "퀴즈 보상 금메달 모델의 금속성을 1.0으로, 거칠기를 0.25로 맞춰 금빛 광택을 냅니다.",
     "contrast": "거칠기는 반사의 선명도를 조절하고, 금속성은 재질 자체가 쇠인지 비금속인지를 정합니다.",
-    "say": "트로피 모델에 Metallic 1.0과 Roughness 0.2를 적용해 금속 광택을 내 주세요."
+    "say": "트로피 모델에 Metallic 1.0과 Roughness 0.2를 적용해 금속 광택을 내 주세요.",
+    "seen": "Blender Principled BSDF의 Metallic"
   },
   {
     "term": "PBR",
     "ko": "물리 기반 렌더링",
-    "meaning": "금속성, 거칠기, 기본 색 같은 물리 수치로 표면이 빛을 반사하는 방식을 계산하는 재질 규칙입니다. 이 규칙을 맞추면 Blender에서 만든 모델을 게임 엔진으로 옮겨도 질감이 크게 틀어지지 않습니다.",
+    "meaning": "빛이 표면에서 반사되는 모습을 물리 원리에 맞춰 계산하는 렌더링 방식입니다. glTF에서는 기본색, 금속성, 거칠기 등으로 표면을 표현합니다.",
     "id": "mesh",
     "aka": [
       "Physically Based Rendering",
@@ -18808,12 +18830,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "빛 반사를 물리 수치로 계산하는 재질 규칙",
-    "example": "같은 파란색 상자라도 거칠기를 낮추면 플라스틱처럼 번들거리고, 금속성을 높이면 스테인리스처럼 주변 빛을 비춥니다.",
+    "example": "과학 교구의 나무 손잡이와 금속 추에 서로 다른 금속성과 거칠기를 주고 같은 조명에서 비교합니다.",
     "contrast": "빛 계산을 뺀 단색(Unlit) 재질과 달리 PBR 표면은 조명이나 환경 맵이 없으면 모델이 까맣게 묻혀 보입니다.",
-    "say": "금속과 나무가 자연스럽게 보이도록 PBR 재질로 맞춰 주세요."
+    "say": "금속과 나무가 자연스럽게 보이도록 PBR 재질로 맞춰 주세요.",
+    "seen": "glTF 재질 설정 pbrMetallicRoughness"
   },
   {
     "term": "Roughness",
@@ -18822,8 +18845,7 @@
     "id": "mesh",
     "aka": [
       "러프니스",
-      "표면 거칠기",
-      "Smoothness"
+      "표면 거칠기"
     ],
     "ref": [
       "Godot Docs · Standard Material 3D",
@@ -18831,17 +18853,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "표면이 빛을 흩뿌리는 정도를 정하는 재질 값",
     "example": "교실 칠판 재질의 거칠기를 0.85로 높여 조명이 눈부시게 반사되지 않게 합니다.",
-    "contrast": "금속성(Metallic)은 도체 여부를 나누고, 거칠기는 표면이 매끈한지 무광인지를 정합니다.",
-    "say": "나무 책상 재질의 Roughness를 0.7로 올려 플라스틱처럼 번들거리지 않게 해 주세요."
+    "contrast": "Unity의 Smoothness는 값이 클수록 매끈합니다. Blender의 0~1 Roughness 맵을 이 칸에 쓸 때는 각 값을 1에서 빼서 거칠기 0.7을 매끄러움 0.3으로 바꿉니다.",
+    "say": "나무 책상 재질의 Roughness를 0.7로 올려 플라스틱처럼 번들거리지 않게 해 주세요.",
+    "seen": "Blender Principled BSDF의 Roughness"
   },
   {
     "term": "Shader",
     "ko": "셰이더",
-    "meaning": "그래픽 카드(GPU)가 화면의 꼭짓점 위치와 픽셀 색을 동시에 계산하도록 작성하는 작은 프로그램입니다. CPU 반복문 대신 셰이더를 쓰면 물결, 외곽선, 그림자 효과를 부드럽게 처리할 수 있습니다.",
+    "meaning": "그리기 과정에서 GPU가 실행하는 프로그램입니다. 버텍스 셰이더로 물결의 높이를 바꾸고 프래그먼트 셰이더로 물의 색을 계산할 수 있습니다.",
     "id": "shader",
     "aka": [
       "셰이더",
@@ -18850,44 +18873,46 @@
       "물결이나 반짝이는 표면 효과를 가볍게 넣고 싶어요"
     ],
     "ref": [
-      "Three.js · ShaderMaterial 문서",
-      "https://threejs.org/docs/pages/ShaderMaterial.html"
+      "MDN · GLSL shaders (영어)",
+      "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/GLSL_Shaders"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "GPU가 꼭짓점과 픽셀 색을 계산하는 작은 프로그램",
+    "short": "GPU에서 꼭짓점 위치나 표면 색 등을 계산하는 프로그램",
     "example": "연못 평면에 시간 값을 넣은 셰이더를 적용하면 그림 파일을 여러 장 바꾸지 않아도 잔물결이 계속 일렁입니다.",
-    "contrast": "미리 그려 둔 텍스처 이미지와 달리 셰이더는 매 프레임 수학 식으로 색을 계산하므로, 문법 오류가 나면 해당 물체 전체가 검게 사라지거나 안 그려집니다.",
-    "say": "물결이 일렁이는 효과를 커스텀 Shader로 배경에 적용해 주세요."
+    "contrast": "텍스처는 셰이더가 읽을 수 있는 그림이나 수치 자료입니다. 셰이더는 그 자료를 어떻게 써서 그릴지 정하는 코드입니다.",
+    "say": "물결이 일렁이는 효과를 커스텀 Shader로 배경에 적용해 주세요.",
+    "seen": "WebGL 오류 창의 shader compilation failed"
   },
   {
     "term": "Shader Graph",
     "ko": "셰이더 그래프",
-    "meaning": "GLSL·HLSL 코드를 직접 치는 대신 색상·노이즈·시간 같은 시각 노드를 선으로 연결해 셰이더를 제작하는 편집기입니다. Unity와 Godot에서 물결·홀로그램·만화 효과를 빠르게 만들 때 씁니다.",
+    "meaning": "Unity에서 시간과 색상, 노이즈 같은 기능을 노드로 이어 셰이더를 만드는 편집기입니다. 연결을 바꾸면서 물결이나 홀로그램 효과를 미리 볼 수 있습니다.",
     "id": "shader",
     "aka": [
       "비주얼 셰이더",
       "노드 셰이더"
     ],
     "ref": [
-      "Unity Manual · Shaders",
-      "https://docs.unity3d.com/Manual/Shaders.html"
+      "Unity · Shader Graph (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/index.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "코드를 짜지 않고 노드를 이어 셰이더를 만드는 도구",
     "example": "Unity 셰이더 그래프에서 시간과 사인 노드를 연결해 출렁이는 연못 물 표면을 만듭니다.",
     "contrast": "텍스트 셰이더는 코드로 세밀히 제어하고, 셰이더 그래프는 결과를 실시간으로 보며 노드로 조립합니다.",
-    "say": "Unity Shader Graph로 위아래로 빛이 흐르는 카드 홀로그램 노드 구성을 알려 주세요."
+    "say": "Unity Shader Graph로 위아래로 빛이 흐르는 카드 홀로그램 노드 구성을 알려 주세요.",
+    "seen": "Unity의 Create → Shader Graph 메뉴"
   },
   {
     "term": "Texture",
     "ko": "텍스처",
-    "meaning": "3D 모델의 겉면에 입혀 색, 나무결, 거칠기, 요철 정보를 전달하는 2D 이미지 파일입니다. 모델의 면 수를 늘리지 않고도 텍스처만으로 칠판 글씨나 벽돌 무늬를 선명하게 표현할 수 있습니다.",
+    "meaning": "표면에 그릴 색이나 거칠기, 굴곡 같은 정보를 담는 자원입니다. 2D 그림을 텍스처로 불러와 단순한 책상 모형에도 나뭇결을 표현할 수 있습니다.",
     "id": "uv",
     "aka": [
       "텍스처",
@@ -18903,33 +18928,34 @@
     "sub": "재질과 셰이더",
     "star": 4,
     "era": "core",
-    "short": "3D 모델 겉면에 색과 질감을 입히는 2D 이미지",
+    "short": "그림이나 수치를 저장해 화면을 그릴 때 읽는 데이터",
     "example": "단순한 직육면체 책상에 나뭇결 PNG 텍스처 한 장을 입히면 실제 나무 책상처럼 보입니다.",
-    "contrast": "모델 형상(메시)과 별개 자원이며, 4K 해상도 텍스처를 그대로 여러 장 쓰면 파일 크기는 압축되어도 학생 태블릿의 GPU 메모리가 금세 바닥납니다.",
-    "say": "바닥 Mesh에 잔디 Texture를 타일처럼 반복해서 입혀 주세요."
+    "contrast": "메시는 물체의 모양을 정하고 텍스처는 표면의 세부 정보를 담습니다. JPEG 파일 크기를 줄여도 가로세로 픽셀 수가 같으면 GPU 메모리 사용량은 그대로일 수 있습니다.",
+    "say": "바닥 Mesh에 잔디 Texture를 타일처럼 반복해서 입혀 주세요.",
+    "seen": "Three.js 이미지 로더 THREE.TextureLoader"
   },
   {
     "term": "Albedo",
     "ko": "알베도(기본 표면색)",
-    "meaning": "PBR 재질에서 빛 반사나 음영이 구워지지 않은 순수한 표면 색상을 담는 텍스처 맵입니다. Base Color 또는 Diffuse와 함께 쓰이며, 실제 밝기는 조명 계산이 결정합니다.",
+    "meaning": "재질에서 조명 효과를 더하기 전의 색을 말합니다. 색상 값으로 정하거나 무늬가 있으면 텍스처로 지정합니다.",
     "id": "mesh",
     "aka": [
       "Base Color",
-      "Diffuse Map",
       "기본 색상 맵"
     ],
     "ref": [
-      "Blender 매뉴얼 · Principled BSDF",
-      "https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html"
+      "Khronos · glTF 2.0, Metallic-Roughness Material (영어)",
+      "https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
     "star": 3,
     "era": "core",
-    "short": "조명과 그림자 영향을 뺀 물체 본연의 순수 색상 텍스처",
+    "short": "조명과 그림자를 그려 넣지 않은 표면의 기본색",
     "example": "나무 상자 모델의 나뭇결 색상은 Albedo 텍스처에, 거칠기는 Roughness 맵에 넣습니다.",
-    "contrast": "Albedo는 순수 색상만 담고, Normal Map은 표면 굴곡을, Emission은 스스로 내는 빛을 담습니다.",
-    "say": "이 재질의 Albedo 색상을 조금 더 따뜻한 아이보리 톤으로 조정해 주세요."
+    "contrast": "금속성·거칠기 방식에서 Base Color는 비금속의 확산색과 금속의 반사 색조를 담습니다. 확산색만 가리키는 Diffuse와는 쓰임이 다릅니다.",
+    "say": "이 재질의 Albedo 색상을 조금 더 따뜻한 아이보리 톤으로 조정해 주세요.",
+    "seen": "Unity Standard 셰이더의 Albedo 색상 칸"
   },
   {
     "term": "Emission",
@@ -18951,13 +18977,14 @@
     "era": "core",
     "short": "외부 조명 없이 물체 스스로 빛을 내는 재질 속성",
     "example": "미로 출구 표지판 재질에 초록색 발광을 켜 어두운 복도에서도 눈에 띄게 합니다.",
-    "contrast": "라이트는 주변 다른 물체까지 비추지만, 기본 에미션은 자기 표면만 밝게 보입니다.",
-    "say": "보물 상자 보석 부분에 노란색 Emission을 넣어 어둠 속에서도 빛나게 해 주세요."
+    "contrast": "광원은 주변 물체를 비추고 발광은 표면 자체를 밝게 보이게 합니다. 발광이 주변에 미치는 영향은 엔진의 간접광 설정에 따라 달라집니다.",
+    "say": "보물 상자 보석 부분에 노란색 Emission을 넣어 어둠 속에서도 빛나게 해 주세요.",
+    "seen": "Godot 재질의 Emission 색상과 세기"
   },
   {
     "term": "GLSL",
     "ko": "OpenGL 셰이더 언어(GLSL)",
-    "meaning": "OpenGL과 브라우저의 WebGL에서 버텍스·프래그먼트 셰이더를 작성할 때 쓰는 표준 언어입니다. Three.js, PixiJS, Phaser의 커스텀 그래픽 효과 대부분이 GLSL 코드로 작성됩니다.",
+    "meaning": "WebGL은 OpenGL ES용 셰이더 언어인 GLSL ES를 씁니다. 이 언어로 꼭짓점의 위치와 표면의 색을 계산하는 코드를 작성합니다.",
     "id": "webgl",
     "aka": [
       "OpenGL Shading Language"
@@ -18972,13 +18999,14 @@
     "era": "core",
     "short": "OpenGL과 WebGL에서 쓰는 C 문법 기반 셰이더 언어",
     "example": "Three.js 배경 하늘에 그라데이션과 별빛을 그리려고 GLSL 셰이더를 붙입니다.",
-    "contrast": "GLSL은 WebGL·OpenGL용 표준 언어이고, WGSL은 차세대 WebGPU용 언어입니다.",
-    "say": "Three.js ShaderMaterial에 넣을 물결 왜곡 GLSL 코드를 짜 주세요."
+    "contrast": "브라우저에서 WebGL용 셰이더는 GLSL ES로, WebGPU용 셰이더는 WGSL로 작성합니다.",
+    "say": "Three.js ShaderMaterial에 넣을 물결 왜곡 GLSL 코드를 짜 주세요.",
+    "seen": "Three.js ShaderMaterial의 GLSL 코드"
   },
   {
     "term": "Normal Map",
     "ko": "노멀 맵",
-    "meaning": "모델의 실제 면을 울퉁불퉁하게 늘리지 않고, 각 픽셀이 빛을 어느 방향으로 튕겨낼지 파랑·보라빛 이미지로 속여 입체 요철을 표현하는 텍스처입니다. 벽돌 틈이나 천 주름을 가벼운 성능으로 살릴 때 씁니다.",
+    "meaning": "면을 더 나누지 않고 위치별로 빛을 계산할 때 쓸 표면 방향을 저장합니다. 색 보정으로 방향이 바뀌지 않도록 Blender에서는 Non-Color, Three.js에서는 NoColorSpace로 읽습니다.",
     "id": "uv",
     "aka": [
       "노멀 맵",
@@ -18987,17 +19015,18 @@
       "보라색 텍스처 파일"
     ],
     "ref": [
-      "Godot · Standard Material 3D와 노멀 맵",
-      "https://docs.godotengine.org/en/stable/tutorials/3d/standard_material_3d.html"
+      "Godot Engine · Standard Material 3D, Normal Map (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/3d/standard_material_3d.rst"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
     "star": 3,
     "era": "core",
-    "short": "면 수를 늘리지 않고 빛 반사로 입체 요철을 속이는 그림",
-    "example": "평평한 직육면체 벽면에 벽돌 노멀 맵을 씌우면 조명을 움직일 때 벽돌 줄눈마다 실제 홈이 패인 것처럼 그림자가 생깁니다.",
-    "contrast": "실제 정점 위치를 밀어 올리는 변위 맵(Displacement Map)과 달리 빛 방향만 바꾸므로, 모델의 바깥 윤곽선을 옆에서 보면 여전히 매끈한 직선으로 보입니다.",
-    "say": "벽돌이 입체적으로 보이도록 벽 재질에 Normal Map을 연결해 주세요."
+    "short": "표면의 법선 방향을 저장해 빛에 따른 요철을 표현하는 맵",
+    "example": "평평한 벽에 노멀 맵을 넣으면 벽돌 줄눈에 음영이 생기지만 벽의 바깥 윤곽은 그대로입니다.",
+    "contrast": "접선 공간 노멀 맵은 OpenGL 방식과 DirectX 방식의 Y축 방향이 반대입니다. Godot처럼 +Y를 기대하는 곳에서 홈이 튀어나와 보이면 맵 방식을 확인하고 −Y인 경우 초록 채널을 반전합니다.",
+    "say": "Godot의 벽돌 Normal Map이 DirectX 방식인지 확인하고 맞으면 초록 채널을 뒤집어 주세요.",
+    "seen": "Blender 재질 편집기의 Normal Map 노드"
   },
   {
     "term": "Outline Shader",
@@ -19009,8 +19038,8 @@
       "테두리 셰이더"
     ],
     "ref": [
-      "Godot Docs · Shaders",
-      "https://docs.godotengine.org/en/stable/tutorials/shaders/index.html"
+      "Three.js · OutlinePass (영어)",
+      "https://threejs.org/docs/pages/OutlinePass.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
@@ -19018,8 +19047,9 @@
     "era": "core",
     "short": "캐릭터나 선택된 물체 테두리에 선을 그리는 셰이더",
     "example": "마우스를 올린 교실 물건에 노란색 외곽선 셰이더를 켜 상호작용 대상임을 알립니다.",
-    "contrast": "일반 테두리(Border)는 사각 박스에만 쳐지지만, 외곽선 셰이더는 캐릭터 실루엣을 따라갑니다.",
-    "say": "마우스를 올린 오브젝트에 2px 흰색 Outline Shader가 켜지게 해 주세요."
+    "contrast": "UI 테두리는 요소의 상자 모양을 따릅니다. 외곽선 셰이더는 선택한 캐릭터의 팔과 다리처럼 그림의 윤곽을 따라 선을 그릴 수 있습니다.",
+    "say": "마우스를 올린 오브젝트에 2px 흰색 Outline Shader가 켜지게 해 주세요.",
+    "seen": "선택 강조용 셰이더 파일 Outline.shader"
   },
   {
     "term": "Toon Shading",
@@ -19042,7 +19072,8 @@
     "short": "명암을 단계별로 끊어 만화처럼 그리는 셰이딩",
     "example": "초등 수업용 3D 캐릭터에 툰 셰이딩을 입혀 애니메이션 주인공처럼 보이게 합니다.",
     "contrast": "PBR 셰이딩은 현실 빛 반사를 흉내 내고, 툰 셰이딩은 명암 경계를 의도적으로 끊습니다.",
-    "say": "3D 캐릭터 재질을 3단계 명암의 Toon Shading 스타일로 바꿔 주세요."
+    "say": "3D 캐릭터 재질을 3단계 명암의 Toon Shading 스타일로 바꿔 주세요.",
+    "seen": "Three.js의 MeshToonMaterial"
   },
   {
     "term": "Uniform",
@@ -19054,17 +19085,18 @@
       "전역 파라미터"
     ],
     "ref": [
-      "MDN Web Docs · GLSL Shaders",
-      "https://developer.mozilla.org/en-US/docs/Games/Techniques/3D_on_the_web/GLSL_Shaders"
+      "MDN · WebGLRenderingContext.uniform (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/uniform"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
     "star": 3,
     "era": "core",
-    "short": "CPU에서 셰이더로 넘기는 프레임 공통 입력 값",
+    "short": "한 번의 그리기에서 셰이더가 공통으로 읽는 입력값",
     "example": "매 프레임 경과 시간을 uTime 유니폼으로 보내 셰이더 물결이 계속 흐르게 합니다.",
     "contrast": "버텍스 속성은 점마다 다른 값이고, 유니폼은 한 번 그릴 때 모든 점·픽셀이 공유하는 값입니다.",
-    "say": "셰이더에 uTime과 uHitFlash Uniform 변수를 추가해 JS에서 제어하게 해 주세요."
+    "say": "셰이더에 uTime과 uHitFlash Uniform 변수를 추가해 JS에서 제어하게 해 주세요.",
+    "seen": "GLSL 물결 효과의 uniform float uTime"
   },
   {
     "term": "UV",
@@ -19079,8 +19111,8 @@
       "UV Texture Coordinates"
     ],
     "ref": [
-      "Blender · UV 매핑",
-      "https://docs.blender.org/manual/en/latest/modeling/meshes/uv/index.html"
+      "Blender Manual · UV Unwrapping (영어)",
+      "https://docs.blender.org/manual/en/4.5/modeling/meshes/uv/unwrapping/introduction.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
@@ -19089,12 +19121,13 @@
     "short": "3D 겉면을 평면으로 펼쳐 텍스처를 붙이는 좌표",
     "example": "주사위 3D 상자의 여섯 면을 십자 전개도로 펼친 뒤 각 칸에 눈금 1부터 6까지의 이미지를 정확히 맞춥니다.",
     "contrast": "공간의 X·Y·Z 위치 좌표와 달리 UV는 표면 그림 위치만 정하며, 전개도를 겹쳐 두면 한쪽 벽에 칠한 낙서가 반대쪽 벽에도 복제됩니다.",
-    "say": "상자 옆면 그림이 늘어나지 않게 UV 좌표를 다시 맞춰 주세요."
+    "say": "상자 옆면 그림이 늘어나지 않게 UV 좌표를 다시 맞춰 주세요.",
+    "seen": "Blender의 UV Editing 작업 공간"
   },
   {
     "term": "Vertex Shader",
     "ko": "버텍스 셰이더(정점 셰이더)",
-    "meaning": "메시의 모든 버텍스를 3D 공간에서 화면 좌표로 옮기고, 원하면 위치 자체를 변형하는 GPU 프로그램입니다. 풀잎 흔들림, 바다 파도 출렁임 같은 모양 변형을 CPU 부담 없이 처리합니다.",
+    "meaning": "꼭짓점의 좌표를 받아 화면에 투영하기 위한 좌표로 바꾸는 GPU 프로그램입니다. 위치에 시간에 따라 바뀌는 값을 더해 잔디가 흔들리는 모습을 그릴 수 있습니다.",
     "id": "shader",
     "aka": [
       "정점 셰이더"
@@ -19107,36 +19140,38 @@
     "sub": "재질과 셰이더",
     "star": 3,
     "era": "core",
-    "short": "각 꼭짓점의 최종 화면 위치를 계산하는 셰이더",
+    "short": "도형의 꼭짓점마다 그릴 위치를 계산하는 셰이더",
     "example": "버텍스 셰이더에서 사인 함수를 더해 호수 평면이 실시간으로 출렁이게 만듭니다.",
     "contrast": "버텍스 셰이더는 도형의 뼈대와 위치를 계산하고, 프래그먼트 셰이더는 그 안의 색을 칠합니다.",
-    "say": "풀숲 메시가 바람에 살랑거리도록 Vertex Shader 코드를 작성해 주세요."
+    "say": "풀숲 메시가 바람에 살랑거리도록 Vertex Shader 코드를 작성해 주세요.",
+    "seen": "WebGL 코드 gl.VERTEX_SHADER"
   },
   {
     "term": "WGSL",
     "ko": "WebGPU 셰이더 언어(WGSL)",
-    "meaning": "W3C가 WebGPU 표준과 함께 만든 Rust 스타일 문법의 셰이더 언어입니다. 그래픽 렌더링뿐 아니라 대량 파티클 물리 계산 같은 컴퓨트 셰이더도 브라우저에서 안전하게 작성합니다.",
+    "meaning": "브라우저의 WebGPU에서 GPU에 맡길 작업을 작성하는 언어입니다. 꼭짓점과 표면 색을 계산하거나 컴퓨트 셰이더로 여러 입자의 위치를 한꺼번에 바꿀 수 있습니다.",
     "id": "webgpu",
     "aka": [
       "WebGPU Shading Language"
     ],
     "ref": [
-      "W3C · WebGPU Shading Language",
-      "https://www.w3.org/TR/WGSL/"
+      "W3C · WebGPU Shading Language (영어)",
+      "https://gpuweb.github.io/gpuweb/wgsl/"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
     "star": 3,
     "era": "trend",
-    "short": "WebGPU 환경 전용으로 설계된 최신 셰이더 언어",
+    "short": "WebGPU에서 그림을 그리거나 병렬 계산에 쓰는 셰이더 언어",
     "example": "WebGPU 파티클 시뮬레이션의 위치 업데이트 코드를 WGSL 컴퓨트 셰이더로 씁니다.",
-    "contrast": "GLSL은 WebGL 시대의 C 계열 언어이고, WGSL은 WebGPU 전용의 엄격한 최신 언어입니다.",
-    "say": "WebGPU 캔버스에 그라데이션을 그리는 기본 WGSL 셰이더를 작성해 주세요."
+    "contrast": "WebGL은 GLSL ES로 작성한 셰이더를 사용합니다. WebGPU에서는 WGSL로 작성한 코드를 셰이더 모듈로 만듭니다.",
+    "say": "WebGPU 캔버스에 그라데이션을 그리는 기본 WGSL 셰이더를 작성해 주세요.",
+    "seen": "WebGPU 예제의 .wgsl 셰이더 파일"
   },
   {
     "term": "Light",
     "ko": "라이트(조명)",
-    "meaning": "3D 공간에 빛을 비추어 물체의 입체감·색감·그림자를 만들어 내는 요소입니다. 조명이 하나도 없으면 재질이 제대로 설정돼 있어도 장면 전체가 까맣게 보입니다.",
+    "meaning": "3D 공간에서 물체에 닿는 빛의 색과 세기, 방향을 정하는 요소입니다. 조명에 반응하는 재질이 검게 보이면 광원과 환경 조명이 있는지 확인합니다.",
     "id": "mesh",
     "aka": [
       "광원",
@@ -19148,12 +19183,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "3D 장면에 빛과 그림자를 공급하는 광원 오브젝트",
     "example": "Three.js 장면이 검게 나와서 기본 조명을 추가하자 3D 캐릭터가 비로소 보입니다.",
-    "contrast": "발광(Emission)은 물체 표면만 밝아지고, 라이트는 장면 안의 다른 물체까지 비춥니다.",
-    "say": "어두운 3D 교실 장면에 부드러운 Light 구성을 추가해 주세요."
+    "contrast": "Light는 다른 물체를 비추는 광원입니다. Emission은 재질 자체에서 나오는 빛을 정하며 주변까지 밝아지는지는 렌더링 설정에 달려 있습니다.",
+    "say": "어두운 3D 교실 장면에 부드러운 Light 구성을 추가해 주세요.",
+    "seen": "Blender의 Add → Light 메뉴"
   },
   {
     "term": "Ambient Light",
@@ -19165,22 +19201,23 @@
       "기본 조명"
     ],
     "ref": [
-      "Unity Manual · Lighting Overview",
-      "https://docs.unity3d.com/Manual/LightingOverview.html"
+      "Three.js · Lights (영어)",
+      "https://threejs.org/manual/pages/lights.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "방향 없이 장면 전체를 고르게 밝히는 기본 빛",
     "example": "그림자 진 벽면이 너무 어두워 앰비언트 라이트 세기를 0.3 정도만 살짝 더합니다.",
     "contrast": "방향광은 한쪽에서 비춰 음영을 만들고, 주변광은 방향이 없어 전체 밑바탕만 밝힙니다.",
-    "say": "그림자가 너무 까맣지 않게 연한 하늘색 Ambient Light를 0.3 세기로 넣어 주세요."
+    "say": "그림자가 너무 까맣지 않게 연한 하늘색 Ambient Light를 0.3 세기로 넣어 주세요.",
+    "seen": "Three.js의 new THREE.AmbientLight()"
   },
   {
     "term": "Directional Light",
     "ko": "방향광(디렉셔널 라이트)",
-    "meaning": "위치와 상관없이 오직 지정한 각도 방향으로 장면 전체에 평행한 빛을 비추는 조명입니다. 야외 낮 장면의 햇빛이나 달빛을 표현할 때 가장 먼저 배치합니다.",
+    "meaning": "평행한 빛으로 장면을 한 방향에서 비추는 광원입니다. 햇빛이나 달빛처럼 멀리 있는 빛을 표현할 때 쓰며 물체와 광원의 거리에 따라 밝기가 줄지 않습니다.",
     "id": "mesh",
     "aka": [
       "평행광",
@@ -19193,17 +19230,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "태양처럼 무한히 먼 곳에서 평행하게 내리쬐는 빛",
     "example": "운동장 3D 배경에 비스듬한 방향광을 두어 모든 나무 그림자가 같은 쪽으로 눕게 합니다.",
     "contrast": "포인트 라이트는 거리가 멀면 약해지지만, 방향광은 어디서나 같은 세기로 평행하게 비춥니다.",
-    "say": "오후 햇살 느낌으로 따뜻한 색의 Directional Light를 45도 각도로 비춰 주세요."
+    "say": "오후 햇살 느낌으로 따뜻한 색의 Directional Light를 45도 각도로 비춰 주세요.",
+    "seen": "Three.js의 new THREE.DirectionalLight()"
   },
   {
     "term": "HDRI",
     "ko": "고동적범위 환경 이미지(HDRI)",
-    "meaning": "태양처럼 아주 밝은 영역부터 어두운 그늘까지 실제 빛 세기 정보를 담아둔 360도 환경 이미지(.hdr·.exr)입니다. 3D 장면에 한 장만 적용해도 사실적인 환경 반사와 자연스러운 조명을 얻습니다.",
+    "meaning": "그늘과 강한 햇빛의 밝기 차이를 함께 기록할 수 있는 이미지입니다. 3D에서는 .hdr나 .exr 형식의 파노라마를 환경 맵으로 써서 장면의 조명과 반사를 표현합니다.",
     "id": "mesh",
     "aka": [
       "환경맵",
@@ -19211,17 +19249,18 @@
       ".hdr / .exr"
     ],
     "ref": [
-      "HDRI Sky | High Definition RP | 14.0.12 (영어)",
-      "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@14.0/manual/Override-HDRI-Sky.html"
+      "Godot Engine · Environment and post-processing (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/3d/environment_and_post_processing.rst"
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "밝기 범위가 넓은 360도 파노라마 조명·배경 이미지",
+    "short": "어두운 곳부터 매우 밝은 곳까지 넓은 밝기 범위를 담는 이미지",
     "example": "실내 스튜디오 HDRI를 적용해 3D 자동차 유리와 금속 표면에 자연스러운 반사를 만듭니다.",
-    "contrast": "일반 JPG 배경은 밝기 정보가 0~1로 잘려 있지만, HDRI는 실제 광원 세기까지 저장합니다.",
-    "say": "금속 재질이 자연스럽게 반사되도록 스튜디오 HDRI 환경맵을 적용해 주세요."
+    "contrast": "HDRI는 이미지가 담는 밝기 범위를, 스카이박스는 배경을 둘러 그리는 방식을 가리킵니다. HDRI를 스카이박스에 쓸 수도 있습니다.",
+    "say": "태블릿에서 큰 HDRI 원본 대신 가로 512픽셀로 줄인 환경 맵과 Three.js RoomEnvironment를 각각 써 보고 로딩 시간과 금속 반사를 비교해 주세요.",
+    "seen": "Unity HDRP의 HDRI Sky 설정"
   },
   {
     "term": "Point Light",
@@ -19238,12 +19277,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "전구처럼 한 점에서 사방으로 퍼져 나가는 빛",
     "example": "어두운 던전 복도 벽에 횃불마다 따뜻한 주황색 포인트 라이트를 배치합니다.",
     "contrast": "스포트라이트는 원뿔 모양으로 한쪽만 비추고, 포인트 라이트는 360도 사방으로 퍼집니다.",
-    "say": "모닥불 위치에 주황색 Point Light를 두고 반경 8m까지만 닿게 해 주세요."
+    "say": "모닥불 위치에 주황색 Point Light를 두고 반경 8m까지만 닿게 해 주세요.",
+    "seen": "Blender의 Add → Light → Point"
   },
   {
     "term": "Skybox",
@@ -19261,12 +19301,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "3D 장면 전체를 둘러싸 하늘과 원경을 표현하는 배경 상자",
     "example": "3D 탐험 게임의 밋밋한 단색 배경을 파란 하늘과 구름이 있는 Skybox로 교체합니다.",
-    "contrast": "HDRI는 배경뿐 아니라 실제 조명 반사 데이터까지 제공하고, Skybox는 시각적 원경 배경을 담당합니다.",
-    "say": "3D 씬에 그라데이션 낮 하늘 Skybox를 추가하고 구름이 천천히 흐르게 해 주세요."
+    "contrast": "Skybox는 장면을 둘러싼 배경이고 HDRI는 넓은 밝기 범위를 담은 이미지입니다. Unity에서는 하늘 배경을 주변광 계산에도 쓸 수 있습니다.",
+    "say": "3D 씬에 그라데이션 낮 하늘 Skybox를 추가하고 구름이 천천히 흐르게 해 주세요.",
+    "seen": "Unity Lighting 창의 Skybox Material"
   },
   {
     "term": "Ambient Occlusion",
@@ -19289,12 +19330,13 @@
     "short": "구석과 틈새에 빛이 덜 닿아 어두워지는 음영 효과",
     "example": "책상 다리와 바닥이 닿는 부분에 주변광 차폐를 넣어 물체가 바닥에 딱 붙어 보이게 합니다.",
     "contrast": "일반 그림자는 특정 광원이 가로막혀 생기고, AO는 광원 방향과 무관하게 좁은 틈새를 어둡게 합니다.",
-    "say": "모델 틈새가 자연스럽게 어두워지도록 Ambient Occlusion 맵을 재질에 연결해 주세요."
+    "say": "모델 틈새가 자연스럽게 어두워지도록 Ambient Occlusion 맵을 재질에 연결해 주세요.",
+    "seen": "Blender 재질 노드 Ambient Occlusion"
   },
   {
     "term": "Baking",
     "ko": "베이킹(굽기)",
-    "meaning": "실시간으로 계산하기 무거운 간접광, 그림자, 고해상도 요철 정보를 제작 단계에서 미리 연산해 이미지 파일로 구워 두는 과정입니다. 실행 중 GPU 부담을 크게 줄여 저사양 기기에서도 높은 품질을 유지합니다.",
+    "meaning": "움직이지 않는 배경의 조명이나 고해상도 모델의 요철을 미리 계산해 텍스처로 저장합니다. 게임에서는 저장한 결과를 읽어 실행 중 계산을 줄입니다.",
     "id": "blender",
     "aka": [
       "굽기",
@@ -19310,14 +19352,15 @@
     "star": 3,
     "era": "core",
     "short": "무거운 조명·질감 계산 결과를 텍스처에 미리 저장하는 작업",
-    "example": "교실 3D 배경의 천장 조명과 그림자를 미리 베이킹해 크롬북에서도 60fps로 돌립니다.",
+    "example": "교실 천장 조명을 벽과 바닥에 구운 뒤 크롬북에서 실시간 조명과 프레임 시간을 비교합니다.",
     "contrast": "실시간 렌더링은 매 프레임 새로 계산하고, 베이킹은 정적인 결과를 이미지에 저장해 재사용합니다.",
-    "say": "움직이지 않는 배경 벽의 그림자를 미리 Baking해서 성능을 높이는 방법을 알려 주세요."
+    "say": "움직이지 않는 배경 벽의 그림자를 미리 Baking해서 성능을 높이는 방법을 알려 주세요.",
+    "seen": "Blender Cycles의 Bake 패널"
   },
   {
     "term": "Lightmap",
     "ko": "라이트맵",
-    "meaning": "움직이지 않는 배경 오브젝트에 닿는 빛과 그림자를 베이킹해 저장해 둔 전용 텍스처입니다. 실행 중 복잡한 조명 계산 대신 텍스처 한 장만 덧입히므로 모바일과 웹에서도 부드럽게 돌아갑니다.",
+    "meaning": "고정된 물체에 닿는 빛과 그림자를 미리 계산해 담는 텍스처입니다. 게임에서는 벽과 바닥이 어디에 얼마나 밝게 보일지 이 값을 읽어 정합니다.",
     "id": "unity",
     "aka": [
       "조명 맵",
@@ -19334,7 +19377,8 @@
     "short": "미리 구워 둔 정적 조명과 그림자 정보를 담은 텍스처",
     "example": "학교 복도 3D 맵의 고정 조명을 라이트맵으로 구워 실시간 라이트 개수를 줄입니다.",
     "contrast": "일반 색상 텍스처는 물체 본래 색을 담고, 라이트맵은 그 위에 떨어지는 빛과 그림자만 담습니다.",
-    "say": "정적 건물 모델에 구워 둔 Lightmap 텍스처를 보조 UV 채널로 연결해 주세요."
+    "say": "정적 건물 모델에 구워 둔 Lightmap 텍스처를 보조 UV 채널로 연결해 주세요.",
+    "seen": "Unity 조명 설정의 Lightmap Resolution"
   },
   {
     "term": "Shadow Map",
@@ -19346,17 +19390,18 @@
       "Shadow Mapping"
     ],
     "ref": [
-      "3D lights and shadows — Godot Engine (stable) documentation (영어)",
-      "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html"
+      "Three.js · Shadows (영어)",
+      "https://threejs.org/manual/pages/shadows.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
     "star": 3,
     "era": "core",
     "short": "광원 시점에서 깊이를 미리 그려 그림자를 판별하는 텍스처",
-    "example": "캐릭터 그림자가 계단처럼 뭉개져 섀도 맵 해상도를 1024에서 2048로 높입니다.",
-    "contrast": "라이트맵은 움직이지 않는 그림자를 미리 굽고, 섀도 맵은 움직이는 물체 그림자를 매 프레임 계산합니다.",
-    "say": "그림자 경계가 깨지지 않게 Shadow Map 해상도를 2048로 올리고 바이어스를 조절해 주세요."
+    "example": "Three.js에서 캐릭터가 운동장 가장자리로 가면 그림자가 사라져 DirectionalLight의 shadow.camera 범위를 이동 경로까지 넓힙니다.",
+    "contrast": "Lightmap은 미리 계산한 조명을, Shadow Map은 빛에서 본 깊이를 저장합니다. 표면에 줄무늬가 생기면 그림자 얼룩(Shadow Acne)을 줄이도록 bias를 조금씩 조절하되 그림자가 발에서 떨어지지 않는지 확인합니다.",
+    "say": "DirectionalLight의 그림자 카메라 범위를 화면에 표시하고 캐릭터가 걷는 구간을 Shadow Map에 담도록 맞춰 주세요.",
+    "seen": "Three.js 그림자 설정 renderer.shadowMap.enabled"
   },
   {
     "term": "Spot Light",
@@ -19378,12 +19423,13 @@
     "short": "손전등처럼 원뿔 범위로 한 방향만 비추는 빛",
     "example": "방 탈출 게임에서 플레이어가 든 손전등을 스포트라이트로 구현합니다.",
     "contrast": "포인트 라이트는 사방으로 퍼지고, 스포트라이트는 지정한 원뿔 각도 안쪽만 비춥니다.",
-    "say": "캐릭터 앞에 30도 각도의 Spot Light를 붙여 손전등처럼 비추게 해 주세요."
+    "say": "캐릭터 앞에 30도 각도의 Spot Light를 붙여 손전등처럼 비추게 해 주세요.",
+    "seen": "Blender의 Add → Light → Spot"
   },
   {
     "term": "Global Illumination",
     "ko": "전역 조명",
-    "meaning": "태양이나 전등에서 직접 닿는 빛뿐 아니라 벽과 바닥에 한 번 튕겨 나온 간접 반사광까지 함께 계산하는 조명 기법입니다. 전역 조명이 켜져야 그늘진 실내와 고가도로 밑이 새까만 덩어리가 아니라 자연스러운 밝기로 읽힙니다.",
+    "meaning": "광원에서 바로 오는 빛과 다른 표면에 반사돼 들어오는 간접광을 함께 고려하는 방식입니다. 빛이 여러 번 반사되는 효과를 계산하면 창가에서 떨어진 벽에도 주변 색이 묻어납니다.",
     "id": "unreal",
     "aka": [
       "GI",
@@ -19398,34 +19444,36 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "직접광과 벽·바닥에 튕긴 간접광까지 계산하는 조명",
-    "example": "Unreal City Sample 고가도로 장면에서 Lumen 전역 조명을 켜면 아스팔트와 차체에 주변 반사광이 스며들어 어두운 아래쪽 윤곽이 살아납니다.",
+    "example": "가상 미술실에서 빨간 벽에 반사된 빛이 옆의 흰 조형물을 어떻게 물들이는지 비교합니다.",
     "contrast": "실시간 전역 조명(Lumen)은 고사양 GPU를 요구하므로 학교 보급형 PC나 웹 게임에서는 빛을 미리 구워 텍스처로 저장하는 라이트맵(Baked GI)으로 대체합니다.",
-    "say": "교실 3D 장면이 부드럽게 보이도록 Global Illumination을 베이크해 주세요."
+    "say": "교실 3D 장면이 부드럽게 보이도록 Global Illumination을 베이크해 주세요.",
+    "seen": "Unreal 프로젝트 설정의 Global Illumination"
   },
   {
     "term": "Ray Tracing",
     "ko": "레이 트레이싱(광선 추적)",
-    "meaning": "카메라에서 화면 픽셀마다 광선을 쏘아 물체에 부딪히고 반사·굴절되는 경로를 추적해 사실적인 빛을 계산하는 렌더링 방식입니다. 연산량이 크지만 최근 GPU 가속으로 게임에서도 실시간 적용이 늘고 있습니다.",
+    "meaning": "광선이 물체와 어디에서 만나고 어느 쪽으로 반사되거나 굴절되는지를 추적합니다. 거울에 비친 물체와 유리를 통과해 보이는 배경을 그릴 때 씁니다.",
     "id": "unreal",
     "aka": [
       "광선 추적",
       "RT"
     ],
     "ref": [
-      "Wikipedia · Ray tracing (graphics)",
-      "https://en.wikipedia.org/wiki/Ray_tracing_(graphics)"
+      "Blender Manual · Light Paths (영어)",
+      "https://docs.blender.org/manual/en/4.5/render/cycles/render_settings/light_paths.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "빛의 경로를 역추적해 반사·굴절·그림자를 물리적으로 계산하는 기법",
     "example": "Blender Cycles에서 레이 트레이싱으로 유리컵에 굴절되는 교실 풍경을 렌더링합니다.",
     "contrast": "래스터화는 삼각형을 화면에 투영해 빠르게 그리고, 레이 트레이싱은 광선 경로를 직접 추적합니다.",
-    "say": "실시간 Ray Tracing 대신 웹에서도 가벼운 큐브맵 반사로 대체해 주세요."
+    "say": "실시간 Ray Tracing 대신 웹에서도 가벼운 큐브맵 반사로 대체해 주세요.",
+    "seen": "Unity HDRP의 Ray Tracing 설정"
   },
   {
     "term": "Camera",
@@ -19442,12 +19490,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "장면의 어느 부분을 어떤 시점으로 찍어 보여줄지 정하는 장치",
     "example": "플랫포머 게임에서 캐릭터가 점프할 때 카메라가 약간 늦게 부드럽게 따라오게 합니다.",
     "contrast": "뷰포트는 화면 위 출력 영역이고, 카메라는 게임 세계 안에서 장면을 찍는 시점입니다.",
-    "say": "플레이어를 부드럽게 따라가되 맵 밖은 안 비추는 2D Camera를 만들어 주세요."
+    "say": "플레이어를 부드럽게 따라가되 맵 밖은 안 비추는 2D Camera를 만들어 주세요.",
+    "seen": "Unity 기본 장면의 Main Camera"
   },
   {
     "term": "Screen Aspect Ratio",
@@ -19464,12 +19513,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "화면이나 캔버스의 가로 길이 대 세로 길이의 비율",
     "example": "세로형 스마트폰과 가로형 태블릿 모두에서 16:9 게임 화면 비율을 유지하고 여백을 채웁니다.",
     "contrast": "해상도는 실제 픽셀 개수이고, 화면 비율은 가로와 세로의 상대적 비만 뜻합니다.",
-    "say": "어떤 기기에서도 게임 캔버스가 16:9 Screen Aspect Ratio를 유지하며 가운데 정렬되게 해 주세요."
+    "say": "어떤 기기에서도 게임 캔버스가 16:9 Screen Aspect Ratio를 유지하며 가운데 정렬되게 해 주세요.",
+    "seen": "CSS 화면 비율 설정 aspect-ratio: 16 / 9"
   },
   {
     "term": "Viewport",
@@ -19491,12 +19541,13 @@
     "short": "브라우저나 화면에서 실제로 그래픽이 그려지는 직사각형 영역",
     "example": "브라우저 창 크기가 바뀔 때마다 Three.js 렌더러와 카메라를 뷰포트 크기에 맞춥니다.",
     "contrast": "카메라는 세계를 찍는 시점이고, 뷰포트는 찍힌 화면이 실제로 놓이는 화면 속 창틀입니다.",
-    "say": "창 크기가 바뀔 때 Viewport에 맞춰 캔버스와 카메라 비율이 자동 갱신되게 해 주세요."
+    "say": "창 크기가 바뀔 때 Viewport에 맞춰 캔버스와 카메라 비율이 자동 갱신되게 해 주세요.",
+    "seen": "HTML의 <meta name=\"viewport\"> 태그"
   },
   {
     "term": "FOV",
     "ko": "카메라 시야각",
-    "meaning": "원근 카메라가 한 화면에 좌우·상하로 얼마나 넓은 각도를 담아낼지 정하는 도(°) 단위 값입니다. 시야각이 넓으면 주변이 많이 보이지만 가장자리가 어안렌즈처럼 휘고, 좁으면 망원경처럼 평평하게 당겨 보입니다.",
+    "meaning": "카메라가 한 화면에 담는 각도입니다. Three.js의 PerspectiveCamera.fov는 세로 시야각을 도 단위로 나타내며 값이 커지면 위아래가 더 많이 보입니다.",
     "id": "projection",
     "aka": [
       "Field of View",
@@ -19510,12 +19561,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "원근 카메라가 한 화면에 담는 좌우·상하 시야 각도",
-    "example": "1인칭 교실 탐험에서 수직 FOV를 95도에서 60도로 낮추자 책상 모서리가 늘어나 보이던 왜곡과 학생의 3D 멀미가 줄어듭니다.",
-    "contrast": "카메라를 물리적으로 뒤로 빼는 이동(Dolly)과 달리 FOV만 키우면 원근 왜곡이 심해지므로, 3D 멀미를 줄이려면 FOV는 50~70도 안팎으로 안정적으로 둡니다.",
-    "say": "1인칭 화면이 어지럽지 않게 카메라 FOV를 65도 정도로 맞춰 주세요."
+    "example": "교실 탐험 게임에서 수직 FOV를 60도와 80도로 바꿔 출입문과 양옆 책상이 얼마나 보이는지 비교합니다.",
+    "contrast": "FOV를 바꾸면 같은 자리에서 보이는 범위가 달라집니다. 카메라를 뒤로 움직이면 가까운 물체와 먼 물체 사이의 상대적인 크기도 달라집니다.",
+    "say": "교실 탐험 화면에서 카메라의 수직 FOV를 65도로 시작하고 슬라이더로 바꿔 보게 해 주세요.",
+    "seen": "Unity Camera의 Field of View 슬라이더"
   },
   {
     "term": "OrbitControls",
@@ -19527,17 +19579,18 @@
       "3D 회전 조작"
     ],
     "ref": [
-      "Three.js 공식 문서 · OrbitControls",
-      "https://threejs.org/docs/#examples/en/controls/OrbitControls"
+      "Three.js · OrbitControls (영어)",
+      "https://threejs.org/docs/pages/OrbitControls.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "마우스 드래그와 휠로 대상 주위를 빙글 돌려 보는 카메라 조작기",
     "example": "3D 도형 관찰 학습 앱에서 학생이 마우스로 입체도형을 돌려 보도록 OrbitControls를 켭니다.",
     "contrast": "1인칭 카메라는 내 시점이 직접 이동하고, OrbitControls는 중심 물체 둘레를 공전하며 봅니다.",
-    "say": "Three.js 씬에 OrbitControls를 붙이고 바닥 아래로 카메라가 파고들지 않게 각도를 제한해 주세요."
+    "say": "Three.js 씬에 OrbitControls를 붙이고 바닥 아래로 카메라가 파고들지 않게 각도를 제한해 주세요.",
+    "seen": "Three.js 뷰어의 new OrbitControls()"
   },
   {
     "term": "Perspective",
@@ -19556,17 +19609,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "멀수록 작아지게 원근감을 표현하는 3D 카메라 방식",
     "example": "열차 승강장을 원근 투영으로 보면 가까운 선로 폭은 넓고 멀리 뻗은 선로는 점차 좁아져 거리감이 또렷이 느껴집니다.",
     "contrast": "직교 투영(Orthographic)과 달리 화면 끝으로 갈수록 물체가 왜곡되므로, 정확한 격자 판독이나 도면 비교용 도구에는 오히려 거리 판단을 헷갈리게 할 수 있습니다.",
-    "say": "3D 교실 탐험 화면은 깊이감이 살도록 Perspective 카메라로 설정해 주세요."
+    "say": "3D 교실 탐험 화면은 깊이감이 살도록 Perspective 카메라로 설정해 주세요.",
+    "seen": "Unity Camera의 Projection → Perspective"
   },
   {
     "term": "Screen-to-World",
     "ko": "화면-월드 좌표 변환",
-    "meaning": "마우스 클릭이나 손가락 터치로 얻은 화면 위 픽셀 좌표를 카메라의 위치·확대·투영을 역계산해 게임 공간 좌표로 옮기는 처리입니다. 카메라가 이동하거나 확대된 게임에서 클릭 위치를 정확히 잡으려면 필수입니다.",
+    "meaning": "화면에서 누른 좌표를 카메라 기준으로 되짚어 게임 속 위치를 구합니다. 3D에서는 화면 좌표만으로 한 점이 정해지지 않으므로 깊이를 지정하거나 클릭한 방향의 광선이 바닥과 만나는 지점을 찾습니다.",
     "id": "pointer",
     "aka": [
       "Unproject",
@@ -19574,17 +19628,18 @@
       "스크린 투 월드"
     ],
     "ref": [
-      "Three.js Docs",
-      "https://threejs.org/docs/"
+      "Unity Scripting API · Camera.ScreenToWorldPoint (영어)",
+      "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/camera/screentoworldpoint"
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "클릭한 화면 픽셀 위치를 게임 세계 좌표로 바꾸는 변환",
     "example": "지도를 확대한 상태에서 클릭한 지점에 핀을 꽂으려고 화면-월드 좌표 변환을 적용합니다.",
     "contrast": "World-to-Screen은 캐릭터 머리 위에 HTML 이름표를 띄울 때 반대 방향으로 변환합니다.",
-    "say": "카메라가 확대돼도 클릭한 곳에 정확히 타일이 놓이게 Screen-to-World 변환을 넣어 주세요."
+    "say": "카메라가 확대돼도 클릭한 곳에 정확히 타일이 놓이게 Screen-to-World 변환을 넣어 주세요.",
+    "seen": "Unity 클릭 처리의 Camera.ScreenToWorldPoint()"
   },
   {
     "term": "Frustum",
@@ -19602,17 +19657,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "카메라 시야가 이루는 잘린 피라미드 모양의 가시 공간",
     "example": "카메라 절두체가 너무 좁아 화면 가장자리의 나무가 일찍 사라지는 문제를 수정합니다.",
     "contrast": "FOV는 시야가 벌어지는 각도만 말하고, 절두체는 앞뒤 거리까지 포함한 입체 시야 공간입니다.",
-    "say": "카메라 Frustum 범위를 디버그 선으로 그려서 시야에 잘리는 물체를 확인하게 해 주세요."
+    "say": "카메라 Frustum 범위를 디버그 선으로 그려서 시야에 잘리는 물체를 확인하게 해 주세요.",
+    "seen": "Three.js 시야 검사 THREE.Frustum"
   },
   {
     "term": "Isometric",
     "ko": "아이소메트릭 시점",
-    "meaning": "가로·세로·높이 세 축을 비스듬히 내려다보는 각도로 배치해 2D 그림만으로도 입체 공간과 건물 높이를 함께 읽게 만드는 투영 구도입니다. 농장 경영, 마을 짓기, 턴제 전술 지도에 널리 쓰입니다.",
+    "meaning": "가로·세로·높이 세 축을 같은 비율로 줄여 그려 건물의 지붕과 두 벽을 함께 보여 줍니다. 2D 마름모 타일로 비슷한 느낌을 내거나 3D에서 직교 카메라를 수평으로 45도 돌리고 수평선에서 약 35.264도 아래를 바라보게 할 수 있습니다.",
     "id": "iso",
     "aka": [
       "등각 투영",
@@ -19621,17 +19677,18 @@
       "마름모 타일 지도"
     ],
     "ref": [
-      "Godot · 2D 아이소메트릭 공식 데모",
-      "https://github.com/godotengine/godot-demo-projects/tree/master/2d/isometric"
+      "Unity · Creating an Isometric Tilemap (영어)",
+      "https://docs.unity3d.com/2021.3/Documentation/Manual/Tilemap-Isometric-CreateIso.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
     "star": 3,
     "era": "core",
-    "short": "세 축을 비스듬히 내려다봐 입체감을 주는 쿼터뷰 시점",
-    "example": "가로와 세로 비율이 2 대 1인 마름모 바닥 타일 위에 건물을 올려 교실 건물 앞면과 지붕을 동시에 보여 줍니다.",
-    "contrast": "진짜 3D 공간이 아니라 2D 마름모 좌표 변환으로 구현하는 경우가 많아, 마우스 클릭 좌표를 격자 칸으로 바꾸는 수식과 Y 정렬(Y-Sort)을 빠뜨리면 클릭이 빗나갑니다.",
-    "say": "마을 꾸미기 맵을 2D Isometric 시점 격자로 배치해 주세요."
+    "short": "세 축의 같은 길이가 화면에서도 같은 길이로 보이는 평행 투영",
+    "example": "학교 배치도에서 3D 직교 카메라를 같은 길이의 세 축이 똑같이 보이게 맞춥니다.",
+    "contrast": "게임에서 쓰는 가로세로 2:1 마름모는 엄밀히는 이등각 투영입니다. Unity의 Isometric 타일에서 등각으로 맞추려면 칸의 가로가 1일 때 세로를 약 0.57735로 둡니다.",
+    "say": "마을 꾸미기 맵을 2D Isometric 시점 격자로 배치해 주세요.",
+    "seen": "Unity의 2D Object → Tilemap → Isometric"
   },
   {
     "term": "Near / Far Plane",
@@ -19648,12 +19705,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "카메라가 그리기 시작하고 멈추는 최소·최대 거리",
     "example": "벽에 가까이 갔더니 벽 안쪽이 뚫려 보여 카메라 근평면을 0.5에서 0.1로 줄입니다.",
     "contrast": "FOV는 상하좌우 시야 폭을 정하고, 근평면·원평면은 앞뒤로 어디까지 그릴지 정합니다.",
-    "say": "멀리 있는 산이 잘리지 않도록 카메라 Near / Far Plane을 0.1과 1000으로 맞춰 주세요."
+    "say": "멀리 있는 산이 잘리지 않도록 카메라 Near / Far Plane을 0.1과 1000으로 맞춰 주세요.",
+    "seen": "Unity Camera의 Clipping Planes → Near, Far"
   },
   {
     "term": "Orthographic",
@@ -19678,12 +19736,13 @@
     "short": "거리에 상관없이 물체 크기를 일정하게 그리는 직교 투영",
     "example": "등대 섬을 직교 투영으로 바꾸면 앞쪽 부두와 뒤쪽 등대의 지붕 선이 멀어져도 줄어들지 않고 나란히 정렬됩니다.",
     "contrast": "가까운 물체가 크게 보이는 원근 투영(Perspective)과 대비되며, 직교 카메라에서는 카메라를 앞뒤로 움직여도 물체가 커지지 않고 zoom이나 화면 범위(frustum)를 바꿔야 확대됩니다.",
-    "say": "2D 퍼즐 보드가 왜곡 없이 보이게 카메라를 Orthographic으로 바꿔 주세요."
+    "say": "2D 퍼즐 보드가 왜곡 없이 보이게 카메라를 Orthographic으로 바꿔 주세요.",
+    "seen": "Unity Camera의 Projection → Orthographic"
   },
   {
     "term": "FPS",
     "ko": "초당 프레임 수",
-    "meaning": "1초 동안 화면을 몇 번 새로 그려내는지 나타내는 빈도 단위입니다. 60 FPS는 한 장면을 16.6밀리초 안에 계산해 그린다는 뜻이며, 이 수치가 30 아래로 떨어지면 눈으로 뚝뚝 끊기는 버벅임이 느껴집니다.",
+    "meaning": "1초 동안 몇 장의 화면을 그렸는지 나타내는 값입니다. 60 FPS로 고르게 표시하려면 한 장당 약 16.7밀리초가 주어집니다. 평균이 높아도 일부 프레임이 늦으면 화면이 끊길 수 있습니다.",
     "id": "step",
     "aka": [
       "Frames Per Second",
@@ -19698,17 +19757,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 5,
+    "star": 4,
     "era": "core",
     "short": "1초 동안 화면을 새로 그려내는 프레임 횟수 단위",
-    "example": "효과 파티클 수를 2,000개에서 200개로 줄이자 학생 크롬북의 화면 출력이 24 FPS에서 안정적인 60 FPS로 회복됩니다.",
-    "contrast": "1인칭 슈팅 게임 장르 약어(First-Person Shooter)와 영문 철자가 같으므로 문맥에서 성능 지표인지 장르인지 구분해야 하며, 평균 FPS가 높아도 간헐적 프레임 드롭(1% 최저치)이 크면 체감상 끊깁니다.",
-    "say": "학교 노트북에서도 60 FPS가 유지되는지 화면 모서리에 표시기를 붙여 주세요."
+    "example": "학생용 노트북에서 눈송이 수를 줄이기 전과 후에 같은 구간의 FPS를 비교합니다.",
+    "contrast": "성능 표시의 FPS는 초당 프레임 수입니다. 게임 장르를 말할 때는 1인칭 슈팅 게임을 뜻하기도 합니다.",
+    "say": "학교 노트북에서도 60 FPS가 유지되는지 화면 모서리에 표시기를 붙여 주세요.",
+    "seen": "게임 성능 표시기의 FPS 수치"
   },
   {
     "term": "GPU",
     "ko": "그래픽 처리 장치(GPU)",
-    "meaning": "그래픽 렌더링과 행렬 연산을 수많은 작은 코어로 병렬 처리하도록 특화된 프로세서입니다. 웹 브라우저의 WebGL·WebGPU나 게임 엔진은 화면 그리기를 GPU에 넘겨 부드러운 프레임을 유지합니다.",
+    "meaning": "화면에 보일 도형과 색을 계산하는 데 특화된 프로세서입니다. WebGL이나 WebGPU를 쓰면 여러 꼭짓점과 픽셀에 필요한 계산을 GPU에 맡길 수 있습니다.",
     "id": "webgl",
     "aka": [
       "그래픽카드",
@@ -19720,34 +19780,36 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 5,
+    "star": 4,
     "era": "core",
-    "short": "수천 개의 픽셀과 정점 계산을 동시에 처리하는 칩",
-    "example": "수천 개의 눈송이 파티클을 CPU 루프 대신 GPU 셰이더로 옮겨 프레임 저하를 없앱니다.",
-    "contrast": "CPU는 복잡한 논리 분기를 순서대로 빠르게 처리하고, GPU는 단순한 그래픽 계산을 대량 동시 처리합니다.",
-    "say": "파티클이 많아져도 버벅이지 않게 렌더링을 GPU 가속(WebGL)으로 바꿔 주세요."
+    "short": "그림을 그리거나 같은 계산을 여러 데이터에 병렬로 수행하는 장치",
+    "example": "눈송이 효과를 GPU 셰이더로 옮기고 학생용 노트북에서 프레임 시간이 얼마나 달라지는지 잽니다.",
+    "contrast": "CPU는 입력 처리나 게임 규칙 같은 범용 작업을 맡고, GPU는 많은 점의 위치나 색을 한꺼번에 계산하는 데 알맞습니다.",
+    "say": "파티클이 많아져도 버벅이지 않게 렌더링을 GPU 가속(WebGL)으로 바꿔 주세요.",
+    "seen": "브라우저 작업 관리자의 GPU 프로세스"
   },
   {
     "term": "Batching",
     "ko": "배칭(일괄 그리기)",
-    "meaning": "같은 재질과 텍스처를 쓰는 여러 스프라이트나 3D 메시를 하나의 그리기 명령으로 합쳐 GPU에 보내는 기법입니다. CPU가 GPU에 명령을 보내는 드로 콜 횟수를 크게 줄여 성능을 높입니다.",
+    "meaning": "재질 등 그리기 조건이 맞는 물체들을 묶어 처리하는 기법입니다. 여러 물체에 필요한 명령을 준비하거나 보내는 부담을 줄일 수 있습니다.",
     "id": "drawcall",
     "aka": [
       "드로우 콜 배칭",
       "정적·동적 배칭"
     ],
     "ref": [
-      "Unity Manual · Draw call batching",
-      "https://docs.unity3d.com/Manual/DrawCallBatching.html"
+      "Unity · Introduction to batching meshes (영어)",
+      "https://docs.unity.com/en-us/engine/6000.0/manual/analysis/graphics-performance-profiling/reduce-draw-calls/draw-call-batching/draw-call-batching"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 4,
+    "star": 2,
     "era": "core",
     "short": "비슷한 물체들을 묶어 GPU에 한 번에 그리기 요청하는 최적화",
-    "example": "바닥 타일 500개를 같은 아틀라스로 묶어 배칭이 동작하게 하니 프레임이 두 배로 오릅니다.",
-    "contrast": "인스턴싱은 똑같은 메시 하나를 복제해 그리고, 배칭은 서로 다른 여러 메시도 재질이 같으면 묶어 그립니다.",
-    "say": "같은 재질의 벽 블록들이 자동으로 Batching되도록 아틀라스와 재질을 통일해 주세요."
+    "example": "바닥 타일을 같은 재질로 맞춘 뒤 Unity 통계에서 배칭으로 줄어든 그리기 호출 수를 살펴봅니다.",
+    "contrast": "배칭은 여러 물체를 묶어 그리기 비용을 줄이는 방법입니다. GPU 인스턴싱은 같은 메시와 재질을 공유하는 물체를 한꺼번에 그릴 때 씁니다.",
+    "say": "같은 재질의 벽 블록들이 자동으로 Batching되도록 아틀라스와 재질을 통일해 주세요.",
+    "seen": "Unity 렌더링 통계의 Saved by batching"
   },
   {
     "term": "Frame Budget",
@@ -19759,17 +19821,18 @@
       "16.6ms 예산"
     ],
     "ref": [
-      "Godot Docs · Performance",
-      "https://docs.godotengine.org/en/stable/tutorials/performance/index.html"
+      "web.dev · Rendering performance (영어)",
+      "https://web.dev/articles/rendering-performance"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 4,
+    "star": 2,
     "era": "core",
     "short": "목표 FPS를 지키기 위해 한 프레임에 쓸 수 있는 시간",
     "example": "60fps 목표를 지키려고 한 프레임 계산이 16ms 프레임 예산 안에 들어오는지 측정합니다.",
     "contrast": "FPS는 1초에 몇 장 그렸는지 결과 수치이고, 프레임 예산은 한 장당 허용된 시간 한계입니다.",
-    "say": "60fps Frame Budget(16.6ms)을 넘지 않도록 매 프레임 걸리는 시간을 디버그로 표시해 주세요."
+    "say": "60fps Frame Budget(16.6ms)을 넘지 않도록 매 프레임 걸리는 시간을 디버그로 표시해 주세요.",
+    "seen": "성능 분석 타임라인의 프레임당 시간 예산"
   },
   {
     "term": "Texture Filtering",
@@ -19786,17 +19849,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "텍스처를 확대·축소할 때 픽셀 사이 색을 보간하는 방식",
     "example": "픽셀 아트 캐릭터가 흐릿하게 번져 텍스처 필터링을 Linear에서 Nearest로 바꿉니다.",
     "contrast": "안티에일리어싱은 도형 외곽선을 다듬고, 텍스처 필터링은 표면에 붙인 이미지 확대·축소를 처리합니다.",
-    "say": "도트 이미지가 번지지 않게 Texture Filtering을 Nearest로 설정해 주세요."
+    "say": "도트 이미지가 번지지 않게 Texture Filtering을 Nearest로 설정해 주세요.",
+    "seen": "Godot 스프라이트의 Texture Filter → Nearest"
   },
   {
     "term": "Draw Call",
     "ko": "드로 콜",
-    "meaning": "CPU가 그래픽 카드(GPU)에게 이 메시와 재질을 화면에 그리라고 보내는 명령 한 번을 뜻합니다. 도형이 단순해도 물체마다 따로 명령을 수백 번 보내면 화면이 버벅거립니다.",
+    "meaning": "준비한 꼭짓점과 재질을 써서 그림을 그리도록 요청하는 호출입니다. 작은 물체도 따로 그리면 요청을 준비하는 시간이 길어질 수 있습니다.",
     "id": "drawcall",
     "aka": [
       "드로 콜",
@@ -19810,12 +19874,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 3,
+    "star": 2,
     "era": "core",
-    "short": "CPU가 GPU에게 물체를 그리라고 보내는 명령 횟수",
-    "example": "가로등 24개를 각각 다른 재질로 두면 드로 콜이 24번 발생하지만, 같은 재질로 묶으면 1번으로 줄어 프레임이 안정됩니다.",
+    "short": "그래픽 장치에 도형을 그리도록 요청하는 명령 한 번",
+    "example": "운동장 가로등 24개를 같은 메시와 재질로 만든 뒤 인스턴싱 전후의 드로 콜 수를 비교합니다.",
     "contrast": "삼각형 수(폴리곤 수)가 적어도 개별 물체와 재질 종류가 너무 많으면 CPU가 명령을 준비하는 병목 때문에 화면이 느려집니다.",
-    "say": "배경 타일을 묶어서 프레임당 Draw Call 수를 절반 이하로 줄여 주세요."
+    "say": "배경 타일을 묶어서 프레임당 Draw Call 수를 절반 이하로 줄여 주세요.",
+    "seen": "Three.js의 renderer.info.render.calls"
   },
   {
     "term": "Frustum Culling",
@@ -19827,22 +19892,23 @@
       "화면 밖 제외"
     ],
     "ref": [
-      "Unity Manual · Cameras",
-      "https://docs.unity3d.com/Manual/CamerasOverview.html"
+      "Unity · Occlusion culling (영어)",
+      "https://docs.unity.com/en-us/engine/6000.7/manual/cameras/occlusion-culling/occlusion-culling"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "카메라 시야 절두체 바깥의 물체를 그리지 않고 건너뛰는 최적화",
     "example": "넓은 학교 운동장 맵에서 카메라 등 뒤에 있는 건물들은 프러스텀 컬링으로 건너뜁니다.",
     "contrast": "오클루전 컬링은 시야 안이라도 앞 물체에 가려진 것을 빼고, 프러스텀 컬링은 시야 밖만 뺍니다.",
-    "say": "화면 밖 적과 타일은 그리지 않도록 Frustum Culling을 적용해 주세요."
+    "say": "화면 밖 적과 타일은 그리지 않도록 Frustum Culling을 적용해 주세요.",
+    "seen": "Three.js 물체의 frustumCulled 설정"
   },
   {
     "term": "Instancing",
     "ko": "인스턴싱",
-    "meaning": "같은 모양과 재질의 물체 수백 개를 위치, 크기, 색 데이터만 배열로 넘겨 한 번의 드로 콜로 그려 내는 GPU 기법입니다. 숲의 나무나 바닥 타일처럼 반복되는 장면을 가볍게 유지합니다.",
+    "meaning": "같은 메시와 재질을 여러 위치에 그릴 때 공통 데이터를 공유하고 위치, 크기, 색 등 달라지는 값만 따로 넘깁니다. 반복되는 물체의 그리기 호출을 줄일 때 씁니다.",
     "id": "drawcall",
     "aka": [
       "인스턴싱",
@@ -19859,9 +19925,10 @@
     "star": 3,
     "era": "core",
     "short": "같은 모양 물체 수백 개를 한 번에 그리는 GPU 기법",
-    "example": "운동장 잔디 500포기를 InstancedMesh 하나로 묶어 그리면 500번 호출할 작업을 1번의 드로 콜로 끝냅니다.",
-    "contrast": "모든 인스턴스가 같은 메시와 재질을 공유하므로, 모양이 제각각인 건물이나 개별 애니메이션이 다른 캐릭터에는 그대로 적용할 수 없습니다.",
-    "say": "숲속 나무 300그루를 Instancing으로 한 번에 그리게 최적화해 주세요."
+    "example": "운동장 잔디 500포기를 InstancedMesh로 묶은 뒤 본 장면과 그림자를 그리는 호출 수를 확인합니다.",
+    "contrast": "서로 다른 모양의 건물은 같은 메시로 그대로 묶을 수 없습니다. 같은 창문처럼 반복되는 부분을 따로 묶을 수 있습니다.",
+    "say": "숲속 나무 300그루를 Instancing으로 한 번에 그리게 최적화해 주세요.",
+    "seen": "Three.js의 new THREE.InstancedMesh()"
   },
   {
     "term": "LOD",
@@ -19885,7 +19952,8 @@
     "short": "거리에 따라 단순한 3D 모델로 바꿔 성능을 아낌",
     "example": "가까운 나무는 잎사귀가 살아 있는 2,000면 모델로 그리고, 50m 밖 나무는 80면 단순 모델로 바꿔 그립니다.",
     "contrast": "카메라 시야 밖 물체를 아예 그리지 않는 컬링(Culling)과 다르며, 단계 전환 거리를 너무 가깝게 두면 나무 모양이 눈앞에서 뚝뚝 바뀌는 팝인 현상이 보입니다.",
-    "say": "멀리 있는 나무에 LOD 단계를 3단계로 나눠 프레임을 확보해 주세요."
+    "say": "멀리 있는 나무에 LOD 단계를 3단계로 나눠 프레임을 확보해 주세요.",
+    "seen": "Unity의 LOD Group 컴포넌트"
   },
   {
     "term": "Mipmap",
@@ -19902,39 +19970,41 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "텍스처를 절반씩 미리 축소해 둔 다단계 이미지 묶음",
     "example": "3D 복도 바닥 타일이 멀리서 심하게 지글거려 텍스처 밉맵 생성을 켭니다.",
     "contrast": "LOD는 3D 모델의 폴리곤 수를 줄이고, 밉맵은 텍스처 이미지의 해상도를 거리별로 줄입니다.",
-    "say": "멀리 있는 바닥 텍스처가 지글거리지 않게 Mipmap을 활성화해 주세요."
+    "say": "멀리 있는 바닥 텍스처가 지글거리지 않게 Mipmap을 활성화해 주세요.",
+    "seen": "Unity 텍스처 가져오기의 Generate Mipmaps"
   },
   {
     "term": "Overdraw",
     "ko": "오버드로우(중복 그리기)",
-    "meaning": "한 프레임 안에서 같은 픽셀 위치에 반투명 연기, 풀숲, 겹친 UI 패널이 여러 겹 덧칠되며 GPU가 불필요한 픽셀 계산을 반복하는 현상입니다. 특히 모바일과 크롬북에서 프레임 저하의 주된 원인이 됩니다.",
+    "meaning": "한 프레임 안에서 같은 화면 위치를 여러 번 그리는 현상입니다. 넓은 반투명 안개나 여러 겹의 메뉴가 겹치면 같은 픽셀의 색을 반복해 계산하느라 느려질 수 있습니다.",
     "id": "drawcall",
     "aka": [
       "중복 픽셀 렌더링",
       "픽셀 과부하"
     ],
     "ref": [
-      "Godot Docs · Performance",
-      "https://docs.godotengine.org/en/stable/tutorials/performance/index.html"
+      "Godot Engine · GPU optimization (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/performance/gpu_optimization.rst"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "같은 화면 픽셀 위에 여러 번 겹쳐 그려 낭비되는 현상",
     "example": "반투명 안개 파티클을 30겹 겹쳤더니 오버드로우가 심해져 화면이 뚝뚝 끊깁니다.",
     "contrast": "드로 콜은 그리기 명령 횟수 문제이고, 오버드로우는 같은 픽셀을 몇 번이나 다시 칠하는지 문제입니다.",
-    "say": "반투명 연기 파티클 크기와 겹침 수를 줄여 Overdraw를 완화해 주세요."
+    "say": "반투명 연기 파티클 크기와 겹침 수를 줄여 Overdraw를 완화해 주세요.",
+    "seen": "Unity Scene 뷰의 Overdraw 표시"
   },
   {
     "term": "VRAM",
     "ko": "비디오 메모리(VRAM)",
-    "meaning": "GPU가 화면을 그릴 때 즉시 꺼내 쓰도록 텍스처·버텍스 버퍼·프레임 버퍼를 담아두는 고속 메모리입니다. 불필요하게 큰 4K PNG 텍스처를 많이 올리면 VRAM이 부족해 앱이 느려지거나 강제 종료됩니다.",
+    "meaning": "화면을 그릴 때 필요한 텍스처와 꼭짓점, 프레임 버퍼 등을 저장하는 메모리입니다. 해상도가 큰 그림을 여러 장 올리면 공간이 부족해 로딩이나 화면 표시가 느려질 수 있습니다.",
     "id": "drawcall",
     "aka": [
       "비디오 램",
@@ -19946,12 +20016,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 3,
+    "star": 2,
     "era": "core",
-    "short": "GPU가 텍스처와 메시 데이터를 올려두고 쓰는 전용 메모리",
+    "short": "GPU가 텍스처와 메시 등을 저장하는 그래픽 메모리",
     "example": "배경 이미지를 4K 대신 1024 크기로 줄여 모바일 브라우저의 VRAM 사용량을 낮춥니다.",
     "contrast": "RAM은 프로그램 전체가 쓰는 메모리이고, VRAM은 그림과 모형을 올리는 그래픽용 메모리입니다. 태블릿과 노트북은 둘을 나눠 쓰는 경우가 많아, 모형이 크면 브라우저 전체가 느려지거나 꺼질 수 있습니다.",
-    "say": "안 쓰는 스테이지 텍스처를 dispose해서 VRAM 누수가 없게 해 주세요."
+    "say": "안 쓰는 스테이지 텍스처를 dispose해서 VRAM 누수가 없게 해 주세요.",
+    "seen": "게임 그래픽 설정의 VRAM 사용량 표시"
   },
   {
     "term": "Fill Rate",
@@ -19962,17 +20033,18 @@
       "픽셀 처리율"
     ],
     "ref": [
-      "Wikipedia · Fillrate",
-      "https://en.wikipedia.org/wiki/Fillrate"
+      "Godot Engine · Pixel/fragment shaders and fill rate (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/performance/gpu_optimization.rst"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
     "star": 2,
     "era": "core",
     "short": "GPU가 1초에 화면 픽셀을 칠할 수 있는 처리 한계",
-    "example": "4K 모니터에서 전체 화면 블러 효과를 켜니 내장 GPU의 필 레이트 한계로 버벅입니다.",
-    "contrast": "버텍스 성능은 폴리곤 개수에 영향받고, 필 레이트는 칠해야 할 픽셀 면적과 겹침 수에 영향받습니다.",
-    "say": "저사양 태블릿의 Fill Rate 부담을 줄이도록 캔버스 최대 DPR을 1.5로 제한해 주세요."
+    "example": "전체 화면 흐림 효과가 느려 창을 줄였을 때 FPS가 오르는지 살펴 픽셀 처리량이 원인인지 좁혀 봅니다.",
+    "contrast": "꼭짓점 처리 부담은 정점 수에 따라 달라집니다. 픽셀 처리 부담은 그리는 면적과 겹치는 횟수에 따라 달라집니다.",
+    "say": "저사양 태블릿의 Fill Rate 부담을 줄이도록 캔버스 최대 DPR을 1.5로 제한해 주세요.",
+    "seen": "Godot GPU 최적화 문서의 Fill Rate 진단"
   },
   {
     "term": "Occlusion Culling",
@@ -19994,12 +20066,13 @@
     "short": "앞의 큰 물체에 완전히 가려진 뒤쪽 물체를 그리지 않는 최적화",
     "example": "닫힌 교실 문 너머 복도에 놓인 가구들을 오클루전 컬링으로 생략해 성능을 지킵니다.",
     "contrast": "프러스텀 컬링은 카메라 시야 밖만 제외하고, 오클루전 컬링은 시야 안의 가려진 물체까지 제외합니다.",
-    "say": "벽 뒤에 가려진 방 안 오브젝트를 빼는 Occlusion Culling 설정 절차를 알려 주세요."
+    "say": "벽 뒤에 가려진 방 안 오브젝트를 빼는 Occlusion Culling 설정 절차를 알려 주세요.",
+    "seen": "Unity의 Occlusion Culling 창"
   },
   {
     "term": "Render Target",
     "ko": "렌더 타깃(오프스크린 버퍼)",
-    "meaning": "렌더링 결과를 모니터에 바로 띄우지 않고 임시 텍스처(프레임 버퍼)에 그려 두는 메모리 영역입니다. 미니맵, 거울 반사, CCTV 화면, 후처리 블룸 효과를 만들 때 중간 도화지로 씁니다.",
+    "meaning": "카메라로 그린 결과를 화면에 바로 보이지 않고 나중에 읽도록 저장하는 대상입니다. Three.js에서는 결과를 텍스처로 꺼내 미니맵이나 거울에 붙일 수 있습니다.",
     "id": "shader",
     "aka": [
       "프레임 버퍼",
@@ -20007,22 +20080,23 @@
       "Render Texture"
     ],
     "ref": [
-      "Wikipedia · Render target",
-      "https://en.wikipedia.org/wiki/Render_target"
+      "Three.js · Render Targets (영어)",
+      "https://threejs.org/manual/pages/rendertargets.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "화면 대신 메모리 속 텍스처에 장면을 먼저 그려 두는 대상",
     "example": "보안 카메라 시점을 렌더 타깃 텍스처에 그린 뒤 교실 모니터 모델 화면에 붙입니다.",
-    "contrast": "일반 텍스처는 미리 만든 이미지 파일이고, 렌더 타깃은 실행 중 GPU가 실시간으로 그려 넣는 텍스처입니다.",
-    "say": "미니맵 카메라 출력을 Render Target 텍스처로 그려서 우측 상단에 띄워 주세요."
+    "contrast": "텍스처는 그림이나 수치를 읽어 쓰는 자원입니다. 렌더 타깃은 그리기 결과가 기록될 곳을 정하고 그 결과를 텍스처로 제공합니다.",
+    "say": "미니맵 카메라 출력을 Render Target 텍스처로 그려서 우측 상단에 띄워 주세요.",
+    "seen": "Three.js의 new THREE.WebGLRenderTarget()"
   },
   {
     "term": "Upscaling",
     "ko": "업스케일링(초해상도 확대)",
-    "meaning": "GPU 부담을 줄이려고 내부 해상도를 낮춰 렌더링한 다음, 시간 정보나 AI 모델(DLSS·FSR·XeSS)을 활용해 고해상도 화면처럼 선명하게 키워 출력하는 최신 기법입니다. 높은 프레임과 화질을 동시에 노릴 때 씁니다.",
+    "meaning": "먼저 낮은 해상도로 그린 뒤 화면 크기에 맞춰 키웁니다. 픽셀 사이의 색을 보간하거나 이전 프레임 정보를 이용할 수 있습니다. GPU가 그릴 픽셀은 줄지만 가는 글자나 선이 흐려질 수 있습니다.",
     "id": "",
     "aka": [
       "슈퍼 레졸루션",
@@ -20030,17 +20104,18 @@
       "초해상도"
     ],
     "ref": [
-      "Wikipedia · Image scaling",
-      "https://en.wikipedia.org/wiki/Image_scaling"
+      "Godot Engine · Resolution scaling (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/3d/resolution_scaling.rst"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
     "star": 2,
     "era": "trend",
-    "short": "낮은 해상도로 빠르게 그린 뒤 고해상도로 복원하는 기법",
-    "example": "무거운 3D 씬을 75% 해상도로 그린 뒤 업스케일링을 적용해 60fps를 확보합니다.",
-    "contrast": "단순 화면 확대는 경계가 뭉개지지만, 현대 업스케일링은 이전 프레임과 AI로 디테일을 복원합니다.",
-    "say": "내부 렌더 해상도를 낮추고 FSR 계열 Upscaling을 적용하는 설정을 알려 주세요."
+    "short": "작게 그린 화면을 더 큰 출력 크기로 확대하는 처리",
+    "example": "태블릿에서 3D 지도만 가로세로 75%로 그려 확대하고 지명은 원래 해상도로 표시해 읽기 쉬운지 확인합니다.",
+    "contrast": "일반 Canvas 2D와 WebGL에는 DLSS를 직접 켜는 표준 옵션이 없습니다. Three.js에서는 renderer.setPixelRatio()에 넘길 값에 상한을 두거나 작은 렌더 타깃에 그린 결과를 확대합니다.",
+    "say": "Three.js의 3D 배경은 작은 렌더 타깃에 그려 화면 크기로 업스케일링하고 점수 글자는 원래 해상도로 유지해 주세요.",
+    "seen": "게임 그래픽 옵션의 Upscaling과 해상도 배율"
   },
   {
     "term": "Bloom",
@@ -20058,12 +20133,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "매우 밝은 부분이 주변으로 은은하게 퍼져 보이는 후처리",
     "example": "리듬 게임 노트를 정확히 맞출 때 발광 효과에 블룸을 살짝 얹어 타격감을 키웁니다.",
-    "contrast": "발광(Emission)은 물체 표면만 밝히고, 블룸은 그 빛이 테두리 바깥 공기 중으로 번지게 합니다.",
-    "say": "밝기 임계값 0.9 이상에만 은은한 Bloom 후처리가 걸리게 해 주세요."
+    "contrast": "Emission은 재질 자체의 발광을 정합니다. Bloom은 그린 화면에서 밝은 부분의 빛이 가장자리 밖으로 번져 보이게 합니다.",
+    "say": "밝기 임계값 0.9 이상에만 은은한 Bloom 후처리가 걸리게 해 주세요.",
+    "seen": "Unity Volume의 Bloom → Threshold"
   },
   {
     "term": "Post-processing",
@@ -20081,12 +20157,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "장면을 다 그린 뒤 최종 화면에 덧입히는 필터 효과",
     "example": "밤 배경 게임에 후처리로 약한 비네트와 푸른 색 보정을 더해 차분한 분위기를 냅니다.",
     "contrast": "재질 셰이더는 개별 물체에 적용되고, 후처리는 카메라가 찍은 최종 화면 전체에 적용됩니다.",
-    "say": "Three.js EffectComposer로 Post-processing 파이프라인을 붙여 주세요."
+    "say": "Three.js EffectComposer로 Post-processing 파이프라인을 붙여 주세요.",
+    "seen": "Unity 카메라의 Post Processing 체크 상자"
   },
   {
     "term": "Anti-Aliasing",
@@ -20108,10 +20185,11 @@
     "sub": "후처리 효과",
     "star": 3,
     "era": "core",
-    "short": "픽셀 경계의 계단 현상을 부드럽게 완화하는 후처리",
+    "short": "사선과 곡선 가장자리의 계단 현상을 줄이는 처리",
     "example": "3D 열차 지붕의 대각선 모서리에 MSAA를 켜면 거친 톱니 선이 매끄러운 직선으로 정리됩니다.",
-    "contrast": "픽셀 아트 게임에서 안티앨리어싱이나 선형 필터링을 켜 두면 의도한 도트 윤곽이 뿌옇게 번지므로, 픽셀 아트에는 오히려 꺼야 선명합니다.",
-    "say": "도형 모서리가 거칠지 않게 캔버스에 Anti-Aliasing을 켜 주세요."
+    "contrast": "MSAA는 도형을 그리는 중에 경계를 다듬고 FXAA는 그려진 화면을 처리합니다. 픽셀 아트가 흐려지면 이미지 확대 필터와 후처리 설정을 나누어 점검합니다.",
+    "say": "도형 모서리가 거칠지 않게 캔버스에 Anti-Aliasing을 켜 주세요.",
+    "seen": "Three.js 설정 antialias: true"
   },
   {
     "term": "Color Grading",
@@ -20134,12 +20212,13 @@
     "short": "장면 전체의 색감·대비·채도를 조절해 분위기를 잡는 후처리",
     "example": "해 질 녘 스테이지에 주황빛 컬러 그레이딩을 적용해 따뜻한 분위기를 통일합니다.",
     "contrast": "톤 매핑은 밝기 범위를 기기에 맞추고, 컬러 그레이딩은 작품의 감정과 색채 톤을 연출합니다.",
-    "say": "겨울 스테이지에 차가운 푸른 톤의 Color Grading을 살짝 적용해 주세요."
+    "say": "겨울 스테이지에 차가운 푸른 톤의 Color Grading을 살짝 적용해 주세요.",
+    "seen": "Unity 후처리 프로필의 Color Grading 설정"
   },
   {
     "term": "Depth of Field",
     "ko": "피사계 심도(아웃포커싱)",
-    "meaning": "실제 카메라 렌즈처럼 특정 거리의 대상만 또렷하게 보여주고, 그보다 너무 가깝거나 먼 배경은 부드럽게 흐려 주는 후처리입니다. 대화 장면이나 미니어처 느낌을 강조할 때 효과적입니다.",
+    "meaning": "초점을 맞춘 대상 앞뒤로 또렷하게 보이는 범위를 뜻합니다. 게임에서는 그 범위를 벗어난 배경과 전경을 흐려 인물이나 소품에 시선을 모읍니다.",
     "id": "",
     "aka": [
       "DoF",
@@ -20154,15 +20233,16 @@
     "sub": "후처리 효과",
     "star": 3,
     "era": "core",
-    "short": "초점이 맞은 거리만 선명하고 앞뒤 배경을 흐리는 효과",
+    "short": "초점 앞뒤로 물체가 선명하게 보이는 거리 범위",
     "example": "NPC와 대화할 때 배경 교실에 피사계 심도를 살짝 걸어 캐릭터에 시선을 모읍니다.",
     "contrast": "모션 블러는 빠른 움직임 때문에 흐려지고, 피사계 심도는 카메라 초점 거리 차이로 흐려집니다.",
-    "say": "캐릭터 클로즈업 컷신에서 배경이 부드럽게 흐려지게 Depth of Field를 넣어 주세요."
+    "say": "캐릭터 클로즈업 컷신에서 배경이 부드럽게 흐려지게 Depth of Field를 넣어 주세요.",
+    "seen": "Unity Volume의 Depth of Field 설정"
   },
   {
     "term": "Tone Mapping",
     "ko": "톤 매핑",
-    "meaning": "조명과 발광이 겹쳐 1.0을 훌쩍 넘긴 HDR 밝기 값을 일반 모니터가 표현할 수 있는 0~1 범위로 자연스럽게 눌러 담는 변환입니다. ACES 같은 톤 매핑을 쓰면 밝은 곳이 하얗게 날아가지 않고 영화 같은 색감을 냅니다.",
+    "meaning": "장면의 넓은 밝기 범위를 화면에서 구별할 수 있는 범위로 바꾸는 처리입니다. Blender의 AgX는 노출이 높은 색의 채도를 낮춥니다. 같은 장면도 변환 방식에 따라 밝은 부분의 색과 세부가 달라집니다.",
     "id": "shader",
     "aka": [
       "톤매핑",
@@ -20170,17 +20250,18 @@
       "ACES"
     ],
     "ref": [
-      "Tonemapping Volume Override reference for URP • Post-processing Volume Overrides reference (영어)",
-      "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-tonemapping.html"
+      "Unity Post Processing · Color Grading, Tonemapping (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.postprocessing@3.2/manual/Color-Grading.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
     "star": 3,
     "era": "core",
     "short": "넓은 밝기 범위의 HDR 화면을 일반 모니터 범위에 압축하는 처리",
-    "example": "강한 햇빛 아래 흰 벽이 뭉개져 보여 ACES Filmic 톤 매핑을 적용합니다.",
+    "example": "과학 전시장의 흰 벽과 네온 표지가 함께 보이는 장면에서 Three.js의 ACESFilmicToneMapping과 AgXToneMapping을 비교합니다.",
     "contrast": "색 보정은 취향에 맞게 색조를 바꾸고, 톤 매핑은 과도한 밝기를 모니터 표현 범위 안으로 압축합니다.",
-    "say": "하이라이트가 하얗게 날아가지 않게 ACES Filmic Tone Mapping을 켜 주세요."
+    "say": "Three.js에서 같은 노출로 AgXToneMapping과 ACESFilmicToneMapping을 전환해 간판 글씨가 더 잘 보이는 쪽을 고르게 해 주세요.",
+    "seen": "Three.js의 renderer.toneMapping"
   },
   {
     "term": "FXAA",
@@ -20192,61 +20273,64 @@
       "Fast Approximate AA"
     ],
     "ref": [
-      "Wikipedia · Fast approximate anti-aliasing",
-      "https://en.wikipedia.org/wiki/Fast_approximate_anti-aliasing"
+      "Unity URP · Anti-aliasing (영어)",
+      "https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/anti-aliasing"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
     "star": 2,
     "era": "core",
     "short": "완성된 화면에서 대비가 큰 경계만 빠르게 부드럽게 만드는 후처리",
-    "example": "후처리 파이프라인을 켜니 기본 MSAA가 꺼져서 가벼운 FXAA 패스를 마지막에 추가합니다.",
-    "contrast": "MSAA는 기하 경계만 선명하게 다듬지만 무겁고, FXAA는 가볍지만 화면 전체가 살짝 부드러워집니다.",
-    "say": "후처리 파이프라인 마지막 단계에 가벼운 FXAA 패스를 추가해 주세요."
+    "example": "3D 교구의 사선에 계단이 남아 후처리 마지막에 FXAA를 추가하고 숫자가 흐려지지 않는지 확인합니다.",
+    "contrast": "MSAA는 도형을 그릴 때 경계를 여러 지점에서 검사합니다. FXAA는 완성된 화면의 경계를 부드럽게 하므로 작은 글자도 흐려질 수 있습니다.",
+    "say": "후처리 파이프라인 마지막 단계에 가벼운 FXAA 패스를 추가해 주세요.",
+    "seen": "Unity 카메라의 Anti-aliasing → FXAA"
   },
   {
     "term": "Motion Blur",
     "ko": "모션 블러(동작 잔상)",
-    "meaning": "카메라가 급히 회전하거나 물체가 고속으로 스쳐 지나갈 때 이동 방향으로 화면을 흐려 속도감을 표현하는 후처리입니다. 3D 멀미를 유발할 수 있어 설정에서 끌 수 있게 두는 것이 좋습니다.",
+    "meaning": "물체나 카메라가 움직일 때 이동 방향으로 상을 흐리게 하는 효과입니다. 빠르게 달리는 느낌을 줄 수 있지만 표지판이 흐려지면 효과의 강도를 줄이거나 끄는 옵션을 둡니다.",
     "id": "",
     "aka": [
       "동작 흐림",
       "속도 잔상"
     ],
     "ref": [
-      "Wikipedia · Motion blur",
-      "https://en.wikipedia.org/wiki/Motion_blur"
+      "Unity Post Processing · Motion Blur (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.postprocessing@3.2/manual/Motion-Blur.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "빠르게 움직이는 물체나 카메라 방향에 잔상을 남기는 효과",
     "example": "레이싱 게임 부스터 구간에만 약한 모션 블러를 켜고 옵션에서 끌 수 있게 제공합니다.",
     "contrast": "피사계 심도는 거리에 따라 흐려지고, 모션 블러는 물체나 카메라의 이동 속도에 따라 흐려집니다.",
-    "say": "질주할 때만 약하게 켜지고 옵션에서 끌 수 있는 Motion Blur를 구현해 주세요."
+    "say": "질주할 때만 약하게 켜지고 옵션에서 끌 수 있는 Motion Blur를 구현해 주세요.",
+    "seen": "Unity 후처리의 Motion Blur 설정"
   },
   {
     "term": "MSAA",
     "ko": "다중 샘플 안티에일리어싱(MSAA)",
-    "meaning": "픽셀 하나 안의 여러 위치에서 도형 경계 포함 여부를 검사해 가장자리를 깔끔하게 섞어 주는 하드웨어 안티에일리어싱 기법입니다. 화질이 선명하지만 연산과 메모리 부담이 커서 모바일에서는 2x~4x 선에서 조절합니다.",
+    "meaning": "픽셀 안의 여러 지점이 도형에 들어가는지 검사해 경계를 부드럽게 합니다. Three.js에서 antialias: true는 기본 캔버스에 대한 요청입니다. 별도 렌더 타깃의 MSAA는 samples로 정합니다.",
     "id": "webgl",
     "aka": [
       "멀티샘플링",
       "Multisample Anti-Aliasing"
     ],
     "ref": [
-      "Wikipedia · Multisample anti-aliasing",
-      "https://en.wikipedia.org/wiki/Multisample_anti-aliasing"
+      "Godot Engine · Multisample antialiasing (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/3d/3d_antialiasing.rst"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
     "star": 2,
     "era": "core",
     "short": "도형 경계 픽셀을 여러 지점으로 표본 추출해 계단을 줄이는 기법",
-    "example": "3D 도형 학습 앱에서 사선 테두리가 또렷하도록 WebGL 캔버스에 4x MSAA를 켭니다.",
-    "contrast": "FXAA는 완성된 이미지를 후처리로 부드럽게 뭉개고, MSAA는 기하 경계 자체를 정밀히 표본 추출합니다.",
-    "say": "사선 계단 현상이 줄어들도록 WebGL 컨텍스트에 MSAA(antialias: true)를 켜 주세요."
+    "example": "도형 앱에서 WebGL 2가 지원하는 표본 수를 확인하고 EffectComposer에 samples를 지정한 WebGLRenderTarget을 넘깁니다.",
+    "contrast": "EffectComposer는 화면과 별개인 렌더 타깃에 먼저 그립니다. 그릴 때 경계를 다듬는 MSAA와 달리 FXAA는 그 결과 이미지의 경계를 처리합니다.",
+    "say": "Three.js 후처리용 렌더 타깃에 MSAA를 설정하고 지원하지 않는 기기에서는 FXAA를 쓰게 해 주세요.",
+    "seen": "Unity URP Asset의 Anti Aliasing (MSAA)"
   },
   {
     "term": "SSAO",
@@ -20258,8 +20342,8 @@
       "Screen Space Ambient Occlusion"
     ],
     "ref": [
-      "Wikipedia · Screen space ambient occlusion",
-      "https://en.wikipedia.org/wiki/Screen_space_ambient_occlusion"
+      "Unity URP · Screen space ambient occlusion (영어)",
+      "https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting/shadows-in-urp/post-processing-ssao/ssao"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
@@ -20267,13 +20351,14 @@
     "era": "core",
     "short": "화면 깊이 정보를 읽어 실시간으로 틈새 음영을 만드는 후처리",
     "example": "가구 배치를 자유롭게 바꾸는 교실 꾸미기 앱에 SSAO를 켜 틈새 입체감을 살립니다.",
-    "contrast": "구운 AO 맵은 정적 물체에만 쓰이고, SSAO는 움직이는 물체에도 실시간으로 적용됩니다.",
-    "say": "움직이는 가구 밑에도 자연스러운 틈새 음영이 생기게 SSAO 후처리를 켜 주세요."
+    "contrast": "구운 AO 맵은 모델에 미리 그려 둔 음영을 그대로 보여 줍니다. SSAO는 현재 화면을 보고 계산하므로 의자를 옮기면 바닥과 맞닿은 곳의 음영도 달라집니다.",
+    "say": "움직이는 가구 밑에도 자연스러운 틈새 음영이 생기게 SSAO 후처리를 켜 주세요.",
+    "seen": "Unity의 Screen Space Ambient Occlusion 기능"
   },
   {
     "term": "JPEG",
     "ko": "손실 압축 사진 형식(JPEG)",
-    "meaning": "사람 눈이 덜 민감한 색 정보를 생략해 파일 용량을 크게 줄이는 손실 압축 이미지 형식입니다. 투명 배경을 지원하지 않고 글자나 선 주변에 압축 흔적이 남으므로 사진 배경에만 쓰는 것이 좋습니다.",
+    "meaning": "일부 정보를 줄여 사진을 작은 파일로 저장하는 손실 압축 형식입니다. 투명 배경이 필요한 그림이나 글자와 가는 선이 많은 도표는 PNG 같은 형식을 검토합니다.",
     "id": "raster",
     "aka": [
       "JPG",
@@ -20290,7 +20375,8 @@
     "short": "사진처럼 색이 풍부한 이미지를 작은 용량으로 줄이는 형식",
     "example": "투명 영역이 없는 퀴즈 배경 사진만 JPEG 품질 80으로 저장해 로딩 속도를 줄입니다.",
     "contrast": "PNG는 투명 배경과 무손실이 강점이고, JPEG는 투명 없는 사진의 작은 용량이 강점입니다.",
-    "say": "투명 배경이 필요 없는 사진 배경만 품질 80의 JPEG로 변환해 용량을 줄여 주세요."
+    "say": "투명 배경이 필요 없는 사진 배경만 품질 80의 JPEG로 변환해 용량을 줄여 주세요.",
+    "seen": "사진 내보내기의 JPEG 품질 슬라이더"
   },
   {
     "term": "PNG",
@@ -20312,7 +20398,8 @@
     "short": "화질 손실 없이 투명 배경을 저장하는 대표 이미지 형식",
     "example": "배경을 투명하게 뺀 캐릭터 스프라이트와 UI 버튼을 모두 PNG 파일로 저장합니다.",
     "contrast": "JPEG는 투명 배경이 없고 압축 손실이 생기지만, PNG는 투명도를 지키고 선명합니다.",
-    "say": "아이콘과 캐릭터 스프라이트는 배경이 투명한 PNG 형식으로 내보내 주세요."
+    "say": "아이콘과 캐릭터 스프라이트는 배경이 투명한 PNG 형식으로 내보내 주세요.",
+    "seen": "투명 배경 그림 저장 형식 PNG"
   },
   {
     "term": "Blender",
@@ -20324,17 +20411,18 @@
       "3D 모델링 툴"
     ],
     "ref": [
-      "Blender 공식 매뉴얼",
-      "https://docs.blender.org/manual/en/latest/"
+      "Blender Manual · About Blender (영어)",
+      "https://docs.blender.org/manual/en/latest/getting_started/about/index.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "모델링·리깅·애니메이션을 모두 다루는 무료 오픈소스 3D 도구",
     "example": "AI로 뽑은 3D 모델의 폴리곤을 줄이고 축 방향을 바로잡기 위해 Blender에서 다듬습니다.",
     "contrast": "Three.js는 웹에서 3D를 실행하는 엔진이고, Blender는 그 3D 에셋을 제작·편집하는 저작 도구입니다.",
-    "say": "Blender에서 내보낸 GLB 모델의 앞 방향이 뒤집혀 있으니 Y축으로 180도 회전해 주세요."
+    "say": "Blender에서 내보낸 GLB 모델의 앞 방향이 뒤집혀 있으니 Y축으로 180도 회전해 주세요.",
+    "seen": "Blender에서 여는 3D 원본 파일 .blend"
   },
   {
     "term": "GLB",
@@ -20353,12 +20441,13 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "형상·텍스처·동작을 하나로 묶은 3D 파일",
+    "short": "glTF의 모델과 그림, 동작을 한데 담을 수 있는 이진 파일",
     "example": "등대 섬의 바위와 텍스처가 담긴 coast.glb 파일 하나만 웹 폴더에 올리면 3D 뷰어에 색과 무늬가 함께 뜹니다.",
-    "contrast": "텍스트로 분리된 .gltf 파일은 옆에 있던 .bin과 PNG 폴더를 빼고 옮기면 모델이 하얗게 뜨거나 열리지 않습니다.",
-    "say": "Blender 캐릭터를 GLB 하나로 내보내 웹 뷰어에 띄워 주세요."
+    "contrast": "텍스트 형식인 .gltf도 그림이나 데이터를 본문에 넣을 수 있습니다. .gltf와 .glb 모두 외부 파일을 참조한다면 그 파일까지 함께 옮겨야 합니다.",
+    "say": "Blender 캐릭터를 GLB 하나로 내보내 웹 뷰어에 띄워 주세요.",
+    "seen": "웹 3D 예제 GLTFLoader의 .glb 모델 경로"
   },
   {
     "term": "Render Pipeline",
@@ -20375,17 +20464,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "3D 데이터가 화면 픽셀이 되기까지의 연속 처리 단계",
     "example": "에셋 스토어에서 받은 재질이 분홍색으로 깨져 현재 프로젝트의 렌더 파이프라인을 확인합니다.",
     "contrast": "셰이더는 파이프라인 속 한 단계의 프로그램이고, 렌더 파이프라인은 그리기 전체 순서와 구조입니다.",
-    "say": "새 Unity 프로젝트를 URP Render Pipeline 기준으로 설정하는 법을 알려 주세요."
+    "say": "새 Unity 프로젝트를 URP Render Pipeline 기준으로 설정하는 법을 알려 주세요.",
+    "seen": "Unity Graphics의 기본 렌더 파이프라인 설정"
   },
   {
     "term": "FBX",
     "ko": "애니메이션 포함 3D 교환 형식(FBX)",
-    "meaning": "Autodesk가 관리하는 이진·텍스트 3D 교환 포맷으로 메시, 리깅 뼈대, 애니메이션 클립을 한 파일에 담습니다. Mixamo나 Unity·Unreal 작업 흐름에서 흔히 쓰이지만 웹에서는 GLB로 변환해 올리는 편이 가볍습니다.",
+    "meaning": "3D 모형과 뼈대, 동작 데이터를 도구 사이에서 옮기는 파일 형식입니다. Mixamo에서 받은 동작을 Blender로 가져오거나 Unity에 넣을 때 씁니다.",
     "id": "glb",
     "aka": [
       "Filmbox"
@@ -20400,13 +20490,14 @@
     "era": "core",
     "short": "모델·뼈대·애니메이션을 함께 주고받는 상용 3D 파일 형식",
     "example": "Mixamo에서 내려받은 걷기 애니메이션 FBX 파일을 Blender에서 GLB로 변환해 웹에 씁니다.",
-    "contrast": "OBJ는 정적 모양만 담고, FBX는 뼈대와 애니메이션까지 담지만 폐쇄형 상용 포맷입니다.",
-    "say": "Blender에서 FBX 캐릭터와 애니메이션을 Three.js용 GLB로 변환하는 옵션을 알려 주세요."
+    "contrast": "OBJ는 기본 형상과 재질을 다룹니다. 관절이 있는 캐릭터와 걷기 동작을 함께 옮길 때는 FBX나 glTF를 고릅니다.",
+    "say": "Blender에서 FBX 캐릭터와 애니메이션을 Three.js용 GLB로 변환하는 옵션을 알려 주세요.",
+    "seen": "Mixamo의 다운로드 형식 FBX"
   },
   {
     "term": "glTF",
     "ko": "3D 장면 교환 규격",
-    "meaning": "3D 모델의 모양, 재질, 뼈대와 동작을 제작 도구에서 웹이나 게임 엔진으로 옮기는 개방형 표준 형식입니다. 전용 편집기 파일 대신 이 규격으로 내보내야 여러 도구에서 같은 모델을 열 수 있습니다.",
+    "meaning": "3D 장면의 모양과 재질, 뼈대, 동작을 앱으로 전달하는 개방형 규격입니다. 모델을 만드는 도구와 화면에 띄우는 도구가 다를 때 씁니다.",
     "id": "glb",
     "aka": [
       "GL Transmission Format",
@@ -20415,22 +20506,23 @@
       "블렌더에서 만든 3D 모델을 웹이나 엔진으로 옮기는 법"
     ],
     "ref": [
-      "Khronos · glTF 개요",
-      "https://www.khronos.org/gltf/"
+      "Khronos Group · glTF (영어)",
+      "https://raw.githubusercontent.com/KhronosGroup/glTF/main/README.md"
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
     "star": 3,
     "era": "core",
     "short": "웹·게임 엔진 간 3D 모델 표준 교환 형식",
-    "example": "Blender에서 만든 열차 모델을 glTF 규격으로 내보내면 Three.js 웹 뷰어와 Godot 편집기에서 같은 형태와 색으로 열립니다.",
-    "contrast": "Blender 원본 파일(.blend)은 편집 기록을 담는 작업용 형식이어서 웹 브라우저나 Unity가 그대로 읽지 못합니다.",
-    "say": "Three.js 장면에서 glTF 파일을 불러와 중앙에 배치해 주세요."
+    "example": "Blender의 열차 모형을 glTF로 내보내고 Three.js와 Godot에서 색과 바퀴의 회전 방향을 비교합니다.",
+    "contrast": "Blender의 .blend에는 편집할 장면을 저장합니다. glTF는 뷰어나 게임에 전달할 장면을 내보내는 규격입니다.",
+    "say": "Three.js 장면에서 glTF 파일을 불러와 중앙에 배치해 주세요.",
+    "seen": "Blender의 내보내기 → glTF 2.0"
   },
   {
     "term": "URP",
     "ko": "범용 렌더 파이프라인",
-    "meaning": "Unity에서 모바일과 학교 PC의 성능 균형을 맞춰 빛과 그림자를 그리는 기본 렌더링 방식입니다. 같은 3D 모델이라도 어떤 파이프라인을 고르느냐에 따라 재질이 정상 표시되거나 분홍색 오류로 깨집니다.",
+    "meaning": "Unity가 제공하는 렌더 파이프라인 중 하나입니다. 목표 기기에 맞게 조명, 그림자, 렌더링 해상도 등을 조절할 수 있습니다.",
     "id": "unity",
     "aka": [
       "Universal Render Pipeline",
@@ -20446,15 +20538,16 @@
     "sub": "파이프라인과 파일 형식",
     "star": 3,
     "era": "core",
-    "short": "Unity의 가벼운 기본 3D·2D 렌더 파이프라인",
-    "example": "URP로 만든 교실 3D 프로젝트에서 창문 햇빛과 책상 그림자가 보급형 노트북에서도 끊김 없이 표시됩니다.",
-    "contrast": "고사양 PC용 HDRP나 구형 Built-in 재질을 URP 프로젝트에 그대로 넣으면 셰이더가 맞지 않아 물체가 자홍색으로 변합니다.",
-    "say": "Unity 프로젝트를 URP로 설정하고 모바일 성능을 맞춰 주세요."
+    "short": "모바일과 PC 등 여러 플랫폼을 대상으로 하는 Unity 렌더 파이프라인",
+    "example": "학급 전시 앱의 URP 설정에서 그림자 해상도를 낮추고 학교 노트북에서 프레임 시간을 비교합니다.",
+    "contrast": "다른 파이프라인용 셰이더가 URP와 호환되지 않으면 물체가 자홍색으로 보일 수 있습니다. 이때는 URP용 재질이 있는지 확인합니다.",
+    "say": "Unity 프로젝트를 URP로 설정하고 모바일 성능을 맞춰 주세요.",
+    "seen": "Unity 프로젝트의 URP Asset 설정"
   },
   {
     "term": "Draco",
     "ko": "3D 메시 압축 코덱(드라코)",
-    "meaning": "구글이 만든 3D 기하 데이터 압축 기술로 glTF·GLB 파일의 메시 용량을 수분의 일로 줄여 줍니다. 웹에서 3D 모델을 빠르게 내려받게 해 주지만, 브라우저에서 압축을 푸는 디코더 설정이 함께 필요합니다.",
+    "meaning": "3D 모형의 꼭짓점과 면에 쓰이는 데이터를 압축합니다. Draco로 압축한 glTF를 읽으려면 뷰어가 압축을 풀 수 있어야 합니다.",
     "id": "glb",
     "aka": [
       "드라코 압축",
@@ -20468,15 +20561,16 @@
     "sub": "파이프라인과 파일 형식",
     "star": 2,
     "era": "core",
-    "short": "3D 모델의 정점과 면 데이터를 크게 압축하는 오픈소스 라이브러리",
-    "example": "15MB짜리 학교 건물 GLB 모델에 드라코 압축을 적용해 2MB로 줄여 웹에서 빠르게 띄웁니다.",
-    "contrast": "KTX2는 모델에 입히는 텍스처 이미지를 압축하고, Draco는 3D 메시의 정점·면 데이터를 압축합니다.",
-    "say": "Three.js GLTFLoader에 Draco 디코더를 연결해 압축된 GLB를 불러오게 해 주세요."
+    "short": "3D 메시와 점 구름 데이터를 압축하고 푸는 라이브러리",
+    "example": "학교 건물 GLB를 Draco로 압축한 뒤 원본과 다운로드 크기 및 첫 화면이 뜨는 시간을 비교합니다.",
+    "contrast": "Draco는 3D 형상 데이터를 압축합니다. KTX2는 텍스처를 담는 파일 형식입니다.",
+    "say": "Three.js GLTFLoader에 Draco 디코더를 연결해 압축된 GLB를 불러오게 해 주세요.",
+    "seen": "GLTFLoader의 setDRACOLoader() 호출"
   },
   {
     "term": "HDRP",
     "ko": "고화질 렌더 파이프라인(HDRP)",
-    "meaning": "Unity의 스크립터블 렌더 파이프라인 중 고사양 GPU를 전제로 물리 기반 조명, 볼류메트릭 안개, 레이 트레이싱을 제공하는 고화질 구성입니다. 웹(WebGL)이나 일반 학교 PC·모바일에는 무거워 URP를 쓰는 것이 적절합니다.",
+    "meaning": "고성능 기기에서 조명과 반사 등을 세밀하게 표현하기 위한 Unity 렌더 파이프라인입니다. Unity 웹 빌드는 HDRP를 지원하지 않으므로 웹 수업 자료를 만들 때는 URP 같은 지원 파이프라인을 고릅니다.",
     "id": "unity",
     "aka": [
       "High Definition Render Pipeline"
@@ -20487,17 +20581,18 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "고사양 PC·콘솔의 실사 그래픽에 특화된 Unity 파이프라인",
     "example": "웹 빌드 대상 수업 프로젝트에 실수로 HDRP를 골랐다가 지원되지 않아 URP로 옮깁니다.",
-    "contrast": "URP는 모바일·웹 포함 범용 경량 파이프라인이고, HDRP는 고사양 PC·콘솔 전용 실사 파이프라인입니다.",
-    "say": "현재 Unity 프로젝트가 HDRP인지 URP인지 확인하고 URP로 전환할 때 주의점을 알려 주세요."
+    "contrast": "URP는 모바일과 웹까지 폭넓게 대상으로 삼습니다. HDRP는 고성능 그래픽 장치를 대상으로 하며 기능별 요구 사양도 다릅니다.",
+    "say": "현재 Unity 프로젝트가 HDRP인지 URP인지 확인하고 URP로 전환할 때 주의점을 알려 주세요.",
+    "seen": "Unity 프로젝트의 HDRP Asset"
   },
   {
     "term": "KTX2 / Basis Universal",
     "ko": "GPU 압축 텍스처 형식(KTX2)",
-    "meaning": "표면 그림을 그래픽 장치가 읽을 수 있는 압축 형식으로 담는 파일입니다. PNG와 JPEG는 화면에 올릴 때 압축이 모두 풀려 그래픽 메모리를 크게 차지합니다. KTX2는 기기가 지원하는 압축 형식으로 바꿔 올리므로 메모리를 아낍니다.",
+    "meaning": "KTX2는 텍스처와 축소본을 담는 파일 형식입니다. Basis Universal로 압축한 텍스처는 불러올 때 기기가 지원하는 GPU 압축 형식으로 바꿀 수 있습니다.",
     "id": "glb",
     "aka": [
       "KTX2",
@@ -20505,17 +20600,18 @@
       "GPU 압축 텍스처"
     ],
     "ref": [
-      "Khronos Group · KTX",
-      "https://www.khronos.org/ktx/"
+      "Khronos · KTX File Format Specification (영어)",
+      "https://github.khronos.org/KTX-Specification/ktxspec.v2.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
     "star": 2,
     "era": "trend",
-    "short": "GPU 메모리에 압축된 채 올라가 VRAM을 아끼는 텍스처 표준",
+    "short": "텍스처 파일 형식 KTX2와 그 안에 쓸 수 있는 압축 기술 Basis Universal",
     "example": "3D 전시관 웹 앱의 고해상도 텍스처가 모바일에서 튕겨 KTX2 형식으로 교체합니다.",
-    "contrast": "PNG·WebP는 전송 용량만 줄이지만, KTX2는 GPU VRAM 점유량까지 함께 줄여 줍니다.",
-    "say": "Three.js에 KTX2Loader를 연결해 KTX2 / Basis Universal 텍스처를 불러오게 해 주세요."
+    "contrast": "일반적인 PNG는 읽을 때 픽셀 데이터로 풀립니다. KTX2의 텍스처가 GPU 압축 형식으로 올라가면 그래픽 메모리도 줄일 수 있습니다.",
+    "say": "Three.js에 KTX2Loader를 연결해 KTX2 / Basis Universal 텍스처를 불러오게 해 주세요.",
+    "seen": "Three.js의 KTX2Loader와 .ktx2 파일"
   },
   {
     "term": "USD",
@@ -20528,17 +20624,18 @@
       "Universal Scene Description"
     ],
     "ref": [
-      "OpenUSD Documentation",
-      "https://openusd.org/release/index.html"
+      "OpenUSD · Introduction to USD (영어)",
+      "https://openusd.org/release/intro.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
-    "star": 2,
+    "star": 3,
     "era": "trend",
     "short": "대규모 3D 장면과 협업을 위해 픽사가 만든 개방형 표준 형식",
     "example": "아이패드에서 증강현실로 3D 지구본을 띄우기 위해 모델을 USDZ 형식으로 함께 내보냅니다.",
     "contrast": "glTF/GLB는 웹 실시간 전송에 가볍게 최적화돼 있고, USD는 대규모 3D 장면 조립과 협업에 강합니다.",
-    "say": "iOS AR 퀵룩에서 바로 열 수 있게 이 3D 모델을 USD(.usdz)로 변환하는 법을 알려 주세요."
+    "say": "iOS AR 퀵룩에서 바로 열 수 있게 이 3D 모델을 USD(.usdz)로 변환하는 법을 알려 주세요.",
+    "seen": "iPad의 Quick Look에서 여는 .usdz 파일"
   },
   {
     "term": "Built-in Render Pipeline",
@@ -20555,55 +20652,58 @@
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
-    "star": 1,
+    "star": 2,
     "era": "legacy",
     "short": "URP·HDRP 등장 전까지 Unity가 기본 제공하던 구형 렌더링 방식",
     "example": "오래된 Unity 튜토리얼의 빌트인 렌더 파이프라인 재질을 현재 URP 재질로 업그레이드합니다.",
     "contrast": "Unity는 Built-in을 사용 중단 예정으로 표시하고 새 프로젝트에 URP를 권합니다. 옛 교재의 재질을 URP 프로젝트에 넣으면 분홍색으로 보일 수 있어 재질을 바꿔야 합니다.",
-    "say": "Built-in Render Pipeline용 오래된 셰이더를 URP 환경에 맞게 변환해 주세요."
+    "say": "Built-in Render Pipeline용 오래된 셰이더를 URP 환경에 맞게 변환해 주세요.",
+    "seen": "Unity 구형 에셋의 Built-in 호환 표시"
   },
   {
     "term": "OBJ",
     "ko": "텍스트 기반 정적 3D 형식(OBJ)",
-    "meaning": "1980년대 Wavefront에서 만든 오래된 3D 모델 형식으로 정점·UV·면 목록을 사람이 읽을 수 있는 텍스트로 저장합니다. 애니메이션이나 PBR 재질을 지원하지 않아 최신 프로젝트에서는 주로 GLB로 변환해 씁니다.",
+    "meaning": "정점, 면, UV 좌표 등을 텍스트로 기록하며 별도 MTL 파일로 재질을 연결할 수 있습니다. 뼈대가 없는 교구나 동상 모형을 옮길 때 쓸 수 있습니다.",
     "id": "glb",
     "aka": [
       "Wavefront OBJ"
     ],
     "ref": [
-      "Wikipedia · Wavefront .obj file",
-      "https://en.wikipedia.org/wiki/Wavefront_.obj_file"
+      "Blender Manual · Wavefront OBJ (영어)",
+      "https://docs.blender.org/manual/en/latest/files/import_export/obj.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
-    "star": 1,
+    "star": 3,
     "era": "legacy",
-    "short": "정점과 면 정보만 단순 텍스트로 기록하는 고전 3D 파일 형식",
+    "short": "3D 형상과 텍스처 좌표 등을 텍스트로 담는 파일 형식",
     "example": "무료 자료실에서 받은 오래된 OBJ 모델을 Blender에서 열어 재질을 입힌 뒤 GLB로 저장합니다.",
     "contrast": "GLB는 메시·PBR 재질·애니메이션을 한 파일에 담지만, OBJ는 정적 형태만 담고 재질은 별도 MTL 파일이 필요합니다.",
-    "say": "오래된 OBJ와 MTL 파일을 Three.js에 불러오거나 GLB로 바꾸는 방법을 알려 주세요."
+    "say": "오래된 OBJ와 MTL 파일을 Three.js에 불러오거나 GLB로 바꾸는 방법을 알려 주세요.",
+    "seen": "Blender의 가져오기 → Wavefront (.obj)"
   },
   {
     "term": "OpenGL",
     "ko": "개방형 그래픽 라이브러리(OpenGL)",
-    "meaning": "1990년대부터 Windows·macOS·Linux에서 3D 그래픽을 그리는 표준으로 쓰인 저수준 API이며, 웹의 WebGL도 여기서 파생됐습니다. 최근에는 하드웨어 제어 효율이 높은 Vulkan·Metal·DirectX 12·WebGPU로 세대교체되고 있습니다.",
+    "meaning": "그래픽 장치에 그릴 도형과 색을 전달하고 화면을 그리는 표준 인터페이스입니다. 게임 실행 중 OpenGL 버전 오류가 나오면 기기와 드라이버가 지원하는 버전을 확인합니다.",
     "id": "webgl",
     "aka": [
       "오픈지엘",
       "OpenGL ES"
     ],
     "ref": [
-      "Khronos Group · OpenGL",
-      "https://www.khronos.org/opengl/"
+      "Microsoft Learn · OpenGL (영어)",
+      "https://learn.microsoft.com/en-us/windows/win32/opengl/opengl"
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
-    "star": 1,
+    "star": 2,
     "era": "legacy",
-    "short": "여러 운영체제에서 GPU를 다루던 전통 2D·3D 그래픽 API",
+    "short": "그래픽 장치에 2D·3D 도형 그리기를 요청하는 API",
     "example": "오래된 3D 그래픽 교과서의 OpenGL 예제 개념을 브라우저의 WebGL 코드로 옮겨 이해합니다.",
-    "contrast": "Vulkan과 WebGPU는 최신 GPU 병렬 구조에 맞춘 차세대 API이고, OpenGL은 이전 세대 표준입니다.",
-    "say": "예전 OpenGL 교재의 버퍼 바인딩 개념이 WebGL에서 어떻게 쓰이는지 비교해 주세요."
+    "contrast": "브라우저의 WebGL은 OpenGL ES를 바탕으로 합니다. 데스크톱 OpenGL 예제를 웹에 옮길 때는 지원하는 함수와 셰이더 문법을 확인합니다.",
+    "say": "예전 OpenGL 교재의 버퍼 바인딩 개념이 WebGL에서 어떻게 쓰이는지 비교해 주세요.",
+    "seen": "그래픽 드라이버 오류의 OpenGL 버전 요구 문구"
   },
   {
     "term": "Squash and Stretch",
@@ -20620,12 +20720,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
-    "star": 5,
+    "star": 3,
     "era": "core",
     "short": "부피를 유지하며 형태를 늘리고 눌러 탄성을 표현",
     "example": "퀴즈 게임의 버튼이나 공이 바닥에 닿을 때 납작해졌다가 튀어 오릅니다.",
     "contrast": "단순 크기 확대인 스케일 연출과 달리 한 축이 줄면 다른 축이 늘어나 부피를 지킵니다.",
-    "say": "캐릭터 착지 순간에 Squash and Stretch를 0.12초만 넣어 주세요."
+    "say": "캐릭터 착지 순간에 Squash and Stretch를 0.12초만 넣어 주세요.",
+    "seen": "착지 동작표의 Squash와 Stretch 포즈"
   },
   {
     "term": "Anticipation",
@@ -20637,17 +20738,18 @@
       "선행 동작"
     ],
     "ref": [
-      "About the 12 Principles of Animation – Toon Boom Help Centre (영어)",
-      "https://helpcentre.toonboom.com/hc/en-ca/articles/57087608774931-About-the-12-Principles-of-Animation"
+      "Adobe · Principles of Animation, Anticipation (영어)",
+      "https://www.adobe.com/uk/creativecloud/animation/discover/principles-of-animation.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "큰 움직임 직전에 반대 방향으로 힘을 모으는 동작",
+    "short": "다음 행동을 미리 짐작하게 하는 준비 동작",
     "example": "보스 몬스터가 돌진하기 0.3초 전에 몸을 뒤로 웅크려 피할 틈을 줍니다.",
     "contrast": "동작 직전에 나오는 Anticipation과 달리 Follow-through는 동작이 끝난 뒤 이어집니다.",
-    "say": "점프 직전에 0.08초짜리 Anticipation 웅크림을 넣어 주세요."
+    "say": "점프 직전에 0.08초짜리 Anticipation 웅크림을 넣어 주세요.",
+    "seen": "보스 돌진 동작표의 Anticipation 구간"
   },
   {
     "term": "Slow In / Slow Out",
@@ -20664,12 +20766,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "출발과 도착 부근을 느리게, 중간을 빠르게 처리",
     "example": "서랍 메뉴가 갑자기 뚝 멈추지 않고 끝에서 스르르 속도를 줄이며 닫힙니다.",
     "contrast": "수학 곡선 함수 자체를 뜻하는 Easing과 달리 Slow In / Slow Out은 동작 감각 원칙입니다.",
-    "say": "카드 뒤집기 모션의 시작과 끝에 Slow In / Slow Out을 적용해 주세요."
+    "say": "카드 뒤집기 모션의 시작과 끝에 Slow In / Slow Out을 적용해 주세요.",
+    "seen": "카드 뒤집기 보간 설정 ease-in-out"
   },
   {
     "term": "Timing",
@@ -20681,39 +20784,18 @@
       "프레임 배분"
     ],
     "ref": [
-      "Animation Timeline Docker — Krita Manual 5.3.0 documentation (영어)",
-      "https://docs.krita.org/en/reference_manual/dockers/animation_timeline.html"
-    ],
-    "group": "애니메이션·리깅",
-    "sub": "애니메이션 원리",
-    "star": 4,
-    "era": "core",
-    "short": "동작 전체에 배정된 시간과 프레임 수로 무게감 표현",
-    "example": "무거운 바위는 천천히 떨어지고 풍선은 느슨하게 내려오도록 시간을 나눕니다.",
-    "contrast": "총 소요 시간을 정하는 Timing과 달리 Spacing은 그 시간 안에서 프레임 간 거리를 나눕니다.",
-    "say": "팝업이 열리는 Timing을 0.25초로 줄여 더 경쾌하게 해 주세요."
-  },
-  {
-    "term": "12 Principles of Animation",
-    "ko": "애니메이션 12원칙",
-    "meaning": "디즈니 애니메이터들이 정리한 동작 설계 지침으로, 탄성·예비동작·감속 같은 시각적 설득력 규칙을 묶은 체계입니다.",
-    "id": "easing",
-    "aka": [
-      "디즈니 12원칙",
-      "애니메이션 기본 원리"
-    ],
-    "ref": [
-      "Animation (영어)",
-      "https://disneyanimation.com/process/animation/"
+      "Adobe · Principles of Animation, Timing (영어)",
+      "https://www.adobe.com/uk/creativecloud/animation/discover/principles-of-animation.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
     "star": 3,
     "era": "core",
-    "short": "자연스러운 움직임을 만드는 12가지 기본 법칙",
-    "example": "캐릭터가 뻣뻣해 보여 12원칙 중 예비동작과 감속을 점검합니다.",
-    "contrast": "개별 효과인 Squash and Stretch와 달리 움직임 설계 전반을 아우르는 기준표입니다.",
-    "say": "캐릭터 점프에 12 Principles of Animation을 적용해 다듬어 주세요."
+    "short": "동작 전체에 배정된 시간과 프레임 수로 무게감 표현",
+    "example": "발표 순서 뽑기에서 당첨 카드가 뒤집히는 시간을 0.2초와 0.6초로 바꿔 긴장감이 어떻게 달라지는지 비교합니다.",
+    "contrast": "총 소요 시간을 정하는 Timing과 달리 Spacing은 그 시간 안에서 프레임 간 거리를 나눕니다.",
+    "say": "팝업이 열리는 Timing을 0.25초로 줄여 더 경쾌하게 해 주세요.",
+    "seen": "점프 모션의 Timing 표와 착지 프레임"
   },
   {
     "term": "Arc",
@@ -20725,8 +20807,8 @@
       "곡선 궤적"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "Toon Boom Harmony · About Marked Drawings (영어)",
+      "https://docs.toonboom.com/help/harmony-21/advanced/paperless-animation/about-mark-drawing.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20735,29 +20817,8 @@
     "short": "직선이 아닌 자연스러운 곡선 경로를 따르는 움직임",
     "example": "학급 퀴즈에서 정답 별표가 직선 대신 포물선 호를 그리며 점수판으로 날아갑니다.",
     "contrast": "기계적 이동에 쓰는 직선 경로와 달리 Arc는 생물과 물리 운동의 자연스러운 곡선을 따릅니다.",
-    "say": "동전이 점수판으로 날아갈 때 완만한 Arc 경로를 그리게 해 주세요."
-  },
-  {
-    "term": "Exaggeration",
-    "ko": "과장 연출",
-    "meaning": "물리적 사실성만 고집하지 않고 표정·포즈·이동 폭을 한 단계 키워 작은 화면에서도 동작이 단번에 읽히게 하는 기법입니다.",
-    "id": "",
-    "aka": [
-      "과장",
-      "과장 표현"
-    ],
-    "ref": [
-      "About the 12 Principles of Animation – Toon Boom Help Centre (영어)",
-      "https://helpcentre.toonboom.com/hc/en-ca/articles/57087608774931-About-the-12-Principles-of-Animation"
-    ],
-    "group": "애니메이션·리깅",
-    "sub": "애니메이션 원리",
-    "star": 3,
-    "era": "core",
-    "short": "현실보다 포즈와 표정을 크게 키워 의도를 또렷이 전달",
-    "example": "작은 도트 캐릭터가 놀랄 때 눈이 평소보다 두 배 커지며 펄쩍 뜁니다.",
-    "contrast": "현실 비율을 따르는 사실적 모션과 달리 Exaggeration은 가독성과 생동감을 위해 형태를 키웁니다.",
-    "say": "오답 시 캐릭터가 뒤로 밀리는 포즈에 Exaggeration을 더해 주세요."
+    "say": "동전이 점수판으로 날아갈 때 완만한 Arc 경로를 그리게 해 주세요.",
+    "seen": "동전 획득 연출안의 포물선 궤적(Arc)"
   },
   {
     "term": "Follow-through",
@@ -20769,8 +20830,8 @@
       "관성 동작"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "Toon Boom Glossary · Follow-through (영어)",
+      "https://docs.toonboom.com/help/glossary/glossary/glossary.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20779,7 +20840,8 @@
     "short": "몸체가 멈춘 뒤에도 관성으로 따라 움직이는 잔여 동작",
     "example": "달리던 캐릭터가 급정지할 때 가방 끈과 모자가 앞으로 살짝 쏠립니다.",
     "contrast": "몸체 정지 후의 잔여 흔들림인 Follow-through와 달리 Overlapping Action은 부위별 시간차입니다.",
-    "say": "칼을 휘두른 뒤 끝부분에 Follow-through 흔들림을 남겨 주세요."
+    "say": "칼을 휘두른 뒤 끝부분에 Follow-through 흔들림을 남겨 주세요.",
+    "seen": "멈춘 뒤 옷자락을 흔드는 Follow-through 지시"
   },
   {
     "term": "Pose-to-Pose",
@@ -20791,8 +20853,8 @@
       "주요 자세 우선"
     ],
     "ref": [
-      "About the 12 Principles of Animation – Toon Boom Help Centre (영어)",
-      "https://helpcentre.toonboom.com/hc/en-ca/articles/57087608774931-About-the-12-Principles-of-Animation"
+      "Toon Boom Glossary · Pose-to-pose animation (영어)",
+      "https://docs.toonboom.com/help/glossary/glossary/glossary.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20801,7 +20863,8 @@
     "short": "핵심 자세를 먼저 잡고 사이 프레임을 나중에 채우는 방식",
     "example": "캐릭터 점프의 준비·최고점·착지 3장을 먼저 그려 리듬을 맞춥니다.",
     "contrast": "첫 프레임부터 순서대로 그려 나가는 Straight Ahead와 달리 전체 길이와 동선 통제가 쉽습니다.",
-    "say": "공격 모션을 Pose-to-Pose 방식으로 핵심 포즈 4장부터 설계해 주세요."
+    "say": "공격 모션을 Pose-to-Pose 방식으로 핵심 포즈 4장부터 설계해 주세요.",
+    "seen": "점프 원화의 Pose-to-Pose 제작 순서"
   },
   {
     "term": "Secondary Action",
@@ -20813,8 +20876,8 @@
       "부가 동작"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "Adobe · Principles of Animation, Secondary Action (영어)",
+      "https://www.adobe.com/uk/creativecloud/animation/discover/principles-of-animation.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20822,8 +20885,9 @@
     "era": "core",
     "short": "주 동작을 방해하지 않으며 생동감을 더하는 부가 움직임",
     "example": "학생 아바타가 정답을 기다리며 발끝을 톡톡 두드리고 눈을 깜박입니다.",
-    "contrast": "물리 관성으로 딸려 오는 Follow-through와 달리 Secondary Action은 캐릭터가 의도한 부가 행동입니다.",
-    "say": "대기 상태 캐릭터에 눈 깜박임 같은 Secondary Action을 추가해 주세요."
+    "contrast": "Secondary Action은 중심 행동을 더 잘 읽게 해 주는 작은 움직임입니다. Follow-through는 중심 동작이 끝나고도 이어지는 움직임에 초점을 둡니다.",
+    "say": "대기 상태 캐릭터에 눈 깜박임 같은 Secondary Action을 추가해 주세요.",
+    "seen": "걷기 중 손을 흔드는 Secondary Action 지시"
   },
   {
     "term": "Spacing",
@@ -20835,8 +20899,8 @@
       "간격 배분"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "Adobe After Effects · Speed (영어)",
+      "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/speed-between-keyframes/speed.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20845,7 +20909,8 @@
     "short": "프레임마다 물체가 이동하는 간격의 밀도 조절",
     "example": "공이 최고점에서는 촘촘하게, 바닥 근처에서는 넓게 배치해 중력을 표현합니다.",
     "contrast": "전체 길이를 정하는 Timing과 달리 Spacing은 구간별 속도 변화와 프레임 간격을 결정합니다.",
-    "say": "슬라이드 끝부분의 Spacing을 촘촘하게 잡아 부드럽게 멈추게 해 주세요."
+    "say": "슬라이드 끝부분의 Spacing을 촘촘하게 잡아 부드럽게 멈추게 해 주세요.",
+    "seen": "After Effects 이동 경로의 프레임 점 간격"
   },
   {
     "term": "Overlapping Action",
@@ -20857,39 +20922,18 @@
       "시간차 동작"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "Toon Boom Glossary · Follow-through (영어)",
+      "https://docs.toonboom.com/help/glossary/glossary/glossary.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "신체와 소품이 서로 다른 시차로 이어져 움직임",
     "example": "캐릭터가 고개를 돌릴 때 머리카락이 몇 프레임 늦게 따라 회전합니다.",
     "contrast": "멈춘 뒤의 관성인 Follow-through와 달리 이동 도중 부위마다 시작·끝 시점이 어긋납니다.",
-    "say": "달리기 동작에서 망토에 2프레임 늦은 Overlapping Action을 넣어 주세요."
-  },
-  {
-    "term": "Staging",
-    "ko": "스테이징",
-    "meaning": "카메라 구도, 명암, 실루엣, 동작 순서를 정리해 관객이 한순간에 의도와 감정을 읽을 수 있게 연출하는 원리입니다.",
-    "id": "",
-    "aka": [
-      "연출 구도",
-      "화면 배치"
-    ],
-    "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
-    ],
-    "group": "애니메이션·리깅",
-    "sub": "애니메이션 원리",
-    "star": 2,
-    "era": "core",
-    "short": "시선이 핵심 동작에 바로 꽂히도록 구도와 배경을 배치",
-    "example": "정답 보상 상자가 열릴 때 주변 배경을 어둡게 눌러 상자에만 시선을 모읍니다.",
-    "contrast": "동작 자체를 키우는 Exaggeration과 달리 Staging은 화면 전체의 시선 유도 설계입니다.",
-    "say": "보스 등장 컷신에서 실루엣이 돋보이게 Staging 구도를 잡아 주세요."
+    "say": "달리기 동작에서 망토에 2프레임 늦은 Overlapping Action을 넣어 주세요.",
+    "seen": "몸통보다 망토를 늦추는 Overlapping Action 지시"
   },
   {
     "term": "Straight Ahead",
@@ -20901,22 +20945,23 @@
       "연속 그리기"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "Adobe · Principles of Animation, Straight Ahead Action (영어)",
+      "https://www.adobe.com/uk/creativecloud/animation/discover/principles-of-animation.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "1프레임부터 마지막까지 순서대로 이어 그리는 방식",
     "example": "모닥불 불꽃이 타오르는 스프라이트를 프레임 순서대로 자유롭게 그립니다.",
     "contrast": "주요 포즈를 먼저 고정하는 Pose-to-Pose와 달리 역동적이지만 길이 조절이 어렵습니다.",
-    "say": "폭발 연기 스프라이트는 Straight Ahead 느낌으로 불규칙하게 이어지게 해 주세요."
+    "say": "폭발 연기 스프라이트는 Straight Ahead 느낌으로 불규칙하게 이어지게 해 주세요.",
+    "seen": "불꽃을 한 장씩 그리는 Straight Ahead 작업 순서"
   },
   {
     "term": "Timeline",
     "ko": "타임라인",
-    "meaning": "가로축을 시간이나 프레임으로 두고 위치·회전·투명도 같은 속성 변화와 이벤트 시점을 한눈에 편집하는 도구입니다.",
+    "meaning": "로고가 나타나고 버튼이 뜨는 식으로 동작의 시작 시점과 길이를 배치합니다. Blender에서는 편집기의 시간축에서 키프레임을 옮기고 GSAP에서는 코드로 애니메이션 순서를 묶습니다.",
     "id": "easing",
     "aka": [
       "시간축",
@@ -20928,12 +20973,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
-    "star": 5,
+    "star": 4,
     "era": "core",
-    "short": "시간 축 위에 키프레임과 트랙을 배치하는 편집 패널",
+    "short": "시간 순서에 따라 동작과 이벤트를 배치하는 시간축",
     "example": "게임 시작 오프닝에서 로고 등장, 효과음, 버튼 표시 순서를 시간 축에 맞춥니다.",
-    "contrast": "속도 곡선의 기울기를 만지는 Graph Editor와 달리 Timeline은 전체 시점과 순서를 관리합니다.",
-    "say": "로고 등장 후 버튼이 뜨도록 GSAP Timeline으로 순서를 묶어 주세요."
+    "contrast": "Timeline에서는 동작의 시점과 순서를 살핍니다. Graph Editor에서는 시간에 따라 값이 바뀌는 곡선까지 다듬습니다.",
+    "say": "로고 등장 후 버튼이 뜨도록 GSAP Timeline으로 순서를 묶어 주세요.",
+    "seen": "Blender 화면 아래 Timeline 재생 막대"
   },
   {
     "term": "Animation Curve",
@@ -20950,17 +20996,18 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "시간에 따른 수치 변화를 그래프로 저장한 곡선 데이터",
     "example": "Unity에서 점프 높이와 카메라 줌 변화를 Animation Curve 하나로 제어합니다.",
     "contrast": "화면에 떠 있는 편집 창인 Graph Editor와 달리 Animation Curve는 저장·재생되는 곡선 데이터입니다.",
-    "say": "점프 높이 변화를 인스펙터에서 조절할 수 있게 Animation Curve로 빼 주세요."
+    "say": "점프 높이 변화를 인스펙터에서 조절할 수 있게 Animation Curve로 빼 주세요.",
+    "seen": "Unity Inspector의 AnimationCurve 편집 창"
   },
   {
     "term": "Bezier Curve",
     "ko": "베지어 곡선",
-    "meaning": "시작점·끝점과 두 제어점의 위치로 부드러운 곡선을 정의하는 수학 모델로, CSS cubic-bezier와 그래프 편집기의 핵심입니다.",
+    "meaning": "점을 배치해 모양을 정하는 곡선입니다. CSS의 3차 베지어 함수는 시작점과 끝점을 고정하고 그 사이에 놓는 두 제어점으로 전환 속도를 정합니다.",
     "id": "easing",
     "aka": [
       "베지에 곡선",
@@ -20973,17 +21020,18 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "제어점으로 기울기와 가감속을 정밀하게 그리는 수학 곡선",
-    "example": "모달 창이 살짝 탄성 있게 열리도록 cubic-bezier 제어점 4개 값을 조정합니다.",
+    "example": "결과 창이 가볍게 튀며 열리도록 cubic-bezier()에 제어점 두 개의 좌표를 숫자 네 개로 넣습니다.",
     "contrast": "일정 속도로 변하는 직선 보간과 달리 Bezier Curve는 제어점으로 가속과 감속을 세밀하게 짭니다.",
-    "say": "팝업 전환에 빠르고 부드러운 Bezier Curve(0.22, 1, 0.36, 1)를 넣어 주세요."
+    "say": "팝업 전환에 빠르고 부드러운 Bezier Curve(0.22, 1, 0.36, 1)를 넣어 주세요.",
+    "seen": "CSS 전환 함수 cubic-bezier()"
   },
   {
     "term": "Easing",
     "ko": "이징 가감속",
-    "meaning": "움직임이 처음부터 끝까지 기계처럼 똑같은 속도로 가지 않고, 서서히 출발하거나 도착 직전에 부드럽게 감속하도록 속도 곡선을 조절하는 규칙입니다. 같은 0.3초 이동이라도 이징 곡선 하나로 버튼과 팝업의 손맛이 크게 달라집니다.",
+    "meaning": "전체 시간 중 얼마가 지났을 때 움직임을 어디까지 진행할지 정합니다. 같은 거리와 시간이라도 처음에 빠르게 움직이거나 끝부분에서 서서히 멈추게 할 수 있습니다.",
     "id": "easing",
     "aka": [
       "이징",
@@ -21000,10 +21048,11 @@
     "sub": "키프레임과 보간",
     "star": 4,
     "era": "core",
-    "short": "움직임의 출발과 도착 속도를 자연스럽게 조절하는 곡선",
+    "short": "경과 시간에 따라 애니메이션의 진행률을 정하는 규칙",
     "example": "결과 창이 나타날 때 빠르게 들어와 끝에서 천천히 멈추는 Ease-Out 곡선을 적용하면 화면이 정돈되어 보입니다.",
-    "contrast": "등속(Linear) 이동은 시계 초침이나 컨베이어 벨트에 맞고, 화면에 등장하는 UI에 Ease-In(느리게 출발)을 쓰면 반응이 굼뜬 것처럼 느껴집니다.",
-    "say": "모달이 부드럽게 멈추도록 ease-out Easing 곡선을 적용해 주세요."
+    "contrast": "linear는 일정한 속도로 진행하고 ease-in은 천천히 출발합니다. ease-out은 도착할 때 속도를 줄입니다.",
+    "say": "모달이 부드럽게 멈추도록 ease-out Easing 곡선을 적용해 주세요.",
+    "seen": "CSS transition-timing-function의 ease-out"
   },
   {
     "term": "Interpolation",
@@ -21023,12 +21072,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "두 값 사이의 중간값을 비율에 따라 채워 넣는 계산",
     "example": "카메라 좌표를 매 프레임 플레이어 위치 쪽으로 보간해 따라가게 하면 급정거할 때 화면이 홱 튀지 않고 부드럽게 멈춥니다.",
-    "contrast": "각도 회전에 단순 직선 보간(Lerp)을 쓰면 350도에서 10도로 갈 때 20도 대신 340도를 거꾸로 한 바퀴 빙 도는 오류가 나므로 각도 전용 보간(Slerp·lerp_angle)을 써야 합니다.",
-    "say": "카메라가 캐릭터를 부드럽게 따라오도록 선형 Interpolation을 넣어 주세요."
+    "contrast": "숫자를 그대로 보간하면 350도에서 10도까지 340도를 거슬러 갑니다. 짧은 방향으로 20도만 돌리려면 Godot에서는 두 각도를 라디안으로 바꿔 lerp_angle()에 넣습니다.",
+    "say": "카메라가 캐릭터를 부드럽게 따라오도록 선형 Interpolation을 넣어 주세요.",
+    "seen": "Godot의 lerp()와 보간 비율"
   },
   {
     "term": "Keyframe",
@@ -21052,7 +21102,8 @@
     "short": "애니메이션에서 핵심 시점의 자세·값을 찍어 두는 기준점",
     "example": "0초에 문 각도 0도, 0.5초에 90도 두 개의 키프레임만 찍어 두면 열차 문이 0.5초 동안 부드럽게 열립니다.",
     "contrast": "모든 장면을 한 장씩 손으로 그리는 프레임 바이 프레임(셀) 애니메이션과 다르며, 키프레임 간격이 너무 촘촘하면 동작을 고칠 때 수정할 점이 불어납니다.",
-    "say": "버튼이 튕기는 CSS Keyframe 애니메이션을 0.3초 길이로 만들어 주세요."
+    "say": "버튼이 튕기는 CSS Keyframe 애니메이션을 0.3초 길이로 만들어 주세요.",
+    "seen": "Blender의 Insert Keyframe 메뉴"
   },
   {
     "term": "Tween",
@@ -21071,12 +21122,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "시작 값에서 목표 값까지 일정 시간 자동 변화시키는 명령",
     "example": "정답 카드를 누르면 0.25초 동안 카드 크기를 1배에서 1.15배로 키웠다가 다시 1배로 되돌리는 트윈을 실행합니다.",
-    "contrast": "물리 엔진의 힘과 충돌을 무시하고 좌표를 강제로 옮기므로, 발판이나 캐릭터가 벽을 뚫고 지나가지 않아야 하는 이동에는 트윈 대신 물리 속도를 씁니다.",
-    "say": "정답 팝업이 위로 떠오르며 사라지게 Tween 애니메이션을 붙여 주세요."
+    "contrast": "Tween은 지정한 속성값을 시간에 맞춰 바꿉니다. 위치를 직접 바꾸는 것만으로는 벽과의 충돌을 처리할 수 없으므로 캐릭터 이동에는 엔진의 충돌 처리도 연결합니다.",
+    "say": "정답 팝업이 위로 떠오르며 사라지게 Tween 애니메이션을 붙여 주세요.",
+    "seen": "Godot 코드 create_tween().tween_property()"
   },
   {
     "term": "Dope Sheet",
@@ -21088,8 +21140,8 @@
       "키프레임 시트"
     ],
     "ref": [
-      "Blender 매뉴얼 · Dope Sheet",
-      "https://docs.blender.org/manual/en/latest/editors/dope_sheet/index.html"
+      "Blender Manual · Dope Sheet (영어)",
+      "https://docs.blender.org/manual/en/latest/editors/dope_sheet/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
@@ -21097,8 +21149,9 @@
     "era": "core",
     "short": "여러 오브젝트의 키프레임 시점을 표처럼 모아 보는 편집기",
     "example": "여러 캐릭터의 대사·이동 키프레임을 한꺼번에 10프레임 뒤로 옮깁니다.",
-    "contrast": "가속 곡선을 만지는 Graph Editor와 달리 Dope Sheet는 여러 트랙의 시점 정렬에 특화됩니다.",
-    "say": "여러 뼈대의 키프레임 시점을 한눈에 맞추는 Dope Sheet 구성을 안내해 주세요."
+    "contrast": "Dope Sheet에서는 여러 트랙의 키프레임 시점을 맞춥니다. Graph Editor에서는 시간에 따라 속성값이 어떻게 달라지는지 곡선으로 봅니다.",
+    "say": "여러 뼈대의 키프레임 시점을 한눈에 맞추는 Dope Sheet 구성을 안내해 주세요.",
+    "seen": "Blender 편집기 선택 메뉴의 Dope Sheet"
   },
   {
     "term": "Graph Editor",
@@ -21110,17 +21163,18 @@
       "Curve Editor"
     ],
     "ref": [
-      "Blender 매뉴얼 · Graph Editor",
-      "https://docs.blender.org/manual/en/latest/editors/graph_editor/index.html"
+      "Blender Manual · Graph Editor (영어)",
+      "https://docs.blender.org/manual/en/latest/editors/graph_editor/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
     "star": 3,
     "era": "core",
-    "short": "속도와 보간 곡선을 시각적으로 다듬는 곡선 편집기",
+    "short": "시간에 따른 속성값과 보간 곡선을 다듬는 편집기",
     "example": "Blender에서 캐릭터 팔이 뚝 끊기지 않도록 회전 곡선의 기울기를 완만하게 꺾습니다.",
-    "contrast": "키프레임 시점만 점으로 보여주는 Dope Sheet와 달리 Graph Editor는 곡선의 가속도를 조절합니다.",
-    "say": "이동 끝부분이 부드럽게 감속되도록 Graph Editor 곡선 개념으로 설계해 주세요."
+    "contrast": "Dope Sheet에서는 키프레임이 놓인 시점을 비교합니다. Graph Editor에서는 위치 곡선의 기울기까지 바꿔 이동 속도를 다듬습니다.",
+    "say": "Blender Graph Editor에서 기차의 위치 곡선 끝을 완만하게 만들어 역에서 서서히 멈추게 해 주세요.",
+    "seen": "Blender 편집기 선택 메뉴의 Graph Editor"
   },
   {
     "term": "Hold Frame",
@@ -21132,8 +21186,8 @@
       "포즈 홀드"
     ],
     "ref": [
-      "Blender 매뉴얼 · Keyframes",
-      "https://docs.blender.org/manual/en/latest/animation/keyframes/index.html"
+      "Krita Manual · Animation Timeline Docker (영어)",
+      "https://docs.krita.org/en/reference_manual/dockers/animation_timeline.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
@@ -21141,8 +21195,9 @@
     "era": "core",
     "short": "특정 포즈를 몇 프레임 동안 그대로 멈춰 유지하는 구간",
     "example": "점프 최고점에서 3프레임간 자세를 유지해 공중 체공감을 또렷이 보여줍니다.",
-    "contrast": "타격 순간 게임 전체 시간을 멈추는 Hit Stop과 달리 Hold Frame은 특정 애니메이션 포즈만 유지합니다.",
-    "say": "공격 끝 포즈에 4프레임짜리 Hold Frame을 넣어 자세가 읽히게 해 주세요."
+    "contrast": "Hold Frame은 한 자세를 일정 시간 보여 주는 연출입니다. Hit Stop은 타격감을 주려고 충돌 직후 관련 동작을 잠깐 멈추는 연출입니다.",
+    "say": "공격 끝 포즈에 4프레임짜리 Hold Frame을 넣어 자세가 읽히게 해 주세요.",
+    "seen": "Krita 타임라인의 프레임 유지 구간"
   },
   {
     "term": "In-between",
@@ -21165,7 +21220,8 @@
     "short": "두 핵심 포즈 사이를 이어 부드럽게 만드는 중간 장면",
     "example": "달리기 핵심 포즈 4장 사이에 중간 장면을 넣어 8프레임 루프로 만듭니다.",
     "contrast": "동작의 기준점을 찍는 Keyframe과 달리 In-between은 그 사이를 메우는 연결 프레임입니다.",
-    "say": "점프 시작과 최고점 사이에 In-between 프레임을 2장 더 보태 주세요."
+    "say": "점프 시작과 최고점 사이에 In-between 프레임을 2장 더 보태 주세요.",
+    "seen": "Toon Boom의 그림 표시 옵션 In-between"
   },
   {
     "term": "Motion Path",
@@ -21187,29 +21243,31 @@
     "short": "물체가 공간에서 지나가는 이동 궤적을 눈으로 보여주는 선",
     "example": "웹 페이지에서 종이비행기가 SVG 곡선 경로를 따라 화면을 가로지릅니다.",
     "contrast": "시간 대비 값 변화를 그리는 Animation Curve와 달리 Motion Path는 화면 공간 위의 실제 이동선입니다.",
-    "say": "종이비행기 아이콘이 S자 Motion Path를 따라 날아가게 구현해 주세요."
+    "say": "종이비행기 아이콘이 S자 Motion Path를 따라 날아가게 구현해 주세요.",
+    "seen": "CSS의 offset-path와 Blender의 Motion Paths"
   },
   {
     "term": "Animation Baking",
     "ko": "애니메이션 베이킹",
-    "meaning": "리깅 제어기나 물리 시뮬레이션으로 실시간 계산하던 움직임을 모든 프레임의 단순 본 키프레임으로 변환해 내보내는 과정입니다.",
+    "meaning": "제약 조건이나 IK로 계산한 물체와 뼈의 최종 움직임을 키프레임으로 기록합니다. 제약 조건을 읽지 못하는 다른 도구에서도 동작을 재생할 때 씁니다.",
     "id": "glb",
     "aka": [
       "키 굽기",
       "Bake Action"
     ],
     "ref": [
-      "Blender 매뉴얼 · Bake Action",
-      "https://docs.blender.org/manual/en/latest/animation/actions.html"
+      "Blender Manual · Bake Action (영어)",
+      "https://docs.blender.org/manual/en/latest/editors/nla/editing/strip.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "제약·IK·물리 계산 결과를 고정 키프레임으로 구워 저장",
     "example": "Blender의 IK와 제약 조건을 게임 엔진으로 넘기기 전에 프레임별 키로 구워 냅니다.",
     "contrast": "실시간으로 매 프레임 계산하는 절차적 제어와 달리 Animation Baking은 결과를 미리 기록해 호환성을 높입니다.",
-    "say": "glTF 내보내기 전 제약 조건이 풀리지 않게 Animation Baking 절차를 알려 주세요."
+    "say": "glTF 내보내기 전 제약 조건이 풀리지 않게 Animation Baking 절차를 알려 주세요.",
+    "seen": "Blender의 Object → Animation → Bake Action"
   },
   {
     "term": "Keyframe Reduction",
@@ -21221,8 +21279,8 @@
       "Key Reduction"
     ],
     "ref": [
-      "Unity 매뉴얼 · Animation Compression",
-      "https://docs.unity3d.com/Manual/class-AnimationClip.html"
+      "Unity · Animation tab, Keyframe Reduction (영어)",
+      "https://docs.unity3d.com/2022.3/Documentation/Manual/class-AnimationClip.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
@@ -21230,13 +21288,14 @@
     "era": "core",
     "short": "눈에 띄지 않는 중복 키프레임을 지워 용량을 줄이는 최적화",
     "example": "10MB짜리 모션 캡처 GLB 파일에서 중복 키를 줄여 웹 로딩 속도를 높입니다.",
-    "contrast": "프레임마다 키를 채워 넣는 Animation Baking과 정반대로 불필요한 키를 덜어내는 압축 단계입니다.",
-    "say": "웹 게임 로딩을 줄이도록 Keyframe Reduction으로 모션 용량을 낮춰 주세요."
+    "contrast": "베이킹은 계산한 동작을 키프레임으로 기록합니다. 그 뒤 키를 줄일 때는 발이 닿는 시점이나 손끝 위치가 달라지지 않는지 원본과 비교합니다.",
+    "say": "웹 게임 로딩을 줄이도록 Keyframe Reduction으로 모션 용량을 낮춰 주세요.",
+    "seen": "Unity 애니메이션 압축의 Keyframe Reduction"
   },
   {
     "term": "Stepped Interpolation",
     "ko": "계단식 보간",
-    "meaning": "두 키프레임 사이를 부드럽게 계산하지 않고 앞 키프레임 값을 유지하다가 다음 키프레임에 닿는 순간 바로 바꾸는 보간입니다.",
+    "meaning": "값을 일정 시간 유지했다가 정해진 경계에서 한 번에 바꾸는 방식입니다. 두 키 사이에서 앞 자세를 유지하려면 CSS에서는 steps(1, end)를 쓸 수 있습니다.",
     "id": "easing",
     "aka": [
       "상수 보간",
@@ -21244,17 +21303,18 @@
       "steps()"
     ],
     "ref": [
-      "MDN · easing-function",
-      "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function"
+      "MDN · steps() (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/easing-function/steps"
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "중간 값을 섞지 않고 다음 키프레임에서 순간 전환",
     "example": "픽셀 아트 스타일 3D 캐릭터를 12fps 만화처럼 딱딱 끊어지게 움직입니다.",
     "contrast": "중간 값을 매끄럽게 잇는 선형·베지어 보간과 달리 Stepped Interpolation은 즉시 건너뜁니다.",
-    "say": "만화책 느낌의 스톱모션 효과를 내도록 Stepped Interpolation으로 설정해 주세요."
+    "say": "만화책 느낌의 스톱모션 효과를 내도록 Stepped Interpolation으로 설정해 주세요.",
+    "seen": "Blender 보간 모드 Constant와 CSS steps(1, end)"
   },
   {
     "term": "Frame-by-frame Animation",
@@ -21267,22 +21327,23 @@
       "한 장씩 그리기"
     ],
     "ref": [
-      "Aseprite 문서 · Animation",
-      "https://www.aseprite.org/docs/animation/"
+      "Krita Manual · Animation with Krita (영어)",
+      "https://docs.krita.org/en/user_manual/animation.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
-    "star": 5,
+    "star": 3,
     "era": "core",
     "short": "장면마다 그림을 한 장씩 바꿔 움직임을 만드는 전통 방식",
     "example": "도트 캐릭터의 걷기 6장과 점프 4장을 한 장씩 그려 스프라이트 시트로 묶습니다.",
-    "contrast": "한 그림을 뼈대로 변형하는 2D Skeletal Animation과 달리 매 프레임 새 그림을 교체합니다.",
-    "say": "도트 주인공의 걷기 동작을 6장 Frame-by-frame Animation으로 재생해 주세요."
+    "contrast": "뼈대를 움직여 그림을 변형하는 대신 각 자세를 따로 그려 순서대로 보여 줍니다. 한 장을 여러 프레임 동안 유지할 수도 있습니다.",
+    "say": "도트 주인공의 걷기 동작을 6장 Frame-by-frame Animation으로 재생해 주세요.",
+    "seen": "Krita 타임라인에서 프레임마다 새 그림 추가"
   },
   {
     "term": "2D Skeletal Animation",
     "ko": "2D 골격 애니메이션",
-    "meaning": "캐릭터의 2D 파츠나 메시에 계층형 뼈대를 연결하고 뼈대의 회전·이동 데이터만 저장해 적은 용량으로 부드러운 동작을 만듭니다.",
+    "meaning": "그림 조각이나 메시를 뼈대에 연결하고 뼈의 움직임에 따라 자세를 바꿉니다. 팔과 다리를 그린 그림을 다시 써서 걷기와 인사 동작을 만들 수 있습니다.",
     "id": "spine",
     "aka": [
       "2D 본 애니메이션",
@@ -21294,17 +21355,18 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "2D 그림 뒤에 뼈대를 심어 부드럽게 움직이는 기법",
     "example": "모바일 퀴즈 게임 캐릭터가 무기만 바꿔 끼워도 같은 뼈대 동작을 그대로 씁니다.",
-    "contrast": "단순 파츠 회전인 Cutout Animation보다 메시 휘어짐과 뼈대 계층 제어가 정교합니다.",
-    "say": "캐릭터 스프라이트 용량을 줄이도록 2D Skeletal Animation 구조로 안내해 주세요."
+    "contrast": "컷아웃은 그림을 부위별로 나누는 방식이고 2D 뼈대 애니메이션은 그 부위를 움직이는 방식입니다. 한 캐릭터에 둘을 함께 쓸 수 있습니다.",
+    "say": "Godot에서 로봇의 위팔과 아래팔을 Bone2D에 연결해 2D Skeletal Animation으로 손을 흔들게 해 주세요.",
+    "seen": "Godot의 Skeleton2D와 Bone2D 노드"
   },
   {
     "term": "Lottie",
     "ko": "로티",
-    "meaning": "After Effects 등에서 만든 벡터 모션을 JSON 데이터로 내보내 웹·모바일에서 화질 저하 없이 작고 선명하게 재생하는 기술입니다.",
+    "meaning": "After Effects에서 만든 동작을 Bodymovin 등으로 내보내 앱의 재생 도구로 보여 줍니다. 벡터 도형 외에 그림을 포함할 수도 있어 배포 전에 실제 화면에서 확인합니다.",
     "id": "svg",
     "aka": [
       "로티 애니메이션",
@@ -21312,17 +21374,18 @@
       "dotLottie"
     ],
     "ref": [
-      "Airbnb · Lottie 공식 문서",
-      "https://airbnb.io/lottie/"
+      "Airbnb · Lottie for Web (영어)",
+      "https://raw.githubusercontent.com/airbnb/lottie-web/master/README.md"
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "벡터 애니메이션을 가벼운 JSON으로 웹·앱에서 재생하는 포맷",
-    "example": "학급 출석 앱의 로딩 아이콘과 성공 체크 표시를 30KB짜리 JSON 파일로 재생합니다.",
-    "contrast": "실시간 상태 머신으로 입력에 반응하는 Rive와 달리 Lottie는 완성된 타임라인 재생 중심입니다.",
-    "say": "정답 팝업 상단에 Lottie JSON 체크 애니메이션을 한 번만 재생해 주세요."
+    "short": "JSON으로 내보낸 동작을 웹과 앱에서 재생하는 애니메이션 기술",
+    "example": "출석을 저장하면 Lottie로 만든 체크 표시가 한 번 그려지고 멈춥니다.",
+    "contrast": "Lottie에서는 재생할 구간과 시점을 코드로 제어할 수 있습니다. Rive에서는 여러 동작 사이의 전환 조건을 편집기에서 설계할 수 있습니다.",
+    "say": "정답 팝업 상단에 Lottie JSON 체크 애니메이션을 한 번만 재생해 주세요.",
+    "seen": "웹 아이콘 코드 lottie.loadAnimation()"
   },
   {
     "term": "Onion Skinning",
@@ -21339,56 +21402,59 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "앞뒤 프레임을 반투명하게 겹쳐 보며 다음 동작을 그리는 기능",
     "example": "Aseprite에서 앞 장면을 빨간 반투명으로 띄워 놓고 팔이 이어지게 그립니다.",
     "contrast": "완성된 이동 궤적만 선으로 보는 Motion Path와 달리 Onion Skinning은 실제 앞뒤 그림을 겹쳐 봅니다.",
-    "say": "간단한 드로잉 툴에 이전 2장을 비춰 주는 Onion Skinning 기능을 넣어 주세요."
+    "say": "간단한 드로잉 툴에 이전 2장을 비춰 주는 Onion Skinning 기능을 넣어 주세요.",
+    "seen": "Aseprite 타임라인의 Onion Skin 버튼"
   },
   {
     "term": "Rive",
     "ko": "라이브",
-    "meaning": "디자인 툴 안에서 상태 머신과 입력 변수를 함께 설계해 클릭·마우스 추적에 즉각 반응하는 초경량 벡터 애니메이션을 만듭니다.",
+    "meaning": "그림과 동작을 만들고 상태 머신에서 어떤 조건으로 동작을 바꿀지 정합니다. 앱에서 입력값을 보내면 같은 캐릭터가 입력에 따라 웃거나 손을 흔들 수 있습니다.",
     "id": "webui",
     "aka": [
       "라이브 앱",
       "Rive Animation"
     ],
     "ref": [
-      "Rive 공식 문서",
-      "https://rive.app/docs"
+      "Rive · State Machine Overview (영어)",
+      "https://rive.app/docs/editor/state-machine/state-machine"
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
-    "star": 4,
+    "star": 3,
     "era": "trend",
-    "short": "상태 머신을 내장한 실시간 인터랙티브 2D 벡터 애니메이션 도구",
+    "short": "입력에 따라 애니메이션과 화면 상태를 바꾸는 제작 도구",
     "example": "마우스 커서를 따라 눈동자가 움직이고 클릭하면 웃는 캐릭터 버튼을 웹에 붙입니다.",
-    "contrast": "정해진 재생 위주인 Lottie와 달리 Rive는 실시간 상태 전환과 블렌딩을 자체 지원합니다.",
-    "say": "로그인 화면 캐릭터가 입력 상태에 반응하도록 Rive 상태 머신을 연동해 주세요."
+    "contrast": "한 동작을 순서대로 재생할 때는 타임라인을 씁니다. 여러 동작 중 어떤 것을 언제 재생할지 정할 때는 상태 머신을 씁니다.",
+    "say": "로그인 화면 캐릭터가 입력 상태에 반응하도록 Rive 상태 머신을 연동해 주세요.",
+    "seen": "Rive 편집기에서 여는 .riv 파일과 State Machine"
   },
   {
     "term": "Sprite Sheet",
     "ko": "스프라이트 시트",
-    "meaning": "캐릭터의 걷기·점프·표정 프레임 수십 장을 각각 따로 저장하지 않고 큰 이미지 파일 한 장에 격자로 모아 둔 그림 모음입니다. 파일을 한 번만 내려받아 잘라 그리므로 로딩 횟수와 드로 콜이 크게 줄어듭니다.",
+    "meaning": "걷기와 점프 같은 동작의 그림을 한 이미지에 모아 둡니다. 게임에서는 각 그림이 차지한 영역을 골라 정해진 순서로 보여 줍니다.",
     "id": "sprites",
     "aka": [
       "스프라이트 시트",
       "2D 동작 모음 그림"
     ],
     "ref": [
-      "Godot · 2D 스프라이트 시트 애니메이션",
-      "https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html"
+      "Godot Engine · 2D sprite animation (영어)",
+      "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/2d/2d_sprite_animation.rst"
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
     "star": 4,
     "era": "core",
-    "short": "캐릭터 동작 프레임 여러 장을 한 이미지에 모은 파일",
+    "short": "여러 스프라이트나 동작 프레임을 한 이미지에 모은 파일",
     "example": "걷기 8프레임과 점프 4프레임을 가로 8칸·세로 2칸 PNG 한 장에 담아 두고 좌표만 바꿔 연속 재생합니다.",
-    "contrast": "칸 사이의 여백(패딩) 없이 바짝 붙여 배치하면 화면 확대·축소 시 옆 프레임의 테두리 색이 번져 나오는 블리딩 오류가 생깁니다.",
-    "say": "걷기 8프레임이 담긴 Sprite Sheet를 잘라 초당 12프레임으로 재생해 주세요."
+    "contrast": "Sprite는 화면에서 따로 다루는 그림이고 Sprite Sheet는 여러 그림을 담은 이미지입니다. 그림의 위치와 크기를 기록해 Texture Atlas로 쓸 수도 있습니다.",
+    "say": "걷기 8프레임이 담긴 Sprite Sheet를 잘라 초당 12프레임으로 재생해 주세요.",
+    "seen": "Phaser의 this.load.spritesheet() 호출"
   },
   {
     "term": "Cutout Animation",
@@ -21410,12 +21476,13 @@
     "short": "머리·팔·다리 그림 조각을 관절로 이어 움직이는 2D 기법",
     "example": "동화책 스타일 학습 앱에서 캐릭터의 팔과 고개 파츠만 돌려 인사하게 만듭니다.",
     "contrast": "매 컷을 새로 그리는 Frame-by-frame Animation과 달리 기존 파츠를 재사용해 작업량이 적습니다.",
-    "say": "파츠 5개로 나눈 캐릭터를 Cutout Animation 방식으로 손 흔들게 해 주세요."
+    "say": "파츠 5개로 나눈 캐릭터를 Cutout Animation 방식으로 손 흔들게 해 주세요.",
+    "seen": "Godot에서 팔과 몸통 그림을 나누는 컷아웃 예제"
   },
   {
     "term": "Flipbook",
     "ko": "플립북",
-    "meaning": "스프라이트 시트의 프레임들을 순서대로 넘겨 재생하는 2D 애니메이션 에셋이나 셰이더 기법으로, 이펙트와 2D 캐릭터에 씁니다.",
+    "meaning": "여러 그림을 차례로 바꿔 움직이는 것처럼 보이게 합니다. Unreal의 Paper 2D에서는 각 키프레임에 표시할 스프라이트와 유지할 프레임 수를 지정합니다.",
     "id": "sprites",
     "aka": [
       "플립북 애니메이션",
@@ -21429,10 +21496,11 @@
     "sub": "2D 애니메이션",
     "star": 3,
     "era": "core",
-    "short": "연속된 2D 컷 이미지를 격자 한 장에 모아 차례로 재생",
+    "short": "그림마다 순서와 표시 시간을 정해 넘겨 보여 주는 애니메이션",
     "example": "폭발 연기 16컷을 4x4 텍스처 한 장에 담아 파티클에서 순차 재생합니다.",
     "contrast": "이미지를 담는 파일 자체인 Sprite Sheet와 달리 Flipbook은 이를 시간순으로 넘겨 재생하는 방식입니다.",
-    "say": "불꽃 이펙트 4x4 텍스처를 15fps Flipbook으로 반복 재생해 주세요."
+    "say": "불꽃 이펙트 4x4 텍스처를 15fps Flipbook으로 반복 재생해 주세요.",
+    "seen": "Unreal Paper 2D의 Create Flipbook 메뉴"
   },
   {
     "term": "Live2D",
@@ -21444,8 +21512,8 @@
       "라이브투디"
     ],
     "ref": [
-      "Live2D 공식 사이트",
-      "https://www.live2d.com/en/"
+      "Live2D Cubism Editor Manual · About ArtMeshes (영어)",
+      "https://docs.live2d.com/en/cubism-editor-manual/concept-of-artmesh/"
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
@@ -21453,35 +21521,37 @@
     "era": "core",
     "short": "2D 일러스트 파츠를 메시 변형해 입체적으로 움직이는 기술",
     "example": "교육용 비주얼 노벨 안내 캐릭터가 말할 때 눈을 깜빡이고 고개를 끄덕이게 Live2D로 구성합니다.",
-    "contrast": "Spine은 게임 액션용 2D 뼈대 애니메이션에 강하고, Live2D는 일러스트 화풍의 미세한 입체 표정에 강합니다.",
-    "say": "Live2D 모델 캔버스를 화면 오른쪽 아래에 배치하고 마우스 위치를 따라 보게 해 주세요."
+    "contrast": "Cubism SDK를 넣은 앱을 공개하기 전에 배포 주체와 앱 유형에 따른 출시 라이선스 조건을 확인합니다. 개인과 약관상 소규모 사업자에게 적용되는 면제에는 확장형 애플리케이션 예외가 있습니다.",
+    "say": "Live2D 모델 캔버스를 화면 오른쪽 아래에 배치하고 마우스 위치를 따라 보게 해 주세요.",
+    "seen": "Live2D Cubism의 .model3.json 모델 파일"
   },
   {
     "term": "Spine",
     "ko": "스파인",
-    "meaning": "Esoteric Software가 만든 2D 본 애니메이션 전문 툴로, 메시 변형·스킨 교체·주요 게임 엔진용 공식 런타임을 제공합니다.",
+    "meaning": "그림을 뼈대에 연결해 움직이고 같은 동작에 옷과 표정을 바꿔 쓰는 제작 도구입니다. 게임에서는 내보낸 동작을 Spine Runtimes로 재생할 수 있습니다.",
     "id": "spine",
     "aka": [
       "스파인 2D",
       "Esoteric Spine"
     ],
     "ref": [
-      "Esoteric Software · Spine User Guide",
-      "https://esotericsoftware.com/spine-user-guide"
+      "Esoteric Software · Spine In Depth (영어)",
+      "https://esotericsoftware.com/spine-in-depth"
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
     "star": 3,
     "era": "core",
-    "short": "2D 골격 애니메이션 제작과 게임 런타임의 대표 도구",
-    "example": "2D RPG에서 캐릭터 일러스트 한 장을 Spine으로 리깅해 옷과 표정을 바꿉니다.",
-    "contrast": "벡터 UI 인터랙션에 강한 Rive와 달리 Spine은 게임용 고해상도 비트맵 캐릭터에 특화됩니다.",
-    "say": "Phaser 프로젝트에서 Spine 애니메이션 데이터를 불러와 재생해 주세요."
+    "short": "게임용 2D 뼈대 애니메이션 편집기와 재생 도구",
+    "example": "학급 게임에 Spine 캐릭터를 넣을 때 제작과 수정 시점에 유효한 편집기 라이선스가 있는지 확인하고 배포본에 런타임 고지를 넣습니다.",
+    "contrast": "공식 런타임을 넣은 게임을 이용자가 별도 라이선스 없이 쓰게 하려면 제작자가 Spine Editor 라이선스를 갖추고 편집기 약관 제2절을 지켜야 합니다. 배포본에는 런타임 라이선스와 저작권 고지도 포함합니다.",
+    "say": "Phaser 프로젝트에서 Spine 애니메이션 데이터를 불러와 재생해 주세요.",
+    "seen": "Phaser 캐릭터용 Spine 런타임과 .skel 파일"
   },
   {
     "term": "Mesh Deformation",
     "ko": "메시 변형",
-    "meaning": "평면 이미지를 여러 정점의 삼각형 메시로 나눈 뒤 각 정점에 뼈대 가중치를 부여해 딱딱하게 꺾이지 않고 부드럽게 구부립니다.",
+    "meaning": "그림이나 모형을 이루는 꼭짓점의 위치를 바꿔 형태를 변형합니다. Spine에서는 이미지에 메시를 만들고 꼭짓점을 직접 움직이거나 뼈의 영향을 받게 할 수 있습니다.",
     "id": "spine",
     "aka": [
       "2D 메시 변형",
@@ -21494,12 +21564,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
-    "star": 2,
+    "star": 3,
     "era": "core",
-    "short": "2D 이미지를 삼각형 격자로 쪼개 천이나 머리카락처럼 휘는 기법",
+    "short": "메시의 꼭짓점을 움직여 모양을 휘거나 늘리는 기법",
     "example": "캐릭터의 치마와 긴 머리카락이 바람에 물결치듯 자연스럽게 휘어집니다.",
-    "contrast": "파츠 전체를 통째로 돌리는 Cutout Animation과 달리 이미지 내부가 유연하게 늘어납니다.",
-    "say": "머리카락 파츠가 부드럽게 흔들리게 Mesh Deformation 개념으로 설명해 주세요."
+    "contrast": "머리카락 그림 전체를 돌리면 모양은 그대로입니다. 메시를 변형하면 뿌리는 고정한 채 끝만 휘게 할 수 있습니다.",
+    "say": "Spine에서 머리카락 뿌리는 고정하고 끝만 바람에 휘도록 메시 변형 키를 넣어 주세요.",
+    "seen": "Spine의 메시 편집 화면과 Deform 키"
   },
   {
     "term": "Bone",
@@ -21511,22 +21582,23 @@
       "본 마디"
     ],
     "ref": [
-      "Blender 매뉴얼 · Bones",
-      "https://docs.blender.org/manual/en/latest/animation/armatures/bones/index.html"
+      "Blender Manual · Bones (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/bones/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 5,
+    "star": 3,
     "era": "core",
     "short": "골격을 이루는 개별 뼈 마디이자 회전·이동의 기본 단위",
     "example": "캐릭터의 오른손 Bone에 검 모델을 자식으로 붙여 휘두를 때 같이 움직이게 합니다.",
     "contrast": "뼈대 전체 묶음인 Skeleton / Armature와 달리 Bone은 위팔·아래팔 같은 개별 뼈 하나입니다.",
-    "say": "캐릭터의 오른손 Bone에 3D 연필 소품을 부착해 주세요."
+    "say": "캐릭터의 오른손 Bone에 3D 연필 소품을 부착해 주세요.",
+    "seen": "Blender Pose Mode의 팔·다리 본 목록"
   },
   {
     "term": "Rigging",
     "ko": "리깅",
-    "meaning": "정지된 캐릭터 모델 안에 관절과 뼈대 계층을 심어 움직일 수 있는 구조로 만드는 작업입니다. 리깅을 마쳐야 걷기, 손 들기, 고개 끄덕이기 같은 동작을 관절 회전만으로 만들 수 있습니다.",
+    "meaning": "관절을 연결하고 손이나 발의 자세를 바꿀 조절 장치를 만듭니다. 연결된 관절 구조를 이용하면 어깨를 돌릴 때 아래팔과 손도 따라 움직입니다.",
     "id": "rig",
     "aka": [
       "리깅",
@@ -21535,22 +21607,23 @@
       "만든 3D 캐릭터가 통나무처럼 굳어 관절이 안 움직여요"
     ],
     "ref": [
-      "Blender · 아마추어와 리깅",
-      "https://docs.blender.org/manual/en/latest/animation/armatures/index.html"
+      "Blender Manual · Armature Structure (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/structure.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 5,
+    "star": 3,
     "era": "core",
-    "short": "모델 안에 움직일 뼈대와 관절 구조를 심는 작업",
+    "short": "캐릭터에 뼈대와 조절 장치를 만들어 움직일 준비를 하는 작업",
     "example": "로봇 캐릭터의 어깨, 팔꿈치, 손목에 뼈를 계층으로 연결하면 어깨를 들 때 팔 전체가 함께 올라갑니다.",
-    "contrast": "모양만 만든 3D 모델링과 별개 단계여서, AI로 3D 모델을 생성해도 리깅이 빠져 있으면 통째로 기울이기만 할 뿐 관절이 굽혀지지 않습니다.",
-    "say": "걷기 동작을 넣을 수 있게 캐릭터 모델의 Rigging 구조를 확인해 주세요."
+    "contrast": "모델링은 물체의 모양을 만들고 리깅은 그 모양을 조종할 구조를 만듭니다. 한 덩어리로 된 모형에 걷기 동작을 붙이려면 먼저 관절과 겉면의 연결을 확인합니다.",
+    "say": "걷기 동작을 넣을 수 있게 캐릭터 모델의 Rigging 구조를 확인해 주세요.",
+    "seen": "Blender의 Rigging 작업 공간"
   },
   {
     "term": "Skeleton / Armature",
     "ko": "골격 / 아마추어",
-    "meaning": "부모와 자식 관계로 연결된 여러 뼈대의 집합으로, Blender에서는 Armature, Unity·Unreal·glTF에서는 Skeleton이라 부릅니다.",
+    "meaning": "여러 뼈를 부모와 자식 관계로 연결한 구조입니다. Blender에서는 Armature를 펼쳐 뼈를 확인하고 Three.js에서는 Skeleton의 bones 목록에서 각 뼈를 찾습니다.",
     "id": "rig",
     "aka": [
       "스켈레톤",
@@ -21558,44 +21631,46 @@
       "뼈대 계층"
     ],
     "ref": [
-      "Blender 매뉴얼 · Armatures",
-      "https://docs.blender.org/manual/en/latest/animation/armatures/index.html"
+      "Blender Manual · Armatures (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 5,
+    "star": 3,
     "era": "core",
     "short": "3D 캐릭터 안에 심어 움직임을 이끄는 뼈대 계층 전체",
     "example": "3D 캐릭터 모델을 불러온 뒤 팔다리가 연결된 골격 구조를 열어 관절을 확인합니다.",
     "contrast": "겉모양을 이루는 Mesh와 달리 Skeleton / Armature는 보이지 않는 내부 뼈대 구조입니다.",
-    "say": "GLB 모델의 Skeleton / Armature 구조를 읽어 본 이름 목록을 출력해 주세요."
+    "say": "GLB 모델의 Skeleton / Armature 구조를 읽어 본 이름 목록을 출력해 주세요.",
+    "seen": "Blender의 Add → Armature 메뉴"
   },
   {
     "term": "Auto-rigging",
     "ko": "자동 리깅",
-    "meaning": "턱·손목·무릎 같은 핵심 위치만 찍거나 메시를 분석해 몇 초 만에 인간형 골격과 스키닝 웨이트를 자동 부여하는 기술입니다.",
+    "meaning": "모델의 모양이나 사용자가 표시한 관절 위치를 바탕으로 뼈대와 가중치를 자동으로 만듭니다. Mixamo에서는 두 팔과 두 다리가 구별되는 인간형 모델을 쓰고 손목이나 무릎 위치를 표시합니다.",
     "id": "tripo",
     "aka": [
       "오토 리깅",
       "AI 자동 리깅"
     ],
     "ref": [
-      "Mixamo 공식 사이트",
-      "https://www.mixamo.com/"
+      "Adobe · Upload and rig 3D characters with Mixamo (영어)",
+      "https://helpx.adobe.com/creative-cloud/help/mixamo-rigging-animation.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 4,
+    "star": 3,
     "era": "trend",
     "short": "AI나 규칙으로 3D 모델에 뼈대와 가중치를 자동 생성",
-    "example": "Tripo나 Meshy로 생성한 3D 캐릭터에 Mixamo 자동 리깅을 돌려 바로 걷게 만듭니다.",
-    "contrast": "전문가가 수작업으로 뼈와 웨이트를 심는 수동 리깅과 달리 속도가 빠르고 진입 장벽이 낮습니다.",
-    "say": "AI로 만든 3D 캐릭터에 Auto-rigging을 적용한 뒤 주의할 검수 항목을 알려 주세요."
+    "example": "사람 모양의 안내 캐릭터에 Mixamo 자동 리깅을 한 뒤 팔을 들 때 옷이 따라 움직이는지 확인합니다.",
+    "contrast": "자동 리깅은 도구가 뼈대와 연결을 추정하고 수동 리깅은 제작자가 직접 정합니다. 팔이 여러 개이거나 날개가 있는 모델은 자동 처리에 실패할 수 있습니다.",
+    "say": "AI로 만든 3D 캐릭터에 Auto-rigging을 적용한 뒤 주의할 검수 항목을 알려 주세요.",
+    "seen": "Mixamo의 Auto-Rigger 관절 표시 화면"
   },
   {
     "term": "Blend Shape / Morph Target",
     "ko": "블렌드 셰이프 / 모프 타깃",
-    "meaning": "뼈대 없이 메시 정점의 목표 좌표를 여러 개 저장해 두고 가중치 슬라이더를 섞어 눈 깜박임·입 모양·표정을 구현하는 방식입니다.",
+    "meaning": "같은 메시에서 꼭짓점이 달라진 모양들을 저장하고 각각을 얼마나 섞을지 정합니다. 뼈대로 고개를 돌리는 동안에도 미소와 눈 깜박임을 따로 조절할 수 있습니다.",
     "id": "rig",
     "aka": [
       "Shape Key",
@@ -21603,17 +21678,18 @@
       "모프 타깃"
     ],
     "ref": [
-      "Blender 매뉴얼 · Shape Keys",
-      "https://docs.blender.org/manual/en/latest/animation/shape_keys/index.html"
+      "Blender Manual · Shape Keys (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/shape_keys/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "미리 만든 변형 모양 사이를 0~1 비율로 섞어 표정·형태 변화",
+    "short": "미리 만든 모양을 가중치로 섞어 표정이나 형태를 바꾸는 방식",
     "example": "대화 씬에서 캐릭터의 미소와 입 벌림 가중치를 조절해 말하기 표정을 만듭니다.",
     "contrast": "뼈대 회전으로 큰 동작을 만드는 Skinning과 달리 얼굴 표정 같은 미세 형태 변형에 강합니다.",
-    "say": "GLB 캐릭터의 눈 깜박임을 Blend Shape / Morph Target 가중치로 제어해 주세요."
+    "say": "GLB 캐릭터의 눈 깜박임을 Blend Shape / Morph Target 가중치로 제어해 주세요.",
+    "seen": "Unity Skinned Mesh Renderer의 BlendShapes"
   },
   {
     "term": "FK",
@@ -21625,17 +21701,18 @@
       "포워드 키네마틱스"
     ],
     "ref": [
-      "Unity - Manual: Glossary (영어)",
-      "https://docs.unity3d.com/2019.4/Documentation/Manual/Glossary.html"
+      "Unity · Inverse Kinematics, Forward kinematics (영어)",
+      "https://docs.unity.com/en-us/engine/6000.7/manual/animation-section/animation-mecanim/avatar-creationand-setup/inverse-kinematics"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "부모 뼈부터 자식 뼈 순서로 돌려 끝 위치를 정하는 방식",
     "example": "캐릭터가 걷는 동안 팔을 앞뒤로 자연스럽게 흔들 때 어깨부터 순서대로 회전합니다.",
     "contrast": "손이나 발 끝점 위치에서 거꾸로 관절 각도를 푸는 IK와 반대 방향의 계산 방식입니다.",
-    "say": "걷기 팔 흔들기는 호가 자연스럽게 나오도록 FK 방식으로 구성해 주세요."
+    "say": "걷기 팔 흔들기는 호가 자연스럽게 나오도록 FK 방식으로 구성해 주세요.",
+    "seen": "Blender Rigify의 팔 IK-FK 전환 슬라이더"
   },
   {
     "term": "IK",
@@ -21654,17 +21731,18 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "손·발의 목표 위치에서 중간 관절 각도를 거꾸로 계산함",
-    "example": "경사진 언덕 위에 캐릭터가 설 때 양발 목표점을 바닥에 붙이면 IK가 무릎과 발목 각도를 자동 굽혀 공중에 뜨지 않게 맞춥니다.",
-    "contrast": "위쪽 관절부터 차례로 각도를 돌리는 순기구학(FK, Forward Kinematics)과 반대 방식이며, 관절 회전 한계를 걸어 두지 않으면 팔꿈치가 바깥쪽으로 꺾이는 기괴한 자세가 나옵니다.",
-    "say": "계단을 오를 때 발이 바닥에 딱 닿도록 다리에 IK를 적용해 주세요."
+    "example": "경사로에서 발의 목표점을 지면에 놓고 무릎이 앞쪽으로 굽도록 보조 목표를 조정합니다.",
+    "contrast": "FK는 관절 각도를 정해 손의 위치를 구하고 IK는 손이 닿을 목표에서 관절의 자세를 구합니다. 팔꿈치가 엉뚱하게 꺾이면 굽힘 방향과 회전 한계를 점검합니다.",
+    "say": "계단을 오를 때 발이 바닥에 딱 닿도록 다리에 IK를 적용해 주세요.",
+    "seen": "Blender 본 제약의 Inverse Kinematics"
   },
   {
     "term": "T-pose / A-pose",
     "ko": "T포즈 / A포즈",
-    "meaning": "팔을 수평으로 벌린 T자 자세나 약 45도 내린 A자 자세로, 자동 리깅과 모션 리타깃 시 관절 위치를 정확히 잡기 위해 씁니다.",
+    "meaning": "팔을 양옆으로 수평으로 뻗으면 T 자세, 조금 아래로 내려 벌리면 A 자세입니다. 관절을 표시하거나 서로 다른 캐릭터에 같은 동작을 입힐 때 기준으로 삼습니다.",
     "id": "rig",
     "aka": [
       "티포즈",
@@ -21672,17 +21750,18 @@
       "기본 리깅 자세"
     ],
     "ref": [
-      "Blender 매뉴얼 · Armatures",
-      "https://docs.blender.org/manual/en/latest/animation/armatures/index.html"
+      "Unreal Engine · Retargeting Bipeds with IK Rig (영어)",
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/retargeting-bipeds-with-ik-rig-in-unreal-engine"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "리깅과 모션 호환을 위해 팔을 벌리고 서는 표준 기본 자세",
     "example": "Tripo로 만든 3D 캐릭터를 Mixamo에 올리기 전에 팔을 벌린 자세로 정렬합니다.",
-    "contrast": "T포즈는 리타깃 호환이 쉽고, A포즈는 어깨가 자연스러워 웨이트 페인팅 변형이 적습니다.",
-    "say": "Mixamo 업로드 전에 캐릭터를 T-pose / A-pose 중 T-pose로 정렬하는 법을 알려 주세요."
+    "contrast": "어떤 자세가 알맞은지는 가져올 도구와 원본 모션의 기준 자세에 달려 있습니다. T 자세와 A 자세가 섞였다면 동작을 옮기기 전에 둘을 맞춥니다.",
+    "say": "Mixamo 업로드 전에 캐릭터를 T-pose / A-pose 중 T-pose로 정렬하는 법을 알려 주세요.",
+    "seen": "Unity Avatar 설정의 Pose → Enforce T-Pose"
   },
   {
     "term": "Weight Painting",
@@ -21694,22 +21773,23 @@
       "스키닝 웨이트"
     ],
     "ref": [
-      "Blender 매뉴얼 · Weight Paint",
-      "https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/index.html"
+      "Blender Manual · Weight Painting (영어)",
+      "https://docs.blender.org/manual/en/latest/sculpt_paint/weight_paint/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 4,
+    "star": 2,
     "era": "core",
     "short": "각 뼈대가 피부 정점을 얼마나 끌어당길지 색으로 칠하는 작업",
     "example": "팔을 들었을 때 겨드랑이 옷이 뾰족하게 튀어나와 영향력 색칠을 수정합니다.",
     "contrast": "뼈대와 메시를 처음 묶는 Skinning 단계 이후, 관절 변형을 세밀하게 다듬는 보정 작업입니다.",
-    "say": "어깨가 들릴 때 옷이 찢어지지 않게 Weight Painting 보정 순서를 알려 주세요."
+    "say": "어깨가 들릴 때 옷이 찢어지지 않게 Weight Painting 보정 순서를 알려 주세요.",
+    "seen": "Blender 모드 선택의 Weight Paint"
   },
   {
     "term": "Bind Pose",
     "ko": "바인드 포즈",
-    "meaning": "모델의 정점을 골격에 처음 묶는 순간의 기준 자세로, 모든 애니메이션 회전과 위치 변화는 이 자세와의 차이로 계산됩니다.",
+    "meaning": "뼈대와 메시를 연결할 때 기준으로 삼은 자세입니다. 스키닝은 이 기준에서 뼈가 어떻게 움직였는지를 바탕으로 메시의 꼭짓점을 옮깁니다.",
     "id": "rig",
     "aka": [
       "레스트 포즈",
@@ -21717,17 +21797,18 @@
       "기준 자세"
     ],
     "ref": [
-      "Blender 매뉴얼 · Armature Structure",
-      "https://docs.blender.org/manual/en/latest/animation/armatures/bones/structure.html"
+      "Unity · Mesh.bindposes (영어)",
+      "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/mesh/bindposes"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 3,
+    "star": 2,
     "era": "core",
     "short": "3D 메시와 뼈대를 처음 결합해 기준점으로 삼는 기본 자세",
     "example": "리타깃 도중 팔이 꼬여 모델의 Bind Pose가 모션 기준과 일치하는지 확인합니다.",
     "contrast": "팔 각도의 형태 이름인 T-pose / A-pose와 달리 Bind Pose는 스키닝이 묶인 기준 상태 자체입니다.",
-    "say": "Three.js에서 캐릭터를 초기 Bind Pose로 되돌리는 코드를 작성해 주세요."
+    "say": "Three.js에서 캐릭터를 초기 Bind Pose로 되돌리는 코드를 작성해 주세요.",
+    "seen": "Unity의 Mesh.bindposes와 본 연결 오류"
   },
   {
     "term": "Facial Rig",
@@ -21739,8 +21820,8 @@
       "표정 리깅"
     ],
     "ref": [
-      "Blender 매뉴얼 · Shape Keys",
-      "https://docs.blender.org/manual/en/latest/animation/shape_keys/index.html"
+      "Unreal Engine · Using the MetaHuman Facial Rig (영어)",
+      "https://dev.epicgames.com/documentation/en-us/metahuman/using-the-metahuman-facial-rig-in-unreal-engine"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
@@ -21749,7 +21830,8 @@
     "short": "눈·눈썹·입술 같은 얼굴 표정과 립싱크를 제어하는 전용 리깅",
     "example": "영어 듣기 학습 앱의 3D 튜터가 음성 발음에 맞춰 입 모양과 눈썹을 움직입니다.",
     "contrast": "팔다리와 몸통을 다루는 바디 리깅과 달리 미세 근육과 표정 조합에 초점을 맞춥니다.",
-    "say": "대화창 NPC가 말할 때 입만 열리고 닫히는 간단한 Facial Rig을 연결해 주세요."
+    "say": "대화창 NPC가 말할 때 입만 열리고 닫히는 간단한 Facial Rig을 연결해 주세요.",
+    "seen": "Unreal MetaHuman 얼굴 조작용 Face Control Rig"
   },
   {
     "term": "Rig Constraint",
@@ -21760,17 +21842,18 @@
       "본 컨스트레인트"
     ],
     "ref": [
-      "Blender 매뉴얼 · Constraints",
-      "https://docs.blender.org/manual/en/latest/animation/constraints/index.html"
+      "Blender Manual · Constraints (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/constraints/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
     "star": 3,
     "era": "core",
-    "short": "한 뼈나 오브젝트의 이동·회전을 다른 대상에 종속시키는 규칙",
+    "short": "뼈나 물체의 위치·회전·크기를 제어하거나 제한하는 규칙",
     "example": "캐릭터의 시선이 항상 플레이어 카메라를 따라가도록 Look-At 제약을 겁니다.",
     "contrast": "물리 엔진 충돌로 힘을 제한하는 물리 Joint와 달리 리깅 Constraint는 애니메이션 변형을 제어합니다.",
-    "say": "캐릭터 고개가 플레이어를 따라보되 좌우 60도만 돌게 Rig Constraint를 걸어 주세요."
+    "say": "캐릭터 고개가 플레이어를 따라보되 좌우 60도만 돌게 Rig Constraint를 걸어 주세요.",
+    "seen": "Blender Bone Constraints의 Limit Rotation"
   },
   {
     "term": "Skinning",
@@ -21784,8 +21867,8 @@
       "팔을 들어 올리면 어깨 면이 찢어지거나 몸을 뚫어요"
     ],
     "ref": [
-      "Blender · 아마추어 스키닝",
-      "https://docs.blender.org/manual/en/latest/animation/armatures/skinning/index.html"
+      "Blender Manual · Skinning (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/armatures/skinning/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
@@ -21793,13 +21876,14 @@
     "era": "core",
     "short": "뼈대 움직임을 3D 겉면 꼭짓점에 연결하는 작업",
     "example": "손을 흔들 때 손목 주변 꼭짓점에 팔뼈와 손뼈의 가중치를 나눠 주면 소매가 꺾이지 않고 부드럽게 휘어집니다.",
-    "contrast": "뼈대만 심는 리깅(Rigging)과 달리 스키닝은 뼈와 겉면을 묶는 단계이며, 가중치가 옆 다리에 잘못 묻으면 걸을 때 치마가 늘어집니다.",
-    "say": "팔을 들 때 겉면이 찢어지지 않게 Skinning 가중치를 다듬어 주세요."
+    "contrast": "리깅은 캐릭터를 움직일 구조를 만드는 작업 전반을 말하고 스키닝은 그중 뼈의 움직임이 겉면에 전달되도록 연결하는 작업입니다.",
+    "say": "팔을 들 때 겉면이 찢어지지 않게 Skinning 가중치를 다듬어 주세요.",
+    "seen": "Blender의 With Automatic Weights 메뉴"
   },
   {
     "term": "Control Rig",
     "ko": "컨트롤 리그",
-    "meaning": "애니메이터가 복잡한 내부 본 대신 직관적인 손잡이·슬라이더·절차적 노드로 캐릭터를 조작할 수 있게 씌운 제어 레이어입니다.",
+    "meaning": "손잡이와 뼈, 움직임을 계산하는 규칙을 연결해 캐릭터 자세를 정합니다. 엔진에서 장면을 보며 손이 문고리에 닿는 위치를 바로 고칠 수 있습니다.",
     "id": "unreal",
     "aka": [
       "제어 리그",
@@ -21811,12 +21895,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
-    "star": 2,
+    "star": 3,
     "era": "core",
-    "short": "뼈대를 직접 만지지 않고 쉽게 조종하게 감싼 제어기 장치",
+    "short": "Unreal Engine 안에서 뼈대와 동작을 만들고 조절하는 도구",
     "example": "Unreal Engine 안에서 외부 툴 없이 바로 캐릭터 손잡이를 끌어 포즈를 고칩니다.",
-    "contrast": "실제 메시를 변형하는 Deformation Bone과 달리 Control Rig은 조작 편의용 상위 조종 장치입니다.",
-    "say": "엔진 안에서 발이 지면에 붙도록 Control Rig으로 지면 보정을 넣어 주세요."
+    "contrast": "변형용 뼈는 메시의 모양을 바꿉니다. Control Rig은 그 뼈를 움직일 제어기와 계산 규칙까지 묶어 관리합니다.",
+    "say": "엔진 안에서 발이 지면에 붙도록 Control Rig으로 지면 보정을 넣어 주세요.",
+    "seen": "Unreal 애니메이션의 Control Rig 에셋"
   },
   {
     "term": "Corrective Shape",
@@ -21828,17 +21913,18 @@
       "보정 블렌드 셰이프"
     ],
     "ref": [
-      "Blender 매뉴얼 · Shape Keys",
-      "https://docs.blender.org/manual/en/latest/animation/shape_keys/index.html"
+      "Blender Manual · Shape Keys (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/shape_keys/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
     "star": 2,
     "era": "core",
-    "short": "관절이 크게 굽힐 때 찌그러진 모양을 자동으로 바로잡는 변형",
+    "short": "특정 자세에서 찌그러지는 부분을 바로잡도록 만든 보정 형태",
     "example": "캐릭터가 팔을 높이 들었을 때 어깨가 푹 꺼지지 않도록 보정 형태가 함께 섞입니다.",
-    "contrast": "감정 표현을 위한 일반 Blend Shape과 달리 Corrective Shape은 관절 결함 보정 전용입니다.",
-    "say": "무릎이 깊게 굽을 때 바지가 겹치지 않게 Corrective Shape 적용 원리를 알려 주세요."
+    "contrast": "같은 셰이프 키라도 표정을 만드는 데 쓸 수도 있고 관절 변형을 보정하는 데 쓸 수도 있습니다. 각도에 따라 자동으로 섞으려면 드라이버 등을 연결합니다.",
+    "say": "무릎이 깊게 굽을 때 바지가 겹치지 않게 Corrective Shape 적용 원리를 알려 주세요.",
+    "seen": "관절 보정용 Blender Shape Keys와 드라이버"
   },
   {
     "term": "Driver",
@@ -21850,8 +21936,8 @@
       "Set Driven Key"
     ],
     "ref": [
-      "Blender 매뉴얼 · Drivers",
-      "https://docs.blender.org/manual/en/latest/animation/drivers/index.html"
+      "Blender Manual · Drivers (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/drivers/introduction.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
@@ -21860,20 +21946,21 @@
     "short": "한 속성의 값이나 수식으로 다른 속성을 자동 연동하는 장치",
     "example": "팔꿈치가 90도 이상 굽혀지면 이두근 셰이프 키 값이 자동으로 0에서 1로 올라갑니다.",
     "contrast": "시간 축에 따라 값이 바뀌는 Animation Curve와 달리 Driver는 다른 속성의 변화에 연동됩니다.",
-    "say": "팔꿈치 각도에 따라 소매 주름이 잡히도록 Driver 설정 방법을 알려 주세요."
+    "say": "팔꿈치 각도에 따라 소매 주름이 잡히도록 Driver 설정 방법을 알려 주세요.",
+    "seen": "Blender 속성 우클릭 메뉴의 Add Driver"
   },
   {
     "term": "IK/FK Switch",
     "ko": "IK/FK 전환",
-    "meaning": "팔을 자유롭게 흔들 때는 FK를 쓰고 책상을 짚거나 벽을 잡을 때는 IK로 매끄럽게 전환할 수 있게 만든 리깅 스위치입니다.",
+    "meaning": "한 팔다리를 관절 각도로 움직이는 FK와 손발의 목표점으로 움직이는 IK 사이에서 바꾸는 기능입니다. 전환 순간에 손이 튀지 않도록 두 제어기의 자세를 먼저 맞춥니다.",
     "id": "rig",
     "aka": [
       "IK FK 스위치",
       "제어 모드 전환"
     ],
     "ref": [
-      "Blender 매뉴얼 · Inverse Kinematics",
-      "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html"
+      "Blender Rigify · IK and FK Switching (영어)",
+      "https://docs.blender.org/manual/en/4.5/addons/rigging/rigify/rig_features.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
@@ -21882,7 +21969,8 @@
     "short": "애니메이션 도중 팔다리 제어 방식을 IK와 FK 사이에서 교체",
     "example": "캐릭터가 걷다가 문손잡이를 잡는 순간 팔 제어기를 FK에서 IK로 바꿉니다.",
     "contrast": "한 방식만 고정해 쓰는 단순 리깅과 달리 상황에 따라 두 제어 모드를 오갑니다.",
-    "say": "캐릭터가 벽을 짚을 때만 손이 고정되도록 IK/FK Switch 구조를 설계해 주세요."
+    "say": "캐릭터가 벽을 짚을 때만 손이 고정되도록 IK/FK Switch 구조를 설계해 주세요.",
+    "seen": "Blender Rigify의 IK-FK 전환과 Snap 도구"
   },
   {
     "term": "Pole Vector",
@@ -21895,7 +21983,7 @@
       "관절 방향점"
     ],
     "ref": [
-      "Blender 매뉴얼 · Inverse Kinematics Constraint",
+      "Blender Manual · Inverse Kinematics Constraint, Pole Target (영어)",
       "https://docs.blender.org/manual/en/latest/animation/constraints/tracking/ik_solver.html"
     ],
     "group": "애니메이션·리깅",
@@ -21905,7 +21993,8 @@
     "short": "IK 관절에서 팔꿈치나 무릎이 꺾일 방향을 가리키는 기준점",
     "example": "캐릭터가 앉을 때 무릎이 안쪽으로 꼬이지 않게 앞쪽 기준점을 맞춰 둡니다.",
     "contrast": "손발 끝 위치를 정하는 IK Target과 달리 Pole Vector는 중간 관절의 꺾임 방향만 담당합니다.",
-    "say": "캐릭터 무릎이 항상 앞을 향하도록 IK에 Pole Vector를 설정하는 법을 알려 주세요."
+    "say": "캐릭터 무릎이 항상 앞을 향하도록 IK에 Pole Vector를 설정하는 법을 알려 주세요.",
+    "seen": "Blender IK 제약의 Pole Target 칸"
   },
   {
     "term": "Animation Clip",
@@ -21923,34 +22012,36 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "모션 데이터와 리타깃",
-    "star": 5,
+    "star": 3,
     "era": "core",
     "short": "걷기·점프처럼 하나의 단위 동작을 담은 재사용 모션 데이터",
     "example": "GLB 파일 안에 들어 있는 Idle, Run, Jump 3개의 클립을 이름으로 골라 재생합니다.",
-    "contrast": "클립 간 전환 규칙을 관리하는 Animation State Machine과 달리 Clip은 개별 동작 파일입니다.",
-    "say": "GLB에서 불러온 Animation Clip 중 Run을 반복 재생하도록 연결해 주세요."
+    "contrast": "Animation Clip은 걷기처럼 한 동작을 담은 데이터입니다. Animation State Machine은 어떤 조건에서 동작을 바꿀지 정합니다.",
+    "say": "GLB에서 불러온 Animation Clip 중 Run을 반복 재생하도록 연결해 주세요.",
+    "seen": "Unity Project 창에서 모델을 펼쳤을 때의 동작 클립"
   },
   {
     "term": "Mixamo",
     "ko": "믹사모",
-    "meaning": "Adobe가 운영하는 웹 플랫폼으로, 인간형 3D 모델을 올리면 자동으로 뼈대를 심어 주고 걷기·춤·공격 모션을 바로 내려받게 합니다.",
+    "meaning": "지원되는 Adobe ID로 로그인해 두 발로 걷는 인간형 모델에 뼈대를 만들고 동작을 고릅니다. Creative Cloud 유료 구독은 필요하지 않지만 Enterprise ID와 Federated ID로는 이용할 수 없습니다.",
     "id": "rig",
     "aka": [
       "어도비 믹사모",
       "Adobe Mixamo"
     ],
     "ref": [
-      "Mixamo 공식 사이트",
-      "https://www.mixamo.com/"
+      "Adobe · Mixamo FAQ (영어)",
+      "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "모션 데이터와 리타깃",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "무료 자동 리깅과 수천 개 인간형 모션을 제공하는 웹 서비스",
-    "example": "수업 프로젝트에서 캐릭터 모델을 Mixamo에 올려 5분 만에 걷기·인사 모션을 얻습니다.",
-    "contrast": "직접 뼈대를 설계하는 Blender 수동 리깅과 달리 브라우저에서 몇 번의 클릭으로 끝납니다.",
-    "say": "Mixamo에서 받은 걷기와 대기 모션을 하나의 GLB로 합쳐 Three.js에서 재생해 주세요."
+    "short": "사람 모양의 3D 캐릭터에 뼈대와 동작을 붙이는 Adobe 웹 서비스",
+    "example": "걷기 클립을 FBX로 내려받고 웹 뷰어가 GLB를 읽도록 만들었다면 Blender에서 GLB로 내보냅니다.",
+    "contrast": "코드로 이동 거리를 정한다면 걷기나 달리기 동작에 In Place 옵션이 있을 때 켜서 제자리 동작을 받습니다. 클립에도 전진이 남아 있으면 이동이 겹치거나 반복할 때 시작점으로 튈 수 있습니다.",
+    "say": "Mixamo의 걷기 FBX를 GLB로 옮기고 제자리 동작이 반복될 때 위치가 튀지 않게 이동은 코드에서만 처리해 주세요.",
+    "seen": "Mixamo의 Upload Character와 Animations 탭"
   },
   {
     "term": "Motion Capture",
@@ -21967,12 +22058,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "모션 데이터와 리타깃",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "실제 사람의 움직임을 센서나 카메라로 기록해 디지털화",
     "example": "체조 동작 교육 앱에 실제 사람의 점프와 스트레칭 움직임을 기록해 입힙니다.",
     "contrast": "애니메이터가 직접 키를 찍는 키프레임 제작과 달리 실제 인체 동작을 데이터로 수집합니다.",
-    "say": "웹 게임에 Motion Capture로 얻은 걷기 GLB 클립을 자연스럽게 적용해 주세요."
+    "say": "웹 게임에 Motion Capture로 얻은 걷기 GLB 클립을 자연스럽게 적용해 주세요.",
+    "seen": "모션 자료실의 MoCap 클립과 .bvh 파일"
   },
   {
     "term": "Retargeting",
@@ -21989,61 +22081,64 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "모션 데이터와 리타깃",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "한 캐릭터의 모션을 체형과 뼈대가 다른 캐릭터에 옮겨 적용",
     "example": "성인 체형의 걷기 모션을 3등신 귀여운 학생 캐릭터 골격에 옮겨 재생합니다.",
     "contrast": "모델에 처음 뼈대를 심는 Rigging과 달리 이미 완성된 모션을 다른 골격으로 이전합니다.",
-    "say": "Mixamo 모션을 우리 커스텀 캐릭터로 옮기는 Retargeting 설정을 작성해 주세요."
+    "say": "Mixamo 모션을 우리 커스텀 캐릭터로 옮기는 Retargeting 설정을 작성해 주세요.",
+    "seen": "Unreal의 IK Retargeter 에셋"
   },
   {
     "term": "AI Motion Generation",
     "ko": "AI 모션 생성",
-    "meaning": "생성형 AI 모델에 '기쁘게 손 흔들며 점프' 같은 문장을 입력해 뼈대 키프레임이나 BVH·FBX 모션 데이터를 새로 만들어 내는 기술입니다.",
+    "meaning": "원하는 동작을 입력해 캐릭터가 재생할 움직임을 생성합니다. 내보낼 수 있는 파일 형식과 뼈대가 게임에서 쓸 캐릭터에 맞는지 확인합니다.",
     "id": "rig",
     "aka": [
       "텍스트 투 모션",
       "Text-to-Motion"
     ],
     "ref": [
-      "Blender 매뉴얼 · Animation",
-      "https://docs.blender.org/manual/en/latest/animation/index.html"
+      "DeepMotion · SayMotion (영어)",
+      "https://www.deepmotion.com/saymotion"
     ],
     "group": "애니메이션·리깅",
     "sub": "모션 데이터와 리타깃",
     "star": 3,
     "era": "trend",
-    "short": "텍스트 설명이나 오디오 입력만으로 3D 캐릭터 동작을 자동 생성",
-    "example": "기존 라이브러리에 없는 한국 전통 인사 동작을 텍스트 프롬프트로 생성해 씁니다.",
-    "contrast": "기존 모션 클립을 골라 옮기는 Retargeting과 달리 없던 동작 데이터를 새로 합성합니다.",
-    "say": "AI Motion Generation으로 만든 모션 클립을 웹 캐릭터에 붙일 때 점검할 점을 알려 주세요."
+    "short": "글로 설명한 동작 등을 AI로 애니메이션 데이터로 만드는 기술",
+    "example": "안내 로봇이 허리를 숙여 인사하는 동작을 문장으로 생성하고 손이 몸을 뚫지 않는지 살펴봅니다.",
+    "contrast": "AI 동작 생성은 입력을 바탕으로 움직임을 만듭니다. 리타기팅은 기존 동작을 다른 뼈대에 맞춥니다.",
+    "say": "AI Motion Generation으로 만든 모션 클립을 웹 캐릭터에 붙일 때 점검할 점을 알려 주세요.",
+    "seen": "DeepMotion SayMotion의 Text to 3D Animation"
   },
   {
     "term": "Markerless Mocap",
     "ko": "마커리스 모캡",
-    "meaning": "스마트폰이나 웹캠 영상에서 AI 포즈 추정을 이용해 사람의 3D 관절 움직임을 추출하는 저비용 모션 캡처 방식입니다.",
+    "meaning": "카메라 영상에서 사람의 관절 위치와 움직임을 추정합니다. 웹캠 한 대를 쓰는 방식과 여러 방향에서 촬영해 3D 자세를 구하는 방식이 있습니다.",
     "id": "rig",
     "aka": [
       "비마커 모션 캡처",
       "영상 기반 모캡"
     ],
     "ref": [
-      "Wikipedia · Motion capture",
-      "https://en.wikipedia.org/wiki/Motion_capture"
+      "Move AI · Markerless motion capture (영어)",
+      "https://move.ai/tech"
     ],
     "group": "애니메이션·리깅",
     "sub": "모션 데이터와 리타깃",
     "star": 3,
     "era": "trend",
-    "short": "전용 슈트나 마커 없이 일반 카메라 영상만으로 동작을 추출",
-    "example": "교실에서 학생이 스마트폰으로 찍은 율동 영상을 3D 캐릭터 모션으로 변환합니다.",
-    "contrast": "반사 마커와 특수 카메라가 필요한 광학 모션 캡처와 달리 일반 영상만으로 동작을 얻습니다.",
-    "say": "웹캠으로 동작을 추적하는 Markerless Mocap 프로토타입을 MediaPipe로 만들어 주세요."
+    "short": "몸에 추적용 표식을 붙이지 않고 영상에서 움직임을 읽는 방식",
+    "example": "교사가 직접 촬영한 팔 벌리기 영상에서 양쪽 손목의 움직임을 추출해 체조 시범 모형에 옮깁니다.",
+    "contrast": "마커 방식은 몸에 붙인 표식의 위치를 추적합니다. 마커리스 방식은 영상에 보이는 신체 특징을 이용합니다.",
+    "say": "웹캠으로 동작을 추적하는 Markerless Mocap 프로토타입을 MediaPipe로 만들어 주세요.",
+    "seen": "Move.ai의 영상 기반 Markerless Motion Capture"
   },
   {
     "term": "Root Motion",
     "ko": "루트 모션",
-    "meaning": "애니메이션 안의 최상위 루트 본 이동량을 캐릭터의 실제 월드 위치 변화에 반영해 발이 바닥에서 미끄러지지 않게 합니다.",
+    "meaning": "동작을 재생할 때 클립에서 계산한 이동량과 회전량으로 캐릭터를 움직입니다. 같은 거리를 이동 코드에서도 더하면 예상보다 멀리 갈 수 있습니다.",
     "id": "stateanim",
     "aka": [
       "루트 이동",
@@ -22057,32 +22152,34 @@
     "sub": "모션 데이터와 리타깃",
     "star": 3,
     "era": "core",
-    "short": "캐릭터 이동 거리를 코드가 아닌 애니메이션 자체 데이터로 구동",
+    "short": "클립에서 얻은 이동과 회전을 캐릭터의 실제 위치와 방향에 반영하는 방식",
     "example": "구르기나 계단 오르기 동작이 발 디딤에 정확히 맞춰 앞으로 나아갑니다.",
-    "contrast": "스크립트 속도로 이동시키며 제자리 모션을 트는 In-place 방식과 달리 발 미끄러짐이 적습니다.",
-    "say": "구르기 공격 동안 발이 미끄러지지 않게 Root Motion을 적용하는 법을 알려 주세요."
+    "contrast": "제자리 동작은 보통 코드로 이동량을 정합니다. 루트 모션은 클립에서 구한 움직임을 사용하며 발 미끄러짐은 지면과 동작이 맞는지도 확인해야 합니다.",
+    "say": "구르기 공격 동안 발이 미끄러지지 않게 Root Motion을 적용하는 법을 알려 주세요.",
+    "seen": "Unity Animator의 Apply Root Motion 체크 상자"
   },
   {
     "term": "BVH",
     "ko": "BVH 모션 형식",
-    "meaning": "Biovision Hierarchy의 약자로, 메시 없이 뼈대 구조와 프레임별 회전 각도만 텍스트로 저장하는 오래된 모션 캡처 교환 형식입니다.",
+    "meaning": "뼈의 연결 관계와 시간에 따른 동작을 텍스트로 저장합니다. 관절의 회전 외에 뿌리 뼈의 이동처럼 위치가 바뀌는 값도 포함할 수 있습니다.",
     "id": "rig",
     "aka": [
       "Biovision Hierarchy",
       "BVH 파일"
     ],
     "ref": [
-      "Wikipedia · Biovision Hierarchy",
-      "https://en.wikipedia.org/wiki/Biovision_Hierarchy"
+      "Blender Manual · BioVision Motion Capture (영어)",
+      "https://docs.blender.org/manual/en/4.1/addons/import_export/anim_bvh.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "모션 데이터와 리타깃",
-    "star": 2,
+    "star": 3,
     "era": "legacy",
-    "short": "골격 계층과 프레임별 회전값을 텍스트로 담는 전통 모캡 포맷",
+    "short": "뼈대 계층과 프레임별 위치·회전 정보를 담는 모션 파일 형식",
     "example": "공개 모션 캡처 연구 데이터셋에서 내려받은 BVH 파일을 Blender로 불러옵니다.",
-    "contrast": "메시·재질·모션을 한 번에 담는 최신 glTF/GLB와 달리 뼈대 움직임 정보만 가집니다.",
-    "say": "Three.js에서 BVH 모션 파일을 불러와 스켈레톤에 적용하는 예제를 만들어 주세요."
+    "contrast": "GLB에는 모형과 표면 재질, 동작을 함께 담을 수 있습니다. BVH의 움직임으로 옷 입은 캐릭터를 보여 주려면 별도 모형에 연결합니다.",
+    "say": "Three.js에서 BVH 모션 파일을 불러와 스켈레톤에 적용하는 예제를 만들어 주세요.",
+    "seen": "Blender의 Motion Capture (.bvh) 가져오기"
   },
   {
     "term": "Animation State Machine",
@@ -22099,12 +22196,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
-    "star": 5,
+    "star": 3,
     "era": "core",
     "short": "대기·걷기·점프 같은 동작 상태를 조건에 따라 전환하는 그래프",
     "example": "이동 속도가 0보다 크면 Idle에서 Run으로, 점프 키를 누르면 Jump 상태로 바뀝니다.",
     "contrast": "범용 게임 로직에 쓰는 FSM을 애니메이션 클립 재생과 블렌딩에 특화해 구성한 형태입니다.",
-    "say": "Idle, Run, Jump, Fall 4단계 Animation State Machine 전환 로직을 구현해 주세요."
+    "say": "Idle, Run, Jump, Fall 4단계 Animation State Machine 전환 로직을 구현해 주세요.",
+    "seen": "Unity Animator 창의 Idle → Run 전환 화살표"
   },
   {
     "term": "Animation Event",
@@ -22116,17 +22214,18 @@
       "키프레임 이벤트"
     ],
     "ref": [
-      "Unity 매뉴얼 · Animation",
-      "https://docs.unity3d.com/Manual/AnimationSection.html"
+      "Unity · Add an Animation Event (영어)",
+      "https://docs.unity.com/en-us/engine/6000.7/manual/animation-section/animation-mecanim/animation-clips/animation-editor-guide/script-animation-window-event"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "동작의 정확한 특정 프레임에 코드 함수를 호출하는 트리거",
+    "short": "애니메이션이 지정한 시점에 도달하면 함수를 부르는 표시",
     "example": "걷기 모션에서 왼발과 오른발이 지면에 닿는 프레임마다 발자국 효과음을 울립니다.",
-    "contrast": "타이머로 대충 시간을 맞추는 방식과 달리 애니메이션 재생 속도가 바뀌어도 시점이 어긋나지 않습니다.",
-    "say": "발이 땅에 닿는 프레임에 발소리가 나도록 Animation Event를 연결해 주세요."
+    "contrast": "별도 타이머는 경과 시간을 기준으로 실행합니다. Animation Event는 클립에 표시한 지점을 기준으로 실행되므로 걸음 속도를 바꿔도 발소리를 맞추기 좋습니다.",
+    "say": "발이 땅에 닿는 프레임에 발소리가 나도록 Animation Event를 연결해 주세요.",
+    "seen": "Unity Animation 창의 Add Event 버튼"
   },
   {
     "term": "Animator Controller",
@@ -22143,12 +22242,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "상태 머신·파라미터·레이어를 묶어 관리하는 엔진 제어 에셋",
     "example": "스크립트에서 속도 파라미터 값만 넘기면 컨트롤러가 알아서 걷기와 뛰기를 전환합니다.",
     "contrast": "개념 자체인 Animation State Machine을 Unity 엔진의 에셋 형태로 구현한 도구입니다.",
-    "say": "Unity Animator Controller에서 isGrounded 파라미터로 착지 전환을 연결해 주세요."
+    "say": "Unity Animator Controller에서 isGrounded 파라미터로 착지 전환을 연결해 주세요.",
+    "seen": "Unity Animator 컴포넌트의 Controller 슬롯"
   },
   {
     "term": "Crossfade",
@@ -22165,12 +22265,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "한 동작에서 다음 동작으로 짧은 시간 동안 부드럽게 섞어 전환",
     "example": "대기 자세에서 뛰기로 바뀔 때 0.15초 동안 두 자세를 자연스럽게 겹쳐 전환합니다.",
     "contrast": "즉시 프레임이 바뀌어 튀어 보이는 컷 전환과 달리 짧은 블렌드 구간으로 연결합니다.",
-    "say": "Three.js에서 대기에서 달리기로 바뀔 때 0.2초 Crossfade를 적용해 주세요."
+    "say": "Three.js에서 대기에서 달리기로 바뀔 때 0.2초 Crossfade를 적용해 주세요.",
+    "seen": "Unity 코드 animator.CrossFade(\"Run\", 0.2f)"
   },
   {
     "term": "Idle Animation",
@@ -22182,17 +22283,18 @@
       "기본 대기 동작"
     ],
     "ref": [
-      "Unity 매뉴얼 · Animation State Machines",
-      "https://docs.unity3d.com/Manual/AnimationStateMachines.html"
+      "Unity · State machine basics (영어)",
+      "https://docs.unity.com/en-us/engine/6000.7/manual/animation-section/animation-mecanim/animation-animator-controller/animation-state-machines/state-machine-basics"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "입력 없이 멈춰 서 있을 때 반복 재생하는 캐릭터 기본 동작",
     "example": "플레이어가 키를 떼면 걷기 클립에서 Idle Animation으로 자연스럽게 전환됩니다.",
     "contrast": "정지 프레임은 캐릭터가 굳어 보이지만, Idle Animation은 대기 중에도 생동감을 유지합니다.",
-    "say": "캐릭터가 멈춰 있을 때 위아래로 살짝 숨 쉬는 Idle Animation을 재생해 주세요."
+    "say": "캐릭터가 멈춰 있을 때 위아래로 살짝 숨 쉬는 Idle Animation을 재생해 주세요.",
+    "seen": "캐릭터 모델의 Idle·Walk·Run 클립 목록"
   },
   {
     "term": "Animation Layer",
@@ -22214,7 +22316,8 @@
     "short": "상체와 하체 동작을 층으로 나눠 동시에 겹쳐 재생하는 구조",
     "example": "하체는 계속 달리면서 상체 레이어에서만 손전등을 들거나 손을 흔듭니다.",
     "contrast": "속도 같은 수치로 동작을 섞는 Blend Tree와 달리 신체 부위별 병렬 동작 합성에 씁니다.",
-    "say": "달리면서 손 흔들기가 가능하도록 상체 전용 Animation Layer 구조를 설명해 주세요."
+    "say": "달리면서 손 흔들기가 가능하도록 상체 전용 Animation Layer 구조를 설명해 주세요.",
+    "seen": "Unity Animator 창의 Layers 탭"
   },
   {
     "term": "Animation Mask",
@@ -22237,22 +22340,22 @@
     "short": "특정 레이어가 영향을 미칠 뼈대 부위만 골라 지정하는 필터",
     "example": "인사 모션에 상체 마스크를 씌워 걷고 있는 다리 움직임은 그대로 유지합니다.",
     "contrast": "동작을 겹치는 틀인 Animation Layer 안에서 실제로 어떤 뼈만 바꿀지 결정하는 필터입니다.",
-    "say": "공격 레이어가 다리 동작을 덮지 않도록 상체 Animation Mask를 설정해 주세요."
+    "say": "공격 레이어가 다리 동작을 덮지 않도록 상체 Animation Mask를 설정해 주세요.",
+    "seen": "Unity 애니메이션 레이어의 Mask 슬롯"
   },
   {
     "term": "Blend Tree",
     "ko": "애니메이션 혼합 트리",
-    "meaning": "서 있기, 걷기, 달리기 같은 여러 동작 클립을 이동 속도나 방향 값에 따라 자연스럽게 섞어 전환하는 제어 그래프입니다. 동작이 바뀔 때 자세가 순간적으로 뚝 끊기는 어색함을 줄여 줍니다.",
+    "meaning": "속도나 방향 값에 따라 걷기와 달리기처럼 이어지는 동작을 비율로 섞습니다. Godot에서는 상위 노드인 AnimationTree 안에 AnimationNodeBlendTree나 상태 머신을 구성할 수 있습니다.",
     "id": "stateanim",
     "aka": [
       "블렌드 트리",
       "애니메이션 트리",
-      "Animation Tree",
       "동작 전환 그래프"
     ],
     "ref": [
-      "Godot · AnimationTree와 동작 혼합",
-      "https://docs.godotengine.org/en/stable/tutorials/animation/animation_tree.html"
+      "Unity · Animation Blend Trees (영어)",
+      "https://docs.unity.com/en-us/engine/6000.7/manual/animation-section/animation-mecanim/animation-animator-controller/animation-state-machines/animation-blend-trees/class-blend-tree"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
@@ -22260,8 +22363,9 @@
     "era": "core",
     "short": "속도·방향에 따라 여러 동작 클립을 자연스럽게 섞는 구조",
     "example": "이동 속도가 0에서 1로 올라갈 때 블렌드 트리가 대기 자세와 달리기 동작을 비율대로 섞어 발걸음이 매끄럽게 이어집니다.",
-    "contrast": "조건 분기(if 문)만으로 애니메이션을 즉시 덮어쓰면 달리기 끝자세에서 갑자기 정지 자세로 0초 만에 튀는 팝핑 현상이 나타납니다.",
-    "say": "이동 속도에 따라 걷기와 달리기가 섞이게 Blend Tree를 구성해 주세요."
+    "contrast": "달리기를 곧바로 정지 자세로 바꾸면 자세가 튀는 팝핑이 생길 수 있습니다. 상태 머신은 전환 조건을 정하고 블렌드 트리는 입력값에 맞춰 동작을 어떤 비율로 섞을지 정합니다.",
+    "say": "이동 속도에 따라 걷기와 달리기가 섞이게 Blend Tree를 구성해 주세요.",
+    "seen": "Unity Animator의 From New Blend Tree 메뉴"
   },
   {
     "term": "Procedural Animation",
@@ -22273,17 +22377,18 @@
       "수식 기반 모션"
     ],
     "ref": [
-      "Ragdoll system — Godot Engine (stable) documentation (영어)",
-      "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html"
+      "Unreal Engine · Control Rig (영어)",
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/control-rig-in-unreal-engine"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
     "star": 3,
     "era": "core",
-    "short": "미리 만든 클립 대신 수식과 규칙으로 실시간 움직임을 생성",
-    "example": "거미 로봇이 울퉁불퉁한 지형을 걸을 때 다리 6개가 지면 높이에 맞춰 스스로 내딛습니다.",
-    "contrast": "미리 녹화·제작한 Animation Clip 재생과 달리 상황에 따라 무한히 다른 움직임을 만듭니다.",
-    "say": "물고기가 이동 속도에 맞춰 꼬리를 흔드는 Procedural Animation을 구현해 주세요."
+    "short": "규칙과 계산으로 상황에 맞는 움직임을 만드는 방식",
+    "example": "거미 로봇의 다리 여덟 개가 울퉁불퉁한 지형의 높이에 맞춰 발을 디딥니다.",
+    "contrast": "클립에는 미리 만든 동작이 담깁니다. 걷기 클립을 재생하면서 발의 높이만 지면에 맞춰 계산하는 식으로 두 방식을 섞을 수도 있습니다.",
+    "say": "물고기가 이동 속도에 맞춰 꼬리를 흔드는 Procedural Animation을 구현해 주세요.",
+    "seen": "Unreal Control Rig의 절차적 보행 예제"
   },
   {
     "term": "Ragdoll",
@@ -22305,7 +22410,8 @@
     "short": "캐릭터 관절을 물리 강체로 전환해 봉제 인형처럼 쓰러뜨림",
     "example": "장애물에 부딪힌 캐릭터가 계단 모양에 맞춰 흐느적거리며 굴러 떨어집니다.",
     "contrast": "정해진 쓰러짐 클립을 트는 방식과 달리 주변 지형과 충격 방향에 따라 매번 다르게 무너집니다.",
-    "say": "캐릭터 체력이 0이 되면 물리 Ragdoll 상태로 전환되는 구조를 설명해 주세요."
+    "say": "캐릭터 체력이 0이 되면 물리 Ragdoll 상태로 전환되는 구조를 설명해 주세요.",
+    "seen": "Unity의 Ragdoll Wizard와 Godot의 물리 본"
   },
   {
     "term": "Additive Animation",
@@ -22322,17 +22428,18 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "기본 동작 위에 변화량만 덧붙여 반동·호흡·기울기를 합성",
     "example": "어떤 동작을 하던 중이든 맞으면 상체가 잠깐 뒤로 젖혀지는 반동을 덧붙입니다.",
-    "contrast": "기존 포즈를 완전히 덮어쓰는 Override 레이어와 달리 원래 동작 위에 차이만 더합니다.",
-    "say": "달리기와 대기 모두에 숨쉬기 움직임을 얹도록 Additive Animation으로 구성해 주세요."
+    "contrast": "Override는 마스크와 가중치에 따라 앞 레이어의 동작을 바꿉니다. Additive는 앞 레이어의 자세에 변화량을 더합니다.",
+    "say": "달리기와 대기 모두에 숨쉬기 움직임을 얹도록 Additive Animation으로 구성해 주세요.",
+    "seen": "Unity Animator 레이어의 Blending → Additive"
   },
   {
     "term": "Motion Matching",
     "ko": "모션 매칭",
-    "meaning": "복잡한 상태 머신을 일일이 잇는 대신 캐릭터의 현재 자세와 예상 이동 궤적을 모션 데이터베이스와 매 프레임 비교해 최적 동작을 고릅니다.",
+    "meaning": "캐릭터의 관절 위치와 속도, 이동 경로 같은 조건을 모션 데이터베이스와 비교합니다. 조건에 가까운 자세를 찾아 급회전이나 정지 동작을 이어 붙입니다.",
     "id": "unreal",
     "aka": [
       "모션 매칭",
@@ -22344,34 +22451,36 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
-    "star": 2,
+    "star": 3,
     "era": "trend",
-    "short": "방대한 모션 데이터에서 현재 경로에 가장 맞는 프레임을 자동 검색",
+    "short": "현재 자세와 이동 방향에 맞는 동작을 모션 자료에서 찾는 방식",
     "example": "캐릭터가 급회전하거나 멈출 때 별도 전환 규칙 없이도 발걸음이 자연스럽게 이어집니다.",
     "contrast": "개발자가 전환 조건을 직접 짜는 Animation State Machine과 달리 데이터 검색으로 전환합니다.",
-    "say": "대규모 캐릭터 이동에 쓰는 Motion Matching과 상태 머신의 차이를 정리해 주세요."
+    "say": "Unreal에서 달리다가 급회전할 때 Motion Matching으로 방향에 맞는 동작을 고르도록 Pose Search 데이터베이스를 구성해 주세요.",
+    "seen": "Unreal AnimGraph의 Motion Matching 노드"
   },
   {
     "term": "Vertex Animation Texture",
     "ko": "정점 애니메이션 텍스처",
-    "meaning": "복잡한 뼈대 계산이나 시뮬레이션의 정점 이동 데이터를 이미지 텍스처로 저장해 셰이더에서 읽어 들여 수천 개체를 가볍게 움직입니다.",
+    "meaning": "움직이는 메시의 꼭짓점 위치 등을 프레임별로 텍스처에 저장합니다. 셰이더에서 이 값을 읽어 매번 같은 시뮬레이션을 다시 계산하지 않고도 움직임을 재생합니다.",
     "id": "drawcall",
     "aka": [
       "VAT",
       "정점 텍스처 모션"
     ],
     "ref": [
-      "Unreal Engine 문서 · Vertex Animation Tool",
-      "https://dev.epicgames.com/documentation/en-us/unreal-engine/animating-characters-and-objects-in-unreal-engine"
+      "SideFX Houdini · Labs Vertex Animation Textures (영어)",
+      "https://www.sidefx.com/docs/houdini/nodes/out/labs--vertex_animation_textures-3.0.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
-    "star": 2,
+    "star": 3,
     "era": "trend",
     "short": "프레임별 정점 위치를 텍스처에 구워 GPU에서 대량 재생",
-    "example": "운동장에 모인 수백 명의 응원 관중 캐릭터를 뼈대 연산 없이 한 번의 인스턴싱으로 움직입니다.",
-    "contrast": "CPU에서 뼈대 행렬을 매번 계산하는 일반 스키닝보다 군중 대량 렌더링 성능이 월등합니다.",
-    "say": "수백 마리 물고기 떼를 가볍게 움직이는 Vertex Animation Texture 원리를 알려 주세요."
+    "example": "응원 동작을 담은 텍스처를 관중 모형들이 공유하고 각 모형은 다른 프레임에서 재생을 시작합니다.",
+    "contrast": "스키닝은 뼈의 움직임과 가중치로 모양을 계산합니다. VAT는 미리 계산한 모양을 읽기 때문에 동작을 바꾸려면 텍스처를 다시 만들어야 할 수 있습니다.",
+    "say": "물고기 헤엄 동작을 Vertex Animation Texture에 저장하고 개체마다 재생 시작점을 달리해 주세요.",
+    "seen": "Houdini Labs의 Vertex Animation Textures 노드"
   },
   {
     "term": "@keyframes",
@@ -22393,7 +22502,8 @@
     "short": "CSS 애니메이션의 구간별 스타일 변화를 정의하는 문법",
     "example": "0% 투명, 50% 살짝 확대, 100% 제자리로 정착하는 팝업 등장 규칙을 정의합니다.",
     "contrast": "재생 속도와 반복을 정하는 animation 속성과 짝을 이루며, 실제 동작 설계도 역할을 맡습니다.",
-    "say": "오답 입력창이 좌우로 흔들리는 @keyframes shake 규칙을 만들어 주세요."
+    "say": "오답 입력창이 좌우로 흔들리는 @keyframes shake 규칙을 만들어 주세요.",
+    "seen": "CSS 스타일시트의 @keyframes fadeIn 규칙"
   },
   {
     "term": "CSS Animation",
@@ -22415,12 +22525,13 @@
     "short": "키프레임 단계를 정의해 반복·역재생하는 선언형 웹 모션",
     "example": "로딩 스피너가 계속 회전하거나 알림 배지가 통통 튀는 모션을 자바스크립트 없이 만듭니다.",
     "contrast": "상태 변화가 있어야 시작하는 CSS Transition과 달리 페이지 로드 즉시 다단계 반복이 가능합니다.",
-    "say": "새 알림 배지가 부드럽게 깜박이도록 CSS Animation으로 구현해 주세요."
+    "say": "새 알림 배지가 부드럽게 깜박이도록 CSS Animation으로 구현해 주세요.",
+    "seen": "CSS 로딩 아이콘의 animation: spin 1s infinite"
   },
   {
     "term": "CSS transform",
     "ko": "CSS 변형 속성",
-    "meaning": "translate, scale, rotate 등으로 요소를 시각적으로 변형하며, GPU 합성 단계에서 처리되어 60fps 웹 모션에 가장 유리합니다.",
+    "meaning": "translate(), rotate(), scale() 등으로 요소가 보이는 위치나 모양을 바꿉니다. 옆 요소가 차지하는 자리는 유지하면서 메뉴를 화면 안으로 밀어 넣을 때 씁니다.",
     "id": "easing",
     "aka": [
       "CSS 트랜스폼"
@@ -22433,10 +22544,11 @@
     "sub": "웹·UI 모션",
     "star": 5,
     "era": "core",
-    "short": "레이아웃 재계산 없이 요소를 이동·회전·확대하는 CSS 속성",
-    "example": "사이드바를 left 대신 translateX로 밀어 모바일에서도 버벅임 없이 엽니다.",
-    "contrast": "문서 배치를 다시 계산하는 top·left·width 변경과 달리 transform은 레이아웃 비용이 없습니다.",
-    "say": "메뉴 슬라이드가 끊기지 않도록 left 대신 CSS transform으로 바꿔 주세요."
+    "short": "요소를 이동·회전하거나 크기와 기울기를 바꾸는 CSS 속성",
+    "example": "태블릿에서 학습 메뉴를 열 때 translateX()로 화면 밖에 있던 메뉴를 안으로 옮깁니다.",
+    "contrast": "width는 요소의 배치 크기를 바꿉니다. transform의 scale()은 원래 자리를 유지한 채 화면에 보이는 크기를 바꿉니다.",
+    "say": "메뉴 슬라이드가 끊기지 않도록 left 대신 CSS transform으로 바꿔 주세요.",
+    "seen": "CSS의 transform: translateX(20px)"
   },
   {
     "term": "CSS Transition",
@@ -22459,12 +22571,13 @@
     "short": "CSS 속성이 바뀔 때 시작과 끝 사이를 부드럽게 이어 주는 기능",
     "example": "버튼에 마우스를 올리면 0.2초 동안 배경색이 진해지고 살짝 위로 떠오릅니다.",
     "contrast": "중간 단계를 여러 개 짜고 자동 반복하는 CSS Animation과 달리 두 상태 사이의 전환에 씁니다.",
-    "say": "카드 호버 시 0.2초 동안 부드럽게 떠오르게 CSS Transition을 넣어 주세요."
+    "say": "카드 호버 시 0.2초 동안 부드럽게 떠오르게 CSS Transition을 넣어 주세요.",
+    "seen": "CSS 버튼의 transition: opacity 0.2s"
   },
   {
     "term": "requestAnimationFrame",
     "ko": "프레임 요청 함수",
-    "meaning": "모니터 주사율에 동기화해 그리기 직전에 콜백을 실행하고, 백그라운드 탭에서는 자동 일시 정지되어 배터리를 아끼는 표준 루프입니다.",
+    "meaning": "브라우저가 다음 화면을 그리기 전에 지정한 함수를 호출합니다. 계속 움직이려면 함수에서 다음 프레임을 다시 요청합니다. 대부분의 브라우저는 뒤에 숨은 탭에서 호출을 일시 정지합니다.",
     "id": "easing",
     "aka": [
       "rAF",
@@ -22476,83 +22589,87 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "웹·UI 모션",
-    "star": 5,
+    "star": 4,
     "era": "core",
-    "short": "브라우저 화면 갱신 주기에 맞춰 다음 프레임을 실행하는 API",
+    "short": "다음 화면을 그리기 전에 함수를 한 번 실행하도록 요청하는 API",
     "example": "Canvas 2D 게임 루프에서 캐릭터 위치 갱신과 화면 그리기를 매 프레임 실행합니다.",
-    "contrast": "고정 ms로 실행해 화면과 어긋나는 setInterval과 달리 화면 찢어짐과 불필요한 연산을 줄입니다.",
-    "say": "Canvas 공 튀기기 루프를 requestAnimationFrame과 Delta Time으로 작성해 주세요."
+    "contrast": "setInterval은 지정한 시간 간격에 맞춰 실행을 요청합니다. requestAnimationFrame은 그릴 시점에 맞춰 호출하므로 전달받은 시각의 차이로 이동 거리를 계산합니다.",
+    "say": "Canvas 공 튀기기 루프를 requestAnimationFrame과 Delta Time으로 작성해 주세요.",
+    "seen": "캔버스 게임 루프의 requestAnimationFrame(draw)"
   },
   {
     "term": "GSAP",
     "ko": "GSAP(그린삭)",
-    "meaning": "DOM·SVG·Canvas·Three.js 객체를 통일된 문법으로 제어하며, 타임라인 시퀀스와 스크롤 연동 플러그인을 제공하는 업계 표준 도구입니다.",
+    "meaning": "gsap.to()로 요소의 위치나 투명도 같은 값을 시간에 따라 바꿉니다. gsap.timeline()에 여러 동작을 넣으면 시작 시점을 맞추거나 전체를 한꺼번에 재생할 수 있습니다.",
     "id": "easing",
     "aka": [
       "GreenSock",
       "그린삭"
     ],
     "ref": [
-      "GSAP 공식 문서",
-      "https://gsap.com/docs/v3/"
+      "GSAP · Core (영어)",
+      "https://gsap.com/docs/v3/GSAP/"
     ],
     "group": "애니메이션·리깅",
     "sub": "웹·UI 모션",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "정교한 타임라인과 높은 호환성을 갖춘 대표 JS 애니메이션 라이브러리",
-    "example": "랜딩페이지 히어로 섹션에서 제목·이미지·버튼이 순차적으로 등장하는 타임라인을 짭니다.",
+    "short": "웹 애니메이션을 만들고 재생 순서를 조절하는 자바스크립트 라이브러리",
+    "example": "작품 전시 페이지에서 제목이 나타난 뒤 그림과 설명이 차례로 보이도록 타임라인을 구성합니다.",
     "contrast": "간단한 상태 전환용 CSS Transition과 달리 복잡한 다단계 연출과 동기화 제어에 강합니다.",
-    "say": "섹션 요소들이 0.1초 간격으로 순차 등장하도록 GSAP 타임라인을 작성해 주세요."
+    "say": "섹션 요소들이 0.1초 간격으로 순차 등장하도록 GSAP 타임라인을 작성해 주세요.",
+    "seen": "웹 모션 코드 gsap.to()와 gsap.timeline()"
   },
   {
     "term": "Micro-interaction",
     "ko": "마이크로 인터랙션",
-    "meaning": "스위치 전환, 복사 완료 체크, 하트 튕김처럼 단일 사용자 행동에 0.1~0.3초의 미세한 움직임으로 상태 변화를 알리는 UX 설계입니다.",
+    "meaning": "사용자의 한 가지 행동에 화면이나 소리 등으로 결과를 알려 줍니다. 예를 들어 복사가 끝났을 때 버튼에 체크 표시를 띄우면 같은 버튼을 다시 누를 필요가 줄어듭니다.",
     "id": "webui",
     "aka": [
       "미세 상호작용",
       "UI 피드백 모션"
     ],
     "ref": [
-      "MDN · CSS transitions",
-      "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_transitions"
+      "IBM Carbon Design System · Motion (영어)",
+      "https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview"
     ],
     "group": "애니메이션·리깅",
     "sub": "웹·UI 모션",
     "star": 4,
     "era": "core",
-    "short": "클릭·토글·좋아요 같은 작은 조작에 즉각 반응하는 짧은 피드백 모션",
+    "short": "버튼 누르기 같은 작은 조작에 결과를 알려 주는 상호작용",
     "example": "복사 버튼을 누르면 아이콘이 체크 표시로 바뀌며 가볍게 한 번 튕겨 완료를 알립니다.",
     "contrast": "페이지 전체를 바꾸는 화면 전환과 달리 개별 버튼·입력칸 수준의 즉각 피드백에 집중합니다.",
-    "say": "즐겨찾기 별표 버튼 클릭 시 톡 튀는 Micro-interaction을 추가해 주세요."
+    "say": "즐겨찾기 별표 버튼 클릭 시 톡 튀는 Micro-interaction을 추가해 주세요.",
+    "seen": "복사 버튼을 누르면 체크 표시가 뜨는 동작 명세"
   },
   {
     "term": "Motion",
     "ko": "모션(프레이머 모션)",
-    "meaning": "Framer Motion에서 확장·리브랜딩된 라이브러리로, 선언적 컴포넌트 문법으로 스프링 물리, 퇴장 모션, 레이아웃 자동 전환을 구현합니다.",
+    "meaning": "Framer Motion에서 이름이 바뀐 애니메이션 라이브러리입니다. React 프로젝트에서는 npm install motion으로 설치하고 import { motion } from \"motion/react\"로 가져옵니다. 화면에 나타나고 사라지는 동작이나 배치 변화를 컴포넌트에 지정합니다.",
     "id": "react",
     "aka": [
       "Framer Motion",
       "프레이머 모션"
     ],
     "ref": [
-      "Motion 공식 문서",
-      "https://motion.dev/docs"
+      "Motion · Get started with Motion for React (영어)",
+      "https://motion.dev/docs/react"
     ],
     "group": "애니메이션·리깅",
     "sub": "웹·UI 모션",
-    "star": 4,
+    "star": 3,
     "era": "trend",
     "short": "React와 웹에서 스프링·레이아웃 전환을 쉽게 짜는 모션 라이브러리",
     "example": "React 퀴즈 앱에서 문제 카드가 바뀔 때 AnimatePresence로 부드럽게 교체합니다.",
     "contrast": "명령형 타임라인 중심인 GSAP과 달리 React 상태 변화에 맞춘 선언형 모션 설계에 강합니다.",
-    "say": "React 탭 전환 밑줄이 부드럽게 따라가도록 Motion의 layoutId를 적용해 주세요."
+    "say": "React 탭의 밑줄에 같은 layoutId를 주고 motion/react에서 가져온 motion으로 선택한 탭까지 움직이게 해 주세요.",
+    "seen": "import { motion } from \"motion/react\""
   },
   {
     "term": "Stagger",
     "ko": "스태거(시차 등장)",
-    "meaning": "카드 목록, 메뉴 항목, 글자 여러 개를 동시에 움직이지 않고 0.05초씩 간격을 두어 물결처럼 순차적으로 등장시키는 애니메이션 기법입니다.",
+    "meaning": "여러 요소의 애니메이션을 조금씩 다른 시점에 시작하는 기법입니다. 첫 카드부터 차례대로 띄우거나 가운데 카드부터 양옆으로 퍼지게 할 수 있습니다.",
     "id": "easing",
     "aka": [
       "시차 애니메이션",
@@ -22564,17 +22681,18 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "웹·UI 모션",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "여러 요소가 짧은 시간차를 두고 차례대로 움직이는 연출 기법",
     "example": "퀴즈 보기 4개 버튼이 0.06초 간격 Stagger로 차례대로 부드럽게 올라옵니다.",
     "contrast": "일괄 전환은 모든 요소가 한꺼번에 뜨고, Stagger는 시선을 자연스럽게 순서대로 이끕니다.",
-    "say": "결과 카드 목록이 0.05초 간격 Stagger로 차례대로 나타나게 해 주세요."
+    "say": "결과 카드 목록이 0.05초 간격 Stagger로 차례대로 나타나게 해 주세요.",
+    "seen": "GSAP 카드 등장 코드의 stagger: 0.1"
   },
   {
     "term": "Scroll-driven Animation",
     "ko": "스크롤 연동 애니메이션",
-    "meaning": "시간 대신 스크롤 위치(scroll())나 요소의 화면 진입 비율(view())을 진행률로 연결해 자바스크립트 없이 60fps 스크롤 연출을 구현합니다.",
+    "meaning": "경과 시간 대신 스크롤을 얼마나 했는지에 따라 움직임을 정합니다. CSS에서 scroll()은 스크롤 범위, view()는 요소가 화면에 들어와 지나가는 구간을 기준으로 씁니다.",
     "id": "webui",
     "aka": [
       "CSS 스크롤 애니메이션",
@@ -22588,10 +22706,11 @@
     "sub": "웹·UI 모션",
     "star": 3,
     "era": "trend",
-    "short": "스크롤 진행도를 타임라인 삼아 CSS만으로 모션을 구동하는 표준",
+    "short": "스크롤 위치나 요소가 보이는 구간에 맞춰 진행되는 애니메이션",
     "example": "긴 학습 가이드 문서 상단에 읽기 진행 막대가 스크롤에 맞춰 CSS만으로 차오릅니다.",
-    "contrast": "자바스크립트 스크롤 리스너나 ScrollTrigger와 달리 브라우저 합성 스레드에서 가볍게 돕니다.",
-    "say": "문서 상단 읽기 진행 바를 JS 없이 CSS Scroll-driven Animation으로 구현해 주세요."
+    "contrast": "CSS는 animation-timeline으로 스크롤과 애니메이션을 연결합니다. ScrollTrigger는 자바스크립트로 스크롤 구간에 맞춰 함수를 실행하거나 요소를 고정할 수 있습니다.",
+    "say": "문서 상단 읽기 진행 바를 JS 없이 CSS Scroll-driven Animation으로 구현해 주세요.",
+    "seen": "CSS 진행 막대의 animation-timeline: scroll()"
   },
   {
     "term": "ScrollTrigger",
@@ -22612,30 +22731,32 @@
     "era": "core",
     "short": "스크롤 위치에 맞춰 애니메이션을 시작·고정·연동하는 GSAP 플러그인",
     "example": "제품 소개 페이지에서 목업 화면을 고정해 두고 스크롤할 때마다 설명과 화면을 바꿉니다.",
-    "contrast": "표준 CSS Scroll-driven Animation보다 구형 브라우저 호환과 화면 고정·콜백 제어가 폭넓습니다.",
-    "say": "기능 소개 섹션이 화면 중앙에 오면 카드가 나타나게 ScrollTrigger를 설정해 주세요."
+    "contrast": "CSS에서는 스크롤을 애니메이션의 시간축으로 쓸 수 있습니다. ScrollTrigger의 pin을 쓰면 지정한 구간에서 요소를 고정한 채 다른 설명을 바꿀 수 있습니다.",
+    "say": "기능 소개 섹션이 화면 중앙에 오면 카드가 나타나게 ScrollTrigger를 설정해 주세요.",
+    "seen": "GSAP 코드 gsap.registerPlugin(ScrollTrigger)"
   },
   {
     "term": "Spring Animation",
     "ko": "스프링 애니메이션",
-    "meaning": "용수철의 탄성과 마찰 수식을 계산해 동작을 만들며, 중간에 방향이 바뀌어도 기존 속도를 이어받아 뚝 끊기지 않습니다.",
+    "meaning": "물체가 목표 위치까지 이동하고 멈추는 모습을 용수철의 움직임으로 표현합니다. Motion에서는 강성·감쇠·질량을 조절하거나 지속 시간과 튀는 정도를 정할 수 있습니다.",
     "id": "easing",
     "aka": [
       "스프링 모션",
       "탄성 물리 애니메이션"
     ],
     "ref": [
-      "Motion 공식 문서 · Transitions",
-      "https://motion.dev/docs"
+      "Motion · React transitions (영어)",
+      "https://motion.dev/docs/react-transitions"
     ],
     "group": "애니메이션·리깅",
     "sub": "웹·UI 모션",
     "star": 3,
     "era": "trend",
-    "short": "고정 시간 대신 강성·감쇠·질량 물리 모델로 자연스럽게 멈추는 모션",
-    "example": "모바일 바텀 시트를 손가락으로 던져 닫을 때 던진 속도에 비례해 탄성 있게 정착합니다.",
-    "contrast": "시간과 곡선이 고정된 Bezier Curve와 달리 중단·전환 시 속도가 자연스럽게 이어집니다.",
-    "say": "바텀 시트 열리고 닫히는 움직임을 Spring Animation으로 자연스럽게 바꿔 주세요."
+    "short": "용수철처럼 목표 지점에 다가가며 흔들림이 줄어드는 움직임",
+    "example": "휴대폰에서 안내 창을 끌다가 놓으면 손을 뗄 때의 속도를 이어받아 가까운 정지 위치에 안착하도록 설정합니다.",
+    "contrast": "물리 기반 스프링은 직전 동작의 속도를 이어받을 수 있습니다. Motion에서 지속 시간으로 설정한 스프링은 정해진 시간에 끝나고 이전 속도는 이어받지 않습니다.",
+    "say": "바텀 시트 열리고 닫히는 움직임을 Spring Animation으로 자연스럽게 바꿔 주세요.",
+    "seen": "Motion의 transition 설정 type: \"spring\""
   },
   {
     "term": "Web Animations API",
@@ -22654,15 +22775,16 @@
     "sub": "웹·UI 모션",
     "star": 3,
     "era": "core",
-    "short": "CSS 키프레임급 성능을 자바스크립트로 직접 제어하는 표준 API",
+    "short": "자바스크립트에서 웹 요소의 애니메이션을 만들고 제어하는 표준 API",
     "example": "클릭한 좌표로 별 파티클을 날린 뒤 애니메이션이 끝나면 DOM 요소를 즉시 제거합니다.",
-    "contrast": "정적인 선언형 CSS Animation과 달리 동적 좌표 계산과 재생 상태 제어가 자유롭습니다.",
-    "say": "외부 라이브러리 없이 Web Animations API로 토스트 알림 등장·퇴장을 구현해 주세요."
+    "contrast": "CSS에서는 스타일 규칙에 동작을 선언합니다. Web Animations API에서는 코드로 계산한 위치를 키프레임에 넣고 재생 객체를 받아 멈추거나 되감을 수 있습니다.",
+    "say": "외부 라이브러리 없이 Web Animations API로 토스트 알림 등장·퇴장을 구현해 주세요.",
+    "seen": "브라우저의 element.animate() 호출"
   },
   {
     "term": "FLIP Technique",
     "ko": "FLIP 기법",
-    "meaning": "First(시작 위치)·Last(끝 위치)·Invert(차이 역적용)·Play(transform 재생) 4단계로 레이아웃 이동을 60fps로 애니메이션합니다.",
+    "meaning": "배치를 바꾸기 전(First)과 후(Last)의 위치를 잽니다. 새 자리의 요소에 두 위치의 차이를 거꾸로 적용해 원래 자리에 보이게 한 뒤(Invert), 변환을 풀면서 새 자리까지 움직입니다(Play).",
     "id": "webui",
     "aka": [
       "FLIP 애니메이션",
@@ -22678,13 +22800,14 @@
     "era": "core",
     "short": "레이아웃 변경 전후 좌표를 재서 역변환으로 부드럽게 옮기는 기법",
     "example": "정렬 버튼을 눌러 학급 자리표 카드 순서가 바뀔 때 각 카드가 새 자리로 미끄러집니다.",
-    "contrast": "width나 grid 위치를 직접 바꾸는 느린 방식 대신 transform으로 치환해 성능을 지킵니다.",
-    "say": "카드 목록 필터링 시 위치가 자연스럽게 바뀌도록 FLIP Technique을 적용해 주세요."
+    "contrast": "배치 값을 프레임마다 바꾸는 방식과 달리 FLIP은 배치 변경 전후를 측정하고 그 사이의 움직임을 transform으로 보여 줍니다.",
+    "say": "카드 목록 필터링 시 위치가 자연스럽게 바뀌도록 FLIP Technique을 적용해 주세요.",
+    "seen": "목록 재정렬 코드 Flip.getState()와 Flip.from()"
   },
   {
     "term": "will-change",
     "ko": "변경 예고 속성",
-    "meaning": "transform이나 opacity처럼 애니메이션이 일어날 속성을 사전에 선언해 브라우저가 최적화 레이어를 미리 확보하게 돕는 힌트입니다.",
+    "meaning": "어떤 속성이 바뀔지 알려 브라우저가 미리 준비할 기회를 줍니다. GPU 레이어를 따로 만들지는 브라우저가 결정합니다. 성능 문제가 확인된 요소에만 잠시 씁니다.",
     "id": "webui",
     "aka": [
       "레이어 승격 힌트",
@@ -22698,10 +22821,11 @@
     "sub": "웹·UI 모션",
     "star": 2,
     "era": "core",
-    "short": "곧 변할 속성을 브라우저에 미리 알려 GPU 레이어를 준비",
+    "short": "곧 바뀔 속성을 브라우저에 미리 알려 주는 CSS 힌트",
     "example": "스크롤에 맞춰 크게 움직이는 카드에만 will-change: transform을 잠깐 적용합니다.",
     "contrast": "모든 요소에 남발하면 메모리를 낭비하므로 실제 병목이 확인된 요소에만 제한적으로 씁니다.",
-    "say": "드래그 중인 카드에만 will-change를 켜고 끝나면 해제하도록 수정해 주세요."
+    "say": "드래그 중인 카드에만 will-change를 켜고 끝나면 해제하도록 수정해 주세요.",
+    "seen": "CSS 최적화 선언 will-change: transform"
   },
   {
     "term": "Game Juice",
@@ -22714,22 +22838,23 @@
       "Juiciness"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "GDC Vault · Juice It or Lose It (영어)",
+      "https://www.gdcvault.com/play/1016487/Juice-It-or-Lose"
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "작은 조작에도 풍부한 시청각 반응이 터져 나오는 쾌감 설계",
     "example": "벽돌깨기에서 공이 닿을 때마다 벽돌이 깜박이고 흔들리며 파편과 경쾌한 소리가 터집니다.",
     "contrast": "조작 응답성과 물리 감각 전체를 뜻하는 Game Feel 중에서도 시청각 과장 피드백에 초점을 둡니다.",
-    "say": "버튼 클릭과 점수 획득 장면에 파티클과 탄성 같은 Game Juice를 더해 주세요."
+    "say": "버튼 클릭과 점수 획득 장면에 파티클과 탄성 같은 Game Juice를 더해 주세요.",
+    "seen": "벽돌깨기 개선안의 Game Juice 효과 목록"
   },
   {
     "term": "Hit Stop",
     "ko": "히트 스톱",
-    "meaning": "공격이 적중한 찰나 0.04~0.1초 정도 캐릭터나 게임 진행을 아주 짧게 정지시켜 타격의 힘과 명중 여부를 선명하게 각인합니다.",
+    "meaning": "공이나 무기가 대상에 닿는 순간 움직임을 잠깐 멈춰 맞았다는 느낌을 줍니다. 점수 표시와 타이머까지 멈출지, 부딪친 두 물체만 멈출지 정합니다.",
     "id": "platformer",
     "aka": [
       "역경직",
@@ -22737,22 +22862,23 @@
       "히트 프리즈"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "More Mountains Feel · Feedbacks, Freeze Frame (영어)",
+      "https://feel-docs.moremountains.com/list_mmfeedbacks.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
-    "star": 4,
+    "star": 3,
     "era": "core",
-    "short": "강한 타격 순간 몇 프레임 동안 화면을 멈춰 묵직한 손맛 부여",
+    "short": "타격이 닿는 순간 관련 동작을 잠깐 멈춰 충격을 강조하는 연출",
     "example": "야구 미니게임에서 배트에 공이 정확히 맞는 순간 0.06초 멈췄다가 시원하게 날아갑니다.",
     "contrast": "자세를 보여주기 위해 애니메이션만 멈추는 Hold Frame과 달리 충돌·적중 순간의 시간 정지입니다.",
-    "say": "강공격 적중 시 50ms 동안 Hit Stop이 걸리도록 타이머를 추가해 주세요."
+    "say": "강공격 적중 시 50ms 동안 Hit Stop이 걸리도록 타이머를 추가해 주세요.",
+    "seen": "강공격 판정 직후의 hitStopTimer 코드"
   },
   {
     "term": "Particle System",
     "ko": "파티클 시스템",
-    "meaning": "불꽃, 눈송이, 먼지, 정답 폭죽처럼 수십~수백 개의 작은 조각을 한 지점에서 뿜어내고 수명·중력·크기 변화를 규칙대로 계산해 자동 소멸시키는 시각 효과 장치입니다. 매번 그림을 그리지 않고도 타격감과 성취 피드백을 풍성하게 만듭니다.",
+    "meaning": "작은 그림이나 도형을 만들고 수명, 속도, 크기, 색이 어떻게 바뀔지 규칙을 정하는 기능입니다. 눈송이를 화면 위쪽에 흩뿌리거나 한곳에서 불꽃을 터뜨릴 수 있습니다.",
     "id": "particles",
     "aka": [
       "파티클",
@@ -22766,17 +22892,18 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "불꽃·눈·폭죽 같은 작은 입자를 규칙대로 뿜어내는 효과",
     "example": "캐릭터가 발판에 착지하는 순간 발밑에서 0.3초 동안 작은 회색 먼지 입자 12개가 양옆으로 퍼졌다가 사라집니다.",
-    "contrast": "수명이 끝난 파티클을 메모리에서 비우지 않거나 화면 전체를 덮는 반투명 큰 입자를 수백 개 겹치면 모바일 기기에서 급격한 발열과 프레임 저하가 일어납니다.",
-    "say": "정답을 맞히면 별 조각이 터지도록 Particle System 효과를 넣어 주세요."
+    "contrast": "개별 입자는 눈송이 한 개에 해당하고 입자 시스템은 눈송이가 생기고 움직이다 사라지는 과정을 관리합니다. 넓은 반투명 입자가 겹쳐 느려지면 크기와 개수를 줄여 봅니다.",
+    "say": "정답을 맞히면 별 조각이 터지도록 Particle System 효과를 넣어 주세요.",
+    "seen": "Unity의 Effects → Particle System"
   },
   {
     "term": "Screen Shake",
     "ko": "화면 흔들림",
-    "meaning": "강한 타격·착지·폭발 시 카메라 위치를 짧은 시간 무작위로 진동시키고 빠르게 감쇠시켜 충격의 크기를 체감하게 하는 기법입니다.",
+    "meaning": "충격이 생긴 순간 카메라가 보여 주는 영역을 잠깐 흔듭니다. Phaser에서는 시간과 세기를 지정해 물체의 실제 위치를 바꾸지 않고도 흔들림을 보여 줄 수 있습니다.",
     "id": "follow",
     "aka": [
       "카메라 셰이크",
@@ -22788,12 +22915,13 @@
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "충격이나 폭발 순간 카메라를 짧게 흔들어 타격감을 전달",
     "example": "보스가 바닥을 내리찍을 때 카메라가 0.15초간 흔들려 묵직한 충격을 전달합니다.",
     "contrast": "시간을 잠깐 멈추는 Hit Stop과 달리 카메라 위치를 흔들며, 동작 줄이기 옵션에서는 꺼야 합니다.",
-    "say": "폭발 시 0.15초 동안 감쇠하는 Screen Shake를 넣고 설정에서 끌 수 있게 해 주세요."
+    "say": "폭발 시 0.15초 동안 감쇠하는 Screen Shake를 넣고 설정에서 끌 수 있게 해 주세요.",
+    "seen": "Phaser 카메라 호출 this.cameras.main.shake()"
   },
   {
     "term": "VFX",
@@ -22805,22 +22933,23 @@
       "게임 이펙트"
     ],
     "ref": [
-      "Visual Effect Graph | Visual Effect Graph | 17.0.4 (영어)",
-      "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/index.html"
+      "Unity · Getting started with Visual Effect Graph (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/GettingStarted.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
-    "star": 4,
+    "star": 3,
     "era": "core",
     "short": "불꽃·번개·충격파·빛 번짐처럼 행동을 돋보이게 하는 시각 연출",
     "example": "정답 콤보가 5회 쌓이면 화면 테두리에 금빛 반짝임과 불꽃 효과가 터집니다.",
     "contrast": "입자 생성기 하나를 뜻하는 Particle System보다 셰이더·조명·후처리까지 아우르는 상위 개념입니다.",
-    "say": "레벨업 순간 캐릭터 주변에 빛기둥과 별가루가 퍼지는 VFX를 만들어 주세요."
+    "say": "레벨업 순간 캐릭터 주변에 빛기둥과 별가루가 퍼지는 VFX를 만들어 주세요.",
+    "seen": "Unity의 Visual Effect Graph와 .vfx 파일"
   },
   {
     "term": "Flash Effect",
     "ko": "플래시 이펙트",
-    "meaning": "공격이 맞거나 아이템을 먹은 직후 1~3프레임 동안 스프라이트나 메시를 순백색·빨간색으로 번쩍여 판정을 즉시 인지시킵니다.",
+    "meaning": "충돌이나 획득 순간에 대상이나 화면을 짧게 밝힌 뒤 원래 색으로 되돌립니다. 무엇을 맞혔는지 알려 주려면 맞은 대상만 강조합니다.",
     "id": "particles",
     "aka": [
       "히트 플래시",
@@ -22837,30 +22966,32 @@
     "era": "core",
     "short": "피격·획득 순간 캐릭터나 화면을 잠깐 하얗게 빛내는 연출",
     "example": "적이 총알에 맞으면 0.08초간 하얗게 번쩍여 데미지가 들어갔음을 바로 보여줍니다.",
-    "contrast": "화면 전체가 흔들리는 Screen Shake와 달리 피격 대상 자체의 색을 순간 강조합니다.",
-    "say": "적이 공격에 맞을 때 0.08초간 하얗게 빛나는 Flash Effect를 넣어 주세요."
+    "contrast": "Screen Shake는 화면 위치를 흔듭니다. Flash Effect는 화면이나 물체의 색과 밝기를 잠깐 바꿉니다.",
+    "say": "적이 공격에 맞을 때 0.08초간 하얗게 빛나는 Flash Effect를 넣어 주세요.",
+    "seen": "Phaser 카메라 호출 this.cameras.main.flash()"
   },
   {
     "term": "Knockback",
     "ko": "넉백(밀려남)",
-    "meaning": "피격 시 대상에게 공격 방향의 짧은 밀침 속도와 감속을 주어 타격의 무게감과 거리 조절 전술을 함께 만들어 내는 연출입니다.",
+    "meaning": "충돌한 대상의 속도에 밀려날 방향과 세기를 반영합니다. 공격자에게서 멀어지게 하려면 공격자 위치에서 대상 위치로 향하는 방향을 씁니다.",
     "id": "body",
     "aka": [
       "밀려남",
       "피격 튕김"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "Microsoft Learn · Minecraft Entity.applyKnockback (영어)",
+      "https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/Entity?view=minecraft-bedrock-stable"
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
     "star": 3,
     "era": "core",
-    "short": "공격을 맞은 대상이 반대 방향으로 밀려나며 충격량을 표현",
-    "example": "플랫포머에서 가시에 닿은 캐릭터가 살짝 뒤로 튕겨 나가며 잠시 무적이 됩니다.",
-    "contrast": "공격 순간 시간을 멈추는 Hit Stop 직후 이어지는 물리적 위치 밀림 반응입니다.",
-    "say": "적이 맞을 때 공격 반대 방향으로 짧게 밀리는 Knockback을 구현해 주세요."
+    "short": "충격을 받은 대상이 밀려나는 반응",
+    "example": "장애물 달리기에서 캐릭터가 용수철 벽에 닿으면 벽에서 멀어지는 쪽으로 튕겨 나옵니다.",
+    "contrast": "Hit Stop은 동작을 잠깐 멈추고 Knockback은 대상을 밀어냅니다. 두 효과를 따로 쓰거나 함께 쓸 수 있습니다.",
+    "say": "공격이 맞으면 적이 공격자에게서 멀어지는 방향으로 짧게 밀리도록 Knockback을 구현해 주세요.",
+    "seen": "Minecraft 스크립트의 entity.applyKnockback()"
   },
   {
     "term": "Trail",
@@ -22883,12 +23014,13 @@
     "short": "빠르게 움직이는 물체 뒤에 꼬리처럼 따라붙는 잔상 띠",
     "example": "슈팅 게임의 미사일과 플랫포머의 대시 캐릭터 뒤에 푸른빛 꼬리가 따라옵니다.",
     "contrast": "이동 경로 설계 도구인 Motion Path와 달리 Trail은 플레이 중 화면에 그려지는 시각 효과입니다.",
-    "say": "캐릭터가 대시할 때 0.25초 동안 사라지는 푸른색 Trail 꼬리를 붙여 주세요."
+    "say": "캐릭터가 대시할 때 0.25초 동안 사라지는 푸른색 Trail 꼬리를 붙여 주세요.",
+    "seen": "Unity의 Trail Renderer 컴포넌트"
   },
   {
     "term": "Afterimage",
     "ko": "잔상 효과",
-    "meaning": "대시나 순간이동 도중 일정 간격마다 캐릭터의 단색 복제본을 뒤에 남기고 서서히 투명하게 지워 초고속 움직임을 시각화합니다.",
+    "meaning": "빠르게 이동할 때 이전 모습이 잠시 남았다가 흐려지는 효과입니다. 캐릭터의 앞선 자세를 반투명하게 겹치거나 후처리로 이전 화면을 섞어 표현합니다.",
     "id": "sprites",
     "aka": [
       "고스트 이펙트",
@@ -22896,17 +23028,18 @@
       "잔상"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "Three.js · AfterimagePass (영어)",
+      "https://threejs.org/docs/pages/AfterimagePass.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
-    "star": 2,
+    "star": 3,
     "era": "core",
     "short": "고속 이동 중인 캐릭터의 이전 실루엣을 반투명하게 남기는 연출",
     "example": "플랫포머 캐릭터가 공중 대시를 쓰면 푸른색 반투명 실루엣 4개가 뒤따라 사라집니다.",
     "contrast": "연속된 선 띠를 그리는 Trail과 달리 캐릭터의 포즈 모양 그대로 여러 겹 남깁니다.",
-    "say": "대시하는 동안 0.04초 간격으로 반투명 Afterimage 잔상을 남겨 주세요."
+    "say": "대시하는 동안 0.04초 간격으로 반투명 Afterimage 잔상을 남겨 주세요.",
+    "seen": "Three.js 후처리 코드 new AfterimagePass()"
   },
   {
     "term": "Frame",
