@@ -73,7 +73,9 @@ function loadLexicon(){
  const draw=(keep=false)=>{
   const q=norm(box.value),min=Number(stars.value)||0,narrowed=!!(q||filter.value||min||era.value)
   const terms=DATA.terms.filter(t=>(!filter.value||filter.value===t.group)&&(!min||t.star>=min)&&(!era.value||t.era===era.value)&&(!q||text(t).includes(q)))
-  const exact=q?terms.filter(t=>names(t).includes(q)).sort(order):[]
+  // 입력한 말이 이름 그대로인 용어를 맨 앞에 두고 펼칩니다. "Commit"을 별칭으로 가진 다른 용어가 있어도 Commit이 열립니다.
+  const typed=box.value.trim(),same=q?terms.filter(t=>t.term.toLowerCase()===typed.toLowerCase()):[],own=same.find(t=>t.term===typed)||(same.length===1?same[0]:null)
+  const exact=q?terms.filter(t=>names(t).includes(q)).sort((a,b)=>(b===own)-(a===own)||order(a,b)):[]
   // 영어는 단어 첫머리만 맞춥니다. "ik"가 "API Key"에 걸리지 않습니다. 용어 이름이 별칭보다 앞에 옵니다.
   const word=box.value.trim().toLowerCase().replace(/-/g,' '),hit=w=>/[가-힣]/.test(q)?norm(w).includes(q):(' '+w.toLowerCase()).split(/[^a-z0-9+#@.]+(?=\S)/).some((_,i,a)=>a.slice(i).join(' ').startsWith(word))
   const near=q?terms.filter(t=>!exact.includes(t)&&[t.term,t.ko,...(t.aka||[])].some(hit)).sort((a,b)=>(hit(b.term)||hit(b.ko))-(hit(a.term)||hit(a.ko))||order(a,b)):[]
@@ -96,7 +98,7 @@ function loadLexicon(){
   const opened=new Set([...body.querySelectorAll('details.term[open]')].map(d=>d.dataset.term))
   body.innerHTML=html
   if(keep)body.querySelectorAll('details.term').forEach(d=>{if(opened.has(d.dataset.term))d.open=true})
-  const first=exact.length===1||lead.length===1?body.querySelector('.termExact details.term'):q&&terms.length===1?body.querySelector('details.term'):null
+  const first=own||exact.length===1||lead.length===1?body.querySelector('.termExact details.term'):q&&terms.length===1?body.querySelector('details.term'):null
   if(first)first.open=true
   if(q)widen()
  }
