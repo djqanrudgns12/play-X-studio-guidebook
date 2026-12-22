@@ -30,11 +30,11 @@ async function run(c) {
   const data = parseBody({v: 1, question: c.q, kind: c.r.kind, effort: 'auto', ids: Array.from(c.evidence || c.r.evidence), history: c.history || []})
   const docs = await documents(assets, new Request('https://guide.example/api/ask'), data)
   const content = compose(data, docs)
-  // PX_EFFORT와 PX_REVIEW는 추론 강도와 재검토의 이득을 비교할 때만 씁니다.
+  // PX_MODEL, PX_EFFORT, PX_REVIEW, PX_JUDGE는 답변 모델, 추론 강도, 재검토, 채점 모델의 이득을 비교할 때만 씁니다.
   const effort = process.env.PX_EFFORT || data.effort
-  let a = await claude('claude-haiku-5-5', effort, systemText, content)
-  if (process.env.PX_REVIEW) a = await claude('claude-haiku-5-5', effort, systemText, content + '\n<draft>\n' + a.result + '\n</draft>\ndraft는 이 질문의 초안입니다. 질문의 조건을 빠뜨린 곳, 상황을 잘못 읽은 곳, 자료와 어긋난 번호, 과장을 찾아 고친 최종 답만 씁니다.')
-  const j = await claude('claude-sonnet-5-6', 'medium', judge, content + '\n<answer>\n' + a.result + '\n</answer>')
+  let a = await claude(process.env.PX_MODEL || 'claude-haiku-5-5', effort, systemText, content)
+  if (process.env.PX_REVIEW) a = await claude(process.env.PX_MODEL || 'claude-haiku-5-5', effort, systemText, content + '\n<draft>\n' + a.result + '\n</draft>\ndraft는 이 질문의 초안입니다. 질문의 조건을 빠뜨린 곳, 상황을 잘못 읽은 곳, 자료와 어긋난 번호, 과장을 찾아 고친 최종 답만 씁니다.')
+  const j = await claude(process.env.PX_JUDGE || 'claude-sonnet-5-6', 'medium', judge, content + '\n<answer>\n' + a.result + '\n</answer>')
   const verdict = jsonOf(j.result)
   results.push({id: c.id, type: c.type, q: c.q, kind: data.kind, ids: docs.map(d => d.id), answer: a.result, tokens: a.usage, ms: a.duration_api_ms, ...verdict})
 }
