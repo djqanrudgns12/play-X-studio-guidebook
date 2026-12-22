@@ -107,7 +107,7 @@ function showcase(){
   ['3D 장면',[['station','station','정차와 통과'],['rapier','rapier','블록의 연쇄 충돌'],['babylon','babylon','두 축이 함께 도는 원리'],['projection','coast','직교와 원근 비교']]],
   ['움직임과 깊이',[['parallax','parallax','배경의 거리'],['easing','easing','속도 곡선']]]
  ]
- return pageIntro('시연 모아 보기','장면을 선택하고 재생하거나 시간 막대를 옮겨 차이를 확인합니다.')+areas.map(([label,list])=>`<section class="section">${subTitle(label)}<div class="demoGrid">${list.map(([id,img,name])=>link('read/'+id,`<img width="580" height="300" loading="lazy" src="images/${img}.webp" alt=""><b>${esc(name)}</b><small>${esc(item(id).en||item(id).name)}</small>`)).join('')}</div></section>`).join('')+atlasOfConcepts()
+ return pageIntro('시연 모아 보기','장면을 선택하고 재생하거나 시간 막대를 옮겨 차이를 확인합니다.')+areas.map(([label,list])=>`<section class="section">${subTitle(label)}<div class="demoGrid">${list.map(([id,img,name])=>{const o=item(id);return link('read/'+id,`<img width="580" height="300" loading="lazy" src="images/${img}.webp" alt=""><b>${esc(name)}</b><small>${esc(o.en||o.name)}</small>${o.obs?`<span class="px-scene-obs">${esc(o.obs)}</span>`:''}`)}).join('')}</div></section>`).join('')+atlasOfConcepts()
 }
 const publishSteps=[
  ['HTML 폴더','서버 계산 없이 링크로 공유','완성된 폴더를 올립니다. 다른 기기에서 시작 화면과 그림, 소리가 모두 열리는지 확인합니다.','netlify','githubpages'],

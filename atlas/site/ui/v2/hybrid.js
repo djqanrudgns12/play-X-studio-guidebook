@@ -409,3 +409,120 @@ function mountHybrid(o,c){
   draw()
  }
 }
+
+// 오류 메시지 사전 (#errors · #errors/<slug>, ADR-0007 Phase 5)
+const ERROR_KIND_LABELS={message:'오류 문구',symptom:'화면 증상'}
+
+function errorRowHTML(e){
+ const toolLabel=ERROR_TOOLS[e.tool]||e.tool
+ const kindLabel=ERROR_KIND_LABELS[e.kind]||e.kind
+ const title=e.kind==='message'?`<code>${esc(e.message)}</code>`:`<strong>${esc(e.message)}</strong>`
+ return `<a href="#errors/${esc(e.id)}" class="px-err-row"><div class="px-err-row-main"><div class="px-err-meta"><span class="px-err-tool">${esc(toolLabel)}</span><span class="px-err-kind is-${esc(e.kind)}">${esc(kindLabel)}</span></div>${title}<p>${esc(e.meaning)}</p></div>${icon('chevron-right',17)}</a>`
+}
+
+function errorsPage(slug=''){
+ const list=DATA.errorIndex||[]
+ if(slug){
+  const e=window.PX_ERRORS?.[slug]
+  if(!e)return loadError(true)
+  const toolLabel=ERROR_TOOLS[e.tool]||e.tool
+  const kindLabel=ERROR_KIND_LABELS[e.kind]||e.kind
+  const related=e.link?item(e.link):null
+  return `<article class="px-err-detail">
+   <a href="#errors" class="px-err-back">${icon('arrow-left',16)}<span>오류 메시지 사전 목록</span></a>
+   <header class="px-err-hero">
+    <div class="px-err-meta"><span class="px-err-tool">${esc(toolLabel)}</span><span class="px-err-kind is-${esc(e.kind)}">${esc(kindLabel)}</span><span class="px-err-count">원인 ${e.causes.length}가지</span></div>
+    <h1 class="${e.kind==='message'?'is-code':''}">${esc(e.message)}</h1>
+    ${e.variants?.length?`<div class="px-err-variants"><span>비슷하게 뜨는 문구</span><div>${e.variants.map(v=>`<code>${esc(v)}</code>`).join('')}</div></div>`:''}
+   </header>
+   <dl class="px-err-summary" aria-label="오류 요약">
+    <div><dt>${icon('compass',15)}<span>어디서 보입니까</span></dt><dd>${esc(e.where)}</dd></div>
+    <div><dt>${icon('info',15)}<span>무슨 뜻입니까</span></dt><dd>${esc(e.meaning)}</dd></div>
+   </dl>
+   <section class="px-err-causes" aria-labelledby="errCausesTitle">
+    <div class="px-hsec-head">
+     <h2 id="errCausesTitle">원인을 가르는 확인 순서</h2>
+     <p>위에서부터 확인해 내 화면과 맞는 원인을 고릅니다.</p>
+    </div>
+    <ol class="px-cause-list">${e.causes.map((c,i)=>`<li class="px-cause-item">
+     <div class="px-cause-head"><span class="px-cause-num">${String(i+1).padStart(2,'0')}</span><h3>${esc(c.cause)}</h3></div>
+     <dl class="px-cause-dl">
+      <div><dt>${icon('stethoscope',15)}<span>이렇게 구분합니다</span></dt><dd>${esc(c.tell)}</dd></div>
+      <div><dt>${icon('wrench',15)}<span>조치</span></dt><dd>${esc(c.fix)}</dd></div>
+     </dl>
+    </li>`).join('')}</ol>
+   </section>
+   <section class="px-err-ask" aria-labelledby="errAskTitle">
+    <div class="px-hsec-head"><h2 id="errAskTitle">AI에게 바로 건네는 질문</h2><p>오류 문구와 함께 아래 조건을 붙여 보내면 엉뚱한 우회를 막을 수 있습니다.</p></div>
+    <div class="px-stage-code">
+     <div class="px-stage-bar"><span>바로 복사해서 사용</span><button type="button" class="px-stage-copy" data-action="copy" data-copy-text="${esc(e.ask)}" aria-label="AI 질문 문장 복사">${icon('copy',14)}<span>복사</span></button></div>
+     <p class="px-stage-text">${esc(e.ask)}</p>
+    </div>
+   </section>
+   <div class="px-err-guards">
+    <aside class="px-err-dont" aria-label="피해야 할 행동">
+     <div class="px-guard-title">${icon('circle-x',16)}<b>피해야 할 행동</b></div>
+     <p>${esc(e.dont)}</p>
+    </aside>
+    <aside class="px-err-done" aria-label="해결 확인">
+     <div class="px-guard-title">${icon('circle-check',16)}<b>해결 확인</b></div>
+     <p>${esc(e.done)}</p>
+    </aside>
+   </div>
+   ${related?`<section class="px-err-related"><h2>함께 볼 가이드</h2>${link('read/'+related.id,`${groupIcon(cat(related.cat),19)}<span><b>${esc(related.name)}</b><small>${esc(related.lead)}</small></span>${icon('arrow-right',17)}`,'px-err-link-card')}</section>`:''}
+   <details class="essay resources"><summary>${icon('book-open',20)}<span>근거와 참고 자료 · ${e.refs.length}</span>${icon('chevron-down',17)}</summary>${refsHTML(e.refs)}</details>
+  </article>`
+ }
+ const msgCount=list.filter(e=>e.kind==='message').length
+ const symCount=list.filter(e=>e.kind==='symptom').length
+ const toolCounts=new Map()
+ for(const e of list)toolCounts.set(e.tool,(toolCounts.get(e.tool)||0)+1)
+ const toolOpts=[...toolCounts.entries()].sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<option value="${esc(k)}">${esc(ERROR_TOOLS[k]||k)} (${n})</option>`).join('')
+ return `<div class="px-err-index">
+  ${pageIntro('오류 메시지 사전',`터미널과 브라우저에서 자주 만나는 오류 ${list.length}건을 모았습니다. 오류 문구를 그대로 붙여 넣으면 파일 경로와 숫자를 정리해 원인과 AI 질문 문장을 바로 찾아 줍니다.`)}
+  ${typeof lexiconSwitch==='function'?lexiconSwitch('errors'):''}
+  <div class="px-err-bar">
+   <label class="dict px-err-search">${icon('search')}<input type="search" id="errSearch" aria-label="오류 문구 또는 화면 증상 검색" placeholder="예: Module not found, CORS, 404, 검은 화면"></label>
+   <select id="errTool" aria-label="도구별 필터"><option value="">모든 도구 (${list.length})</option>${toolOpts}</select>
+  </div>
+  <div class="px-err-pills" role="group" aria-label="유형별 필터">
+   <button type="button" class="px-err-pill" data-err-kind="" aria-pressed="true">전체 <span>${list.length}</span></button>
+   <button type="button" class="px-err-pill" data-err-kind="message" aria-pressed="false">오류 문구 <span>${msgCount}</span></button>
+   <button type="button" class="px-err-pill" data-err-kind="symptom" aria-pressed="false">화면 증상 <span>${symCount}</span></button>
+  </div>
+  <p class="fine" id="errStatus" role="status"></p>
+  <div id="errList" class="px-err-list"></div>
+ </div>`
+}
+
+function mountErrors(slug=''){
+ if(slug)return
+ const input=$('#errSearch'),toolSel=$('#errTool'),status=$('#errStatus'),host=$('#errList')
+ if(!input||!toolSel||!host)return
+ const pills=[...main.querySelectorAll('[data-err-kind]')]
+ let kind=''
+ const draw=()=>{
+  const raw=input.value.trim(),tool=toolSel.value
+  const pool=raw?matchErrors(raw,indexErrors.length):indexErrors
+  const filtered=pool.filter(e=>(!kind||e.kind===kind)&&(!tool||e.tool===tool))
+  status.textContent=filtered.length
+   ?(raw||kind||tool?`${filtered.length}건의 오류를 찾았습니다.`:`전체 ${filtered.length}건 · 항목을 누르면 원인 판별 순서와 AI 질문 문장을 봅니다.`)
+   :'일치하는 오류가 없습니다. 오류 문구 앞부분이나 도구 이름을 줄여 검색해 보십시오.'
+  if(!filtered.length){
+   host.innerHTML=`<div class="empty">${ART['t2-empty-search']?`<img class="px-empty-spot" src="${ART['t2-empty-search']}" width="200" height="113" loading="lazy" decoding="async" alt="">`:''}<h2>일치하는 오류가 없습니다</h2><p>파일 경로나 따옴표는 빼고 핵심 영문 문구 또는 증상을 입력해 보십시오.</p></div>`
+   return
+  }
+  host.innerHTML=filtered.map(errorRowHTML).join('')
+ }
+ let timer=0
+ input.oninput=()=>{clearTimeout(timer);timer=setTimeout(draw,90)}
+ toolSel.onchange=draw
+ pills.forEach(p=>{
+  p.onclick=()=>{
+   kind=p.dataset.errKind||''
+   pills.forEach(b=>b.setAttribute('aria-pressed',String(b===p)))
+   draw()
+  }
+ })
+ draw()
+}

@@ -213,7 +213,103 @@ const runFreshGate = async () => {
     await p3.waitForFunction(()=>pathNow==='topic/mechanics'&&document.querySelectorAll('.px-mech-grid a').length===6)
     await p3.goto(base+'#topic/backend')
     await p3.waitForFunction(()=>pathNow==='topic/backend'&&document.querySelectorAll('.px-cat-entry .flow button').length>=4)
-    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length,hybridVerified:true,loaderRetry:scopeHits}))
+    // Phase 5: 오류 메시지 사전 (#errors · #errors/<slug>) + ⌘K 오류 문구 붙여넣기 정규화 매칭
+    await p3.goto(base+'#lexicon')
+    await p3.waitForFunction(()=>pathNow==='lexicon')
+    await p3.click('.px-lex-switch a[href="#errors"]')
+    await p3.waitForFunction(()=>pathNow==='errors'&&window.PX_ERRORS&&document.querySelectorAll('.px-err-row').length>=60)
+    const errTotal=await p3.locator('.px-err-row').count()
+    assert.equal(errTotal,70,'오류 사전 전체 건수 불일치: '+errTotal)
+    await p3.click('[data-err-kind="symptom"]')
+    assert.equal(await p3.locator('.px-err-row').count(),14,'화면 증상 필터 건수 불일치')
+    await p3.click('[data-err-kind=""]')
+    await p3.fill('#errSearch',"Module not found: Can't resolve './src/missing.js'")
+    await p3.waitForSelector('.px-err-row[href="#errors/module-not-found"]')
+    await p3.click('.px-err-row[href="#errors/module-not-found"]')
+    await p3.waitForFunction(()=>pathNow==='errors/module-not-found'&&document.querySelectorAll('.px-cause-item').length>=2)
+    const errCrumbs=await p3.locator('main > .px-crumb li').allTextContents()
+    assert.deepEqual(errCrumbs.slice(0,3),['홈','용어 백과','오류 메시지'],'오류 상세 브레드크럼 오류')
+    const errAskColor=await p3.evaluate(()=>getComputedStyle(document.querySelector('.px-err-ask .px-stage-text')).color)
+    assert.equal(errAskColor,'rgb(230, 240, 251)','오류 AI 질문 스테이지 대비 손상: '+errAskColor)
+    await p3.click('#bar .searchbtn')
+    await p3.fill('#find input',"Module not found: Can't resolve './src/missing.js'")
+    await p3.waitForSelector('#results a[href="#errors/module-not-found"]')
+    await p3.click('#results a[href="#errors/module-not-found"]')
+    await p3.waitForFunction(()=>pathNow==='errors/module-not-found')
+    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length,hybridVerified:true,loaderRetry:scopeHits,errorsVerified:errTotal}))
+  } finally {await browser.close()}
+}
+// ADR-0007 브레이크포인트 ±1px 경계 검증 & WCAG 1.4.4 200% 텍스트 확대 검증
+const runBoundaryAndZoom = async () => {
+  const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']})
+  try {
+    const p = await browser.newPage({viewport:{width:1280,height:800},locale:'ko-KR',reducedMotion:'reduce'})
+    await p.addInitScript(()=>{try{localStorage.setItem('px-guide-level',JSON.stringify('expert'))}catch{}})
+    p.setDefaultTimeout(16500)
+    await p.goto(base+'#topic/basics')
+    await p.waitForFunction(()=>window.PX_RELEASE===true&&pathNow==='topic/basics')
+    await p.evaluate(()=>document.fonts.ready)
+    const checkNoOverflow = async label => {
+      const ov=await p.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth}))
+      assert(ov.sw<=ov.iw+1,`${label} 가로 넘침: scrollWidth=${ov.sw} > innerWidth=${ov.iw}`)
+    }
+    // 폭 경계 479/480
+    await p.setViewportSize({width:479,height:800})
+    await checkNoOverflow('w479')
+    assert(await p.locator('#bar .px-brand-short').isVisible(),'479px 축약 브랜드 미표시')
+    assert(await p.locator('.px-tabs-toggle').isVisible(),'479px 탭 펼치기 미표시')
+    await p.setViewportSize({width:480,height:800})
+    await checkNoOverflow('w480')
+    assert(await p.locator('#bar .px-brand-full').isVisible(),'480px 전체 브랜드 미표시')
+    assert(!(await p.locator('.px-tabs-toggle').isVisible()),'480px 탭 펼치기 잔존')
+    // 폭 경계 767/768
+    await p.setViewportSize({width:767,height:900})
+    await checkNoOverflow('w767')
+    assert(await p.locator('#tabbar').isVisible(),'767px 하단 탭 미표시')
+    await p.setViewportSize({width:768,height:900})
+    await checkNoOverflow('w768')
+    assert(!(await p.locator('#tabbar').isVisible()),'768px 하단 탭 잔존')
+    // 폭 경계 1023/1024
+    await p.setViewportSize({width:1023,height:800})
+    await checkNoOverflow('w1023')
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.getElementById('nav')).position),'fixed','1023px 사이드바 fixed 아님')
+    await p.setViewportSize({width:1024,height:800})
+    await checkNoOverflow('w1024')
+    assert.equal(await p.evaluate(()=>getComputedStyle(document.getElementById('nav')).position),'sticky','1024px 사이드바 sticky 아님')
+    // 폭 경계 1279/1280 (#read/vibe 우측 목차 ↔ 인라인 목차 칩 전환)
+    await p.evaluate(()=>{location.hash='read/vibe'})
+    await p.waitForFunction(()=>pathNow==='read/vibe')
+    await p.setViewportSize({width:1279,height:800})
+    await checkNoOverflow('w1279')
+    assert(await p.locator('.px-inline-toc').isVisible(),'1279px 인라인 목차 미표시')
+    assert(!(await p.locator('.onpage').isVisible()),'1279px 우측 목차 잔존')
+    await p.setViewportSize({width:1280,height:800})
+    await checkNoOverflow('w1280')
+    assert(await p.locator('.onpage').isVisible(),'1280px 우측 목차 미표시')
+    assert(!(await p.locator('.px-inline-toc').isVisible()),'1280px 인라인 목차 잔존')
+    // 높이 경계 479/480/481 (width 844 가로 화면)
+    await p.evaluate(()=>{location.hash='topic/basics'})
+    await p.waitForFunction(()=>pathNow==='topic/basics')
+    for(const h of [479,480,481]){
+      await p.setViewportSize({width:844,height:h})
+      await checkNoOverflow('h'+h)
+      const barH=await p.evaluate(()=>Math.round(document.getElementById('bar').getBoundingClientRect().height))
+      if(h<=480){
+        assert(barH<=50,`844x${h} 가로 바 높이 초과: ${barH}`)
+        assert(!(await p.locator('#tabbar').isVisible()),`844x${h} 하단 탭 숨김 실패`)
+      }else{
+        assert(barH>=54,`844x${h} 기본 바 높이 복귀 실패: ${barH}`)
+      }
+    }
+    // 200% 텍스트 확대 (--px-font-scale: 2) 오버플로 0 검증
+    await p.setViewportSize({width:1280,height:800})
+    await p.evaluate(()=>{document.documentElement.style.setProperty('--px-font-scale','2')})
+    for(const route of ['read/vibe','errors/module-not-found']){
+      await p.evaluate(r=>{location.hash=r},route)
+      await p.waitForFunction(r=>pathNow===r,route)
+      await checkNoOverflow('zoom200-'+route)
+    }
+    console.log(JSON.stringify({name:'boundary-and-zoom200',build,ok:true}))
   } finally {await browser.close()}
 }
 // ADR-0007 필수 추가 뷰포트(320×568 · 844×390 · 1024×768 · 1280×720 · WebKit 844×390) 및 P0 회귀 검증
@@ -290,6 +386,7 @@ const runResponsiveMatrix = async (engine, list) => {
   if(!browsers.length||browsers.includes('chromium')){
     await run(chromium,1440,900)
     await runFreshGate()
+    await runBoundaryAndZoom()
     await runResponsiveMatrix(chromium,[
       {width:320,height:568,mode:'xs320'},
       {width:844,height:390,mode:'land844'},

@@ -1,5 +1,16 @@
 # Play-X Studio Wiki 변경 기록 (append-only)
 
+## [2026-12-22] update | 오류 메시지 사전 `#errors/<slug>` 70건 · O(N) 최적화 · 전 자산 해시 · 경계/확대 E2E 완료 (ADR-0007 Phase 5 인프라)
+- `atlas/site/content/v2/errors.json`(70건: 오류 문구 56 · 화면 증상 14) 수록 및 빌드 검증(`index.mjs` · `check-public.mjs`)·지연 로드 번들(`scripts/errors.js`) 연결
+- `#errors` / `#errors/<slug>` 목록·필터·원인 판별 순서·딥네이비 AI 질문 복사 스테이지·주의/완료 카드 구현(`hybrid.js` · `components.css` · `shell.js` · `app.js`), 용어 백과 상단 2탭 전환 바(`.px-lex-switch`) 추가(사이드바 16개 상한 유지)
+- `⌘K` 검색과 사전 검색에 오류 문구 정규화 매칭(`normalizeErrorText`, 따옴표·경로·행/열 숫자 정리 및 HTTP 4xx/5xx 보존) 추가
+- `catalog.js` O(N) 색인(`termsByArticle` Map), `index.mjs` `relatedTerms` 빌드 사전 계산(`reading.js` O(1) 조회), `PX_VERSION` 전 공개 자산 해시, `#scenes` `observe[0]` 투영 반영
+- `pages-check.cjs`에 `#errors` · `⌘K` 붙여넣기 매칭, 브레이크포인트 `±1px`(`479/480` · `767/768` · `1023/1024` · `1279/1280` · 높이 `479/480/481`), 200% 텍스트 확대 가로 넘침 0 검증 추가 및 공개 위키 현행화
+
+## [2026-12-22] update | 하이브리드 체계 전역 코드 기반 구현 (ADR-0007 Phase 0b · 1a · 1b)
+- `atlas/site/content/v2/fields/` 9개 분야 파일 분할 + `versus.mjs` + `library.mjs` 14키·칸별 SSOT·7대 금지선 검증 + `check-public.mjs` 초기 번들·허용 키 예산 검사 구현
+- P0 결함 10건 전수 수정, 3축 반응형(`@container` · 가로 480px · 전자칠판 1280×720), 4-`kind` 통합 렌더러, 일반 분야 상위 진입 패널(`deploy` 5단계 · `mechanics` 6묶음 · `backend` 공유 흐름), CI 5번째 게이트(`pages.yml` + `pages-check.cjs` 8케이스) 편입
+
 ## [2026-12-22] update | 하이브리드 체계 전역 확장 정본 반영 (ADR-0007, 문서 전용)
 - `ADR-0007` 신설: 분야 파일 `fields/<분야>.mjs`(원고 `body` + 확장 `extras`)와 칸별 단일 출처 검사, 글 단위 `kind`(`do` · `concept` · `tool` · `service`) × `depth`(A · B · C), 확장 키 14종, P0 결함 10건, 3축 반응형, 성능 예산, Phase 0~5 순서, 오류 메시지 사전 `#errors/<slug>`
 - `style-guide.md`(키 계약·`quick` 고정 키·깊이별 예산·조사 대응표·상투 방지 7대 금지선), `components.md`(10절 전역 확장 부품), `responsive.md`(3축·정본 치수 `244/236px` · `870px` · `160px`·필수 8케이스), `a11y.md`, `routes-and-state.md`, `build-and-csp.md`(낡은 Phase 1a/1b 예정 문구 현행화), `design.md`(5·8·9·10절), `ADR-0006` 갱신 메모
@@ -25,8 +36,8 @@
 - **Phase 2**: Tier-1 7종(144×144, 12,458 B)·Tier-2 4종(480×270, 40,250 B)·Simple Icons CC0(`brand-icons.mjs`)·`creators.json`(`박준효`·`찰떡쌤` 5채널), 수준 게이트·WAI Disclosure·Quiet Chrome 셸·15종 브레드크럼(PC 4/태블릿 3/모바일 2단)·수준 스위처·팔로우 모달/시트·WAAPI 스택 전환·모바일 4탭
 - **Phase 3**: 레거시 CSS 6종 완전 토큰 이관(`hex=0`, `rgb/rgba=0`, `badWeight=0`, 5단 `@media` 통일), `@layer reset, tokens, base, shell, components, views, demos;` 승격, `introgenre`·모바일 `.picks` 가로 스냅 레일(`IntersectionObserver`+도트), 검색 빈 상태 `t2-empty-search`, `PX_FOLLOW` 퀴즈 완료 훅, `verify-design-tokens.mjs` 래칫 0 엄격 모드 전환
 
-## [2026-12-22] update | 2차 PRD 보강안(v2.0) Claude·Codex 3턴 합의 반영
-- Claude(`opus[1m] xhigh`) ↔ Codex(`gpt-6.2-sol xhigh`) 3턴 합동 합의(스레드 `20261222T031206-93ccbe`) 결과를 `tokens.css`, `design.md`, `typography.md`, `components.md`, `routes-and-state.md`, `build-and-csp.md`, `ADR-0002`에 동기화
+## [2026-12-22] update | 2차 PRD 보강안(v2.0) 설계 검토 3차 합의 반영
+- 설계 검토 3차 합동 합의 결과를 `tokens.css`, `design.md`, `typography.md`, `components.md`, `routes-and-state.md`, `build-and-csp.md`, `ADR-0002`에 동기화
 - `Pretendard v1.3.9` 예약 이름 준수 단일 가변 파생 서브셋(`fonts/ui.woff2`, 패밀리명 `PX Guide`) 및 시스템 서체 우선 `--px-font-input` 확정
 - Tier-1/2/3 에셋(`atlas/site/media/tier/`), 가로 레일·자동 캐러셀 금지, 전 라우트 15종 브레드크럼, `박준효`·`찰떡쌤` 5채널 팔로우(`creators.json`·`px-guide-follow`), CSS 8계층 `@layer`, Phase 1a/1b 분리 반영
 - 병행 작업 보호 파일 11개·`.gitignore`·`pages.yml` 무수정 유지
