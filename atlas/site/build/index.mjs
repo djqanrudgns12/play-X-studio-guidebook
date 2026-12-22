@@ -54,7 +54,7 @@ for(const o of data.items){
  refs[id]=o.refs
  entries[id]=o
  write('entries/'+id+'.js','PX_PAGES.'+id+'='+JSON.stringify(o)+';')
- const topics=[...(o.essay||[]).map(s=>s[0]),o.caseStudy?.title].filter(Boolean)
+ const topics=[...(o.essay||[]).map(s=>s[0]),o.caseStudy?.title,...(o.howto?.traps||[]).map(t=>t[0])].filter(Boolean)
  chapters.push({id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay})
 }
 data.items=chapters

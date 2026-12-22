@@ -15,6 +15,11 @@ code_refs:
 - `home`, `scenes`, `contents`, `paths`, `saved`, `compare`, `sources`, `lexicon`, `recommend`, `read`, `topic`
 - `shell` 객체에 등록된 키만 정상 라우트로 처리하며 나머지는 `missing`으로 분기합니다.
 
+## 분류 주소 이동 (`#topic/...`)
+- 분류를 옮기거나 합치면 `atlas/site/content/tree.mjs`의 `moved`에 옛 주소와 새 위치를 남깁니다. `movedTopic()`(`catalog.js`)이 옛 소분류 이름과 옛 번호 주소(`#topic/engine/1`)를 모두 새 주소로 바꾸고, 방문 기록은 늘리지 않습니다.
+- `library.mjs`가 이동할 위치가 실제로 있는지 빌드 때 검사하고, `pages-check.cjs`가 옛 주소 전체를 브라우저에서 확인합니다.
+- `px-guide-navClosed`에는 묶음 id(`make` · `game` · `tools` · `publish` · `shelf`)를 저장합니다. 개편 전 값(`quick`, `g0`~`g5`)은 무시됩니다.
+
 ## Phase 1·3 예약 라우트 & 저장소 키
 - `#level`: 수준 재선택 화면
 - `#learn/basic/...`, `#learn/mid/...`: 초·중급자 커리큘럼 네임스페이스 예약

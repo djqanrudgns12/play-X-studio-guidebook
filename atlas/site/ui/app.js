@@ -1,5 +1,5 @@
 'use strict'
-const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목적별 찾기',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',recommend:'상황별 추천'}
+const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목표별 읽기 순서',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',recommend:'상황별 추천'}
 const narrow=matchMedia('(max-width: 1023px)')
 let pathNow='',clean,previousFocus,toastTimer,lastQuery='',entryKey='',navPos=0,sequence=0
 const navClosed=new Set((()=>{const v=readStore('navClosed',[]);return Array.isArray(v)?v:[]})())
@@ -7,10 +7,15 @@ const nav=$('#nav'),main=$('#main'),bar=$('#bar'),modal=$('#find')
 function side(key,c,o,sub){
  const entry=(to,i,title,active,badge='')=>`<a href="#${to}" ${active?'aria-current="page"':''}>${icon(i,18)}<span>${title}</span>${badge}</a>`
  const navSection=(gid,title,body)=>{const open=!navClosed.has(gid);return `<section class="px-nav-group"><button type="button" class="px-nav-group-btn" aria-expanded="${open}" aria-controls="nav-grp-${gid}" data-nav-group="${gid}"><span>${title}</span>${icon('chevron-down',16)}</button><div id="nav-grp-${gid}" class="px-nav-items"${open?'':' hidden'}>${body}</div></section>`}
- nav.innerHTML=`<div class="brand"><a href="#/" data-home>${mark}<span><b>Play-X Studio</b><small>School-X</small></span></a><button aria-label="목차 닫기" data-action="menu">${icon('x')}</button></div><nav aria-label="분야 탐색" class="navlinks"><div class="primary">${entry('home','house','가이드 홈',key==='home')}${entry('compare','columns-2','도구 비교',key==='compare')}</div>${navSection('quick','한눈에 찾기',entry('paths','route','목적별 찾기',key==='paths')+entry('recommend','list-ordered','상황별 추천',key==='recommend')+entry('lexicon','library-big','용어 백과',key==='lexicon'))}${groups.map(([name,a,b],gi)=>navSection('g'+gi,name,cats.slice(a,b).map(d=>{
+ // 고르는 데 쓰는 화면은 따로 모으지 않고, 그 일이 필요한 묶음 안에 둡니다.
+ const extra={
+  make:{after:entry('paths','route','목표별 읽기 순서',key==='paths')},
+  tools:{before:entry('recommend','list-ordered','상황별 추천',key==='recommend')+entry('compare','columns-2','도구 비교',key==='compare')}
+ }
+ nav.innerHTML=`<div class="brand"><a href="#/" data-home>${mark}<span><b>Play-X Studio</b><small>School-X</small></span></a><button aria-label="목차 닫기" data-action="menu">${icon('x')}</button></div><nav aria-label="분야 탐색" class="navlinks"><div class="primary">${entry('home','house','가이드 홈',key==='home')}</div>${groups.slice(0,-1).map(([name,a,b,gid])=>navSection(gid,name,(extra[gid]?.before||'')+cats.slice(a,b).map(d=>{
   const active=c?.id===d.id
-  return `<a href="#topic/${d.id}" ${active?'aria-current="page"':''}>${groupIcon(d)}<span>${d.name}</span>${d.id==='lab'?'<em>준비 중</em>':''}</a>${active?`<div class="subnav">${allSubs(d.id).map((t,i)=>link(route(d,i),t,t===o?.sub||sub===i+1?'current':'')).join('')}</div>`:''}`
- }).join(''))).join('')}<section>${entry('scenes','circle-play','시연 모아 보기',key==='scenes')}</section><section>${entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>')}</section></nav><div class="px-side-foot"><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
+  return `<a href="#topic/${d.id}" ${active?'aria-current="page"':''}>${groupIcon(d)}<span>${d.name}</span></a>${active?`<div class="subnav${d.steps?' is-steps':''}">${allSubs(d.id).map((t,i)=>link(route(d,i),(d.steps?`<i>${i+1}</i>`:'')+`<span>${t}</span>`,t===o?.sub||sub===i+1?'current':'')).join('')}</div>`:''}`
+ }).join('')+(extra[gid]?.after||''))).join('')}${navSection('shelf','자료실',entry('lexicon','library-big','용어 백과',key==='lexicon')+entry('scenes','circle-play','시연 모아 보기',key==='scenes')+entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>'))}</nav><div class="px-side-foot"><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
  const sc=nav.querySelector('nav');sc.scrollTop=navPos
  const current=sc.querySelector('a[aria-current]')
  if(current){const rect=current.getBoundingClientRect();if(rect.bottom>sc.getBoundingClientRect().bottom||rect.top<sc.getBoundingClientRect().top)sc.scrollTop+=rect.top-sc.getBoundingClientRect().top-85}
@@ -26,11 +31,11 @@ function article(o){
  <div class="actions">${e?`<button data-action="deepen" class="soft bright">${icon('book-open-text',17)}심화 읽기</button>`:''}${pair<0?'':link('compare/'+pair+'/'+o.id,icon('columns-2',17)+'비교하기','soft')}${bookmark(o.id,true)}${askChip(o)}<button class="soft copyurl" aria-label="글 주소 복사" data-articlelink>${icon("link",17)}</button></div>
  ${o.archived?'<p class="warning">지원 종료 · 신규 사용 비추천</p>':''}
  ${media&&!['tauri','flutter','deploy'].includes(o.id)?`<div data-rail="시각 자료">${media}${sharedNote(o)}</div>`:""}
- ${o.id==='vibe'?lessonBlock():''}${appDelivery(o)}${deliveryTool(o)}${o.id==='introgenre'?`<div class="genrestrip">${genreItems.map(v=>link('read/'+v.id,image(v.id)+v.name)).join('')}</div>${textAction('topic/genre','장르별 장면')}`:''}
- <div class="prose"><div class="twopoints" data-rail="적용과 제약"><div><h2>${icon('circle-check',19)} ${o.en?'장면 해설':pair>=0?'선택 기준':'적용 사례'}</h2><p>${esc(o.fit)}</p></div><div><h2>${icon('info',19)} ${o.en?'설계할 때 주의점':'제약과 주의점'}</h2><p>${esc(o.risk)}</p></div></div>
+ ${o.id==='vibe'?lessonBlock():''}${appDelivery(o)}${deliveryTool(o)}${o.id==='introgenre'?`<div class="genrestrip">${genreItems.map(v=>link('read/'+v.id,image(v.id)+v.name)).join('')}</div>${textAction('topic/design/genres','장르별 장면')}`:''}
+ <div class="prose">${howtoBlock(o)}<div class="twopoints" data-rail="적용과 제약"><div><h2>${icon('circle-check',19)} ${o.en?'장면 해설':pair>=0?'선택 기준':'적용 사례'}</h2><p>${esc(o.fit)}</p></div><div><h2>${icon('info',19)} ${o.en?'설계할 때 주의점':'제약과 주의점'}</h2><p>${esc(o.risk)}</p></div></div>
  ${galleries[o.id]?link('read/station',image('arrival')+'<span><b>열차의 정차 판정</b><small>같은 GLB로 검토하는 이동과 감지 조건</small></span>'+icon('arrow-right',18),'casejump'):''}
  ${['tauri','flutter','deploy'].includes(o.id)?`<details class="essay" data-rail="구성도"><summary>${icon('layers',18)}<span>${structures[o.id][0]}</span>${icon('chevron-down',16)}</summary>${media}</details>`:''}${connections(o)}${contextualRank(o)}${exampleBlock(o)}${promptCard(o)}${inlineTerms(o)}${studyBlock(o)}${e?`<details class="essay" data-rail="심화 읽기" id="deeper"><summary>${icon('book-open-text',21)} <span>${esc(e.length===1?'심화 · '+e[0][0]:e[0][0])}${e.length>1?' 외 '+(e.length-1)+'개 항목':''}</span>${icon('chevron-down',18)}</summary><div class="essaybody">${e.map(([title,p],i)=>`<section id="section${i}"><h3>${esc(title)}</h3><p>${esc(p)}</p></section>`).join('')}</div></details>`:''}
- <section class="section" data-rail="함께 읽기">${subTitle(o.id==='station'?'엔진별 구현 방식':'함께 읽기')}<div class="related">${next.map(v=>link('read/'+v.id,groupIcon(cat(v.cat))+esc(v.name)+icon('chevron-right',16))).join('')}</div></section>
+ ${stepNav(o)}<section class="section" data-rail="함께 읽기">${subTitle(o.id==='station'?'엔진별 구현 방식':'함께 읽기')}<div class="related">${next.map(v=>link('read/'+v.id,groupIcon(cat(v.cat))+esc(v.name)+icon('chevron-right',16))).join('')}</div></section>
  <details data-rail="근거와 출처" class="essay resources"><summary>${icon('book-open',20)}<span>근거와 참고 자료 · ${o.refs.length}</span>${icon('chevron-down',17)}</summary>${refsHTML(o.refs)}${o.refs.some(r=>r[1].includes('reddit.com'))?'<p class="fine">Reddit은 개별 사용자의 경험을 다룹니다.</p>':''}</details></div></article>`
 }
 function compare(n=0,a,b){
@@ -80,7 +85,10 @@ let revision=0
 async function render(){
  if(location.hash==='#main'){main.focus();return}
  const cycle=++revision
- const path=location.hash==='#/'?'home':location.hash.slice(1)||'home'
+ let path=location.hash==='#/'?'home':location.hash.slice(1)||'home'
+ // 개편 전에 공유된 분류 주소는 새 위치로 바꿔 엽니다.
+ const relocated=movedTopic(path)
+ if(relocated){path=relocated;saveVisit(history.state,'#'+path)}
  let [key,x,y,z]=path.split('/')
  if(pathNow===path&&!main.hasAttribute('aria-busy'))return
  readingMemory.remember();closeUtility(false)
@@ -137,7 +145,7 @@ async function render(){
   return
  }
  const crumb=missing?breadcrumbHTML('lost'):breadcrumbHTML(key,c,o,subgroup(c,y))
- const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},recommend:()=>decisionPage(x),paths:()=>pageIntro('목적별 찾기','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
+ const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},recommend:()=>decisionPage(x),paths:()=>pageIntro('목표별 읽기 순서','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
  main.innerHTML=crumb+(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())
  PX_FOOTER?.sync(key)
  main.className=fault||missing?'lost':o?'reading':key

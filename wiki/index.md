@@ -22,6 +22,7 @@
 - [ADR-0002-typography-and-font-calibration.md](decisions/ADR-0002-typography-and-font-calibration.md) — 서체 유지 및 라이브 교정 선행
 - [ADR-0003-light-first-and-engine-themes.md](decisions/ADR-0003-light-first-and-engine-themes.md) — v1 라이트 전용 출시 및 다크 확장 조건
 - [ADR-0004-beginner-learning-path-and-low-complexity.md](decisions/ADR-0004-beginner-learning-path-and-low-complexity.md) — 초보자 러닝 패스·퀴즈·프롬프트 빌더 저복잡도 설계
+- [ADR-0005-sidebar-by-task.md](decisions/ADR-0005-sidebar-by-task.md) — 사이드바를 하는 일 기준 5묶음·9분야로 재편
 
 ## 운영·스키마
 - [SCHEMA.md](SCHEMA.md) · [log.md](log.md)

@@ -9,7 +9,7 @@ const image=(name,alt='',className='')=>{
 }
 const {cats,items}=DATA
 const {groups,pairs:PAIRS,tracks:TRACKS,choices:CHOICES,galleries}=DATA
-groups.push(['참고',cats.length,cats.length+1])
+groups.push(['참고',cats.length,cats.length+1,'etc'])
 cats.push({id:'lab',name:'실험실',icon:'flask-conical',lead:'분과 공동 과제로 준비합니다.',subs:[]})
 const cat=id=>cats.find(c=>c.id===id)
 const item=id=>items.find(i=>i.id===id)
@@ -17,6 +17,15 @@ const members=c=>items.filter(i=>i.cat===c&&!i.archived)
 const allSubs=c=>cat(c).subs.map(s=>s[1])
 const genreItems=items.filter(o=>o.en)
 const route=(d,i)=>'topic/'+d.id+'/'+d.subs[i][0]
+const movedTopic=path=>{
+ const [key,x,y]=path.split('/')
+ const old=key==='topic'&&Object.hasOwn(DATA.moved,x)?DATA.moved[x]:null
+ if(!old)return ''
+ const now=cat(x),[base,...rest]=old
+ if(now&&(!y||now.subs.some(([slug])=>slug===y)))return ''
+ const to=y?(/^\d+$/.test(y)?rest[y-1]:rest.find(([slug])=>slug===y))?.[1]:base
+ return to?'topic/'+to:now?'':'topic/'+base
+}
 const subgroup=(d,key)=>d?(d.subs.findIndex(([k])=>k===key)+1||(+key>0&&+key<=d.subs.length?+key:0)):0
 
 const conceptIds=['astar','pool','seed','rig','sprites','particles']
@@ -106,11 +115,12 @@ function pathways(){
 function category(c,group){
  if(c.id==='lab')return pageIntro('실험실',c.lead)+`<div class="empty">${icon('flask-conical',32)}<h2>실험실</h2><p>분과원이 직접 만든 실험은 조작 전후의 차이와 재현 방법, 작은 화면과 키보드에서의 동작을 확인한 뒤 수록합니다.</p>${textAction('read/matter','가이드에 수록된 물리 시연 보기')}</div>`
  const subs=allSubs(c.id),pair=PAIRS.findIndex(([,ids])=>ids.some(i=>item(i).cat===c.id))
- return `<div class="category">${pageIntro(c.name,c.lead,pair===-1?'':link('compare/'+pair,icon('columns-2',17)+'비교하기','soft'))}<nav class="tabs smalltabs" aria-label="하위 영역">${['전체',...subs].map((t,i)=>link('topic/'+c.id+(i?'/'+c.subs[i-1][0]:''),t,+group===i?'chosen':'')).join('')}</nav>
+ return `<div class="category">${pageIntro(c.name,c.lead,pair===-1?'':link('compare/'+pair,icon('columns-2',17)+'비교하기','soft'))}<nav class="tabs smalltabs" aria-label="하위 영역">${['전체',...subs].map((t,i)=>link('topic/'+c.id+(i?'/'+c.subs[i-1][0]:''),(i&&c.steps?i+'. ':'')+t,+group===i?'chosen':'')).join('')}</nav>
  ${taskRoute(c,group)}${subs.map((s,i)=>{
  if(+group&&i!==+group-1)return ''
  const subset=members(c.id).filter(o=>o.sub===s)
- return `<section class="section">${subTitle(s,`<small>${subset.length}편</small>`)}${subset[0].en?`<div class="genregrid">${subset.map(o=>link('read/'+o.id,`<div>${image(o.id,o.name+' 원리 시연 정지 화면')}<span>${icon('play',14)} 0:08</span></div><h3>${o.name} <small>${o.en}</small></h3>`)).join('')}</div><p class="fine">원리 시연 정지 화면 · Canvas 2D · Play-X Studio · 2026.12.21</p>`:`<div class="rows">${subset.map(o=>row(o)).join('')}</div>`}</section>`
+ const [,,about,done]=c.subs[i]
+ return `<section class="section">${subTitle((c.steps?`<span class="stepno">${i+1}단계</span>`:'')+s,`<small>${subset.length}편</small>`)}<p class="subabout">${esc(about)}</p>${done?`<p class="subdone">${icon('circle-check',18)}<span><b>다음으로 넘어가는 기준</b> ${esc(done)}</span></p>`:''}${subset[0].en?`<div class="genregrid">${subset.map(o=>link('read/'+o.id,`<div>${image(o.id,o.name+' 원리 시연 정지 화면')}<span>${icon('play',14)} 0:08</span></div><h3>${o.name} <small>${o.en}</small></h3>`)).join('')}</div><p class="fine">원리 시연 정지 화면 · Canvas 2D · Play-X Studio · 2026.12.21</p>`:`<div class="rows">${subset.map(o=>row(o)).join('')}</div>`}</section>`
  }).join('')}</div>`
 }
 function flow(index=0){

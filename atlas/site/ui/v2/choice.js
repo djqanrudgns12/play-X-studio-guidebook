@@ -1,7 +1,7 @@
 'use strict'
 const routeChoices={
- deploy:[0,7,8,9],platform:[3,29,10,11,12,47,48,49],engine:[1,13,35,17,18,28,42],framework:[2,14,19,38,39,43],physics:[15,16,40,41],
- render:[36,37],frontend:[4,33,20,44],backend:[5,34,21,6,22,23,30,27,32,50],cloud:[24,31,25,26,45,46,51]
+ deploy:[0,7,8,9,24,31,25,26,45,46,51],engine:[1,2,14,15,16,13,35,17,18,28,42,19,38,39,43,40,41],
+ platform:[3,29,10,11,12,47,48,49],frontend:[4,33,20,44],backend:[5,34,21,6,22,23,30,27,32,50],art:[36,37]
 }
 const rankLabel=(rows,i)=>{
  const first=rows.findIndex(row=>row[2]===rows[i][2])
@@ -52,7 +52,7 @@ function familyNote(x,y){
  if(!relevant.length)return ''
  return `<section class="conditionCompare"><h3>상황별 선택</h3>${relevant.map(({question,index,rows})=>`<div>${link('recommend/'+index,esc(question)+icon('chevron-right',15),'when')}<div class="duo">${[x,y].map(o=>{const j=rows.findIndex(a=>a[0]===o.id);return `<div><strong>${rankLabel(rows,j)} · ${esc(o.name)}</strong> ${starRow(rows[j][2])}<p>${esc(rows[j][1])}</p></div>`}).join('')}</div></div>`).join('')}${scoreHelp()}</section>`
 }
-const introCards=[['read/vibe','book-open-text','처음 시작하기','동작을 말로 설명하는 법'],['recommend/0','list-ordered','도구 고르기','제작 목적에 따른 순위'],['lexicon','library-big','용어 백과','뜻과 예시, 헷갈리는 차이']]
+const introCards=[['topic/basics','list-checks','바이브 코딩 6단계','만들 것 정하기부터 공개 전 점검까지'],['recommend/0','list-ordered','도구 고르기','제작 목적에 따른 순위'],['lexicon','library-big','용어 백과','뜻과 예시, 헷갈리는 차이']]
 function startLinks(){
  return `<div class="starts">${introCards.map(([path,i,title,sub])=>link(path,icon(i,23)+`<span><b>${title}</b><small>${sub}</small></span>`+icon('chevron-right',16))).join('')}</div>`
 }

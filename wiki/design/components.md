@@ -20,6 +20,7 @@ code_refs:
 
 ## 2. Quiet Chrome 사이드바 & 상단 바
 - 사이드바: 평면 `#F7F7F8` + `1px` 우측 헤어라인 + **모노크롬 Lucide 16/20px 아이콘**(레인보우 색상 제거). 브랜드 하단에 `수준: 전문가 ▾` 칩 배치.
+- 사이드바 구성은 **묶음 5개 · 바로 보이는 항목 16개 이하**입니다(`만드는 순서` · `게임 만들기` · `도구 고르기` · `저장과 공개` · `자료실`). `상황별 추천`과 `도구 비교`처럼 고르는 화면은 따로 모으지 않고 그 일이 필요한 묶음 안에 둡니다. 소분류는 현재 분야만 펼치고, 순서가 있는 분야(`steps`)는 단계 번호를 붙입니다. 분류 기준은 [ADR-0005](../decisions/ADR-0005-sidebar-by-task.md)를 따릅니다.
 - 상단 바: `backdrop-filter: blur(12px)` 반투명 1겹 + `1px` 하단 헤어라인 + 브레드크럼 + `⌘K` 검색 + `질문` + 글자 크기.
 
 ## 3. 히어로 쇼케이스 & 4열 카드
@@ -35,7 +36,7 @@ code_refs:
 
 ## 5. 캐러셀 · 가로 스냅 레일 · 브레드크럼 (실제 라우트 15종)
 - **자동 회전 캐러셀은 전 화면 금지**합니다.
-- **가로 스냅 레일**: `767px` 이하 전문가 홈 커리큘럼 카드와 `introgenre` `.genrestrip`(8항목, `#topic/genre` 연결)에만 허용합니다. 3조건(항목 ≤12개 · 전체 보기 경로 존재 · 다음 항목 12~16% 노출), `IntersectionObserver` 끝 판정(scroll 이벤트 금지), 44px prev/next 버튼(키보드 포커스 접근 허용), ≤5개 mandatory 덱만 6px `aria-hidden` 도트 표시.
+- **가로 스냅 레일**: `767px` 이하 전문가 홈 커리큘럼 카드와 `introgenre` `.genrestrip`(8항목, `#topic/design/genres` 연결)에만 허용합니다. 3조건(항목 ≤12개 · 전체 보기 경로 존재 · 다음 항목 12~16% 노출), `IntersectionObserver` 끝 판정(scroll 이벤트 금지), 44px prev/next 버튼(키보드 포커스 접근 허용), ≤5개 mandatory 덱만 6px `aria-hidden` 도트 표시.
 - **브레드크럼**: `<main>` 맨 위 H1 앞 `<nav aria-label="현재 위치"><ol>` + `aria-current="page"`. 상단 바 `.crumb`는 브랜드로 축소하고 본문 `.subline`은 제거합니다.
   - `#read/{id}`: PC 4단(`홈 › 분야 › 묶음 › 글`) / 태블릿 3단 / 모바일 2단. `#read/legacy`: `홈 › 전체 목차 › 지원 종료 기록`. `#lexicon/{term}`: `홈 › 용어 백과`.
   - CSS `data-depth`로 리사이즈 재렌더 없이 절삭하며, 현재 항목 한 줄 ellipsis 예외는 본문 H1에 동일 전체 제목이 보일 때만 허용합니다.
