@@ -90,14 +90,21 @@
   /* 상태색 */
   --px-success: var(--px-raw-green-700);
   --px-success-soft: var(--px-raw-green-50);
+  --px-success-border: rgba(15, 123, 88, 0.22);
   --px-warning: var(--px-raw-amber-700);
   --px-warning-soft: var(--px-raw-amber-50);
+  --px-warning-border: rgba(178, 94, 9, 0.24);
   --px-danger: var(--px-raw-red-700);
   --px-danger-soft: var(--px-raw-red-50);
+  --px-danger-border: rgba(201, 55, 44, 0.22);
 
   /* 시연 · 도해 · 다크 스테이지 시맨틱 토큰 (Phase 3 전면 이관용) */
   --px-surface-tint: #f2f6fc;
   --px-surface-stage: #122036;
+  --px-surface-stage-bar: #192b47;
+  --px-surface-stage-line: rgba(255, 255, 255, 0.1);
+  --px-surface-stage-btn: rgba(255, 255, 255, 0.08);
+  --px-surface-stage-btn-hover: rgba(255, 255, 255, 0.16);
   --px-surface-stage-alt: #101932;
   --px-surface-stage-sky: #90cdd7;
   --px-surface-stage-deep: #0c3858;

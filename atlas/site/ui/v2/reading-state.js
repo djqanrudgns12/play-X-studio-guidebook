@@ -1,5 +1,13 @@
 'use strict'
 // 방문 키는 뒤로/앞으로 이동에, 글 ID는 목차 재진입과 새 탭에 사용합니다.
+const progressStore=(()=>{
+ const read=()=>{const d=readStore('progress',null);return d&&d.v===1&&d.items&&typeof d.items==='object'?d:{v:1,items:{}}}
+ const hash=list=>{let h=2166136261;const s=list.join('|');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+ const get=(id,list)=>{const d=read(),cur=d.items[id],h=hash(list);return cur&&cur.h===h&&Array.isArray(cur.c)?cur.c.filter(n=>Number.isInteger(n)&&n>=0&&n<list.length):[]}
+ const set=(id,list,checked)=>{const d=read();d.items[id]={h:hash(list),c:[...new Set(checked)].sort((a,b)=>a-b)};return saveStore('progress',d)}
+ const clear=()=>saveStore('progress',{v:1,items:{}})
+ return {get,set,clear}
+})()
 const readingMemory=(()=>{
  const visits=new Map()
  let recent=readStore('recentV2',[])
@@ -42,7 +50,7 @@ const readingMemory=(()=>{
   const r=recent[0]
   return r?link(r.path,icon('rotate-ccw-clock',16)+'<span>이어 읽기　<b>'+esc(item(r.path.slice(5)).name)+'</b></span>'+icon('arrow-right',16),'resume'):''
  }
- const clear=()=>{ignoredKey=entryKey;clearTimeout(timer);recent=[];visits.clear();saveStore('recentV2',[]);document.querySelectorAll('.resume').forEach(n=>n.remove())}
+ const clear=()=>{ignoredKey=entryKey;clearTimeout(timer);recent=[];visits.clear();saveStore('recentV2',[]);progressStore.clear();document.querySelectorAll('.resume').forEach(n=>n.remove())}
  function schedule(){clearTimeout(timer);timer=setTimeout(remember,180)}
  window.addEventListener('pagehide',remember)
  window.addEventListener('scroll',schedule,{passive:true})

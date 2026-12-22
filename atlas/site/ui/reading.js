@@ -11,7 +11,7 @@ const termGroupIcon=name=>(termIconCache||(termIconCache={'바이브코딩·AI':
 const lexiconGroups=()=>DATA.termGroups||[...new Set(DATA.terms.map(t=>t.group))].map(name=>({name,subs:[...new Set(DATA.terms.filter(t=>t.group===name).map(t=>t.sub))]}))
 const topicsFor=(entry)=>{
  const matches=DATA.terms.filter(t=>t.id===entry.id)
- const context=[entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' ')
+ const context=stripMarkup([entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' '))
  for(const t of DATA.terms){
   if(matches.includes(t)||t.term.length<2||(t.star||3)<3)continue
   if(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
@@ -24,7 +24,7 @@ const topicsFor=(entry)=>{
 function inlineTerms(o){
  const selected=topicsFor(o)
  if(!selected.length)return ''
- return `<div class="definitions" data-rail="핵심 용어"><h2>핵심 용어</h2>${selected.map(t=>termLine(t,o.id)).join('')}</div>`
+ return `<div class="definitions"${o.extras?'':' data-rail="핵심 용어"'}><h2>핵심 용어</h2>${selected.map(t=>termLine(t,o.id)).join('')}</div>`
 }
 function termLine(t,id=''){
  return `<details class="term" data-term="${esc(t.term)}" data-from="${esc(id)}"><summary><b>${esc(t.term)}</b><span>${esc(t.ko)}</span><span class="tmeta">${termStars(t.star)}${eraTag(t.era)}</span><em>${esc(t.short||'')}</em>${icon('chevron-down',16)}</summary>${window.PX_LEXICON?termBody(t,id):'<div class="termBody" data-pending><p class="fine">설명을 불러오는 중입니다.</p></div>'}</details>`
@@ -164,6 +164,7 @@ function mountReader(entry){
 function howtoBlock(o){
  const h=o.howto
  if(!h)return ''
+ if(o.extras&&typeof renderHybridHowto==='function')return renderHybridHowto(o)
  return `<section class="howto" data-rail="하는 순서"><h2>${icon('list-checks',20)} 하는 순서</h2><ol>${h.steps.map(([title,text])=>`<li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ol><p class="howdone">${icon('circle-check',20)}<span><b>다 됐는지 확인</b>${esc(h.done)}</span></p></section>${h.traps.length?`<section class="traps" data-rail="막힐 때"><h2>${icon('life-buoy',20)} 막힐 때</h2>${h.traps.map(([title,text])=>`<div><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`).join('')}</section>`:''}`
 }
 function stepNav(o){

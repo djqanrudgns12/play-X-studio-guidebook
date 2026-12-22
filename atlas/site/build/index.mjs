@@ -20,7 +20,7 @@ const preview=process.argv.includes('--draft')&&!release
 const include=(p,def)=>preview&&!fs.existsSync(p)?def:read(p)
 const data=assemble(),icons={},art={},widths={},chapters=[],entries={},refs={}
 const target='es2020',compiler={charset:'utf8',target,minify:true,legalComments:'inline'}
-const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/plates','v2/follow','v2/footer','v2/shell','app','v2/reading-state','v2/ask'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
+const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/hybrid','v2/plates','v2/follow','v2/footer','v2/shell','app','v2/reading-state','v2/ask'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
 const extra=json('site/content/fieldnotes.json'),terms=JSON.parse(include('site/content/v2/terms.json',read('site/content/lexicon.json')))
 const practice=JSON.parse(include('site/content/v2/practice.json','{}'))
 const termGroups=JSON.parse(include('site/content/v2/lexicon-groups.json','[]'))
@@ -55,7 +55,7 @@ for(const o of data.items){
  entries[id]=o
  write('entries/'+id+'.js','PX_PAGES.'+id+'='+JSON.stringify(o)+';')
  const topics=[...(o.essay||[]).map(s=>s[0]),o.caseStudy?.title,...(o.howto?.traps||[]).map(t=>t[0])].filter(Boolean)
- chapters.push({id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay})
+ chapters.push({id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay,badge:o.extras?.badge||''})
 }
 data.items=chapters
 // 목록과 검색에 쓰는 요약만 첫 화면에 싣고, 뜻·예시·차이·요청 문장은 용어를 펼칠 때 lexicon.js로 받습니다.
@@ -118,7 +118,7 @@ if(fs.existsSync(tierDir)){
   art[key]=dest
  }
 }
-const iconNames=new Set([...data.cats.map(c=>c.icon),'users','flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
+const iconNames=new Set([...data.cats.map(c=>c.icon),'users','flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files','wrench','send','shield-check','circle-x','stethoscope','terminal','refresh-cw','sliders-horizontal','file-check','life-buoy','sparkles',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
 for(const name of iconNames){
  const f='node_modules/lucide/dist/esm/icons/'+name+'.mjs'
  const list=(await import(pathToFileURL(path.resolve(f)).href)).default

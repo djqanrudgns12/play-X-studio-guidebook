@@ -15,7 +15,7 @@
 - [build-and-csp.md](architecture/build-and-csp.md) — 정적 빌드·`check-public`·CSP·`PX_VERSION` 캐시 버그 메모
 
 ## 콘텐츠 (`wiki/content/`)
-- [style-guide.md](content/style-guide.md) — 합쇼체·짧은 문장·표기 일관성 규칙
+- [style-guide.md](content/style-guide.md) — 합쇼체·강조/Plain-Only 계약·`extras.mjs` 오버레이·4트랙 작성 규약
 
 ## 의사결정 (`wiki/decisions/`)
 - [ADR-0001-level-gate-and-deeplinks.md](decisions/ADR-0001-level-gate-and-deeplinks.md) — 3단계 수준 게이트와 기존 딥링크 공존
@@ -23,6 +23,7 @@
 - [ADR-0003-light-first-and-engine-themes.md](decisions/ADR-0003-light-first-and-engine-themes.md) — v1 라이트 전용 출시 및 다크 확장 조건
 - [ADR-0004-beginner-learning-path-and-low-complexity.md](decisions/ADR-0004-beginner-learning-path-and-low-complexity.md) — 초보자 러닝 패스·퀴즈·프롬프트 빌더 저복잡도 설계
 - [ADR-0005-sidebar-by-task.md](decisions/ADR-0005-sidebar-by-task.md) — 사이드바를 하는 일 기준 5묶음·9분야로 재편
+- [ADR-0006-hybrid-presentation-and-style-system.md](decisions/ADR-0006-hybrid-presentation-and-style-system.md) — 토스페이먼츠 Clarity × Stripe 스펙 × 클리닉 하이브리드 소개 체계
 
 ## 운영·스키마
 - [SCHEMA.md](SCHEMA.md) · [log.md](log.md)

@@ -24,18 +24,22 @@ function side(key,c,o,sub){
 function article(o){
  const e=o.essay,group=cat(o.cat),next=o.next.map(item)
  const pair=PAIRS.findIndex(([,ids])=>ids.includes(o.id))
+ const hasHybrid=!!(o.extras&&typeof renderHybridArticleHead==='function')
  const media=o.id==='vibe'?'':conceptIds.includes(o.id)?window.PX_CONCEPTS?.html(o.id)||visualFallback(o):nativeStage(o)|| (o.id==='serverapi'?flow():galleries[o.id]?galleryHTML(o.id):o.id==='station'?trainHTML():stageHTML(o))
- return `<article>
+ const hybridHead=hasHybrid?renderHybridArticleHead(o):''
+ const hybridPromptHide=hasHybrid&&(o.extras.clinic||o.extras.builder)
+ return `<article${hasHybrid?' class="px-hybrid-article"':''}>
  
  ${pageIntro(o.name,o.lead)}${shortTerms(o)}
  <div class="actions">${e?`<button data-action="deepen" class="soft bright">${icon('book-open-text',17)}심화 읽기</button>`:''}${pair<0?'':link('compare/'+pair+'/'+o.id,icon('columns-2',17)+'비교하기','soft')}${bookmark(o.id,true)}${askChip(o)}<button class="soft copyurl" aria-label="글 주소 복사" data-articlelink>${icon("link",17)}</button></div>
  ${o.archived?'<p class="warning">지원 종료 · 신규 사용 비추천</p>':''}
+ ${hybridHead}
  ${media&&!['tauri','flutter','deploy'].includes(o.id)?`<div data-rail="시각 자료">${media}${sharedNote(o)}</div>`:""}
- ${o.id==='vibe'?lessonBlock():''}${appDelivery(o)}${deliveryTool(o)}${o.id==='introgenre'?`<div class="genrestrip">${genreItems.map(v=>link('read/'+v.id,image(v.id)+v.name)).join('')}</div>${textAction('topic/design/genres','장르별 장면')}`:''}
- <div class="prose">${howtoBlock(o)}<div class="twopoints" data-rail="적용과 제약"><div><h2>${icon('circle-check',19)} ${o.en?'장면 해설':pair>=0?'선택 기준':'적용 사례'}</h2><p>${esc(o.fit)}</p></div><div><h2>${icon('info',19)} ${o.en?'설계할 때 주의점':'제약과 주의점'}</h2><p>${esc(o.risk)}</p></div></div>
+ ${!hasHybrid&&o.id==='vibe'?lessonBlock():''}${appDelivery(o)}${deliveryTool(o)}${o.id==='introgenre'?`<div class="genrestrip">${genreItems.map(v=>link('read/'+v.id,image(v.id)+v.name)).join('')}</div>${textAction('topic/design/genres','장르별 장면')}`:''}
+ <div class="prose">${howtoBlock(o)}${hasHybrid?'':`<div class="twopoints" data-rail="적용과 제약"><div><h2>${icon('circle-check',19)} ${o.en?'장면 해설':pair>=0?'선택 기준':'적용 사례'}</h2><p>${esc(o.fit)}</p></div><div><h2>${icon('info',19)} ${o.en?'설계할 때 주의점':'제약과 주의점'}</h2><p>${esc(o.risk)}</p></div></div>`}
  ${galleries[o.id]?link('read/station',image('arrival')+'<span><b>열차의 정차 판정</b><small>같은 GLB로 검토하는 이동과 감지 조건</small></span>'+icon('arrow-right',18),'casejump'):''}
- ${['tauri','flutter','deploy'].includes(o.id)?`<details class="essay" data-rail="구성도"><summary>${icon('layers',18)}<span>${structures[o.id][0]}</span>${icon('chevron-down',16)}</summary>${media}</details>`:''}${connections(o)}${contextualRank(o)}${exampleBlock(o)}${promptCard(o)}${inlineTerms(o)}${studyBlock(o)}${e?`<details class="essay" data-rail="심화 읽기" id="deeper"><summary>${icon('book-open-text',21)} <span>${esc(e.length===1?'심화 · '+e[0][0]:e[0][0])}${e.length>1?' 외 '+(e.length-1)+'개 항목':''}</span>${icon('chevron-down',18)}</summary><div class="essaybody">${e.map(([title,p],i)=>`<section id="section${i}"><h3>${esc(title)}</h3><p>${esc(p)}</p></section>`).join('')}</div></details>`:''}
- ${stepNav(o)}<section class="section" data-rail="함께 읽기">${subTitle(o.id==='station'?'엔진별 구현 방식':'함께 읽기')}<div class="related">${next.map(v=>link('read/'+v.id,groupIcon(cat(v.cat))+esc(v.name)+icon('chevron-right',16))).join('')}</div></section>
+ ${['tauri','flutter','deploy'].includes(o.id)?`<details class="essay" data-rail="구성도"><summary>${icon('layers',18)}<span>${structures[o.id][0]}</span>${icon('chevron-down',16)}</summary>${media}</details>`:''}${connections(o)}${contextualRank(o)}${exampleBlock(o)}${hybridPromptHide?'':hasHybrid&&typeof renderHybridPrompt==='function'?renderHybridPrompt(o):promptCard(o)}${inlineTerms(o)}${studyBlock(o)}${e?`<details class="essay"${hasHybrid&&!hybridPromptHide?'':' data-rail="심화 읽기"'} id="deeper"><summary>${icon('book-open-text',21)} <span>${esc(e.length===1?'심화 · '+e[0][0]:e[0][0])}${e.length>1?' 외 '+(e.length-1)+'개 항목':''}</span>${icon('chevron-down',18)}</summary><div class="essaybody">${e.map(([title,p],i)=>`<section id="section${i}"><h3>${esc(title)}</h3><p>${rich(p)}</p></section>`).join('')}</div></details>`:''}
+ ${stepNav(o)}<section class="section"${hasHybrid?'':' data-rail="함께 읽기"'}>${subTitle(o.id==='station'?'엔진별 구현 방식':'함께 읽기')}<div class="related">${next.map(v=>link('read/'+v.id,groupIcon(cat(v.cat))+esc(v.name)+icon('chevron-right',16))).join('')}</div></section>
  <details data-rail="근거와 출처" class="essay resources"><summary>${icon('book-open',20)}<span>근거와 참고 자료 · ${o.refs.length}</span>${icon('chevron-down',17)}</summary>${refsHTML(o.refs)}${o.refs.some(r=>r[1].includes('reddit.com'))?'<p class="fine">Reddit은 개별 사용자의 경험을 다룹니다.</p>':''}</details></div></article>`
 }
 function compare(n=0,a,b){
@@ -159,6 +163,7 @@ async function render(){
  mountDelivery()
  mountAppDelivery()
  mountLesson()
+ if(typeof mountHybrid==='function')mountHybrid(o,c)
  const compareSelect=$('#family')
  if(compareSelect)compareSelect.onchange=()=>location.hash='compare/'+compareSelect.value
  for(const sel of [$('#first'),$('#second')].filter(Boolean))sel.onchange=()=>{
@@ -277,9 +282,12 @@ document.addEventListener('click',async e=>{
   const node=$('#deeper');node.open=true;node.querySelector('summary').focus({preventScroll:true});node.scrollIntoView({block:'start'})
  }
  if(action==='copy'){
+  const explicit=b.dataset.copyText
   const p=b.parentElement.querySelector('p')
-  try{await navigator.clipboard.writeText(p.textContent.slice(1,-1));say('문장을 복사했습니다')}
-  catch{const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);say('자동 복사가 제한되어 문장을 선택했습니다.')}
+  const text=explicit!=null?explicit:p?p.textContent.slice(1,-1):''
+  if(!text)return
+  try{await navigator.clipboard.writeText(text);say('문장을 복사했습니다')}
+  catch{if(p){const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r)}say('자동 복사가 제한되어 문장을 선택했습니다.')}
  }
 })
 $('#veil').onclick=()=>drawer(false)

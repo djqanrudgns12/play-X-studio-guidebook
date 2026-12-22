@@ -69,7 +69,7 @@ async function openAsk(focus,question=''){
   try{
    const pages=await Promise.all(ids.map(PX_LOAD.article))
    if(!form.isConnected||inference!==ctrl){if(history.includes(turn))history.splice(history.indexOf(turn),1);return}
-   const excerpts=pages.map(o=>[o.name,o.lead,o.howto&&'순서: '+o.howto.steps.map(s=>s[0]).join(' → '),o.fit,o.risk,o.practice?.answer,o.practice?.prompt||o.prompt||o.project?.prompt].filter(Boolean).join(' ').slice(0,440))
+   const excerpts=pages.map(o=>stripMarkup([o.name,o.lead,o.howto&&'순서: '+o.howto.steps.map(s=>s[0]).join(' → '),o.fit,o.risk,o.practice?.answer,o.practice?.prompt||o.prompt||o.project?.prompt].filter(Boolean).join(' ')).slice(0,440))
    const concept=term?(f=>[f.term,f.meaning||f.short,f.example,f.contrast].filter(Boolean).join(' '))(termFull(term)):''
    const scenario=main.querySelector('.rank')?.dataset.selected
    const rank=scenario?CHOICES[scenario]:null

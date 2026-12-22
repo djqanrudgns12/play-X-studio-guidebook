@@ -7,6 +7,7 @@ code_refs:
   - atlas/site/ui/app.js
   - atlas/site/ui/tokens.css
   - atlas/site/ui/v2/footer.js
+  - atlas/site/ui/v2/hybrid.js
   - atlas/site/ui/v2/components.css
   - atlas/site/ui/v2/shell.css
 ---
@@ -62,3 +63,14 @@ code_refs:
 - **시각·토큰 규격**: 모든 색상은 `tokens.css`의 `--px-footer-*` 시맨틱 토큰으로 관리합니다(래칫 0). 최하단 별도 바를 제거한 단일 수평 아키텍처(데스크톱 `≤220px`)와 좌측 정렬 이중 `SCHOOL-X` 워터마크(기본 `0.8~5.6%` 페이드 + 포인터 스포트라이트 범위 미세 각성)를 사용합니다.
 - **풀인터랙티브 (`site/ui/v2/footer.js`)**: 포인터 스포트라이트(rAF 지수 감쇠, `hover: hover`·`pointer: fine` 한정, `IntersectionObserver` 오프스크린 정지, `prefers-reduced-motion` 정적 폴백), 제작자 아이콘 호버·포커스 시 라이브 핸들 리드아웃(`박준효` · `찰떡쌤`), 실시간 읽기 진행률 링 내장 맨 위로 버튼, 원클릭 현재 주소 복사 및 `say()` 토스트를 제공합니다.
 - **모바일 압축 마감**: `≤767px`에서는 상단 1행(브랜드 ↔ 진행률 링) + 2열 컴팩트 벤토 제작자 그리드(`@container (max-width: 316px)`에서 초슬림 1열 가로 행 전환) + 하단 1행 액션·판권으로 구성하고, 고정 4탭 하단 여백을 `#siteFooter`에서 흡수합니다.
+
+## 9. 하이브리드 절차·클리닉·조립기·확인표 컴포넌트 (`site/ui/v2/hybrid.js`)
+- **적용 원칙**: 토스페이먼츠 Clarity(여백·1겹 표면·광학 좌측 정렬 0px 오차) + Stripe 결정 스펙 + Before/After 클리닉을 결합합니다. 중첩 테두리를 금지하고, 상세 배경과 데이터 계약은 [ADR-0006](../decisions/ADR-0006-hybrid-presentation-and-style-system.md)과 [style-guide.md](../content/style-guide.md)를 따릅니다.
+- **상위 절차 화면 (`.px-step-cat`)**: 6단계 점프 레일(`.px-step-rail`) + 증상 진단 바(`.px-triage`, 6개 증상 선택 시 원인·지금 할 일·추천 글 링크 즉시 갱신) + 토스 스타일 세로 번호 스파인(`.px-step-spine`) + 통과 기준(`.px-step-gate`) + Stripe 2열(`>=1280px`)/1열 행 목록(`.px-step-rows`).
+- **본문 확장 블록**:
+  - **한눈에 보기 (`.px-q3`)**: 예상 소요 · 준비물 · 끝나면 남는 것 3항목 평면 분할 바.
+  - **실전 클리닉 (`.px-clinic`)**: 밑줄 탭(`.px-utabs`) + 1겹 헤어라인 50:50 분할(`모호한 시도` vs `조건을 보탠 요청`) + 딥네이비 복사 스테이지(`.px-stage-code`, `--px-surface-stage` 배경 + `--px-text-on-dark` 14.3:1 대비).
+  - **칩 조립 빌더 (`.px-builder`)**: `request` 5요소 · `debug` 4요소 칩 토글(`aria-pressed`), 자유 입력칸 없이 실시간 누락 진단(`.px-bdiag`)과 조립 문장 원클릭 복사.
+  - **판단·비교표 (`.px-spec`)**: 클리닉 미사용 6편의 3열 헤어라인 표(`<=767px`에서는 `data-col` 기반 세로 카드 전환).
+  - **실행 완료 확인표 (`.px-checklist`)**: `playcheck` · `safecheck` · `handoff`용 진행 막대(`transform: scaleX`) + 체크 행(`role="checkbox"`) + `px-guide-progress` 로컬 저장 + 초기화 버튼.
+  - **막힐 때 트러블슈터 (`.px-traps`)**: 네이티브 `<details class="px-trap">`(높이 애니메이션 0) 내부에 원인(`--px-warning-soft` + `--px-text-primary` AA 대비)·바로 푸는 방법·관련 글 링크를 2열 배치합니다.
