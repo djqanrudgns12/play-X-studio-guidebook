@@ -9,8 +9,10 @@ export function keyTerms(entry,terms){
  // pass·static·let처럼 소문자 한 낱말인 문법 용어는 보통 낱말과 겹치므로, 글에서 코드로 적었을 때만 잇습니다.
  const raw=[entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' ')].join(' ')
  const keyword=t=>t.group==='프로그래밍 기초'&&/^[a-z]+$/.test(t.term)
+ // '프레임워크' 안의 '프레임'을 게임 용어 Frame으로 잇지 않습니다.
+ const korean=context.replace(/프레임워크/g,'')
  const named=t=>t.term.length>1&&(!keyword(t)||raw.includes('`'+t.term+'`'))&&(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
-  ||(t.ko.length>1&&context.includes(t.ko)))
+  ||(t.ko.length>1&&korean.includes(t.ko)))
  const said=new Set(terms.filter(named))
  for(const t of said)if(t.id!==entry.id&&star(t)>=3)matches.push(t)
  const field=area[entry.cat+'/'+entry.slug]||area[entry.cat]
