@@ -10,7 +10,7 @@ request | Prompt | Constraint | Output Format | Few-shot Prompting | Prompt Engi
 prototype | Prototype | MVP | AI Prototyping | Playtest | Iteration
 slice | Plan Mode | Commit | Iteration | MoSCoW | Diff Review
 showing | Vision Model | Wireframe | Mockup | Design Mode | Canvases
-playcheck | Acceptance Criteria | Verification Loop | Regression | Playtest | AI Slop
+playcheck | Acceptance Criteria | Test Case | Manual Test | Regression | Playtest
 diffcheck | Diff Review | git diff | Overengineering | Regression | Agent Review
 debug | DevTools | Console | Repro | Breakpoint | Network Tab
 stuck | Repro | Checkpoint / Rewind | Context Window | Hallucination | /clear
@@ -18,22 +18,22 @@ git | Git | Commit | Checkpoint / Rewind | Branch | GitHub
 safecheck | Personal Information | API Key Leak | Secret Management | Data Minimization | Parental Consent
 handoff | README | Changelog | Commit | /export | Context Window
 introgenre | Core Loop | Platformer | Tower Defense | Roguelike | Turn-based
-loop | Core Loop | Win Condition | Reward Loop | Difficulty Curve | Game Balance
+loop | Core Loop | Win Condition | Lose Condition | Reward Loop | Difficulty Curve
 platformer | Platformer | Level Design | Checkpoint | Coyote Time | Tilemap
-racing | Friction | Checkpoint | Collision Response | Camera Follow | Delta Time
-rhythm | Rhythm Game | Latency | Input Buffer | AudioContext | BGM
-shooter | Projectile | Cooldown | Hitbox / Hurtbox | Health / Damage System | Object Pool
+racing | Racing Game | Checkpoint | Friction | Camera Follow | Delta Time
+rhythm | Rhythm Game | Audio Latency | Input Buffer | AudioContext | BGM
+shooter | Shooter | Projectile | Cooldown | Hitbox / Hurtbox | Object Pool
 roguelike | Roguelike | RNG | Loot Table | Procedural Generation | Seed
 defense | Tower Defense | Wave | Spawn | Pathfinding | Game Balance
-strategy | Turn-based | FSM | Game Balance | AI NPC | Tilemap
-puzzle | Hint System | Clue | Win Condition | Level Design | Difficulty Curve
+strategy | Strategy Game | Turn-based | FSM | Game Balance | Tilemap
+puzzle | Puzzle Game | Hint System | Clue | Win Condition | Difficulty Curve
 topdown | Top-down | Vector | Camera Follow | Tilemap | CharacterBody2D
 iso | Isometric | Orthographic | Y-Sort | Tilemap | Coordinate System
 follow | Camera Follow | Camera Bounds | Interpolation | Dead Zone | Cinemachine
 depth | Y-Sort | Z-Buffer | Sorting Layer | setDepth() | Sprite
 billboard | Billboard | Sprite | Camera | Alpha Clipping | LOD
-pointer | Pointer Event | Touch Target | Input Mapping | setPointerCapture() | touch-action
-jump | Coyote Time | Input Buffer | Variable Jump Height | Gravity | Game Feel
+pointer | Pointer Event | Touch Target | Multi-touch | setPointerCapture() | touch-action
+jump | Coyote Time | Input Buffer | Variable Jump Height | Double Jump | Gravity
 body | Rigid Body | Collider | Kinematic Body | Static Body | Gravity
 collision | Trigger | Collider | Collision Layer / Mask | Hitbox / Hurtbox | AABB
 joint | Joint | Rigid Body | Restitution | Ragdoll | Physics Material
@@ -43,7 +43,7 @@ astar | A* | Pathfinding | NavMesh | Tilemap | BFS / DFS
 wave | Wave | Spawn | Difficulty Curve | Game Balance | Object Pool
 seed | Seed | Procedural Generation | RNG | Perlin Noise | Chunk
 feedback | Game Feel | Game Juice | Screen Shake | Hit Stop | Reduced Motion
-scoring | High Score | Combo | Leaderboard | localStorage | Collectible
+scoring | Score | High Score | Combo | Leaderboard | Collectible
 pool | Object Pool | Garbage Collection Spike | Scratch Clone | Instantiate() | Frame Drop
 raster | Raster | PNG | JPEG | WebP / AVIF | Alpha Channel
 svg | SVG | Vector Graphics | Raster | PNG | Lottie
@@ -65,7 +65,7 @@ stateanim | Animation State Machine | Animation Clip | Blend Tree | Crossfade | 
 audio | SFX | BGM | Autoplay Policy | AudioContext | Audio Sprite
 kenney | CC0 | Attribution | Sprite Sheet | SFX | License
 freesound | CC0 | CC BY | CC BY-NC | Attribution | SFX
-hangulfont | Font License | SIL OFL | Font Loading | CDN | Unicode
+hangulfont | Font License | SIL OFL | Subset Font | Font Loading | Unicode
 canvas | Canvas 2D | DPR | requestAnimationFrame | Blend Mode | ResizeObserver
 webgl | WebGL | GPU | GLSL | WebGLRenderer | webglcontextlost
 webgpu | WebGPU | WGSL | WebGL | GPU | Shader
@@ -87,29 +87,29 @@ kaplay | Component | Scene | Collider | Phaser | JavaScript
 three | Three.js | Scene Graph | WebGLRenderer | Camera | Material
 babylon | Inspector | WebGL | WebGPU | Scene | GLB
 playcanvas | Hierarchy | WebGL | Component | GLB | Three.js
-reactthreefiber | React Three Fiber | Three.js | React | Component | Scene Graph
+reactthreefiber | React Three Fiber | Three.js | React | UI Component | Scene Graph
 defold | Lua | Game Engine | Build Target | Scene | Sprite
 cocos | Game Engine | TypeScript | Prefab | Build Target | Node
-renpy | Dialogue System | Save / Load | Python | Script | Build Target
+renpy | Visual Novel | Dialogue System | Branching / Ending | Save / Load | Python
 pygame | Python | Game Loop | Sprite | FPS | if __name__ == "__main__"
-twine | Dialogue System | Variable | HTML | CSS | if / else
+twine | Branching / Ending | Dialogue System | Variable | HTML | if / else
 arcade | Arcade Physics | AABB | Collider | setBounce() | setImmovable()
 matter | Matter.js | Rigid Body | Restitution | Friction | Tunneling
-box2d | Rigid Body | Fixed Timestep | Collider | Joint | Friction
+box2d | Physics Engine | Rigid Body | Fixed Timestep | Collider | Joint
 rapier | Rigid Body | Deterministic Physics | WebAssembly | Collider | Raycast
 webui | HTML | CSS | DOM | JavaScript | DOM Event
 responsive | Responsive Design | Media Query | Viewport | Touch Target | Orientation
 motionpref | Reduced Motion | matchMedia() | Three Flashes | Accessibility | CSS Animation
 tailwind | Tailwind CSS | Utility-first CSS | @theme | @layer | CSS Variables
-react | React | Component | State | Props | Re-render
+react | React | UI Component | State | Props | Re-render
 vue | Vue | Reactivity | Composition API | Directive | Template Syntax
-svelte | Svelte | Reactivity | Component | Compiler | State
-angular | TypeScript | Component | Dependency Injection | Template Syntax | Directive
+svelte | Svelte | Reactivity | UI Component | Compiler | State
+angular | TypeScript | UI Component | Dependency Injection | Template Syntax | Directive
 htmx | HTML | Attribute | AJAX | CDN | SSR
 shadcn | shadcn/ui | Radix UI | Tailwind CSS | dialog | Accessibility
 zustand | Zustand | Global State | State | Re-render | React
 motion | Motion | GSAP | CSS Transition | Reduced Motion | Spring Animation
-astro | Islands Architecture | SSG | Hydration | MPA | Component
+astro | Astro | Islands Architecture | SSG | Hydration | MPA
 nextjs | Next.js | App Router | React Server Components | SSR | Server Actions
 nuxt | Vue | SSR | File-based Routing | SSG | Hydration
 sveltekit | Svelte | SSR | File-based Routing | SSG | Vite
@@ -119,7 +119,7 @@ sentry | Sentry | Source Map | Breadcrumbs | Error Rate | Data Masking
 vite | Vite | Dev Server | HMR | Build | import.meta.env
 typescript | TypeScript | Type Annotation | tsconfig.json | any | Type Check
 rust | Rust | WebAssembly | Compiler | Result Type | Tauri
-appbuilder | Vibe Coding | AI Prototyping | Web App | GitHub | AI Credits
+appbuilder | Lovable | Bolt | v0 | Replit | AI Prototyping
 tauri | Tauri | WebView | Rust | Installer | Code Signing
 electron | Electron | Auto Update | Code Signing | Installer | Native API
 pwa | PWA | Service Worker | Web App Manifest | Offline-first | Push Notification
@@ -133,7 +133,7 @@ kmp | Kotlin Multiplatform | Kotlin | Cross-platform | Native App | Jetpack Comp
 maui | C# | Cross-platform | Native App | Native API | APK / AAB
 swiftui | SwiftUI | Swift | Native App | TestFlight | State
 jetpack | Jetpack Compose | Kotlin | Native App | State | APK / AAB
-winui | C# | Native App | Installer | Native API | Code Signing
+winui | C# | Native App | MSIX | Native API | Code Signing
 local | localStorage | IndexedDB | sessionStorage | Storage Quota | Auto-save
 serverapi | API | HTTP | Endpoint | JSON | Server-side Validation
 baas | BaaS | Authentication | Database | RLS | Security Rules
