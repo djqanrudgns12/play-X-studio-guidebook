@@ -247,7 +247,7 @@ export const versus = {
   srcA: 'https://firebase.google.com/docs/firestore/manage-data/enable-offline',
   srcB: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage'},
  'firebase|pocketbase': {a: 'firebase', b: 'pocketbase',
-  pickA: '서버를 직접 관리하지 않고 하루 문서 쓰기 2만 건 안에서 답안을 모읍니다.',
+  pickA: '서버를 직접 관리하지 않고 무료 문서 쓰기 하루 2만 건 안에서 답안을 모읍니다.',
   pickB: '학교 서버 한 대에 실행 파일을 올려 작품 목록과 계정을 직접 관리합니다.',
   srcA: 'https://firebase.google.com/pricing',
   srcB: 'https://pocketbase.io/docs/'},
