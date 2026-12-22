@@ -61,7 +61,7 @@ assert(catalogBuf.length <= 550 * 1024, '초기 catalog.js 원본 상한(550KB) 
 assert(catalogGz <= 150 * 1024, '초기 catalog.js gzip 상한(150KB) 초과: ' + catalogGz)
 assert(initJsGz <= 230 * 1024, '초기 JS 합계 gzip 상한(230KB) 초과: ' + initJsGz)
 assert(cssGz <= 40 * 1024, 'styles/guide.css gzip 상한(40KB) 초과: ' + cssGz)
-const ALLOWED_CHAPTER_KEYS = new Set(['id','name','cat','sub','slug','lead','signals','alias','en','demo','archived','topics','deep','badge','depth','scope','flags'])
+const ALLOWED_CHAPTER_KEYS = new Set(['id','name','cat','sub','slug','lead','signals','alias','en','demo','archived','topics','deep','badge','depth','scope','obs','flags'])
 for (const ch of DATA.items) {
   for (const k of Object.keys(ch)) {
     assert(ALLOWED_CHAPTER_KEYS.has(k), '초기 카탈로그에 비허용 키 유입: ' + ch.id + '.' + k)
@@ -70,7 +70,7 @@ for (const ch of DATA.items) {
 
 const expected = new Set(['index.html', '404.html', 'robots.txt', '_headers', 'styles/guide.css',
   'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png', 'site.webmanifest',
-  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/lexicon.js',
+  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/lexicon.js', 'scripts/errors.js',
   'models/station.glb', 'models/coast.glb'])
 for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','phaser','pixi','planck','rapier','space'])
   expected.add('engines/' + engine + '.js')
@@ -128,6 +128,18 @@ const lexiconRaw = read('scripts/lexicon.js')
 assert(lexiconRaw.startsWith('window.PX_LEXICON=') && lexiconRaw.endsWith(';'), '용어 설명 파일의 형식을 확인합니다.')
 const LEXICON = JSON.parse(lexiconRaw.slice('window.PX_LEXICON='.length, -1))
 for (const t of DATA.terms) assert(LEXICON[t.term]?.[0] && LEXICON[t.term][5]?.startsWith('https://') && t.short && t.star >= 1 && t.star <= 5, '용어 설명 누락 ' + t.term)
+const errorsRaw = read('scripts/errors.js')
+assert(errorsRaw.startsWith('window.PX_ERRORS=') && errorsRaw.endsWith(';'), '오류 사전 파일의 형식을 확인합니다.')
+const ERRORS = JSON.parse(errorsRaw.slice('window.PX_ERRORS='.length, -1))
+const itemIdSet = new Set(DATA.items.map(o => o.id))
+assert(Array.isArray(DATA.errorIndex) && DATA.errorIndex.length >= 60, '오류 사전 색인이 부족합니다: ' + (DATA.errorIndex?.length || 0))
+for (const e of DATA.errorIndex) {
+  assert.match(e.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, '오류 사전 id 형식 오류 ' + e.id)
+  const full = ERRORS[e.id]
+  assert(full && full.causes?.length >= 2 && full.refs?.length >= 1, '오류 사전 상세 누락 ' + e.id)
+  assert(full.refs.every(([, u]) => typeof u === 'string' && u.startsWith('https://')), '오류 사전 출처 오류 ' + e.id)
+  assert(!full.link || itemIdSet.has(full.link), '오류 사전 연결 글 누락 ' + e.id + ' -> ' + full.link)
+}
 for (const {id} of DATA.items) {
   assert.match(id, /^[a-z][a-z0-9]+$/)
   const path = 'entries/' + id + '.js'
@@ -140,6 +152,7 @@ for (const {id} of DATA.items) {
   assert(entry.startsWith(prefix) && entry.endsWith(';'), '본문 형식 오류 ' + id)
   const body = JSON.parse(entry.slice(prefix.length, -1))
   assert(body.id === id && body.lead && body.refs?.length, '본문 또는 근거 누락 ' + id)
+  assert(Array.isArray(body.relatedTerms), '사전 계산 핵심 용어 누락 ' + id)
 }
 assert.deepEqual([...files].sort(), [...expected].sort(), '누락된 파일이나 공개 목록 밖의 파일이 있습니다.')
 console.log('공개 빌드 검사 통과', PX_VERSION, '· 원고', DATA.items.length, '· 파일', files.size)

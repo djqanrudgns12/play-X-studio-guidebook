@@ -34,50 +34,44 @@ code_refs:
 - Node가 원고·UI·`index.html`·`not-found.html` 문자열을 `stdin`으로 `fonts.py`에 넘깁니다. `fonttools[woff]==4.69.1` · `brotli==1.2.1`로 고정합니다.
 - `/fonts/*`는 `?v=<ui.woff2 sha256 앞 12자>`로 버스팅하고, `check-public.mjs`가 `preload` URL과 `@font-face` URL의 완전 일치를 검사합니다.
 
-## 4. 캐시 버전 `PX_VERSION`
-- **현행**: 원고 데이터·글 본문(`entries`)·UI 스크립트·`optics`·`concepts`·CSS 6종(`tokens` · `base` · `shell` · `components` · `views` · `demos`)·브랜드 아이콘·글꼴 해시를 묶어 sha256 앞 12자를 씁니다.
-- **예정(Phase 5)**: 지연 로드 스크립트(`scripts/*.js`)와 이미지까지 **모든 공개 자산**을 해시에 넣어, 어느 파일이 바뀌어도 버전이 바뀌게 합니다.
+## 4. 캐시 버전 `PX_VERSION` (현행)
+- 원고 데이터·용어·오류 사전·글 본문(`entries`)·UI 스크립트·CSS 6종·브랜드 아이콘·글꼴 해시뿐 아니라 지연 로드 스크립트(`scripts/{optics,refs,concepts,lexicon,errors}.js`)와 `images/*` · `models/*` · `engines/*` · `licenses/*`까지 **모든 공개 자산**의 sha256을 묶어 앞 12자를 씁니다. 어느 공개 자산이 바뀌어도 캐시 버전이 갱신됩니다.
 
-## 5. 원고 빌드 검사 (`library.mjs`)
+## 5. 원고 빌드 검사 (`library.mjs` · `index.mjs`)
 | 검사 | 상태 |
 |---|---|
-| 확장 키 허용 목록, 기존 원고 키 덮어쓰기 금지 | 현행 |
+| 확장 키 14종 허용 목록, 기존 원고 키 덮어쓰기 금지, `kind` · `depth` 값 및 깊이별 모듈 예산 | 현행 |
 | Plain-Only 칸 마크업 금지, 강조 짝 맞춤, 금지 글리프, 비합쇼체 어미 | 현행 |
 | 옛 분류 주소(`moved`)의 이동 위치 존재 | 현행 |
-| 확장 키 14종 허용 목록, `kind` · `depth` 값 검사, 깊이별 모듈 예산 | 예정(Phase 0~1b) |
-| **칸별 단일 출처**: 같은 글의 같은 칸이 `records.json` · `teaching.mjs` · `guides.mjs` · `fields/*` 중 두 곳 이상이면 실패 | 예정(Phase 0) |
-| **파일과 분류 일치**: `fields/<분야>.mjs`의 글은 `tree.mjs` 분류와 같아야 함 | 예정(Phase 0) |
-| `quick` 칸 30자 이하, 3열 표 첫 열 12자 이하 | 예정(Phase 1b) |
-| `trapsDetail`과 `howto.traps` 길이 일치 | 예정(Phase 1b) |
-| `meta.*.src`가 같은 글 `refs`에 있음, 배너 `type`은 `age` · `billing` · `terms`만 | 예정(Phase 1b) |
-| 오래된 `meta.checked`는 **경고만**(실패 아님) | 예정(Phase 1b) |
-| 같은 문장 3편 이상 반복, 근거 없는 평가어 목록 차단 | 예정(Phase 1b) |
+| **칸별 단일 출처**: 같은 글의 같은 칸이 `records.json` · `teaching.mjs` · `guides.mjs` · `fields/*` 중 두 곳 이상이면 실패 | 현행 |
+| **파일과 분류 일치**: `fields/<분야>.mjs`의 글은 `tree.mjs` 분류와 같아야 함 | 현행 |
+| `quick` 칸 30자 이하, 3열 표 첫 열 12자 이하, `trapsDetail`과 `howto.traps` 길이 일치 | 현행 |
+| `meta.*.src`가 같은 글 `refs`에 있음, 배너 `kind`는 `age` · `billing` · `terms`만, 오래된 `meta.checked`는 경고만 | 현행 |
+| 같은 문장 3편 이상 반복, 근거 없는 평가어 목록 차단(7대 금지선) | 현행 |
+| 오류 사전(`errors.json`) 60건 이상, kebab-case `id`, `causes` 2개 이상, `https://` 출처, `link` 실존, 합쇼체·금지 글리프 검사 | 현행 |
 
 - 허용 키를 바꾸면 질문 기능의 원고 수집기(`chat-sources.mjs`, 병행 작업)의 허용 키도 같은 커밋에서 맞춥니다.
-- `extras.mjs` → `fields/basics.mjs` 이관 커밋은 `pages-v2/` 산출물이 **바이트 단위로 같아야** 합니다.
+- `extras.mjs` → `fields/basics.mjs` 이관 커밋은 `pages-v2/` 산출물 바이트 일치를 검증 완료했습니다.
 
-## 6. 목록 데이터(`chapters`) 계약
-- **현행 키**: `id` · `name` · `cat` · `sub` · `slug` · `lead` · `signals` · `alias` · `en` · `demo` · `archived` · `topics` · `deep` · `badge`. 글 본문과 확장 데이터는 글별 `entries/<id>.js`로 늦게 불러옵니다.
-- **예정(Phase 2)**: 분야 상위 탭의 상태 표시(종료 예정 · 연령 제한 · 과금 전환)와 깊이에 필요한 짧은 값만 더합니다. gzip 증가는 `≤8 KB`.
-- **유입 금지 키**: `extras` · `howto` · `essay` · `practice` · `refs` · `meta`. 빌드가 `chapters` 허용 키를 검사합니다(예정).
+## 6. 목록 데이터(`chapters`) 계약 (현행)
+- **허용 키**: `id` · `name` · `cat` · `sub` · `slug` · `lead` · `signals` · `alias` · `en` · `demo` · `archived` · `topics` · `deep` · `badge` · `depth` · `scope` · `obs` · `flags`. 글 본문과 확장 데이터는 글별 `entries/<id>.js`로 늦게 불러옵니다.
+- **유입 금지 키**: `extras` · `howto` · `essay` · `practice` · `refs` · `meta`. `check-public.mjs`가 `ALLOWED_CHAPTER_KEYS`로 매 빌드 검사합니다.
 
-## 7. 성능·번들 예산 (예정: 빌드 검사)
+## 7. 성능·번들 예산 (현행: `check-public.mjs` 강제)
 | 대상 | 경고 | 실패 |
 |---|---|---|
-| 초기 카탈로그(목록·용어 요약) | — | 원본 `>550 KB` 또는 gzip `>150 KB` |
+| 초기 카탈로그(목록·용어·오류 색인) | — | 원본 `>550 KB` 또는 gzip `>150 KB` |
 | 초기 JS 합계 | — | gzip `>230 KB` |
 | CSS(`styles/guide.css`) | — | gzip `>40 KB` |
 | 글 본문 하나(`entries/<id>.js`) | `24 KB` | `48 KB` |
 | 글꼴(`fonts/ui.woff2`) | `300 KB` | `360,000 B` |
-| `chapters` 확장 메타 | — | gzip 증가 `>8 KB` |
 
-## 8. 지연 로드 스크립트
-- 현행: `scripts/optics.js` · `scripts/concepts.js` · `scripts/lexicon.js` · `scripts/refs.js` · `scripts/reader.js`.
-- 예정(Phase 5): 오류 메시지 사전 `scripts/errors.js`(데이터 `atlas/site/content/v2/errors.json`). `#errors/<slug>`를 처음 열 때만 불러옵니다.
-- 예정(Phase 5): 목록·검색 조립을 글 수에 비례하는 O(N)으로 바꿉니다(반복문 안의 배열 전체 탐색 제거).
+## 8. 지연 로드 스크립트 & 성능 최적화 (현행)
+- 지연 로드 번들: `scripts/optics.js` · `scripts/concepts.js` · `scripts/lexicon.js` · `scripts/refs.js` · `scripts/errors.js`.
+- 오류 메시지 사전 `scripts/errors.js`(데이터 `atlas/site/content/v2/errors.json` 70건)는 `#errors` 또는 `#errors/<slug>`를 처음 열 때만 불러옵니다.
+- `catalog.js` 초기화는 `termsByArticle` Map으로 O(N) 단일 패스 조립하며, 각 글의 핵심 용어 최대 5개(`relatedTerms`)는 빌드 타임(`index.mjs`)에 사전 계산해 `entries/<id>.js`에 담아 런타임 정규식 전체 탐색을 제거했습니다.
 
-## 9. 검증 게이트와 CI
-- **현행 CI(`pages.yml`)**: `index.mjs --public` · `check-public.mjs` · `verify-design-tokens.mjs` · `lint-wiki.mjs` 4개를 실행합니다. `pages-check.cjs`는 로컬에서만 돕니다(Chromium `1440×900` · `360×740`, WebKit `390×844`).
-- **예정(Phase 1a)**: `pages-check.cjs`를 CI의 **5번째 게이트**로 넣고 필수 8케이스(뷰포트 7종)와 경계값 `±1px`을 검사합니다. 목록은 [responsive.md](../design/responsive.md) 6절이 정본입니다.
-- `pages-check.cjs`는 기존 흐름에 `addInitScript`로 `px-guide-level`을 JSON 문자열 `"expert"`로 넣고, 새 방문(수준 선택 화면)은 별도 컨텍스트에서 검사합니다(현행).
+## 9. 검증 게이트와 CI (현행)
+- **CI(`pages.yml`) 5대 게이트**: `index.mjs --public` · `check-public.mjs` · `verify-design-tokens.mjs` · `lint-wiki.mjs` · `pages-check.cjs`(로컬 정적 서버 대상 Chromium + WebKit 필수 8케이스, `±1px` 경계값, 200% 글자 확대, `#errors` 및 `⌘K` 정규화 매칭).
+- `pages-check.cjs`는 기존 흐름에 `addInitScript`로 `px-guide-level`을 JSON 문자열 `"expert"`로 넣고, 새 방문(수준 선택 화면)은 별도 컨텍스트에서 검사합니다.
 - Playwright WebKit은 실제 Safari가 아니므로 출시 전 실기기 검수를 따로 합니다.

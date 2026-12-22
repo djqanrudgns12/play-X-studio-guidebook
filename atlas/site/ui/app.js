@@ -1,5 +1,5 @@
 'use strict'
-const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목표별 읽기 순서',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',recommend:'상황별 추천'}
+const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목표별 읽기 순서',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',errors:'오류 메시지 사전',recommend:'상황별 추천'}
 const narrow=matchMedia('(max-width: 1023px)')
 let pathNow='',clean,previousFocus,toastTimer,lastQuery='',entryKey='',navPos=0,sequence=0
 const navClosed=new Set((()=>{const v=readStore('navClosed',[]);return Array.isArray(v)?v:[]})())
@@ -15,7 +15,7 @@ function side(key,c,o,sub){
  nav.innerHTML=`<div class="brand"><a href="#/" data-home>${mark}<span><b>Play-X Studio</b><small>School-X</small></span></a><button aria-label="목차 닫기" data-action="menu">${icon('x')}</button></div><nav aria-label="분야 탐색" class="navlinks"><div class="primary">${entry('home','house','가이드 홈',key==='home')}</div>${groups.slice(0,-1).map(([name,a,b,gid])=>navSection(gid,name,(extra[gid]?.before||'')+cats.slice(a,b).map(d=>{
   const active=c?.id===d.id
   return `<a href="#topic/${d.id}" ${active?'aria-current="page"':''}>${groupIcon(d)}<span>${d.name}</span></a>${active?`<div class="subnav${d.steps?' is-steps':''}">${allSubs(d.id).map((t,i)=>link(route(d,i),(d.steps?`<i>${i+1}</i>`:'')+`<span>${t}</span>`,t===o?.sub||sub===i+1?'current':'')).join('')}</div>`:''}`
- }).join('')+(extra[gid]?.after||''))).join('')}${navSection('shelf','자료실',entry('lexicon','library-big','용어 백과',key==='lexicon')+entry('scenes','circle-play','시연 모아 보기',key==='scenes')+entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>'))}</nav><div class="px-side-foot"><a href="#contents" class="px-side-creators px-side-contents">${icon('list-tree',18)}<span>전체 목차</span></a><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
+ }).join('')+(extra[gid]?.after||''))).join('')}${navSection('shelf','자료실',entry('lexicon','library-big','용어 백과',key==='lexicon'||key==='errors')+entry('scenes','circle-play','시연 모아 보기',key==='scenes')+entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>'))}</nav><div class="px-side-foot"><a href="#contents" class="px-side-creators px-side-contents">${icon('list-tree',18)}<span>전체 목차</span></a><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
  const sc=nav.querySelector('nav');sc.scrollTop=navPos
  const current=sc.querySelector('a[aria-current]')
  if(current){const rect=current.getBoundingClientRect();if(rect.bottom>sc.getBoundingClientRect().bottom||rect.top<sc.getBoundingClientRect().top)sc.scrollTop+=rect.top-sc.getBoundingClientRect().top-85}
@@ -123,7 +123,9 @@ async function render(){
  if(document.querySelector('.navlinks'))navPos=$('.navlinks').scrollTop
  clean?.();clean=null
  const o=key==='read'?item(x):null,c=o?cat(o.cat):key==='topic'?cat(x):null
- const missing=(!o&&!c&&!Object.keys(shell).includes(key))||(key==='topic'&&y&&!subgroup(c,y))
+ const errSlug=key==='errors'?(x||''):''
+ const errItem=errSlug?(DATA.errorIndex||[]).find(e=>e.id===errSlug):null
+ const missing=(!o&&!c&&!Object.keys(shell).includes(key))||(key==='topic'&&y&&!subgroup(c,y))||(key==='errors'&&errSlug&&!errItem)
  let fault=false
  main.setAttribute('aria-busy','true')
  try{
@@ -141,6 +143,7 @@ async function render(){
   }
   if(key==='sources')await Promise.all([PX_LOAD.script('scripts/refs.js'),lexiconReady().catch(()=>null)])
   if(key==='lexicon')await lexiconReady().catch(()=>null)
+  if(key==='errors'&&!missing&&!window.PX_ERRORS)await PX_LOAD.script('scripts/errors.js')
  }catch(err){fault=true}
  if(cycle!==revision)return
  main.removeAttribute('aria-busy')
@@ -150,7 +153,7 @@ async function render(){
  const footEl=$('#siteFooter');if(footEl)footEl.hidden=isGate
  renderTabBar(key,isGate)
  side(key,c,o,subgroup(c,y))
- document.title=(isGate?'시작 수준 선택':(o?.name||c?.name||shell[key]))+' · Play-X Studio'
+ document.title=(isGate?'시작 수준 선택':(o?.name||c?.name||(errItem?errItem.message+' · 오류 메시지 사전':shell[key])))+' · Play-X Studio'
  if(isGate){
   main.innerHTML=levelGateHTML()
   main.className='gate'
@@ -161,7 +164,7 @@ async function render(){
   return
  }
  const crumb=missing?breadcrumbHTML('lost'):breadcrumbHTML(key,c,o,subgroup(c,y))
- const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},recommend:()=>decisionPage(x),paths:()=>pageIntro('목표별 읽기 순서','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
+ const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},errors:()=>errorsPage(errSlug),recommend:()=>decisionPage(x),paths:()=>pageIntro('목표별 읽기 순서','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
  main.innerHTML=crumb+(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())
  PX_FOOTER?.sync(key)
  main.className=fault||missing?'lost':o?'reading':key
@@ -171,6 +174,7 @@ async function render(){
   return
  }
  if(key==='lexicon')loadLexicon()
+ if(key==='errors'&&typeof mountErrors==='function')mountErrors(errSlug)
  if(key==='sources')mountReferences()
  mountDelivery()
  mountAppDelivery()
@@ -216,27 +220,31 @@ function openFinder(){
  if(modal.open)return
  if(narrow.matches&&document.body.classList.contains('hasNav'))drawer(false)
  finderTrigger=document.activeElement!==document.body?document.activeElement:$('.searchbtn')
- modal.innerHTML=`<div class="finder">${icon('search',21)}<input autocomplete="off" aria-label="개념과 도구 검색" placeholder="용어, 도구, 궁금한 점 검색" type="search"><button aria-label="검색 닫기" data-action="dismiss">${icon('x',19)}</button></div><div id="results"></div>`
+ modal.innerHTML=`<div class="finder">${icon('search',21)}<input autocomplete="off" aria-label="개념과 도구 검색" placeholder="용어, 도구, 오류 문구 검색" type="search"><button aria-label="검색 닫기" data-action="dismiss">${icon('x',19)}</button></div><div id="results"></div>`
  const input=modal.querySelector('input')
  input.value=lastQuery
  const update=()=>{
   lastQuery=input.value
   const q=normalize(input.value),parts=input.value.trim().split(/\s+/).map(normalize).filter(Boolean)
   const term=q?indexTerms.find(t=>t.exact.includes(q)):null
+  const errHits=q.length>=2?matchErrors(input.value,4):[]
+  const strongErr=errHits[0]?._score>=145
   const results=q?items.map(i=>{
    let value=score(i,q)
    if(term?.id===i.id)value=Math.max(175,value)
    if(parts.length>1&&parts.every(part=>i.search.some(field=>field.includes(part))))value+=20
    return [i,value]
   }).filter(([,s])=>s>0).sort((a,b)=>b[1]-a[1]).map(([o])=>o):['vibe','station','unity','godot','matter','react','baas','iaas'].map(item)
-  const page=q&&!results.length?['introgenre','vibe'].map(item):results
+  const page=q&&!results.length?(errHits.length?[]:['introgenre','vibe'].map(item)):results
   function hit(o){return link('read/'+o.id,groupIcon(cat(o.cat))+`<span><strong>${esc(o.name)}</strong><small>${cat(o.cat).name} · ${o.sub}</small></span>`+icon('arrow-up-right',16))}
   const cue=term?`<div class="gloss"><strong>${esc(term.term)} · ${esc(term.ko)}</strong><p>${esc(termFull(term).meaning||term.short||'')}</p>${textAction('lexicon/'+encodeURIComponent(term.term),'용어 백과에서 보기')}</div>`:''
+  const errList=errHits.length?`<p aria-live="polite">오류 메시지 사전 · ${errHits.length}건</p>`+errHits.map(e=>link('errors/'+e.id,icon('terminal',18)+`<span><strong>${esc(e.message)}</strong><small>${esc(ERROR_TOOLS[e.tool]||e.tool)} · ${esc(e.meaning)}</small></span>`+icon('arrow-up-right',16))).join(''):''
   const termHits=q.length>1?indexTerms.filter(t=>t!==term&&t.exact.some(w=>w.startsWith(q))).sort((a,b)=>(b.star||0)-(a.star||0)).slice(0,4):[]
   const termList=termHits.length?'<p>용어 백과</p>'+termHits.map(t=>link('lexicon/'+encodeURIComponent(t.term),icon('library-big',19)+`<span><strong>${esc(t.term)} · ${esc(t.ko)}</strong><small>${esc(t.group)} · ${esc(t.short||'')}</small></span>`+icon('arrow-up-right',16))).join(''):''
   const task=findTasks(q)
-  const empty=q&&!results.length&&!task?(ART['t2-empty-search']?`<img class="px-empty-spot" src="${ART['t2-empty-search']}" width="180" height="101" loading="lazy" decoding="async" alt="">`:'')+'<div class="topics">'+fieldList()+'</div>':''
-  $('#results').innerHTML=`${cue}${task}<p aria-live="polite">${['메시','메쉬'].includes(q)?'표면 구조와 생성 서비스 두 가지 뜻이 있습니다. ':''}${q?(results.length?'검색 결과 '+results.length+'건':task?'처음 시작하기':'일치하는 글이 없습니다. 가까운 주제를 선택할 수 있습니다.'):'주요 항목'}</p>${page.map(hit).join('')}${termList}${empty}${results.some(o=>o.id==='legacy')?'<p>보관된 자료 · 신규 사용 비추천</p>'+hit(item('legacy')):''}${textAction('contents','전체 목차')}</div>`
+  const empty=q&&!results.length&&!task&&!errHits.length?(ART['t2-empty-search']?`<img class="px-empty-spot" src="${ART['t2-empty-search']}" width="180" height="101" loading="lazy" decoding="async" alt="">`:'')+'<div class="topics">'+fieldList()+'</div>':''
+  const articleBlock=page.length?`<p aria-live="polite">${['메시','메쉬'].includes(q)?'표면 구조와 생성 서비스 두 가지 뜻이 있습니다. ':''}${q?(results.length?'검색 결과 '+results.length+'건':task?'처음 시작하기':'일치하는 글이 없습니다. 가까운 주제를 선택할 수 있습니다.'):'주요 항목'}</p>${page.map(hit).join('')}`:''
+  $('#results').innerHTML=`${cue}${strongErr?errList:''}${task}${articleBlock}${strongErr?'':errList}${termList}${empty}${results.some(o=>o.id==='legacy')?'<p>보관된 자료 · 신규 사용 비추천</p>'+hit(item('legacy')):''}${textAction('contents','전체 목차')}</div>`
  }
  input.oninput=update;update()
  modal.showModal();input.focus();input.select()

@@ -1,0 +1,2783 @@
+[
+ {
+  "id": "module-not-found",
+  "kind": "message",
+  "tool": "next",
+  "message": "Module not found: Can't resolve '@/lib/firebase/firebaseConfig'",
+  "variants": [],
+  "where": "Next.js 개발 화면 또는 빌드 로그",
+  "meaning": "가져오려는 모듈을 현재 코드가 실행되는 곳에서 찾지 못했습니다.",
+  "causes": [
+   {
+    "cause": "패키지가 빠졌습니다.",
+    "tell": "오류의 이름이 패키지명이라면 앱 폴더의 package.json과 npm ls 결과에서 그 이름을 찾습니다.",
+    "fix": "해당 앱에서 쓰던 패키지 관리자와 호환 버전으로 누락된 의존성만 추가합니다."
+   },
+   {
+    "cause": "파일 경로나 대소문자가 다릅니다.",
+    "tell": "내 Mac에서만 되면 import와 git ls-files의 폴더명과 확장자 앞 철자를 한 글자씩 비교합니다.",
+    "fix": "저장소에 기록된 이름과 가져오는 경로를 일치시킵니다."
+   },
+   {
+    "cause": "@/가 다른 폴더를 가리킵니다.",
+    "tell": "같은 파일을 상대 경로로 가리키면 되는지 보고 tsconfig.json 또는 jsconfig.json의 paths를 펼쳐 봅니다.",
+    "fix": "@/*가 프로젝트의 실제 소스 폴더로 연결되도록 맞춥니다."
+   },
+   {
+    "cause": "서버 모듈이 브라우저 코드에 들어왔습니다.",
+    "tell": "오류에 fs나 dns가 나오면 import 경로를 거슬러 올라가 클라이언트 컴포넌트와 만나는 곳을 찾습니다.",
+    "fix": "파일 읽기나 서버 조회를 서버 쪽에 두고 화면에는 결과만 넘깁니다."
+   }
+  ],
+  "ask": "오류에 나온 이름을 패키지, 로컬 파일, 경로 별칭, Node.js 내장 모듈 중 어디에 해당하는지 먼저 판별해 주십시오. fs나 dns라는 패키지를 설치하는 처방은 제외합니다.",
+  "dont": "비슷한 이름의 패키지를 설치하면 잘못된 경로가 가려지고 의존성만 늘어납니다.",
+  "done": "같은 페이지가 개발 서버와 배포용 빌드에서 모두 열립니다.",
+  "link": "nextjs",
+  "refs": [
+   [
+    "Next.js App Router: Persistent \"Module not found\" Error Despite Correct Path Alias/Relative Path Setup · vercel/next.js · Discussion #78364 · GitHub",
+    "https://github.com/vercel/next.js/discussions/78364"
+   ],
+   [
+    "Next.js · Module Not Found",
+    "https://nextjs.org/docs/messages/module-not-found"
+   ],
+   [
+    "Next.js · Absolute Imports and Module Path Aliases",
+    "https://nextjs.org/docs/app/getting-started/installation"
+   ]
+  ]
+ },
+ {
+  "id": "enoent",
+  "kind": "message",
+  "tool": "terminal",
+  "message": "ENOENT: no such file or directory",
+  "variants": [],
+  "where": "터미널의 open 또는 stat 뒤 파일 경로",
+  "meaning": "프로그램이 읽으려는 경로 중 일부가 없습니다.",
+  "causes": [
+   {
+    "cause": "작업 폴더가 다릅니다.",
+    "tell": "오류 경로가 package.json으로 끝나면 터미널의 현재 폴더와 실제 앱 폴더를 비교합니다.",
+    "fix": "해당 package.json이 있는 폴더에서 명령을 실행합니다."
+   },
+   {
+    "cause": "파일이 저장소에 없습니다.",
+    "tell": "내 컴퓨터의 파일 목록에는 있고 같은 커밋의 git ls-files에는 없는지 봅니다.",
+    "fix": "빠진 공개 자산만 추가하거나 생성 단계가 먼저 실행되도록 합니다."
+   },
+   {
+    "cause": "대소문자가 다릅니다.",
+    "tell": "배포에서만 실패하면 로그의 파일명과 저장소의 파일명을 비교합니다.",
+    "fix": "폴더와 확장자까지 대소문자를 맞춥니다."
+   }
+  ],
+  "ask": "로그에서 사라진 경로가 처음 갈라지는 폴더를 찾아 주십시오. 빈 파일을 만들어 통과시키면 안 됩니다.",
+  "dont": "빈 package.json으로 대체하면 원래의 실행 명령과 의존성을 잃습니다.",
+  "done": "처음 실패한 명령이 해당 파일의 실제 내용을 읽고 다음 단계로 넘어갑니다.",
+  "link": "harness",
+  "refs": [
+   [
+    "Troubleshooting | Vite",
+    "https://vite.dev/guide/troubleshooting.html"
+   ],
+   [
+    "Node.js · Errors",
+    "https://nodejs.org/api/errors.html"
+   ]
+  ]
+ },
+ {
+  "id": "npm-not-found",
+  "kind": "message",
+  "tool": "terminal",
+  "message": "zsh: command not found: npm",
+  "variants": [
+   "command not found: npm"
+  ],
+  "where": "Mac의 zsh에서 npm 명령을 입력한 직후",
+  "meaning": "셸이 npm 실행 파일을 찾지 못했습니다.",
+  "causes": [
+   {
+    "cause": "Node.js와 npm을 설치하지 않았습니다.",
+    "tell": "새 터미널에서 node -v와 npm -v가 모두 실패하고 설치 목록에도 없는지 봅니다.",
+    "fix": "설치 가능한 기기에서 공식 설치 안내를 따릅니다. 관리 기기라면 학교에서 허용한 개발 환경을 씁니다."
+   },
+   {
+    "cause": "설치한 버전이 현재 셸에서 비활성 상태입니다.",
+    "tell": "다른 터미널에서는 되는지 비교하고 nvm을 쓴다면 nvm current와 command -v npm 결과를 봅니다.",
+    "fix": "프로젝트가 쓰는 Node 버전을 활성화하고 편집기의 터미널도 새로 엽니다."
+   }
+  ],
+  "ask": "node -v와 npm -v 중 어느 쪽이 실패하는지에 따라 설치 여부와 셸 경로를 나눠 안내해 주십시오. npm으로 npm을 설치하라는 단계는 작동하지 않습니다.",
+  "dont": "관리자 권한으로 명령을 되풀이해도 현재 셸에 빠진 경로가 생기지 않습니다.",
+  "done": "새 터미널에서 두 버전이 나오고 앱 폴더에서 npm run으로 명령 목록을 볼 수 있습니다.",
+  "link": "harness",
+  "refs": [
+   [
+    "nvm 이슈 3885 · zsh에서 npm을 찾지 못한 사례",
+    "https://github.com/nvm-sh/nvm/issues/3885"
+   ],
+   [
+    "npm Docs · Downloading and installing Node.js and npm",
+    "https://docs.npmjs.com/downloading-and-installing-node-js-and-npm/"
+   ]
+  ]
+ },
+ {
+  "id": "missing-dev",
+  "kind": "message",
+  "tool": "terminal",
+  "message": "npm error Missing script: \"dev\"",
+  "variants": [
+   "npm ERR! missing script: dev",
+   "npm error Missing script: \"start\""
+  ],
+  "where": "npm run dev를 실행한 터미널",
+  "meaning": "현재 선택한 패키지에 dev라는 실행 명령이 없습니다.",
+  "causes": [
+   {
+    "cause": "다른 패키지를 열었습니다.",
+    "tell": "npm run에 보이는 명령이 안내서와 다르면 루트와 하위 앱의 package.json에서 name과 scripts를 비교합니다.",
+    "fix": "올바른 앱 폴더나 워크스페이스를 선택합니다."
+   },
+   {
+    "cause": "개발 명령의 이름이 다릅니다.",
+    "tell": "해당 앱의 scripts에는 dev가 없고 start나 serve가 있는지 확인합니다.",
+    "fix": "각 명령의 내용을 읽고 개발 서버로 정의된 명령을 사용합니다."
+   }
+  ],
+  "ask": "프로젝트에 실제로 선언된 scripts로 실행 절차를 써 주십시오. dev가 없다고 임의로 Vite를 끼워 넣지 마십시오.",
+  "dont": "다른 예제의 scripts를 통째로 붙이면 기존 빌드와 시험 명령까지 바뀝니다.",
+  "done": "선택한 앱의 개발 주소가 터미널에 찍히고 그 주소에서 게임이 열립니다.",
+  "link": "harness",
+  "refs": [
+   [
+    "npm CLI 12.2.3 · run",
+    "https://raw.githubusercontent.com/npm/cli/v12.2.3/lib/commands/run.js"
+   ],
+   [
+    "npm CLI 이슈 8002 · 스크립트가 없을 때의 출력",
+    "https://github.com/npm/cli/issues/8002"
+   ],
+   [
+    "npm Docs · npm run",
+    "https://docs.npmjs.com/cli/v11/commands/npm-run/"
+   ],
+   [
+    "npm err! missing script:dev · Issue #19389 · npm/npm · GitHub",
+    "https://github.com/npm/npm/issues/19389"
+   ]
+  ]
+ },
+ {
+  "id": "port-in-use",
+  "kind": "message",
+  "tool": "vite",
+  "message": "Port 5173 is in use, trying another one...",
+  "variants": [
+   "Port 5173 is already in use",
+   "EADDRINUSE"
+  ],
+  "where": "Vite 시작 로그의 Port와 Local 줄",
+  "meaning": "원하는 포트를 이미 사용 중입니다. 다음 포트를 시도한다는 안내라면 서버가 계속 실행될 수 있습니다.",
+  "causes": [
+   {
+    "cause": "같은 프로젝트가 이미 실행 중입니다.",
+    "tell": "기존 터미널의 폴더와 주소가 같은지 보고 그 탭에서 최근 변경이 보이는지 확인합니다.",
+    "fix": "같은 서버를 재사용하고 이번에 중복으로 띄운 것만 종료합니다."
+   },
+   {
+    "cause": "다른 앱이 포트를 씁니다.",
+    "tell": "원래 주소에서 다른 앱이 열리는지 봅니다. 새 Local 주소가 떴는지, strictPort 설정으로 종료됐는지도 확인합니다.",
+    "fix": "기존 앱을 유지하고 비어 있는 포트를 골라 접속 링크와 필요한 로그인 반환 주소를 맞춥니다."
+   }
+  ],
+  "ask": "가장 마지막 Local 주소와 종료 여부부터 읽어 주십시오. 포트 번호만 보고 다른 사람이 쓰는 프로세스를 종료하지 마십시오.",
+  "dont": "이전 QR을 그대로 쓰면 학생들이 다른 앱으로 접속할 수 있습니다.",
+  "done": "터미널에 나온 주소와 수업 링크가 같은 게임을 엽니다.",
+  "link": "vite",
+  "refs": [
+   [
+    "Errors | Node.js v26.15.1 Documentation",
+    "https://nodejs.org/api/errors.html"
+   ],
+   [
+    "Vite 이슈 18224 · 포트 전환 기록",
+    "https://github.com/vitejs/vite/issues/18224"
+   ],
+   [
+    "Vite 8.4.5 · 서버 포트 선택",
+    "https://raw.githubusercontent.com/vitejs/vite/v8.4.5/packages/vite/src/node/http.ts"
+   ],
+   [
+    "Vite · Server Options",
+    "https://vite.dev/config/server-options.html"
+   ]
+  ]
+ },
+ {
+  "id": "peer-conflict",
+  "kind": "message",
+  "tool": "terminal",
+  "message": "npm error ERESOLVE unable to resolve dependency tree",
+  "variants": [
+   "unable to resolve dependency tree"
+  ],
+  "where": "npm install의 ERESOLVE 아래 Found와 peer 줄",
+  "meaning": "설치하려는 패키지들이 함께 쓸 수 있는 버전 조합을 찾지 못했습니다.",
+  "causes": [
+   {
+    "cause": "플러그인이 본체의 다른 버전을 요구합니다.",
+    "tell": "Found에 나온 버전과 첫 peer 줄의 허용 범위를 비교합니다.",
+    "fix": "현재 본체를 지원하는 플러그인 버전을 선택합니다."
+   },
+   {
+    "cause": "플러그인끼리 요구 범위가 겹치지 않습니다.",
+    "tell": "같은 본체를 참조한 두 peer 줄이 서로 다른 범위만 허용하는지 봅니다.",
+    "fix": "둘 다 지원하는 조합을 찾거나 쓰지 않는 플러그인을 의존 목록에서 정리합니다."
+   }
+  ],
+  "ask": "Found와 peer 줄을 표로 맞춰서 서로 겹치는 버전을 찾아 주십시오. --force와 --legacy-peer-deps로 경고만 넘기는 제안은 빼 주십시오.",
+  "dont": "강제로 섞으면 설치는 끝나도 게임을 시작할 때 플러그인 함수가 없을 수 있습니다.",
+  "done": "기본 설치가 끝나고 충돌하던 플러그인의 기능이 실제로 동작합니다.",
+  "link": "harness",
+  "refs": [
+   [
+    "npm CLI 이슈 8470 · ERESOLVE 로그",
+    "https://github.com/npm/cli/issues/8470"
+   ],
+   [
+    "npm CLI 12.2.3 · Arborist dependency tree",
+    "https://raw.githubusercontent.com/npm/cli/v12.2.3/workspaces/arborist/lib/arborist/build-ideal-tree.js"
+   ],
+   [
+    "npm Docs · package.json의 peerDependencies",
+    "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/"
+   ]
+  ]
+ },
+ {
+  "id": "lock-mismatch",
+  "kind": "message",
+  "tool": "terminal",
+  "message": "`npm ci` can only install packages when your package.json and package-lock.json are in sync.",
+  "variants": [],
+  "where": "자동 빌드의 npm ci 단계",
+  "meaning": "고정된 설치 목록과 현재 프로젝트가 요구하는 의존성이 맞지 않습니다.",
+  "causes": [
+   {
+    "cause": "의존성 목록만 수정했습니다.",
+    "tell": "로그의 Missing 또는 Invalid 항목과 마지막 커밋에서 바뀐 package.json 및 잠금 파일을 비교합니다.",
+    "fix": "해당 앱에서 npm install로 잠금 파일을 맞춘 뒤 변경 내용을 함께 검토합니다."
+   },
+   {
+    "cause": "설치 옵션이 달랐습니다.",
+    "tell": "로컬과 빌드가 같은 파일을 쓰는데 결과가 다르면 잠금 파일 생성 때의 옵션과 빌드 명령을 비교합니다.",
+    "fix": "의존성 구성을 바꾸는 옵션을 프로젝트와 빌드에서 일치시킵니다."
+   }
+  ],
+  "ask": "처음 어긋난 의존성과 잠금 파일을 만든 명령부터 짚어 주십시오. 자동 빌드의 npm ci를 없애는 방식은 제외합니다.",
+  "dont": "잠금 파일을 지우고 재설치하면 관련 없는 패키지 버전까지 바뀔 수 있습니다.",
+  "done": "동일한 커밋과 설정에서 npm ci가 통과하고 잠금 파일이 더 바뀌지 않습니다.",
+  "link": "harness",
+  "refs": [
+   [
+    "npm CLI 12.2.3 · ci",
+    "https://raw.githubusercontent.com/npm/cli/v12.2.3/lib/commands/ci.js"
+   ],
+   [
+    "npm Docs · npm ci",
+    "https://docs.npmjs.com/cli/v11/commands/npm-ci"
+   ]
+  ]
+ },
+ {
+  "id": "vite-import",
+  "kind": "message",
+  "tool": "vite",
+  "message": "Failed to resolve import",
+  "variants": [],
+  "where": "Vite 개발 화면의 import-analysis 오류",
+  "meaning": "오류에 적힌 파일에서 import 대상까지 가는 경로를 풀 수 없습니다.",
+  "causes": [
+   {
+    "cause": "상대 경로의 출발점이 틀렸습니다.",
+    "tell": "from 뒤의 파일이 있는 폴더에서 ./와 ../를 직접 따라가 봅니다.",
+    "fix": "옮긴 파일 위치에 맞춰 상대 경로와 철자를 수정합니다."
+   },
+   {
+    "cause": "별칭 설정이 다릅니다.",
+    "tell": "편집기에서는 @/를 따라갈 수 있지만 Vite에서만 실패하면 resolve.alias와 실제 절대 경로를 비교합니다.",
+    "fix": "현재 프로젝트가 쓰는 경로 설정을 Vite에서도 읽게 합니다."
+   },
+   {
+    "cause": "외부 패키지가 없습니다.",
+    "tell": "가져오는 이름이 설치 패키지라면 앱의 의존 목록과 설치 결과에서 찾습니다.",
+    "fix": "패키지 이름과 제공하는 진입점을 확인한 뒤 해당 앱에 필요한 패키지만 설치합니다."
+   }
+  ],
+  "ask": "from 뒤 파일 기준으로 import를 따라가 주십시오. 로컬 이미지 이름을 npm 패키지로 취급하거나 모든 경로를 내 컴퓨터의 절대 경로로 고정하지 마십시오.",
+  "dont": "오류 덮개만 끄면 모듈을 불러오지 못한 화면은 여전히 비어 있습니다.",
+  "done": "오류가 난 장면으로 바로 들어가도 모듈이 로드됩니다.",
+  "link": "vite",
+  "refs": [
+   [
+    "Vite 8.4.5 · Import analysis",
+    "https://raw.githubusercontent.com/vitejs/vite/v8.4.5/packages/vite/src/node/plugins/importAnalysis.ts"
+   ],
+   [
+    "Vite · Shared Options",
+    "https://vite.dev/config/shared-options.html"
+   ],
+   [
+    "Vite · Troubleshooting",
+    "https://vite.dev/guide/troubleshooting.html"
+   ]
+  ]
+ },
+ {
+  "id": "type-mismatch",
+  "kind": "message",
+  "tool": "terminal",
+  "message": "Type '\"howdy\"' is not assignable to type '\"hello\"'.",
+  "variants": [
+   "is not assignable to type"
+  ],
+  "where": "편집기의 TypeScript 진단 또는 빌드 로그 TS2322",
+  "meaning": "오른쪽에서 받은 값의 타입이 왼쪽 자리에서 허용한 타입과 다릅니다.",
+  "causes": [
+   {
+    "cause": "숫자를 문자열로 받았습니다.",
+    "tell": "점수 입력 직후 실제 값의 타입과 저장 함수가 요구하는 타입을 비교합니다.",
+    "fix": "빈칸과 숫자가 아닌 입력을 먼저 걸러 내고 유효한 점수만 숫자로 변환합니다."
+   },
+   {
+    "cause": "허용한 선택지에 없는 값입니다.",
+    "tell": "오류 양쪽의 따옴표 안 값을 비교합니다. 상태 이름이 정해진 목록에서 벗어났는지 봅니다.",
+    "fix": "잘못 쓴 상태명을 맞춥니다. 새 상태가 필요하면 그 상태를 처리하는 화면도 추가합니다."
+   },
+   {
+    "cause": "값이 없을 수 있습니다.",
+    "tell": "진단에 undefined나 null이 포함되면 데이터가 오기 전에도 해당 값을 쓰는지 확인합니다.",
+    "fix": "값이 없을 때의 화면을 분리한 후에만 점수를 전달합니다."
+   }
+  ],
+  "ask": "진단 양쪽의 타입을 풀어 쓰고 값이 처음 달라진 입력 경계에서 처리해 주십시오. as any나 검사 중지로 덮으면 안 됩니다.",
+  "dont": "타입 단언만 바꾸면 실행 때 문자열 덧셈이나 빈 값 문제가 그대로 남습니다.",
+  "done": "타입 검사가 통과하고 빈칸, 0점, 정상 점수의 처리가 구분됩니다.",
+  "link": "harness",
+  "refs": [
+   [
+    "TypeScript Handbook · Everyday Types",
+    "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+   ],
+   [
+    "Vite · Env Variables and Modes",
+    "https://vite.dev/guide/env-and-mode.html"
+   ]
+  ]
+ },
+ {
+  "id": "undefined-read",
+  "kind": "message",
+  "tool": "browser",
+  "message": "TypeError: Cannot read properties of undefined (reading 'x')",
+  "variants": [
+   "TypeError: \"x\" is undefined"
+  ],
+  "where": "Chrome·Edge 개발자 도구의 콘솔",
+  "meaning": "x를 읽으려는 대상 자체가 아직 없습니다.",
+  "causes": [
+   {
+    "cause": "데이터가 늦게 옵니다.",
+    "tell": "첫 진입에서만 실패하면 응답 완료 전후에 대상이 생기는지 봅니다.",
+    "fix": "준비 중 화면을 따로 두고 데이터가 온 뒤 그립니다."
+   },
+   {
+    "cause": "목록에서 대상을 못 찾았습니다.",
+    "tell": "실패한 순간의 번호, 목록 길이, 찾는 ID의 타입을 비교합니다.",
+    "fix": "잘못된 번호나 ID 변환을 바로잡고 일치하는 항목이 없을 때를 처리합니다."
+   },
+   {
+    "cause": "응답 구조가 바뀌었습니다.",
+    "tell": "네트워크 응답에서 x 앞에 올 객체의 실제 경로를 따라갑니다.",
+    "fix": "응답을 읽는 한 곳에서 새 구조를 화면용 구조로 바꿉니다."
+   }
+  ],
+  "ask": "오류 줄에서 x 바로 왼쪽의 값이 언제 사라지는지 추적해 주십시오. 모든 점수에 ?.와 기본값 0을 붙이면 누락을 알아챌 수 없습니다.",
+  "dont": "누락된 값을 무조건 0으로 저장하면 정상적인 0점과 구별할 수 없습니다.",
+  "done": "느린 첫 접속과 빈 목록에서 멈추지 않고 실제 데이터가 오면 정확한 좌표가 보입니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · Cannot read properties of undefined",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Cant_access_property"
+   ],
+   [
+    "V8 · Message templates",
+    "https://raw.githubusercontent.com/v8/v8/main/src/common/message-template.h"
+   ]
+  ]
+ },
+ {
+  "id": "js-undefined",
+  "kind": "message",
+  "tool": "browser",
+  "message": "ReferenceError: foo is not defined",
+  "variants": [],
+  "where": "Chrome·Edge 개발자 도구의 콘솔",
+  "meaning": "오류에 적힌 이름을 이 위치에서 찾을 수 없습니다.",
+  "causes": [
+   {
+    "cause": "선언 이름이나 범위가 다릅니다.",
+    "tell": "이름의 대소문자를 검색하고 선언이 다른 함수 안에만 있는지 봅니다.",
+    "fix": "같은 이름으로 맞추거나 필요한 값을 인자로 넘깁니다."
+   },
+   {
+    "cause": "가져오기가 빠졌습니다.",
+    "tell": "다른 파일에만 선언이 있고 이 파일의 import 목록에 없는지 봅니다.",
+    "fix": "내보낸 이름에 맞게 가져옵니다."
+   },
+   {
+    "cause": "선행 스크립트가 실패했습니다.",
+    "tell": "콘솔에서 이 오류보다 먼저 라이브러리 요청이 실패했는지 봅니다.",
+    "fix": "해당 파일의 경로와 로드 순서를 먼저 복구합니다."
+   }
+  ],
+  "ask": "foo를 실제 오류에 표시된 이름으로 읽고 선언에서 사용 지점까지 연결해 주십시오. 빈 전역 변수를 새로 만들지 마십시오.",
+  "dont": "window에 임시 값을 두면 잘못된 파일 간 의존성이 남습니다.",
+  "done": "새 탭에서 바로 열어도 첫 동작부터 해당 이름을 찾습니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "ReferenceError: \"x\" is not defined - JavaScript | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_defined"
+   ],
+   [
+    "V8 · Message templates",
+    "https://raw.githubusercontent.com/v8/v8/main/src/common/message-template.h"
+   ]
+  ]
+ },
+ {
+  "id": "not-function",
+  "kind": "message",
+  "tool": "browser",
+  "message": "TypeError: obj.map is not a function",
+  "variants": [],
+  "where": "Chrome·Edge 개발자 도구의 콘솔",
+  "meaning": "호출하려는 값이 함수가 아닙니다. map이라면 먼저 목록인지 확인합니다.",
+  "causes": [
+   {
+    "cause": "목록을 감싼 객체입니다.",
+    "tell": "Array.isArray(obj)는 거짓이고 응답의 items 같은 내부 필드가 배열인지 봅니다.",
+    "fix": "실제 배열 필드를 꺼내 순회합니다."
+   },
+   {
+    "cause": "오류 응답을 받았습니다.",
+    "tell": "정상일 때와 실패할 때 응답 상태 및 최상위 키가 다른지 봅니다.",
+    "fix": "실패 응답을 목록 처리 전에 분리하고 재시도 안내를 냅니다."
+   },
+   {
+    "cause": "같은 이름을 다른 값으로 덮었습니다.",
+    "tell": "호출 직전 typeof obj.map과 그 이름에 값을 대입한 줄을 찾습니다.",
+    "fix": "데이터 필드와 함수 이름을 분리합니다."
+   }
+  ],
+  "ask": "map 직전 값의 종류와 응답 구조만 확인해 주십시오. 객체를 무조건 배열로 감싸면 오류 한 건이 학생 한 명처럼 표시될 수 있습니다.",
+  "dont": "배열이 아니면 빈 목록을 반환하도록 덮으면 통신 실패가 학생 0명으로 보입니다.",
+  "done": "정상 목록, 빈 목록, 실패 응답이 서로 다르게 표시됩니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "TypeError: \"x\" is not a function - JavaScript | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Not_a_function"
+   ],
+   [
+    "V8 · Message templates",
+    "https://raw.githubusercontent.com/v8/v8/main/src/common/message-template.h"
+   ],
+   [
+    "MDN · Using the Fetch API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   ]
+  ]
+ },
+ {
+  "id": "syntax-token",
+  "kind": "message",
+  "tool": "browser",
+  "message": "SyntaxError: Unexpected token ';'",
+  "variants": [],
+  "where": "Chrome·Edge 개발자 도구의 콘솔",
+  "meaning": "자바스크립트가 문법상 올 수 없는 기호에서 읽기를 멈췄습니다.",
+  "causes": [
+   {
+    "cause": "앞 문장이 끝나지 않았습니다.",
+    "tell": "표시된 줄에서 위로 올라가 괄호와 따옴표의 짝을 찾습니다.",
+    "fix": "처음 빠진 닫는 기호를 원래 위치에 넣습니다."
+   },
+   {
+    "cause": "해당 자리에 식이 빠졌습니다.",
+    "tell": "등호나 연산자 바로 다음에 세미콜론이 있는지 확인합니다.",
+    "fix": "빠진 값을 복구하거나 불완전한 문장을 완성합니다."
+   }
+  ],
+  "ask": "표시한 기호 앞에서 문법이 처음 깨진 곳을 찾아 최소 변경으로 보여 주십시오. 파일 전체의 세미콜론을 지우지 마십시오.",
+  "dont": "마지막 기호만 지우면 오류 위치만 다음 줄로 밀릴 수 있습니다.",
+  "done": "새로고침 때 문법 오류가 사라지고 첫 장면이 실행됩니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "SyntaxError: Unexpected token - JavaScript | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/Unexpected_token"
+   ],
+   [
+    "V8 · Message templates",
+    "https://raw.githubusercontent.com/v8/v8/main/src/common/message-template.h"
+   ]
+  ]
+ },
+ {
+  "id": "json-html",
+  "kind": "message",
+  "tool": "browser",
+  "message": "Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON",
+  "variants": [],
+  "where": "개발자 도구의 네트워크 탭의 응답과 콘솔",
+  "meaning": "JSON으로 읽은 응답이 HTML 문서로 시작합니다.",
+  "causes": [
+   {
+    "cause": "API 주소가 잘못됐습니다.",
+    "tell": "요청 주소와 상태를 봅니다. 404 페이지나 게임 첫 화면이 응답 본문에 있는지 확인합니다.",
+    "fix": "API 기본 주소와 경로를 맞추고 첫 화면으로 돌리는 규칙에서 API를 뺍니다."
+   },
+   {
+    "cause": "로그인으로 이동했습니다.",
+    "tell": "최종 URL과 이동 기록에서 로그인 페이지로 끝났는지 확인합니다.",
+    "fix": "세션을 복구하고 API 인증 실패는 화면에서 구별할 수 있게 처리합니다."
+   },
+   {
+    "cause": "서버가 오류 페이지를 보냈습니다.",
+    "tell": "상태가 5xx면 같은 시각의 서버 로그에서 첫 예외를 찾습니다.",
+    "fix": "서버 예외를 고치고 응답 상태와 Content-Type을 검사한 후 파싱합니다."
+   }
+  ],
+  "ask": "상태, 최종 URL, Content-Type, 개인정보를 가린 응답 첫 줄로 어떤 HTML이 왔는지 밝혀 주십시오. 꺾쇠를 지워 JSON으로 읽으려 하지 마십시오.",
+  "dont": "파싱 실패를 빈 배열로 바꾸면 서버 장애가 점수 초기화처럼 보입니다.",
+  "done": "정상 조회는 JSON을 받고 로그아웃 때는 로그인 안내가 보입니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "Next.js 토론 65663 · JSON 대신 HTML을 받은 빌드 로그",
+    "https://github.com/vercel/next.js/discussions/65663"
+   ],
+   [
+    "V8 · Message templates",
+    "https://raw.githubusercontent.com/v8/v8/main/src/common/message-template.h"
+   ],
+   [
+    "MDN · Using the Fetch API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   ],
+   [
+    "Cloudflare Pages · Serving Pages",
+    "https://developers.cloudflare.com/pages/configuration/serving-pages/"
+   ]
+  ]
+ },
+ {
+  "id": "json-end",
+  "kind": "message",
+  "tool": "browser",
+  "message": "SyntaxError: Unexpected end of JSON input",
+  "variants": [
+   "SyntaxError: JSON.parse: unexpected end of data"
+  ],
+  "where": "Chrome·Edge 개발자 도구의 콘솔",
+  "meaning": "JSON이 끝나기 전에 입력이 끊겼거나 비었습니다.",
+  "causes": [
+   {
+    "cause": "본문이 없는 정상 응답입니다.",
+    "tell": "삭제나 저장 뒤 상태가 204이고 응답 본문이 비었는지 봅니다.",
+    "fix": "해당 성공 응답에서는 json() 호출을 생략합니다."
+   },
+   {
+    "cause": "응답 또는 저장 문자열 일부만 남았습니다.",
+    "tell": "본문을 주기로 한 요청인지 확인하고 마지막 괄호까지 도착했는지 봅니다.",
+    "fix": "전송과 저장이 끝난 값만 읽고 손상된 원본은 따로 보존해 다시 받습니다."
+   }
+  ],
+  "ask": "비어 있어도 되는 응답과 반드시 문제 목록이 있어야 하는 응답을 분리해 주십시오. 잘린 데이터 뒤에 괄호를 임의로 붙이지 마십시오.",
+  "dont": "무조건 빈 객체로 바꾸면 저장 실패를 성공으로 판단할 수 있습니다.",
+  "done": "본문 없는 저장은 성공하고 잘린 문제 파일은 복구 안내로 연결됩니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "V8 · Message templates",
+    "https://raw.githubusercontent.com/v8/v8/main/src/common/message-template.h"
+   ],
+   [
+    "MDN · 204 No Content",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/204"
+   ],
+   [
+    "SyntaxError: JSON.parse: bad parsing - JavaScript | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Errors/JSON_bad_parse"
+   ]
+  ]
+ },
+ {
+  "id": "fetch-failed",
+  "kind": "message",
+  "tool": "browser",
+  "message": "TypeError: Failed to fetch",
+  "variants": [],
+  "where": "Chrome·Edge 개발자 도구의 콘솔와 개발자 도구의 네트워크 탭",
+  "meaning": "브라우저가 코드에 읽을 수 있는 응답을 전달하지 못했습니다.",
+  "causes": [
+   {
+    "cause": "연결이 끊겼거나 서버가 꺼졌습니다.",
+    "tell": "네트워크 탭에서 실패 이유와 같은 서버의 다른 요청도 함께 실패하는지 봅니다.",
+    "fix": "연결과 서버 실행 상태, 요청 호스트와 포트를 확인합니다."
+   },
+   {
+    "cause": "다른 출처 요청이 거절됐습니다.",
+    "tell": "같은 시각 같은 URL에 CORS policy 문장이 붙었는지 찾습니다.",
+    "fix": "서버의 허용 출처와 사전 요청 응답을 점검합니다."
+   },
+   {
+    "cause": "HTTPS 화면이 HTTP API를 불렀습니다.",
+    "tell": "콘솔에 Mixed Content가 있고 요청 주소가 http로 시작하는지 봅니다.",
+    "fix": "API도 작동하는 HTTPS 주소로 연결합니다."
+   }
+  ],
+  "ask": "Failed to fetch 바로 위의 구체적인 브라우저 메시지로 분기해 주십시오. 네트워크 실패를 모두 CORS라고 가정하지 마십시오.",
+  "dont": "저장 요청을 바로 반복하면 응답만 유실됐을 때 같은 점수가 중복됩니다.",
+  "done": "연결을 복구한 뒤 요청과 저장 결과를 함께 확인해 한 건만 반영됩니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "Implement error handling when using the Fetch API  |  Articles  |  web.dev",
+    "https://web.dev/articles/fetch-api-error-handling"
+   ],
+   [
+    "MDN · Using the Fetch API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   ],
+   [
+    "Chromium · CORS 오류 표시",
+    "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/platform/loader/cors/cors_error_string.cc"
+   ],
+   [
+    "web.dev · What is mixed content?",
+    "https://web.dev/articles/what-is-mixed-content"
+   ]
+  ]
+ },
+ {
+  "id": "cors-origin",
+  "kind": "message",
+  "tool": "browser",
+  "message": "has been blocked by CORS policy",
+  "variants": [
+   "Reason: CORS header 'Access-Control-Allow-Origin' missing",
+   "Reason: Credential is not supported if the CORS header 'Access-Control-Allow-Origin' is '*'"
+  ],
+  "where": "Chrome·Edge 개발자 도구의 콘솔의 요청 주소 뒤",
+  "meaning": "페이지와 API의 출처가 달라 브라우저가 응답 사용을 막았습니다.",
+  "causes": [
+   {
+    "cause": "허용 출처가 없거나 다릅니다.",
+    "tell": "요청 Origin과 응답 Access-Control-Allow-Origin의 프로토콜, 호스트, 포트를 대조합니다.",
+    "fix": "응답 서버에서 수업 페이지의 정확한 출처만 허용합니다."
+   },
+   {
+    "cause": "사전 요청이 실패했습니다.",
+    "tell": "본 요청 전에 OPTIONS만 실패하면 상태와 요청한 메서드 및 헤더를 봅니다.",
+    "fix": "서버가 허용할 경로의 OPTIONS에 필요한 메서드와 헤더를 응답하게 합니다."
+   },
+   {
+    "cause": "인증 쿠키와 전체 허용을 함께 썼습니다.",
+    "tell": "credentials가 include인데 허용 출처가 *인지 봅니다.",
+    "fix": "인증이 필요하면 신뢰한 출처를 명시하고 해당 출처에만 자격 증명 사용을 허용합니다."
+   },
+   {
+    "cause": "파일을 직접 열었습니다.",
+    "tell": "주소가 file:로 시작하고 출처가 null인지 봅니다.",
+    "fix": "개발 서버나 미리보기 주소로 접속합니다."
+   }
+  ],
+  "ask": "브라우저 보안을 끄는 확장이나 mode: 'no-cors'로 넘기지 마십시오. OPTIONS와 본 요청 중 어디서 막혔는지 짚고 응답 서버의 허용 범위를 필요한 출처로 한정해 주십시오.",
+  "dont": "no-cors로 받은 불투명 응답은 코드가 본문을 읽을 수 없어 순위표를 채울 수 없습니다.",
+  "done": "허용한 수업 주소에서 코드가 응답을 읽고 허용하지 않은 출처에서는 읽지 못합니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "Chromium · CORS 오류 표시",
+    "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/platform/loader/cors/cors_error_string.cc"
+   ],
+   [
+    "MDN · Cross-Origin Resource Sharing",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+   ],
+   [
+    "MDN · Using the Fetch API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch"
+   ],
+   [
+    "Vite · Troubleshooting",
+    "https://vite.dev/guide/troubleshooting.html"
+   ],
+   [
+    "Reason: CORS header 'Access-Control-Allow-Origin' missing - HTTP | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSMissingAllowOrigin"
+   ],
+   [
+    "Reason: Credential is not supported if the CORS header 'Access-Control-Allow-Origin' is '*' - HTTP | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS/Errors/CORSNotSupportingCredentials"
+   ]
+  ]
+ },
+ {
+  "id": "module-mime",
+  "kind": "message",
+  "tool": "browser",
+  "message": "Failed to load module script: Expected a JavaScript-or-Wasm module script but the server responded with a MIME type of \"text/html\"",
+  "variants": [],
+  "where": "Chrome·Edge 개발자 도구의 콘솔",
+  "meaning": "모듈로 읽어야 할 주소에서 브라우저가 허용하지 않는 형식이 왔습니다.",
+  "causes": [
+   {
+    "cause": "스크립트 대신 HTML이 왔습니다.",
+    "tell": "네트워크에서 해당 js 요청 본문이 첫 화면인지 오류 문서인지 봅니다. 상태가 200이어도 확인합니다.",
+    "fix": "배포 경로와 빌드 폴더를 바로잡고 없는 자산을 첫 화면으로 돌리지 않도록 합니다."
+   },
+   {
+    "cause": "내용은 코드지만 형식 표기가 다릅니다.",
+    "tell": "본문은 자바스크립트인데 Content-Type이 text/plain 등인지 봅니다.",
+    "fix": "서버에서 해당 확장자를 자바스크립트 MIME 형식으로 제공합니다."
+   }
+  ],
+  "ask": "실패한 모듈 URL 하나의 실제 본문과 응답 헤더를 나란히 봐 주십시오. HTML에 자바스크립트 형식만 씌우거나 type=\"module\"을 지우지 마십시오.",
+  "dont": "모든 파일의 MIME을 바꾸면 CSS나 그림까지 잘못 전달됩니다.",
+  "done": "실패했던 URL에서 실제 모듈과 그에 맞는 Content-Type이 오고 화면이 그려집니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "OpenCode 이슈 6557 · 모듈 대신 HTML을 받은 콘솔 로그",
+    "https://github.com/anomalyco/opencode/issues/6557"
+   ],
+   [
+    "Chromium · Module script fetcher",
+    "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/loader/modulescript/module_script_fetcher.cc"
+   ],
+   [
+    "Cloudflare Pages · Serving Pages",
+    "https://developers.cloudflare.com/pages/configuration/serving-pages/"
+   ]
+  ]
+ },
+ {
+  "id": "csp",
+  "kind": "message",
+  "tool": "browser",
+  "message": "violates the following Content Security Policy directive:",
+  "variants": [
+   "Refused to load the script",
+   "Refused to connect to"
+  ],
+  "where": "Chrome·Edge 개발자 도구의 콘솔",
+  "meaning": "사이트가 정한 콘텐츠 보안 정책이 스크립트 실행이나 외부 연결을 제한합니다.",
+  "causes": [
+   {
+    "cause": "외부 파일을 불러오지 못했습니다.",
+    "tell": "Loading the script와 script-src 뒤에 적힌 출처를 실제 script 주소와 비교합니다.",
+    "fix": "잘못된 주소를 고치거나 허용된 자체 경로에서 검토된 파일을 제공합니다."
+   },
+   {
+    "cause": "인라인 코드가 막혔습니다.",
+    "tell": "문구에 inline이 있고 페이지 안에 직접 쓴 스크립트나 onclick이 있는지 봅니다.",
+    "fix": "허용된 스크립트 파일에 동작을 옮기고 이벤트를 연결합니다."
+   },
+   {
+    "cause": "API 연결이 막혔습니다.",
+    "tell": "Connecting to와 connect-src가 나오면 호출 목적지와 정책을 비교합니다.",
+    "fix": "승인된 API 주소를 사용하고 추가 허용이 필요하면 해당 출처만 운영 담당자와 검토합니다."
+   }
+  ],
+  "ask": "콘솔의 지시어와 차단 URL을 읽어 어느 파일이나 연결을 바꿀지 알려 주십시오. 정책 삭제, 전체 허용, unsafe-inline 추가는 제외합니다.",
+  "dont": "정책 전체를 풀면 관련 없는 외부 스크립트까지 실행될 수 있습니다.",
+  "done": "강제 정책을 유지한 상태로 필요한 파일과 API만 로드되고 해당 차단 줄이 사라집니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "Chromium · CSP directive list",
+    "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/core/frame/csp/csp_directive_list.cc"
+   ],
+   [
+    "Chromium 130 · CSP directive list",
+    "https://raw.githubusercontent.com/chromium/chromium/130.0.6723.58/third_party/blink/renderer/core/frame/csp/csp_directive_list.cc"
+   ],
+   [
+    "Chrome for Developers · Content Security Policy",
+    "https://developer.chrome.com/docs/privacy-security/csp"
+   ]
+  ]
+ },
+ {
+  "id": "http-404",
+  "kind": "message",
+  "tool": "browser",
+  "message": "404 Not Found",
+  "variants": [],
+  "where": "개발자 도구의 네트워크 탭",
+  "meaning": "서버가 요청한 주소의 자료를 찾지 못했습니다.",
+  "causes": [
+   {
+    "cause": "주소가 다릅니다.",
+    "tell": "실패한 요청 URL을 복사해 정상 주소와 폴더명, 대소문자, 확장자를 비교합니다.",
+    "fix": "주소를 만드는 코드에서 틀린 부분을 고칩니다."
+   },
+   {
+    "cause": "배포한 폴더에 파일이 없습니다.",
+    "tell": "소스에만 있고 실제 배포 파일 목록에 빠졌는지 확인합니다.",
+    "fix": "빌드에 자산을 포함하고 올바른 출력 폴더를 지정합니다."
+   },
+   {
+    "cause": "API 경로가 없습니다.",
+    "tell": "정적 파일은 열리는데 /api 요청만 실패하는지 봅니다.",
+    "fix": "해당 API가 실행되는 서버와 실제 등록한 경로를 연결합니다."
+   }
+  ],
+  "ask": "404가 난 요청 하나를 문서, 그림, API 중 어디에 해당하는지 분류해 주십시오. 없는 API까지 첫 화면으로 보내는 규칙은 넣지 마십시오.",
+  "dont": "모든 실패를 첫 화면으로 보내면 HTML을 점수 데이터로 읽는 오류가 이어집니다.",
+  "done": "처음 실패한 주소에서 기대한 종류의 본문을 받습니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "404 Not Found - HTTP | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404"
+   ],
+   [
+    "Cloudflare Pages · Build configuration",
+    "https://developers.cloudflare.com/pages/configuration/build-configuration/"
+   ],
+   [
+    "Vite · Troubleshooting",
+    "https://vite.dev/guide/troubleshooting.html"
+   ]
+  ]
+ },
+ {
+  "id": "http-401",
+  "kind": "message",
+  "tool": "browser",
+  "message": "401 Unauthorized",
+  "variants": [],
+  "where": "개발자 도구의 네트워크 탭의 로그인 또는 점수 요청",
+  "meaning": "이 요청에서 서버가 유효한 인증 정보를 받지 못했습니다.",
+  "causes": [
+   {
+    "cause": "인증 정보가 빠졌습니다.",
+    "tell": "로그인 직후부터 실패하면 요청 헤더나 쿠키의 존재 여부만 정상 요청과 비교합니다.",
+    "fix": "인증 완료 뒤 같은 세션을 쓰는 클라이언트로 요청합니다."
+   },
+   {
+    "cause": "세션이 만료되거나 거절됐습니다.",
+    "tell": "처음엔 되다가 나중에 실패하면 인증 응답의 만료 사유와 새 로그인 뒤 결과를 비교합니다.",
+    "fix": "갱신 실패 시 입력을 보존하고 재로그인을 안내합니다."
+   }
+  ],
+  "ask": "토큰이나 쿠키 원문을 요구하지 말고 인증 정보가 생긴 시점과 실패 시점으로 구분해 주십시오. 관리자 키를 브라우저에 넣을 수 없습니다.",
+  "dont": "실제 인증 헤더를 대화에 붙이면 다른 사람이 세션을 쓸 수 있습니다.",
+  "done": "새 로그인 후 본인 기록이 보이고 로그아웃하면 다시 인증을 요구합니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · 401 Unauthorized",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/401"
+   ]
+  ]
+ },
+ {
+  "id": "http-403",
+  "kind": "message",
+  "tool": "browser",
+  "message": "403 Forbidden",
+  "variants": [],
+  "where": "개발자 도구의 네트워크 탭",
+  "meaning": "서버가 요청을 이해했지만 허용하지 않았습니다.",
+  "causes": [
+   {
+    "cause": "역할이 다릅니다.",
+    "tell": "교사 계정은 되고 학생 계정은 같은 메뉴에서 거절되는지 시험 계정으로 봅니다.",
+    "fix": "교사용 기능은 학생에게 숨기고 학생에게 필요한 동작만 역할에 허용합니다."
+   },
+   {
+    "cause": "자료 소유자가 다릅니다.",
+    "tell": "같은 계정으로 본인 자료와 다른 계정의 자료 요청 결과를 비교합니다.",
+    "fix": "소유자 조건과 선택한 반 또는 자료 ID가 맞는지 고칩니다."
+   }
+  ],
+  "ask": "계정 역할과 자료 소유자를 한 번에 하나씩 바꾼 시험표를 만들어 주십시오. 학생에게 교사 권한을 주는 해결책은 제외합니다.",
+  "dont": "모두에게 읽기를 허용하면 다른 반 기록까지 공개될 수 있습니다.",
+  "done": "허용된 학생의 본인 요청만 성공하고 권한 밖의 자료는 계속 막힙니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · 403 Forbidden",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/403"
+   ],
+   [
+    "Supabase · Row Level Security",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security"
+   ]
+  ]
+ },
+ {
+  "id": "http-429",
+  "kind": "message",
+  "tool": "browser",
+  "message": "429 Too Many Requests",
+  "variants": [],
+  "where": "개발자 도구의 네트워크 탭 또는 AI API 호출 기록",
+  "meaning": "일정 시간에 허용된 요청 수를 넘겼습니다.",
+  "causes": [
+   {
+    "cause": "한 기기에서 호출을 반복합니다.",
+    "tell": "혼자 한 번 눌러도 같은 URL이 연속해서 찍히는지 봅니다.",
+    "fix": "중복 구독을 정리하고 처리 중에는 추가 제출을 막습니다."
+   },
+   {
+    "cause": "한 반이 동시에 몰립니다.",
+    "tell": "한 기기에서 요청이 하나씩인데 반 전체 제출 시각에만 429가 모이는지 봅니다.",
+    "fix": "요청을 묶거나 분산하고 Retry-After가 있으면 그때까지 기다립니다."
+   }
+  ],
+  "ask": "클릭 수와 요청 수를 비교한 뒤 재시도 간격과 중단 조건을 설계해 주십시오. 저장 요청은 중복 방지부터 필요합니다.",
+  "dont": "실패 즉시 모든 기기에서 다시 보내면 제한이 더 오래 이어질 수 있습니다.",
+  "done": "한 번 누를 때 의도한 수만 요청하고 제한 중에는 대기 안내가 보입니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · 429 Too Many Requests",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429"
+   ]
+  ]
+ },
+ {
+  "id": "http-500",
+  "kind": "message",
+  "tool": "browser",
+  "message": "500 Internal Server Error",
+  "variants": [],
+  "where": "개발자 도구의 네트워크 탭와 서버 실행 로그",
+  "meaning": "서버 내부에서 요청 처리를 마치지 못했습니다.",
+  "causes": [
+   {
+    "cause": "특정 입력에서 예외가 납니다.",
+    "tell": "같은 경로에서 정상 예제와 빈 답안을 비교하고 실패 시각의 첫 예외 줄을 봅니다.",
+    "fix": "해당 필드를 처리하기 전에 검증하고 입력 오류를 구분해 돌려줍니다."
+   },
+   {
+    "cause": "실행 환경이 다릅니다.",
+    "tell": "로컬은 되지만 배포한 모든 요청이 실패하면 시작 로그와 필요한 설정 이름의 등록 여부를 봅니다.",
+    "fix": "누락된 서버 설정이나 연결 대상을 복구합니다."
+   },
+   {
+    "cause": "자원이 부족합니다.",
+    "tell": "긴 작업이나 큰 파일에서만 실패하면 실행 기록에 메모리 부족이 표시됐는지 봅니다.",
+    "fix": "한 번에 읽는 자료의 크기를 줄이고 작업을 나눕니다."
+   }
+  ],
+  "ask": "요청 시각과 식별자로 해당 서버 예외를 찾아 주십시오. 브라우저의 500 숫자만 보고 화면 코드를 재작성하지 마십시오.",
+  "dont": "화면에서 성공으로 바꾸면 저장하지 않은 점수를 학생들이 제출했다고 믿습니다.",
+  "done": "실패했던 예제의 처리 결과가 서버에도 남고 잘못된 입력에는 별도 안내가 나옵니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · 500 Internal Server Error",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/500"
+   ]
+  ]
+ },
+ {
+  "id": "audio-start",
+  "kind": "message",
+  "tool": "browser",
+  "message": "The AudioContext was not allowed to start.",
+  "variants": [],
+  "where": "Chrome·Edge 개발자 도구의 콘솔의 Web Audio 경고",
+  "meaning": "브라우저가 소리 처리를 시작하도록 허용하지 않았습니다.",
+  "causes": [
+   {
+    "cause": "화면이 열리자마자 소리 장치를 만들었습니다.",
+    "tell": "아직 누른 적 없는 새 탭에서 AudioContext.state가 suspended인지 봅니다.",
+    "fix": "시작 버튼에서 컨텍스트를 만들거나 기존 컨텍스트의 resume() 완료 뒤 효과음을 냅니다."
+   },
+   {
+    "cause": "다른 사이트 안에 넣어 재생합니다.",
+    "tell": "직접 연 주소와 삽입된 게임의 재생 결과 및 상위 페이지의 자동 재생 허용 상태를 비교합니다.",
+    "fix": "삽입된 게임 안에 재생 버튼을 두고 필요한 경우 상위 페이지의 허용 설정을 검토합니다."
+   }
+  ],
+  "ask": "첫 터치에서 기존 AudioContext를 깨우고 재생 성공 뒤에만 소리 켜짐으로 표시해 주십시오. 효과음마다 새 컨텍스트를 만들지 마십시오.",
+  "dont": "시간을 두고 자동 재시도해도 학생이 버튼을 누른 동작을 대신하지 못합니다.",
+  "done": "새 세션에서 시작을 누르면 상태가 running이 되고 첫 정답음이 한 번 들립니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "Chromium · AudioContext 자동 재생 경고",
+    "https://raw.githubusercontent.com/chromium/chromium/main/third_party/blink/renderer/modules/webaudio/audio_context.cc"
+   ],
+   [
+    "Chrome for Developers · Autoplay policy",
+    "https://developer.chrome.com/blog/autoplay"
+   ]
+  ]
+ },
+ {
+  "id": "audio-pause",
+  "kind": "message",
+  "tool": "browser",
+  "message": "The play() request was interrupted by a call to pause().",
+  "variants": [
+   "The play() request was interrupted by a new load request."
+  ],
+  "where": "Chrome·Edge 개발자 도구의 콘솔의 재생 요청 경고",
+  "meaning": "재생 준비가 끝나기 전에 정지하거나 다른 파일을 불러왔습니다.",
+  "causes": [
+   {
+    "cause": "재생 직후 정지합니다.",
+    "tell": "첫 클릭의 play와 pause 시각을 기록하고 play가 끝나기 전에 pause가 호출됐는지 봅니다.",
+    "fix": "재생 요청의 완료와 취소를 구분하고 마지막 조작을 반영합니다."
+   },
+   {
+    "cause": "한 재생기를 여러 문제에서 공유합니다.",
+    "tell": "빠르게 넘길 때만 실패하면 src 변경과 load 호출 순서를 확인합니다.",
+    "fix": "문제 전환 때 이전 요청을 정리하고 현재 문제의 재생 상태만 갱신합니다."
+   }
+  ],
+  "ask": "빠르게 다음 문제로 갈 때 늦게 끝난 이전 play()가 새 음성을 건드리지 않게 해 주십시오. 모든 재생 오류를 무시하지 마십시오.",
+  "dont": "예외를 전부 숨기면 학생이 실제로 녹음 파일을 못 들은 상황도 놓칩니다.",
+  "done": "연속으로 넘겨도 현재 문제의 소리만 들리고 재생 버튼 상태가 맞습니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "Chrome for Developers · The play() request was interrupted",
+    "https://developer.chrome.com/blog/play-request-was-interrupted"
+   ]
+  ]
+ },
+ {
+  "id": "quota",
+  "kind": "message",
+  "tool": "browser",
+  "message": "QuotaExceededError",
+  "variants": [],
+  "where": "Chrome·Edge 개발자 도구의 콘솔의 저장 실패",
+  "meaning": "이 사이트가 브라우저에 더 저장할 여유가 없습니다.",
+  "causes": [
+   {
+    "cause": "한 번의 저장값이 큽니다.",
+    "tell": "새 시험 프로필에서도 그림이나 녹음을 포함할 때만 실패하는지 봅니다.",
+    "fix": "작은 설정과 점수만 문자열 저장소에 두고 큰 자료는 별도 저장 방식을 씁니다."
+   },
+   {
+    "cause": "기존 기록이 쌓였습니다.",
+    "tell": "예전부터 쓰던 프로필에서만 실패하면 개발자 도구 저장소의 항목 수와 큰 항목을 봅니다.",
+    "fix": "고유 기록을 먼저 내보내고 다시 내려받을 수 있는 캐시에만 보관 한도를 둡니다."
+   }
+  ],
+  "ask": "어떤 저장소의 어떤 쓰기에서 실패했는지 찾아 주십시오. localStorage.clear() 없이 학생 기록 내보내기와 실패 안내를 먼저 마련합니다.",
+  "dont": "사이트 데이터 전체 삭제는 미제출 답안과 진행 기록도 없앨 수 있습니다.",
+  "done": "다시 연 뒤 기존 기록과 새 기록이 모두 있고 저장 실패 시 성공 표시가 나오지 않습니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "Storage: setItem() method - Web APIs | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem"
+   ],
+   [
+    "MDN · Storage quotas and eviction criteria",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria"
+   ]
+  ]
+ },
+ {
+  "id": "dynamic-import",
+  "kind": "message",
+  "tool": "vite",
+  "message": "TypeError: Failed to fetch dynamically imported module",
+  "variants": [],
+  "where": "배포 뒤 다른 장면에 들어갈 때의 콘솔",
+  "meaning": "뒤늦게 필요한 코드 파일을 내려받지 못했습니다.",
+  "causes": [
+   {
+    "cause": "이미 열린 탭이 예전 파일을 찾습니다.",
+    "tell": "배포 전 탭에서만 예전 해시 파일이 404이고 새 탭은 되는지 봅니다.",
+    "fix": "답안을 보존한 뒤 갱신을 안내하고 HTML을 재검사하도록 캐시 정책을 정합니다."
+   },
+   {
+    "cause": "네트워크나 서버가 불안정합니다.",
+    "tell": "동일한 파일이 간헐적으로 실패하는지 다른 요청 시각과 비교합니다.",
+    "fix": "복구 후 사용자가 다시 시도할 수 있게 합니다."
+   },
+   {
+    "cause": "확장이 파일을 차단합니다.",
+    "tell": "특정 기기에서만 차단 표시가 나면 관리자가 허용한 표준 브라우저와 비교합니다.",
+    "fix": "정상 파일의 경로를 확인하고 차단 근거를 관리 담당자에게 전달합니다."
+   }
+  ],
+  "ask": "실패한 파일명과 현재 빌드의 파일명을 비교해 주십시오. 새로고침을 무한 반복하면 풀던 답안이 사라집니다.",
+  "dont": "페이지 진입 때마다 무조건 새로고침하면 연결 장애에서 게임을 벗어날 수 없습니다.",
+  "done": "이전 탭에서도 기록을 보존한 채 다음 장면으로 복귀합니다.",
+  "link": "vite",
+  "refs": [
+   [
+    "Vite · Troubleshooting",
+    "https://vite.dev/guide/troubleshooting.html"
+   ],
+   [
+    "Vite · Building for Production",
+    "https://vite.dev/guide/build.html"
+   ]
+  ]
+ },
+ {
+  "id": "react-key",
+  "kind": "message",
+  "tool": "react",
+  "message": "Each child in a list should have a unique \"key\" prop.",
+  "variants": [
+   "Warning: Each child in a list should have a unique “key” prop."
+  ],
+  "where": "React 개발 콘솔",
+  "meaning": "목록의 각 항목을 다시 찾을 고유한 표시가 빠졌습니다.",
+  "causes": [
+   {
+    "cause": "반복한 요소에 key가 없습니다.",
+    "tell": "map에서 바로 반환하는 요소에 key가 있는지 봅니다.",
+    "fix": "문제나 학생의 고정 ID를 그 요소에 지정합니다."
+   },
+   {
+    "cause": "안쪽에만 붙였습니다.",
+    "tell": "바깥에 그룹이나 Fragment를 씌운 뒤 안쪽 카드에만 key가 있는지 봅니다.",
+    "fix": "반복해서 반환하는 최상위 그룹으로 key를 옮깁니다."
+   }
+  ],
+  "ask": "정렬해도 입력값이 같은 카드에 남도록 고유 ID를 반복 경계에 넣어 주십시오. Math.random()이나 바뀌는 순번으로 경고만 없애지 마십시오.",
+  "dont": "매번 새 키를 만들면 입력 중인 카드가 다시 생성돼 내용이 사라집니다.",
+  "done": "답을 입력하고 정렬과 삭제를 해도 같은 문제에 답이 남습니다.",
+  "link": "react",
+  "refs": [
+   [
+    "React 19.3.1 · ReactChildFiber",
+    "https://raw.githubusercontent.com/facebook/react/v19.3.1/packages/react-reconciler/src/ReactChildFiber.js"
+   ],
+   [
+    "React · Rendering Lists",
+    "https://react.dev/learn/rendering-lists"
+   ]
+  ]
+ },
+ {
+  "id": "render-loop",
+  "kind": "message",
+  "tool": "react",
+  "message": "Too many re-renders. React limits the number of renders to prevent an infinite loop.",
+  "variants": [],
+  "where": "React 오류 화면",
+  "meaning": "화면을 그리는 도중 상태를 바꿔 다시 그리기가 계속됩니다.",
+  "causes": [
+   {
+    "cause": "버튼에 함수 실행 결과를 넣었습니다.",
+    "tell": "누르기 전부터 실패하면 onClick에 괄호를 붙여 함수를 즉시 호출하는지 봅니다.",
+    "fix": "클릭 때 실행할 함수를 전달합니다."
+   },
+   {
+    "cause": "그릴 때마다 상태를 다시 씁니다.",
+    "tell": "컴포넌트 본문에 조건 없이 실행되는 set 함수가 있는지 봅니다.",
+    "fix": "계산 가능한 값은 바로 계산하고 상태 갱신은 실제 변경 동작으로 옮깁니다."
+   }
+  ],
+  "ask": "사용자 입력 전에 가장 먼저 실행되는 상태 변경 줄을 찾아 주십시오. 무작정 타이머나 Effect로 감싸면 반복 위치만 바뀝니다.",
+  "dont": "지연 시간을 넣으면 오류가 느려질 뿐 상태 변경 고리가 남습니다.",
+  "done": "가만히 두면 점수가 바뀌지 않고 한 번 누르면 한 번만 바뀝니다.",
+  "link": "react",
+  "refs": [
+   [
+    "React 19.3.1 · 오류 코드 원문",
+    "https://raw.githubusercontent.com/facebook/react/v19.3.1/scripts/error-codes/codes.json"
+   ],
+   [
+    "React · useState",
+    "https://react.dev/reference/react/useState"
+   ]
+  ]
+ },
+ {
+  "id": "invalid-hook",
+  "kind": "message",
+  "tool": "react",
+  "message": "Invalid hook call. Hooks can only be called inside of the body of a function component.",
+  "variants": [],
+  "where": "React 개발 콘솔",
+  "meaning": "React가 훅 호출을 현재 컴포넌트 실행에 연결하지 못했습니다.",
+  "causes": [
+   {
+    "cause": "버튼 함수나 일반 함수에서 훅을 부릅니다.",
+    "tell": "오류 호출 경로에서 use로 시작하는 함수가 이벤트 안에 있는지 봅니다.",
+    "fix": "컴포넌트나 사용자 훅의 최상위에서 호출하고 결과를 전달합니다."
+   },
+   {
+    "cause": "React와 렌더러 버전이 맞지 않습니다.",
+    "tell": "npm ls react react-dom으로 설치 버전과 호환 범위를 봅니다.",
+    "fix": "두 패키지를 지원되는 조합으로 맞춥니다."
+   },
+   {
+    "cause": "React 사본이 여럿입니다.",
+    "tell": "연결한 라이브러리가 별도 React를 불러오는지 의존 트리와 경로를 확인합니다.",
+    "fix": "앱과 라이브러리가 동일한 React를 참조하도록 의존 관계를 정리합니다."
+   }
+  ],
+  "ask": "훅 위치가 적법하면 react-dom과 React 사본 경로를 확인해 주십시오. 상태 기능을 전역 변수로 대체하지 마십시오.",
+  "dont": "훅을 조건문 안에서만 실행하면 장면에 따라 호출 순서가 달라질 수 있습니다.",
+  "done": "처음 열 때와 조건이 달라진 뒤 모두 같은 조작을 수행할 수 있습니다.",
+  "link": "react",
+  "refs": [
+   [
+    "React 19.3.1 · 오류 코드 원문",
+    "https://raw.githubusercontent.com/facebook/react/v19.3.1/scripts/error-codes/codes.json"
+   ],
+   [
+    "React · Invalid Hook Call Warning",
+    "https://react.dev/warnings/invalid-hook-call-warning"
+   ]
+  ]
+ },
+ {
+  "id": "react-object",
+  "kind": "message",
+  "tool": "react",
+  "message": "Objects are not valid as a React child",
+  "variants": [],
+  "where": "React 화면의 오류와 객체 키 목록",
+  "meaning": "글이나 화면 요소가 들어갈 곳에 데이터 객체가 그대로 들어갔습니다.",
+  "causes": [
+   {
+    "cause": "한 건을 통째로 넣었습니다.",
+    "tell": "오류의 keys 목록과 JSX의 중괄호 안 값을 비교합니다.",
+    "fix": "문제 제목 등 화면에 보일 필드만 선택합니다."
+   },
+   {
+    "cause": "목록을 요소로 바꾸지 않았습니다.",
+    "tell": "배열 안 각 항목이 학생 객체인지 확인합니다.",
+    "fix": "각 항목을 필요한 정보만 담은 행으로 변환합니다."
+   }
+  ],
+  "ask": "표시할 제목과 점수만 골라 화면 요소를 만들어 주십시오. 전체 객체를 JSON.stringify로 화면에 찍으면 학생 정보도 노출됩니다.",
+  "dont": "통째로 문자열로 바꾸면 내부 필드와 식별 정보까지 보입니다.",
+  "done": "한 건과 여러 건에서 의도한 필드만 보이고 빈 목록 안내도 작동합니다.",
+  "link": "react",
+  "refs": [
+   [
+    "React 19.3.1 · 오류 코드 원문",
+    "https://raw.githubusercontent.com/facebook/react/v19.3.1/scripts/error-codes/codes.json"
+   ]
+  ]
+ },
+ {
+  "id": "hydration",
+  "kind": "message",
+  "tool": "next",
+  "message": "Hydration failed because the server rendered HTML didn't match the client.",
+  "variants": [
+   "Hydration failed because the server rendered text didn't match the client.",
+   "Text content does not match server-rendered HTML"
+  ],
+  "where": "Next.js 개발 오류 화면의 서버와 브라우저 차이 표시",
+  "meaning": "서버가 보낸 화면과 브라우저가 처음 그린 내용이 일치하지 않습니다.",
+  "causes": [
+   {
+    "cause": "문제 순서나 시각이 매번 달라집니다.",
+    "tell": "차이 표시가 난수, 날짜, 시간대가 들어간 글자인지 봅니다.",
+    "fix": "처음 쓸 값과 순서를 한 번 정해 양쪽에 공유합니다."
+   },
+   {
+    "cause": "브라우저 저장값을 첫 그림에 씁니다.",
+    "tell": "localStorage의 점수가 있는 기기만 다른 첫 화면을 만드는지 봅니다.",
+    "fix": "공통 초기 화면을 그리고 브라우저가 준비된 뒤 저장값을 반영합니다."
+   },
+   {
+    "cause": "태그 구조가 잘못됐습니다.",
+    "tell": "버튼 안 버튼 등 소스와 실제 DOM의 중첩 차이를 봅니다.",
+    "fix": "유효한 형제 또는 부모 자식 구조로 고칩니다."
+   },
+   {
+    "cause": "확장이 HTML을 바꿉니다.",
+    "tell": "같은 주소를 확장 영향이 없는 시험 프로필에서 열어 차이가 사라지는지 봅니다.",
+    "fix": "삽입 주체를 확인하고 앱 수정과 기기 관리 문제를 구분합니다."
+   }
+  ],
+  "ask": "차이 표시가 처음 발생한 요소부터 서버 값과 첫 브라우저 값을 맞춰 주십시오. suppressHydrationWarning을 페이지 전체에 붙이거나 서버 렌더링을 통째로 끄지 마십시오.",
+  "dont": "경고만 숨기면 학생이 본 첫 문제와 채점할 문제가 다를 수 있습니다.",
+  "done": "저장 기록이 있는 기기와 새 기기에서 새로고침해도 문제 순서가 갑자기 바뀌지 않습니다.",
+  "link": "nextjs",
+  "refs": [
+   [
+    "Next.js 16.5.3 · 하이드레이션 오류 인수 시험",
+    "https://raw.githubusercontent.com/vercel/next.js/v16.5.3/test/development/acceptance-app/hydration-error.test.ts"
+   ],
+   [
+    "React 19.3.1 · Hydration mismatch",
+    "https://raw.githubusercontent.com/facebook/react/v19.3.1/packages/react-reconciler/src/ReactFiberHydrationContext.js"
+   ],
+   [
+    "Next.js · Hydration Error",
+    "https://nextjs.org/docs/messages/react-hydration-error"
+   ]
+  ]
+ },
+ {
+  "id": "window-undefined",
+  "kind": "message",
+  "tool": "next",
+  "message": "ReferenceError: window is not defined",
+  "variants": [],
+  "where": "Next.js 서버 터미널 또는 사전 렌더링 로그",
+  "meaning": "브라우저의 window를 서버에서 실행되는 코드가 읽었습니다.",
+  "causes": [
+   {
+    "cause": "첫 렌더에서 화면 크기를 읽습니다.",
+    "tell": "오류 줄이 컴포넌트 본문 또는 상태 초기화에 있는지 봅니다.",
+    "fix": "공통 초기값을 쓰고 마운트 후 크기를 읽습니다."
+   },
+   {
+    "cause": "가져온 게임 라이브러리가 즉시 window를 씁니다.",
+    "tell": "호출 전부터 오류가 나고 경로가 패키지의 최상위 코드로 이어지는지 봅니다.",
+    "fix": "브라우저 전용 컴포넌트 안에서 필요한 시점에 모듈을 불러옵니다."
+   }
+  ],
+  "ask": "'use client'가 이미 있어도 첫 렌더와 모듈 평가 시점을 따로 점검해 주십시오. 서버에 가짜 window를 만들지 마십시오.",
+  "dont": "브라우저 전용 코드를 파일 맨 위에 두면 클릭할 때만 쓸 모듈도 미리 실행될 수 있습니다.",
+  "done": "직접 주소를 열거나 빌드해도 실패하지 않고 브라우저에서 게임이 시작됩니다.",
+  "link": "nextjs",
+  "refs": [
+   [
+    "Next.js 토론 42319 · Client Component의 window 참조",
+    "https://github.com/vercel/next.js/discussions/42319"
+   ],
+   [
+    "Next.js · Server and Client Components",
+    "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+   ],
+   [
+    "V8 · Message templates",
+    "https://raw.githubusercontent.com/v8/v8/main/src/common/message-template.h"
+   ]
+  ]
+ },
+ {
+  "id": "sup-url",
+  "kind": "message",
+  "tool": "supabase",
+  "message": "supabaseUrl is required.",
+  "variants": [],
+  "where": "Supabase 클라이언트를 처음 만들 때의 콘솔",
+  "meaning": "createClient에 프로젝트 주소가 비어 있는 채로 전달됐습니다.",
+  "causes": [
+   {
+    "cause": "변수 이름이나 읽는 방식이 다릅니다.",
+    "tell": "실제 값을 출력하지 않고 전달 직전 값이 비었는지와 코드의 변수 이름만 확인합니다. Vite라면 공개 변수 접두어도 비교합니다.",
+    "fix": "공개 프로젝트 URL을 해당 도구의 방식으로 읽습니다."
+   },
+   {
+    "cause": "배포 환경에 주소가 없습니다.",
+    "tell": "로컬은 되는데 배포만 실패하면 미리보기와 운영 환경의 변수 이름 및 빌드 시점을 비교합니다.",
+    "fix": "해당 빌드에 공개 주소가 제공되도록 설정하고 새 빌드에서 확인합니다."
+   }
+  ],
+  "ask": "createClient 첫 인자가 비는 경로만 추적해 주십시오. 키 원문을 요구하거나 서비스 역할 키를 공개 변수로 옮기지 마십시오.",
+  "dont": "관리 키를 교체해도 비어 있는 주소는 채워지지 않고 권한만 노출될 수 있습니다.",
+  "done": "새 탭에서 초기화가 끝나고 의도한 프로젝트로 첫 조회가 갑니다.",
+  "link": "supabase",
+  "refs": [
+   [
+    "Supabase JS · validateSupabaseUrl",
+    "https://raw.githubusercontent.com/supabase/supabase-js/master/packages/core/supabase-js/src/lib/helpers.ts"
+   ],
+   [
+    "Vite · Env Variables and Modes",
+    "https://vite.dev/guide/env-and-mode.html"
+   ]
+  ]
+ },
+ {
+  "id": "sup-login",
+  "kind": "message",
+  "tool": "supabase",
+  "message": "invalid_credentials",
+  "variants": [],
+  "where": "Supabase 로그인 응답의 code",
+  "meaning": "로그인 정보나 인증 방식이 받아들여지지 않았습니다. 이 코드만으로 계정의 존재를 판단할 수 없습니다.",
+  "causes": [
+   {
+    "cause": "입력 정보가 맞지 않습니다.",
+    "tell": "해당 사용자가 원래 이메일과 비밀번호로 가입했는지, 같은 프로젝트의 시험 계정은 되는지 봅니다.",
+    "fix": "본인이 주소를 확인하고 필요하면 공식 비밀번호 재설정 절차를 씁니다."
+   },
+   {
+    "cause": "소셜 로그인 전용입니다.",
+    "tell": "처음 가입할 때 Google 같은 외부 로그인 버튼을 썼는지 확인합니다.",
+    "fix": "원래 사용한 로그인 제공자로 연결합니다."
+   }
+  ],
+  "ask": "비밀번호를 받지 않고 가입 방식별 복구 동선을 만들어 주십시오. 실패 응답으로 가입 여부를 단정하거나 새 계정을 자동 생성하지 마십시오.",
+  "dont": "다른 방식으로 계정을 새로 만들면 기존 기록과 분리될 수 있습니다.",
+  "done": "원래 계정으로 들어가 이전 시험 기록을 볼 수 있습니다.",
+  "link": "supabase",
+  "refs": [
+   [
+    "Auth error codes | Supabase Docs",
+    "https://supabase.com/docs/guides/auth/debugging/error-codes"
+   ],
+   [
+    "Supabase · Sign in with password",
+    "https://supabase.com/docs/reference/javascript/auth-signinwithpassword"
+   ]
+  ]
+ },
+ {
+  "id": "rls-reject",
+  "kind": "message",
+  "tool": "supabase",
+  "message": "new row violates row-level security policy for table",
+  "variants": [],
+  "where": "점수 저장 응답의 PostgreSQL 오류",
+  "meaning": "새 행이나 수정한 뒤의 행이 테이블의 행 단위 보안 조건을 만족하지 않습니다.",
+  "causes": [
+   {
+    "cause": "로그인 전에 저장합니다.",
+    "tell": "저장 시점에 세션이 있는지, 정책은 authenticated만 대상으로 하는지 봅니다.",
+    "fix": "로그인 확인이 끝난 뒤 저장하고 만료됐다면 입력을 보존합니다."
+   },
+   {
+    "cause": "소유자나 반 조건이 맞지 않습니다.",
+    "tell": "시험 계정에서 제출 행의 소유자와 정책의 WITH CHECK 조건을 대조합니다.",
+    "fix": "인증된 사용자와 허용된 반의 값으로 행을 구성합니다."
+   },
+   {
+    "cause": "저장 경로가 바뀝니다.",
+    "tell": "첫 저장은 되고 재제출 때만 실패하면 UPDATE 경로와 변경 후 조건을 봅니다.",
+    "fix": "재제출을 허용할 본인 행에 한해 필요한 읽기와 수정 정책을 검토합니다."
+   }
+  ],
+  "ask": "INSERT와 UPDATE 중 실패한 경로를 나누고 본인 행과 다른 학생 행을 각각 시험해 주십시오. RLS를 끄거나 항상 참인 정책을 추가하지 마십시오.",
+  "dont": "모든 쓰기를 열면 다른 학생 점수도 수정할 수 있게 됩니다.",
+  "done": "본인의 허용된 저장은 성공하고 소유자를 바꿔 보낸 시험 행은 거절됩니다.",
+  "link": "supabase",
+  "refs": [
+   [
+    "PostgreSQL · Row security regression tests",
+    "https://raw.githubusercontent.com/postgres/postgres/master/src/test/regress/expected/rowsecurity.out"
+   ],
+   [
+    "Supabase · Row Level Security",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security"
+   ]
+  ]
+ },
+ {
+  "id": "fire-permissions",
+  "kind": "message",
+  "tool": "firebase",
+  "message": "FirebaseError: Missing or insufficient permissions.",
+  "variants": [
+   "Missing or insufficient permissions."
+  ],
+  "where": "Cloud Firestore 읽기·쓰기 시 콘솔",
+  "meaning": "요청이 Firestore에서 허용한 접근 조건을 충족하지 못했습니다.",
+  "causes": [
+   {
+    "cause": "로그인 확인이 늦습니다.",
+    "tell": "첫 접속에서만 실패하면 인증 상태가 확정되기 전 쿼리를 시작하는지 봅니다.",
+    "fix": "인증 확인 후 허용된 사용자로 조회합니다."
+   },
+   {
+    "cause": "목록 쿼리 범위가 넓습니다.",
+    "tell": "본인 문서 한 건은 되지만 전체 목록은 실패하면 쿼리에 소유자나 반 조건이 있는지 봅니다.",
+    "fix": "규칙을 만족하는 문서만 요청하도록 where 조건을 맞춥니다."
+   },
+   {
+    "cause": "경로나 작업 종류가 다릅니다.",
+    "tell": "읽기와 쓰기 중 어느 요청인지, 실제 문서 경로가 어느 match에 해당하는지 비교합니다.",
+    "fix": "해당 경로와 작업에 필요한 제한된 규칙만 시험 환경에서 검토합니다."
+   }
+  ],
+  "ask": "규칙과 조회 조건을 한 쌍으로 비교해 주십시오. allow read, write: if true를 넣지 말고 다른 학생 문서를 계속 막는 시험도 포함합니다.",
+  "dont": "전체 문서를 받아 화면에서 거르는 방법은 서버 규칙을 만족시키지 못합니다.",
+  "done": "본인 문서 단건과 제한된 목록은 열리고 다른 계정의 비공개 문서는 거절됩니다.",
+  "link": "firebase",
+  "refs": [
+   [
+    "Firebase JS SDK 이슈 10037 · Firestore 권한 오류",
+    "https://github.com/firebase/firebase-js-sdk/issues/10037"
+   ],
+   [
+    "Firebase · Securely query data",
+    "https://firebase.google.com/docs/firestore/security/rules-query"
+   ]
+  ]
+ },
+ {
+  "id": "fire-domain",
+  "kind": "message",
+  "tool": "firebase",
+  "message": "auth/unauthorized-domain",
+  "variants": [],
+  "where": "Firebase Authentication에서 Google 로그인 창을 열 때",
+  "meaning": "현재 앱의 도메인이 해당 Firebase 프로젝트에서 OAuth 사용을 승인받지 못했습니다.",
+  "causes": [
+   {
+    "cause": "새 배포 주소가 빠졌습니다.",
+    "tell": "기존 주소는 되고 새 주소만 실패하면 주소창의 호스트를 Authentication의 승인된 도메인과 비교합니다.",
+    "fix": "신뢰하는 고정 호스트를 사용하고 필요한 도메인만 승인 목록에 반영합니다."
+   },
+   {
+    "cause": "다른 프로젝트를 보고 있습니다.",
+    "tell": "승인 목록에 이미 있다면 실행 앱의 projectId가 그 콘솔 프로젝트와 같은지 확인합니다.",
+    "fix": "해당 배포의 Firebase 설정을 한 프로젝트로 맞춥니다."
+   }
+  ],
+  "ask": "로그인 버튼을 누른 실제 호스트와 Firebase projectId를 연결해 주십시오. 임시 미리보기 주소 전부를 허용하거나 학생 비밀번호를 바꾸지 마십시오.",
+  "dont": "관계없는 사이트까지 승인하면 로그인 허용 범위가 불필요하게 넓어집니다.",
+  "done": "수업용 실제 주소에서 Google 로그인 뒤 원래 화면으로 돌아와 계정이 표시됩니다.",
+  "link": "firebase",
+  "refs": [
+   [
+    "Firebase JS SDK · Auth 오류 코드",
+    "https://raw.githubusercontent.com/firebase/firebase-js-sdk/main/packages/auth/src/core/errors.ts"
+   ],
+   [
+    "Firebase · Auth OAuth 오류",
+    "https://firebase.google.com/docs/reference/js/v8/firebase.auth.Auth"
+   ],
+   [
+    "Firebase · Google Sign-In",
+    "https://firebase.google.com/docs/auth/web/google-signin"
+   ]
+  ]
+ },
+ {
+  "id": "git-rejected",
+  "kind": "message",
+  "tool": "git",
+  "message": "[rejected] main -> main (non-fast-forward)",
+  "variants": [
+   "non-fast-forward"
+  ],
+  "where": "git push가 거절된 터미널",
+  "meaning": "보내려는 이력에 현재 원격 브랜치의 변경이 모두 들어 있지 않습니다.",
+  "causes": [
+   {
+    "cause": "다른 곳에서 커밋이 올라왔습니다.",
+    "tell": "git fetch 후 현재 브랜치와 추적 브랜치의 서로 다른 커밋을 봅니다.",
+    "fix": "작업을 보존하고 팀 방식에 따라 원격 변경과 내 커밋을 통합합니다."
+   },
+   {
+    "cause": "보내는 대상이 다릅니다.",
+    "tell": "현재 브랜치, 추적 대상, 거절된 화살표 오른쪽의 이름을 비교합니다.",
+    "fix": "원래 작업 브랜치를 대상으로 바로잡습니다."
+   }
+  ],
+  "ask": "원격과 내 커밋 중 어느 쪽에만 있는 변경인지 먼저 보여 주십시오. 강제 푸시나 hard reset은 사용하지 않습니다.",
+  "dont": "강제로 덮으면 다른 사람이 올린 작업이 원격 이력에서 빠질 수 있습니다.",
+  "done": "양쪽의 필요한 변경이 모두 남아 있고 의도한 브랜치로 일반 푸시가 됩니다.",
+  "link": "git",
+  "refs": [
+   [
+    "GitHub Docs · Non-fast-forward errors",
+    "https://docs.github.com/en/get-started/using-git/dealing-with-non-fast-forward-errors"
+   ]
+  ]
+ },
+ {
+  "id": "git-conflict",
+  "kind": "message",
+  "tool": "git",
+  "message": "CONFLICT (content): Merge conflict in index.html",
+  "variants": [],
+  "where": "병합 또는 rebase 중 터미널",
+  "meaning": "같은 파일의 겹치는 변경을 Git이 자동으로 합치지 못했습니다.",
+  "causes": [
+   {
+    "cause": "병합이 멈췄습니다.",
+    "tell": "git status에서 병합 중이라는 안내와 충돌 파일을 확인합니다.",
+    "fix": "양쪽 의도를 비교해 파일을 합치고 표시 기호를 없앤 뒤 해결한 파일만 스테이징하고 병합을 마칩니다."
+   },
+   {
+    "cause": "커밋을 다시 적용하는 중입니다.",
+    "tell": "git status에 rebase가 나오면 지금 적용 중인 커밋을 확인합니다.",
+    "fix": "해당 변경을 합치고 해결된 파일을 스테이징한 뒤 git rebase --continue로 이어갑니다."
+   }
+  ],
+  "ask": "양쪽에서 각각 추가된 동작을 요약하고 둘을 보존한 결과를 보여 주십시오. 한쪽 전체 채택이나 커밋 건너뛰기로 끝내지 마십시오.",
+  "dont": "충돌 표시만 지우면 같은 버튼 처리 코드가 두 번 남을 수 있습니다.",
+  "done": "git status에 미해결 파일이나 진행 중인 작업이 없고 양쪽 기능을 실행할 수 있습니다.",
+  "link": "git",
+  "refs": [
+   [
+    "Git - Basic Branching and Merging",
+    "https://git-scm.com/book/en/v2/Git-Branching-Basic-Branching-and-Merging"
+   ],
+   [
+    "GitHub Docs · Resolving merge conflicts after a Git rebase",
+    "https://docs.github.com/en/get-started/using-git/resolving-merge-conflicts-after-a-git-rebase"
+   ]
+  ]
+ },
+ {
+  "id": "git-large",
+  "kind": "message",
+  "tool": "git",
+  "message": "remote: error: GH001: Large files detected.",
+  "variants": [
+   "this exceeds GitHub's file size limit of 100.00 MB"
+  ],
+  "where": "GitHub 푸시 거절 로그의 파일명과 크기",
+  "meaning": "일반 Git 파일 크기 제한인 100 MiB를 넘은 파일이 전송 이력에 있습니다.",
+  "causes": [
+   {
+    "cause": "마지막 커밋에 큰 원본이 들어갔습니다.",
+    "tell": "거절된 파일명과 마지막 미전송 커밋의 파일 목록을 비교합니다.",
+    "fix": "원본을 안전하게 보존하고 배포용 파일 또는 Git LFS 사용 여부를 정한 뒤 해당 미전송 커밋을 정리합니다."
+   },
+   {
+    "cause": "이전 커밋에 남았습니다.",
+    "tell": "현재 폴더에 없어도 해당 경로의 미전송 커밋 기록에 큰 파일 추가가 있는지 봅니다.",
+    "fix": "백업 후 미공유 구간에서 처음 포함된 시점부터 정리합니다. 공유 이력은 담당자와 분리해 다룹니다."
+   }
+  ],
+  "ask": "거절 로그에서 경로와 크기를 읽고 최초 포함 커밋을 찾는 방법부터 주십시오. 원본 삭제와 공유 이력 강제 변경은 제외합니다.",
+  "dont": "지금 .gitignore에 추가해도 이미 커밋된 대용량 파일은 전송 대상에 남습니다.",
+  "done": "일반 푸시가 통과하고 별도 환경에서 프로젝트의 배포용 그림과 소리가 열립니다.",
+  "link": "git",
+  "refs": [
+   [
+    "GitHub Community 토론 163187 · GH001 거절 로그",
+    "https://github.com/orgs/community/discussions/163187"
+   ],
+   [
+    "GitHub Docs · About large files on GitHub",
+    "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github"
+   ]
+  ]
+ },
+ {
+  "id": "git-secret",
+  "kind": "message",
+  "tool": "git",
+  "message": "Push cannot contain secrets",
+  "variants": [],
+  "where": "GitHub 푸시 보호 경고",
+  "meaning": "보내려는 커밋에서 비밀값으로 보이는 문자열이 감지됐습니다.",
+  "causes": [
+   {
+    "cause": "마지막 변경에 실제 키가 있습니다.",
+    "tell": "경고의 종류와 파일 위치만 보고 키를 공개 코드에 넣은 곳을 찾습니다.",
+    "fix": "발급 담당자가 노출 범위와 폐기·교체 필요성을 판단하게 하고 코드는 서버의 비밀 관리 기능을 참조하게 합니다."
+   },
+   {
+    "cause": "옛 커밋이나 다른 파일에 사본이 있습니다.",
+    "tell": "수정한 현재 파일과 별개로 경고에 나온 모든 커밋과 경로를 대조합니다.",
+    "fix": "소유한 미전송 커밋 전체에서 사본을 제거하고 공유 이력은 담당자에게 알립니다."
+   }
+  ],
+  "ask": "비밀값은 출력하거나 다시 보내지 말고 경고의 파일 경로와 커밋 위치만 쓰십시오. 보호 우회 없이 코드 수정과 담당자의 키 교체 절차를 구분해 주십시오.",
+  "dont": "경고를 우회하거나 마지막 파일만 수정하면 이력에서 키를 다시 읽을 수 있습니다.",
+  "done": "보호를 유지한 푸시가 통과하고 실제 노출된 키는 담당자가 폐기 여부까지 확인합니다.",
+  "link": "git",
+  "refs": [
+   [
+    "GitHub Community 토론 140034 · 비밀값 푸시 차단",
+    "https://github.com/orgs/community/discussions/140034"
+   ],
+   [
+    "GitHub Docs · Working with push protection from the command line",
+    "https://docs.github.com/en/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/working-with-push-protection-from-the-command-line"
+   ],
+   [
+    "GitHub Docs · Remediating a leaked secret",
+    "https://docs.github.com/en/code-security/secret-scanning/working-with-secret-scanning-and-push-protection/remediating-a-leaked-secret"
+   ]
+  ]
+ },
+ {
+  "id": "pages-build",
+  "kind": "message",
+  "tool": "deploy",
+  "message": "Failed: build command exited with code: 1",
+  "variants": [
+   "Failed: Error while executing user command. Exited with error code: 1"
+  ],
+  "where": "Cloudflare Pages 배포의 빌드 로그 끝부분",
+  "meaning": "설정된 빌드 명령이 실패했습니다. 구체적인 원인은 이 줄 위에 나옵니다.",
+  "causes": [
+   {
+    "cause": "시작 폴더나 명령이 틀렸습니다.",
+    "tell": "첫 오류가 package.json 없음 또는 Missing script라면 Root directory 아래의 scripts를 봅니다.",
+    "fix": "실제 앱 폴더와 그 앱이 제공하는 Build command를 맞춥니다."
+   },
+   {
+    "cause": "빌드 도중 코드에서 막혔습니다.",
+    "tell": "빌드 명령이 실행된 뒤 파일명과 줄 번호 또는 import 오류가 먼저 있는지 봅니다.",
+    "fix": "같은 커밋에서 첫 실패를 고치고 배포에 쓰는 명령으로 다시 빌드합니다."
+   }
+  ],
+  "ask": "마지막 종료 코드 위로 올라가 최초로 실패한 명령과 파일을 집어 주십시오. 실제 빌드가 필요한 앱에 exit 0을 넣지 마십시오.",
+  "dont": "실패를 성공으로 꾸미면 빌드가 빠진 폴더를 공개할 수 있습니다.",
+  "done": "빌드가 끝나고 설정한 출력 폴더에 새 첫 화면과 자산이 함께 생성됩니다.",
+  "link": "deploy",
+  "refs": [
+   [
+    "Cloudflare next-on-pages 이슈 905 · Pages 빌드 로그",
+    "https://github.com/cloudflare/next-on-pages/issues/905"
+   ],
+   [
+    "Cloudflare Pages · Build configuration",
+    "https://developers.cloudflare.com/pages/configuration/build-configuration/"
+   ]
+  ]
+ },
+ {
+  "id": "vercel-build",
+  "kind": "message",
+  "tool": "deploy",
+  "message": "Error: Command \"npm run build\" exited with 1",
+  "variants": [],
+  "where": "Vercel 배포 화면의 Build Logs",
+  "meaning": "npm run build가 성공하지 못하고 종료됐습니다.",
+  "causes": [
+   {
+    "cause": "페이지를 미리 그리다가 실패했습니다.",
+    "tell": "위쪽 로그에서 prerender와 실패한 경로를 찾고 그 페이지의 서버 요청이 무엇을 받았는지 봅니다.",
+    "fix": "빌드 때 접근 가능한 데이터 소스를 사용하고 브라우저 전용 처리를 분리합니다."
+   },
+   {
+    "cause": "빌드 도구가 설치되지 않았습니다.",
+    "tell": "로컬은 되는데 빌드에서 명령을 못 찾으면 devDependencies와 설치 단계의 생략 옵션을 봅니다.",
+    "fix": "빌드에 필요한 개발 의존성이 설치되도록 해당 단계의 설정을 맞춥니다."
+   },
+   {
+    "cause": "타입 검사에서 실패했습니다.",
+    "tell": "로그 위쪽에 타입과 파일 위치가 있는지 보고 같은 커밋의 로컬 빌드로 재현합니다.",
+    "fix": "오류가 처음 생긴 값과 선언을 일치시킵니다."
+   }
+  ],
+  "ask": "Vercel의 종료 문장을 원인으로 삼지 말고 앞에서 처음 실패한 단계와 로컬 빌드 차이를 짚어 주십시오. 타입 검사 생략 옵션은 사용하지 마십시오.",
+  "dont": "캐시를 무조건 비워도 잘못된 페이지 코드와 설치 설정은 남습니다.",
+  "done": "같은 커밋에서 빌드가 끝나고 실패했던 경로가 미리보기에서 열립니다.",
+  "link": "deploy",
+  "refs": [
+   [
+    "Next.js 토론 65663 · JSON 대신 HTML을 받은 빌드 로그",
+    "https://github.com/vercel/next.js/discussions/65663"
+   ],
+   [
+    "Vercel · Troubleshooting Builds",
+    "https://vercel.com/docs/deployments/troubleshoot-a-build"
+   ],
+   [
+    "Vite · 기본 TypeScript 프로젝트",
+    "https://raw.githubusercontent.com/vitejs/vite/v8.4.5/packages/create-vite/template-vanilla-ts/package.json"
+   ]
+  ]
+ },
+ {
+  "id": "gas-auth",
+  "kind": "message",
+  "tool": "deploy",
+  "message": "Authorization is required to perform that action.",
+  "variants": [],
+  "where": "Google Apps Script 실행 기록 또는 트리거 실패 알림",
+  "meaning": "실행 주체가 사용하려는 서비스의 권한을 받지 못했습니다.",
+  "causes": [
+   {
+    "cause": "예약 실행 전에 승인이 없었습니다.",
+    "tell": "편집기에서 같은 실행 계정으로 안전한 확인 함수를 실행할 때 권한 창이 뜨는지 봅니다.",
+    "fix": "담당자가 필요한 범위를 검토하고 승인한 뒤 트리거를 시험합니다."
+   },
+   {
+    "cause": "새 서비스 권한이 빠졌습니다.",
+    "tell": "최근 추가한 서비스와 거부하거나 누락한 권한을 비교합니다.",
+    "fix": "불필요한 서비스 호출을 빼고 필요한 범위만 다시 검토합니다."
+   },
+   {
+    "cause": "웹앱 실행 계정이 예상과 다릅니다.",
+    "tell": "배포의 실행 주체가 소유자인지 접속자인지 보고 실패한 계정을 대조합니다.",
+    "fix": "의도한 주체의 권한으로 가능한 작업만 수행하도록 합니다."
+   }
+  ],
+  "ask": "편집기, 트리거, 웹앱 중 어디서 누구 권한으로 실행되는지 먼저 나눠 주십시오. 모든 사용자를 소유자 권한으로 바꾸지 마십시오.",
+  "dont": "권한을 넓혀 배포하면 학생에게 불필요한 자료 접근까지 열릴 수 있습니다.",
+  "done": "실제로 실패한 실행 방식에서 시험 자료만 정상 처리되고 추가 권한 오류가 없습니다.",
+  "link": "deploy",
+  "refs": [
+   [
+    "Google Apps Script · Troubleshooting",
+    "https://developers.google.com/apps-script/guides/support/troubleshooting"
+   ],
+   [
+    "Google Apps Script · Web Apps",
+    "https://developers.google.com/apps-script/guides/web"
+   ]
+  ]
+ },
+ {
+  "id": "gas-parallel",
+  "kind": "message",
+  "tool": "deploy",
+  "message": "There are too many scripts running simultaneously for this Google user account.",
+  "variants": [],
+  "where": "Google Apps Script 실행 기록 또는 시트 함수 오류",
+  "meaning": "같은 Google 사용자에게 동시에 실행 중인 작업이 너무 많습니다.",
+  "causes": [
+   {
+    "cause": "여러 셀에서 같은 함수를 부릅니다.",
+    "tell": "시트가 다시 계산되는 시각에 같은 맞춤 함수 실행이 한꺼번에 생기는지 봅니다.",
+    "fix": "셀마다 호출하던 함수를 범위 한 번으로 묶습니다."
+   },
+   {
+    "cause": "학급 요청이 소유자에게 모입니다.",
+    "tell": "웹앱이 소유자로 실행되는지와 동시 제출 시각에 겹친 실행 기록을 비교합니다.",
+    "fix": "중복 제출을 막고 요청을 나눠 보내며 한 실행의 처리 시간을 줄입니다."
+   },
+   {
+    "cause": "다른 작업도 동시에 실행 중입니다.",
+    "tell": "같은 계정의 다른 스크립트가 같은 시각에 실행 중인지 봅니다.",
+    "fix": "예약 작업을 수업 제출 시각과 분리합니다."
+   }
+  ],
+  "ask": "시간당 횟수와 지금 겹쳐 실행 중인 작업 수를 구분해 주십시오. 실행 안에서 오래 잠들게 하거나 모든 학생이 즉시 재시도하게 만들지 마십시오.",
+  "dont": "대기 중인 실행도 끝나지 않았으므로 실행을 더 쌓으면 혼잡이 커집니다.",
+  "done": "모의 동시 제출에서 중복과 누락 없이 기록되고 실행 수가 다시 줄어듭니다.",
+  "link": "deploy",
+  "refs": [
+   [
+    "Google Apps Script · Quotas for Google Services",
+    "https://developers.google.com/apps-script/guides/services/quotas"
+   ],
+   [
+    "Google Apps Script · Web Apps",
+    "https://developers.google.com/apps-script/guides/web"
+   ]
+  ]
+ },
+ {
+  "id": "phaser-texture",
+  "kind": "message",
+  "tool": "phaser",
+  "message": "Texture key already in use:",
+  "variants": [],
+  "where": "Phaser 장면 로드 때 콘솔",
+  "meaning": "이미 등록된 이름으로 텍스처를 또 등록하려 했습니다.",
+  "causes": [
+   {
+    "cause": "서로 다른 그림에 같은 키를 붙였습니다.",
+    "tell": "이미지 등록 목록에서 같은 키가 다른 URL에 쓰이는지 봅니다.",
+    "fix": "서로 다른 키를 정하고 그림을 쓰는 곳의 키도 맞춥니다."
+   },
+   {
+    "cause": "같은 장면을 다시 열면서 재등록합니다.",
+    "tell": "첫 입장은 되고 재시작 때만 경고가 나면 등록 직전 textures.exists 결과를 봅니다.",
+    "fix": "공용 자산은 한 번만 등록하고 다른 장면에서 재사용합니다."
+   }
+  ],
+  "ask": "문제의 키를 만드는 장면과 사용하는 장면을 구분해 주십시오. 화면에 남아 있는 텍스처를 무조건 제거한 뒤 다시 등록하지 마십시오.",
+  "dont": "공유 텍스처를 없애면 이전 그림을 쓰는 다른 장면도 영향을 받습니다.",
+  "done": "게임을 재시작해도 원래 의도한 그림이 나오고 중복 경고가 없습니다.",
+  "link": "phaser",
+  "refs": [
+   [
+    "Phaser 4.3.0 · TextureManager",
+    "https://raw.githubusercontent.com/phaserjs/phaser/v4.3.0/src/textures/TextureManager.js"
+   ],
+   [
+    "Phaser 4.3.0 · ImageFile",
+    "https://raw.githubusercontent.com/phaserjs/phaser/v4.3.0/src/loader/filetypes/ImageFile.js"
+   ]
+  ]
+ },
+ {
+  "id": "phaser-scene",
+  "kind": "message",
+  "tool": "phaser",
+  "message": "Scene key not found:",
+  "variants": [],
+  "where": "Phaser 화면 전환 때 콘솔",
+  "meaning": "시작하려는 이름의 장면이 장면 관리자에 없습니다.",
+  "causes": [
+   {
+    "cause": "장면 이름이 다릅니다.",
+    "tell": "경고 뒤 이름을 장면에 지정한 key와 대소문자까지 비교합니다.",
+    "fix": "파일명이나 클래스명 대신 등록 키를 사용합니다."
+   },
+   {
+    "cause": "장면이 등록되지 않았습니다.",
+    "tell": "설정의 scene 목록과 동적 추가 시점을 확인합니다.",
+    "fix": "해당 장면을 시작 호출보다 먼저 한 번 등록합니다."
+   }
+  ],
+  "ask": "실제로 등록된 키 목록과 전환 버튼이 넘긴 문자열을 비교해 주십시오. 같은 장면 클래스를 이름만 바꿔 복제하지 마십시오.",
+  "dont": "매번 새 장면을 추가하면 다음 재시작에서 키 충돌이 생길 수 있습니다.",
+  "done": "시작, 결과, 다시 시작을 거쳐도 지정한 장면이 열립니다.",
+  "link": "phaser",
+  "refs": [
+   [
+    "Phaser 4.3.0 · SceneManager 배포 소스",
+    "https://app.unpkg.com/phaser@4.3.0/files/src/scene/SceneManager.js"
+   ],
+   [
+    "Phaser · SceneManager API",
+    "https://docs.phaser.io/api-documentation/class/scenes-scenemanager"
+   ]
+  ]
+ },
+ {
+  "id": "godot-null",
+  "kind": "message",
+  "tool": "godot",
+  "message": "Invalid access to property or key 'name' on a base object of type 'null instance'.",
+  "variants": [],
+  "where": "Godot 디버거의 GDScript 오류 줄",
+  "meaning": "name을 읽으려던 자리에 노드 인스턴스가 없습니다.",
+  "causes": [
+   {
+    "cause": "노드를 못 찾았습니다.",
+    "tell": "오류보다 앞의 Node not found 기록과 실행 중 원격 장면 트리를 비교합니다. 상대 경로가 어느 노드에서 출발했는지 봅니다.",
+    "fix": "바뀐 이름과 경로를 고치고 꼭 필요한 노드는 준비 시점에 확인합니다."
+   },
+   {
+    "cause": "노드가 아직 연결되지 않았습니다.",
+    "tell": "참조가 처음 할당되기 전에 사용되는지 중단점에서 살핍니다.",
+    "fix": "생성하고 참조를 연결한 뒤 속성을 읽습니다."
+   },
+   {
+    "cause": "장면 밖에서 트리를 조회했습니다.",
+    "tell": "장면 전환 뒤 get_tree() 결과를 쓰는 줄이라면 is_inside_tree()가 참인지 봅니다.",
+    "fix": "장면을 떠난 노드의 후속 작업을 중단하고 새 장면이 준비된 뒤 연결합니다."
+   }
+  ],
+  "ask": "name 자체를 바꾸기 전에 점 왼쪽의 값이 어디서 null이 됐는지 찾아 주십시오. 필수 노드 누락을 모든 함수의 조기 종료로 덮지 마십시오.",
+  "dont": "무조건 return하면 오류가 사라져도 다음 장면 전환이나 점수 갱신이 생략됩니다.",
+  "done": "첫 입장과 다시 시작에서 대상 노드를 찾고 이름이 화면에 반영됩니다.",
+  "link": "godot",
+  "refs": [
+   [
+    "Godot 이슈 118388 · null instance 오류 로그",
+    "https://github.com/godotengine/godot/issues/118388"
+   ],
+   [
+    "Godot · Node",
+    "https://raw.githubusercontent.com/godotengine/godot-docs/master/classes/class_node.rst"
+   ]
+  ]
+ },
+ {
+  "id": "godot-headers",
+  "kind": "message",
+  "tool": "godot",
+  "message": "Cross-Origin Isolation - Check that the web server configuration sends the correct headers.",
+  "variants": [
+   "SharedArrayBuffer - Check that the web server configuration sends the correct headers.",
+   "Secure Context - Check web server configuration (use HTTPS)"
+  ],
+  "where": "Godot 웹 내보내기 첫 화면의 누락 기능 목록",
+  "meaning": "내보낸 게임이 요구하는 브라우저 격리 조건이 갖춰지지 않았습니다.",
+  "causes": [
+   {
+    "cause": "웹 문서가 안전한 환경이 아닙니다.",
+    "tell": "Secure Context 안내와 window.isSecureContext 값을 봅니다.",
+    "fix": "학교 기기에서 신뢰하는 HTTPS 주소로 엽니다."
+   },
+   {
+    "cause": "격리 헤더가 전달되지 않았습니다.",
+    "tell": "보안 환경인데 crossOriginIsolated가 거짓이면 최종 HTML의 응답 헤더를 봅니다.",
+    "fix": "스레드가 필요하면 전용 경로에서 Cross-Origin-Opener-Policy: same-origin과 Cross-Origin-Embedder-Policy: require-corp를 설정하고 외부 자산도 확인합니다."
+   },
+   {
+    "cause": "스레드나 확장을 불필요하게 켰습니다.",
+    "tell": "웹 내보내기 설정과 실제로 쓰는 스레드 및 GDExtension을 대조합니다.",
+    "fix": "둘 다 쓰지 않는 게임은 해당 옵션을 끄고 다시 내보냅니다."
+   }
+  ],
+  "ask": "스레드나 웹 확장이 꼭 필요한지 먼저 구분해 주십시오. 공유 학교 사이트 전체의 헤더를 바꾸기 전에 게임 전용 주소와 단일 스레드 선택지를 검토합니다.",
+  "dont": "사이트 전체에 격리를 적용하면 다른 페이지의 외부 그림이나 삽입 화면이 막힐 수 있습니다.",
+  "done": "수업 기기에서 누락 기능 안내 없이 시작되고 그림과 소리가 정상입니다.",
+  "link": "godot",
+  "refs": [
+   [
+    "Godot 4.8 · 웹 실행 환경 검사",
+    "https://raw.githubusercontent.com/godotengine/godot/4.8-stable/platform/web/js/engine/features.js"
+   ],
+   [
+    "Godot · Exporting for the Web",
+    "https://raw.githubusercontent.com/godotengine/godot-docs/master/tutorials/export/exporting_for_web.rst"
+   ]
+  ]
+ },
+ {
+  "id": "unity-null",
+  "kind": "message",
+  "tool": "unity",
+  "message": "NullReferenceException: Object reference not set to an instance of an object",
+  "variants": [],
+  "where": "Unity Console의 첫 사용자 스크립트 줄",
+  "meaning": "스크립트가 아직 대상을 가리키지 않는 변수를 사용했습니다.",
+  "causes": [
+   {
+    "cause": "Inspector 연결이 비었습니다.",
+    "tell": "오류가 난 인스턴스의 컴포넌트에서 None 항목을 찾습니다.",
+    "fix": "올바른 대상이나 컴포넌트를 해당 필드에 연결합니다."
+   },
+   {
+    "cause": "다른 물체에서 컴포넌트를 찾았습니다.",
+    "tell": "GetComponent를 호출한 GameObject에 요청한 종류가 실제로 붙어 있는지 봅니다.",
+    "fix": "컴포넌트를 가진 대상을 명시적으로 참조합니다."
+   },
+   {
+    "cause": "이름 검색이 실패했습니다.",
+    "tell": "GameObject.Find가 찾는 이름과 실행 중 활성 여부를 확인합니다.",
+    "fix": "고정 대상은 Inspector로 연결하고 동적 대상은 생성 시 참조를 전달합니다."
+   },
+   {
+    "cause": "초기화 순서가 뒤집혔습니다.",
+    "tell": "다른 스크립트의 Start에서 넣는 값을 Awake에서 먼저 읽는지 봅니다.",
+    "fix": "초기화가 끝난 뒤 사용하는 순서를 명시합니다."
+   }
+  ],
+  "ask": "예외 줄에 점이 여러 개면 참조를 하나씩 나눠 어느 것이 비었는지 보여 주십시오. 모든 물체에 같은 컴포넌트를 붙이지 마십시오.",
+  "dont": "빈 catch로 덮으면 득점 처리 같은 나머지 코드가 계속 생략됩니다.",
+  "done": "장면을 새로 열고 프리팹을 생성해도 해당 기능이 작동하며 예외가 없습니다.",
+  "link": "unity",
+  "refs": [
+   [
+    "Unity Support · Why do I get a NullReferenceException?",
+    "https://support.unity.com/hc/en-us/articles/206369473-NullReferenceException"
+   ]
+  ]
+ },
+ {
+  "id": "gl-lost",
+  "kind": "message",
+  "tool": "three",
+  "message": "THREE.WebGLRenderer: Context Lost.",
+  "variants": [],
+  "where": "Three.js 실행 중 콘솔에 Context Lost가 나타날 때",
+  "meaning": "이미 사용하던 WebGL 그리기 환경과의 연결을 잃었습니다.",
+  "causes": [
+   {
+    "cause": "장면을 열 때마다 렌더러가 쌓입니다.",
+    "tell": "반복 입장 때 캔버스 개수가 늘고 Too many active WebGL contexts가 선행하는지 봅니다.",
+    "fix": "렌더러를 재사용하고 떠난 장면의 렌더 반복과 소유 자원을 정리합니다."
+   },
+   {
+    "cause": "기기의 그래픽 환경이 바뀌거나 재설정됐습니다.",
+    "tell": "여러 탭이 함께 멎었는지와 contextlost 후 복원 이벤트가 도착하는지 봅니다.",
+    "fix": "게임 진행을 보존하고 그리기를 쉬었다가 복원 후 필요한 화면을 다시 준비합니다."
+   }
+  ],
+  "ask": "장면을 나갈 때 내린 렌더러인지 플레이 도중 잃은 것인지 로그 시각으로 구분해 주십시오. 매 프레임 새 렌더러를 만들지 마십시오.",
+  "dont": "복원 대기 없이 새 캔버스를 계속 만들면 그래픽 자원이 더 부족해질 수 있습니다.",
+  "done": "여러 번 재입장해도 캔버스 수가 증가하지 않고 복원 후 점수와 장면이 이어집니다.",
+  "link": "three",
+  "refs": [
+   [
+    "LineMaterial webgl shader crashes with big line width · Issue #32001 · mrdoob/three.js · GitHub",
+    "https://github.com/mrdoob/three.js/issues/32001"
+   ],
+   [
+    "Three.js r188 · WebGLRenderer 배포 소스",
+    "https://app.unpkg.com/three@0.188.0/files/src/renderers/WebGLRenderer.js"
+   ],
+   [
+    "Three.js r188 · 로그 접두어",
+    "https://raw.githubusercontent.com/mrdoob/three.js/r188/src/utils.js"
+   ],
+   [
+    "React Three Fiber 이슈 132 · WebGL 컨텍스트 누적",
+    "https://github.com/pmndrs/react-three-fiber/issues/132"
+   ],
+   [
+    "MDN · isContextLost",
+    "https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/isContextLost"
+   ]
+  ]
+ },
+ {
+  "id": "gl-create",
+  "kind": "message",
+  "tool": "three",
+  "message": "THREE.WebGLRenderer: Error creating WebGL context.",
+  "variants": [
+   "THREE.WebGLRenderer: Error creating WebGL context with your selected attributes."
+  ],
+  "where": "Three.js 시작 직후 콘솔",
+  "meaning": "WebGLRenderer가 그림을 그릴 환경을 만들지 못했습니다.",
+  "causes": [
+   {
+    "cause": "기기에서 WebGL 2를 쓸 수 없습니다.",
+    "tell": "빈 시험 캔버스에서도 webgl2가 null인지 확인합니다.",
+    "fix": "지원되는 브라우저나 기기를 사용하고 해당 기기에는 가벼운 대체 화면을 제공합니다."
+   },
+   {
+    "cause": "같은 캔버스를 다른 방식으로 썼습니다.",
+    "tell": "새 캔버스는 되는데 원래 캔버스만 안 되면 앞선 2d 컨텍스트 요청을 찾습니다.",
+    "fix": "2D와 3D용 캔버스를 분리합니다."
+   },
+   {
+    "cause": "선택 옵션 조합이 지원되지 않습니다.",
+    "tell": "with your selected attributes 문구가 있고 기본 옵션에서는 생성되는지 봅니다.",
+    "fix": "기본 설정에서 필요한 옵션만 하나씩 적용합니다."
+   }
+  ],
+  "ask": "새 캔버스의 기본 WebGL 2 생성 여부로 기기와 옵션 문제를 나눠 주십시오. 현재 렌더러에 WebGL 1을 강제로 연결하지 마십시오.",
+  "dont": "같은 캔버스로 생성만 반복해도 이미 정한 그리기 방식은 바뀌지 않습니다.",
+  "done": "지원 기기는 첫 프레임을 그리고 미지원 기기에는 대체 안내가 표시됩니다.",
+  "link": "three",
+  "refs": [
+   [
+    "Three.js r188 · WebGLRenderer",
+    "https://raw.githubusercontent.com/mrdoob/three.js/r188/src/renderers/WebGLRenderer.js"
+   ],
+   [
+    "Three.js · WebGLRenderer",
+    "https://threejs.org/docs/pages/WebGLRenderer.html"
+   ],
+   [
+    "MDN · HTMLCanvasElement.getContext",
+    "https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/getContext"
+   ]
+  ]
+ },
+ {
+  "id": "context-window",
+  "kind": "message",
+  "tool": "ai",
+  "message": "Codex ran out of room in the model's context window.",
+  "variants": [],
+  "where": "Codex 작업 대화",
+  "meaning": "현재 대화에서 모델이 한 번에 다룰 수 있는 분량을 넘었습니다.",
+  "causes": [
+   {
+    "cause": "이전 작업 기록이 길어졌습니다.",
+    "tell": "작은 요청도 긴 대화에서만 실패하는지 봅니다.",
+    "fix": "현재 목표, 바꾼 파일, 통과한 검사, 다음 실패 한 건을 요약해 새 대화에서 잇습니다."
+   },
+   {
+    "cause": "한 번에 너무 큰 자료를 넣었습니다.",
+    "tell": "새 대화에서도 전체 로그나 여러 파일을 넣는 순간 같은 문구가 나오는지 확인합니다.",
+    "fix": "첫 오류 주변과 관련 함수만 골라 나눕니다."
+   }
+  ],
+  "ask": "기존 수정은 보존하고 현재 실패를 재현하는 최소 파일과 명령만 추려 주십시오. 이미 읽은 전체 로그를 다시 첨부하지 마십시오.",
+  "dont": "같은 대화에 프로젝트 전체를 다시 붙이면 남은 공간을 더 씁니다.",
+  "done": "새 대화가 직전 변경을 유지한 채 남은 한 단계부터 진행합니다.",
+  "link": "request",
+  "refs": [
+   [
+    "Codex · 오류 표시",
+    "https://raw.githubusercontent.com/openai/codex/main/codex-rs/protocol/src/error.rs"
+   ]
+  ]
+ },
+ {
+  "id": "usage-limit",
+  "kind": "message",
+  "tool": "ai",
+  "message": "You’ve hit your usage limit.",
+  "variants": [],
+  "where": "Codex 사용량 안내",
+  "meaning": "현재 적용되는 사용 한도에 도달했습니다.",
+  "causes": [
+   {
+    "cause": "특정 모델 한도입니다.",
+    "tell": "안내에 모델 이름과 전환 선택지가 함께 있는지 봅니다.",
+    "fix": "허용된 대체 모델이 있으면 작업 범위를 요약해 이어가거나 표시된 갱신을 기다립니다."
+   },
+   {
+    "cause": "계정의 사용 가능량이 소진됐습니다.",
+    "tell": "사용량 화면에서 해당 범위와 다시 시도할 시각 또는 관리자 안내를 봅니다.",
+    "fix": "진행 상태를 남기고 갱신 후 재개합니다. 조직 계정은 담당자에게 한도를 확인합니다."
+   }
+  ],
+  "ask": "작업 파일 수정은 멈추고 완료한 변경과 남은 검사만 정리해 주십시오. 결제나 계정 전환을 자동으로 진행하지 마십시오.",
+  "dont": "프로젝트를 초기화하거나 새 채팅을 반복해도 계정 사용량은 복구되지 않습니다.",
+  "done": "사용량 화면에서 다시 사용 가능해진 뒤 남긴 단계부터 요청이 처리됩니다.",
+  "link": "request",
+  "refs": [
+   [
+    "Codex · 오류 표시",
+    "https://raw.githubusercontent.com/openai/codex/main/codex-rs/protocol/src/error.rs"
+   ]
+  ]
+ },
+ {
+  "id": "white-screen",
+  "kind": "symptom",
+  "tool": "browser",
+  "message": "주소를 열면 흰 화면만 나옵니다",
+  "variants": [],
+  "where": "게임 첫 화면",
+  "meaning": "문서, 실행 파일, 첫 화면을 그리는 코드 순으로 확인합니다.",
+  "causes": [
+   {
+    "cause": "시작 문서부터 잘못됐습니다.",
+    "tell": "1. 네트워크의 문서 응답이 게임의 index.html인지 봅니다.",
+    "fix": "실제 빌드 결과가 들어 있는 폴더를 배포 대상으로 맞춥니다."
+   },
+   {
+    "cause": "코드가 도착하지 않았습니다.",
+    "tell": "2. 문서가 맞으면 첫 js 요청이 실패하거나 HTML로 돌아오는지 봅니다.",
+    "fix": "스크립트 경로와 자산 제공 규칙을 고칩니다."
+   },
+   {
+    "cause": "첫 그리기 단계가 빠졌습니다.",
+    "tell": "3. 스크립트가 정상이라면 콘솔의 첫 예외를 봅니다. 예외도 없는 React 앱은 루트 요소 안이 비어 있고 render 호출이 누락됐는지 봅니다.",
+    "fix": "첫 예외를 해결하거나 앱의 실제 진입점에서 루트에 화면을 그립니다."
+   }
+  ],
+  "ask": "문서 응답, 첫 스크립트, 루트 요소 중 어디까지 성공했는지 한 단계씩 좁혀 주십시오. 빈 화면 위에 새 시작 화면을 덧씌우지 마십시오.",
+  "dont": "겉에 임시 버튼만 놓으면 게임 초기화가 빠진 채로 남습니다.",
+  "done": "새 탭에서 시작 화면이 보이고 시작 버튼이 첫 문제까지 엽니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "React · createRoot",
+    "https://react.dev/reference/react-dom/client/createRoot"
+   ],
+   [
+    "Cloudflare Pages · Build configuration",
+    "https://developers.cloudflare.com/pages/configuration/build-configuration/"
+   ],
+   [
+    "Cloudflare Pages · Serving Pages",
+    "https://developers.cloudflare.com/pages/configuration/serving-pages/"
+   ]
+  ]
+ },
+ {
+  "id": "missing-images",
+  "kind": "symptom",
+  "tool": "vite",
+  "message": "개발 화면에서는 보이던 그림만 배포하면 사라집니다",
+  "variants": [],
+  "where": "Vite 배포본에서 비는 그림 자리",
+  "meaning": "실패한 그림 한 장의 요청 경로와 빌드 파일을 대조합니다.",
+  "causes": [
+   {
+    "cause": "하위 경로가 빠졌습니다.",
+    "tell": "1. 배포 주소에 있는 프로젝트 폴더가 그림 URL에서 사라졌는지 봅니다.",
+    "fix": "Vite의 base를 맞추고 직접 조합하는 주소에도 기준 경로를 반영합니다."
+   },
+   {
+    "cause": "파일명이 다릅니다.",
+    "tell": "2. 경로가 맞으면 서버 파일과 대문자 및 확장자를 비교합니다.",
+    "fix": "저장소에 기록된 철자를 그대로 사용합니다."
+   },
+   {
+    "cause": "빌드가 그림을 찾지 못했습니다.",
+    "tell": "3. 파일이 출력 폴더에 없다면 변수만으로 경로를 만들거나 public까지 주소에 썼는지 봅니다.",
+    "fix": "그림을 명시적으로 가져오거나 public 아래의 경로를 공개 주소 기준으로 참조합니다."
+   }
+  ],
+  "ask": "깨진 그림 한 장으로 소스 경로, 빌드 파일명, 브라우저 요청 URL을 연결해 주십시오. 모든 그림을 중복 복사하지 마십시오.",
+  "dont": "소스 폴더를 통째로 추가하면 공개할 필요가 없는 원본도 함께 배포됩니다.",
+  "done": "하위 경로의 실제 배포 주소에서 새로고침해도 그 그림이 보입니다.",
+  "link": "vite",
+  "refs": [
+   [
+    "Vite · Building for Production",
+    "https://vite.dev/guide/build.html"
+   ],
+   [
+    "Vite · Static Asset Handling",
+    "https://vite.dev/guide/assets.html"
+   ],
+   [
+    "Vite · Troubleshooting",
+    "https://vite.dev/guide/troubleshooting.html"
+   ]
+  ]
+ },
+ {
+  "id": "refresh-404",
+  "kind": "symptom",
+  "tool": "deploy",
+  "message": "메뉴로는 열리는데 새로고침하거나 링크로 들어가면 404가 뜹니다",
+  "variants": [],
+  "where": "하위 화면의 공유 주소",
+  "meaning": "첫 문서 요청을 호스팅 서비스가 어떻게 처리하는지 봅니다.",
+  "causes": [
+   {
+    "cause": "Vercel에 올린 단일 페이지 앱의 경로 처리가 빠졌습니다.",
+    "tell": "1. 첫 주소는 열리지만 하위 주소의 문서만 404이고 Vite의 브라우저 라우터를 쓰는지 확인합니다.",
+    "fix": "화면 경로를 index.html로 내부 연결합니다. API와 실제 파일은 별도로 둡니다."
+   },
+   {
+    "cause": "Cloudflare Pages의 맞춤 오류 페이지가 우선합니다.",
+    "tell": "2. Pages라면 빌드 최상단에 404.html이 있는지 봅니다.",
+    "fix": "앱 경로의 첫 화면 연결과 없는 파일의 오류 처리를 분리합니다."
+   },
+   {
+    "cause": "앱이 경로를 모릅니다.",
+    "tell": "3. 문서 상태는 200인데 앱 내부에서 찾을 수 없다고 나오면 등록한 경로와 링크를 비교합니다.",
+    "fix": "링크 생성과 라우터에 같은 경로 형식을 씁니다."
+   }
+  ],
+  "ask": "문서 응답 상태부터 확인하고 호스팅 종류에 맞는 화면 경로 처리만 제안해 주십시오. 모든 주소를 홈으로 리디렉션하면 공유한 문제 번호가 사라집니다.",
+  "dont": "없는 스크립트와 API까지 첫 문서로 보내면 별도의 MIME 또는 JSON 오류가 발생합니다.",
+  "done": "하위 링크를 새 탭에서 직접 열어 같은 문제가 나오고 없는 자산은 정상적으로 실패합니다.",
+  "link": "deploy",
+  "refs": [
+   [
+    "Vercel · Why is my deployed project giving 404?",
+    "https://vercel.com/kb/guide/why-is-my-deployed-project-giving-404"
+   ],
+   [
+    "Cloudflare Pages · Serving Pages",
+    "https://developers.cloudflare.com/pages/configuration/serving-pages/"
+   ]
+  ]
+ },
+ {
+  "id": "silent-phone",
+  "kind": "symptom",
+  "tool": "browser",
+  "message": "교사용 PC에서는 들리는데 휴대폰에서만 소리가 안 납니다",
+  "variants": [],
+  "where": "모바일 게임 첫 효과음",
+  "meaning": "파일 도착, 음소거, 사용자 동작에 따른 재생 허용을 구별합니다.",
+  "causes": [
+   {
+    "cause": "소리 파일이 빠졌습니다.",
+    "tell": "1. 같은 기기에서 소리 요청의 상태와 파일 주소를 봅니다.",
+    "fix": "실제 음원 경로와 배포 목록을 맞춥니다."
+   },
+   {
+    "cause": "재생기가 음소거됐습니다.",
+    "tell": "2. 파일이 오면 다른 소리는 들리는지, 해당 미디어의 muted가 참인지 봅니다.",
+    "fix": "사용자가 직접 소리를 켤 수 있는 버튼과 현재 상태를 표시합니다."
+   },
+   {
+    "cause": "자동 재생이 보류됐습니다.",
+    "tell": "3. 소리 버튼을 직접 누른 뒤에만 들리는지, play()가 거절되거나 컨텍스트가 suspended인지 봅니다.",
+    "fix": "첫 터치에서 재생을 요청해 성공 여부를 반영하고 필요하면 resume()을 호출합니다."
+   }
+  ],
+  "ask": "파일이 없을 때와 첫 터치를 기다릴 때를 구별해 주십시오. 임의로 음량을 최대로 바꾸거나 자동 재생을 계속 시도하지 마십시오.",
+  "dont": "로드가 끝나자마자 성공 아이콘을 켜면 실제로 들리지 않는 상태를 놓칩니다.",
+  "done": "첫 터치 후 효과음이 들리고 소리 끄기와 다시 켜기도 작동합니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "404 Not Found - HTTP | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/404"
+   ],
+   [
+    "MDN · muted",
+    "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/muted"
+   ],
+   [
+    "Chrome for Developers · Autoplay policy",
+    "https://developer.chrome.com/blog/autoplay"
+   ],
+   [
+    "MDN · HTMLMediaElement.play",
+    "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/play"
+   ]
+  ]
+ },
+ {
+  "id": "old-screen",
+  "kind": "symptom",
+  "tool": "deploy",
+  "message": "수정했는데 학생 기기에는 옛 화면이 보입니다",
+  "variants": [],
+  "where": "배포 뒤 같은 수업 링크를 열 때",
+  "meaning": "학생이 연 주소와 실제 배포본을 먼저 대조하고 캐시를 구분합니다.",
+  "causes": [
+   {
+    "cause": "다른 주소나 빌드입니다.",
+    "tell": "1. 링크의 호스트와 배포 미리보기, 새로 고친 문구를 비교합니다.",
+    "fix": "정상 빌드가 올라간 수업 링크를 안내합니다."
+   },
+   {
+    "cause": "옛 HTML이 남았습니다.",
+    "tell": "2. 주소가 같다면 캐시를 끈 시험 탭과 기존 탭이 가져오는 첫 문서의 코드 파일명을 비교합니다.",
+    "fix": "첫 문서는 재검사하게 하고 내용에 따라 이름이 바뀌는 파일은 별도로 캐시합니다."
+   },
+   {
+    "cause": "서비스 워커가 대기 중입니다.",
+    "tell": "3. Application의 Service Workers에서 waiting을 확인하고 작업을 저장한 뒤 그 사이트 탭을 모두 닫았다 다시 열어 봅니다.",
+    "fix": "기록을 보존한 채 업데이트 준비를 알리고 안전한 시점에 새 버전으로 전환합니다."
+   }
+  ],
+  "ask": "지금 받은 HTML과 서비스 워커의 버전을 나눠 봐 주십시오. 전체 인터넷 기록이나 학생의 사이트 데이터를 지우는 안내는 제외합니다.",
+  "dont": "저장소까지 지우면 기기에만 있던 진행 기록이 없어질 수 있습니다.",
+  "done": "기존 학생 프로필에서 새 문구가 보이고 수업 기록도 남습니다.",
+  "link": "deploy",
+  "refs": [
+   [
+    "Vite · Building for Production",
+    "https://vite.dev/guide/build.html"
+   ],
+   [
+    "web.dev · The service worker lifecycle",
+    "https://web.dev/articles/service-worker-lifecycle"
+   ],
+   [
+    "Cloudflare Pages · Serving Pages",
+    "https://developers.cloudflare.com/pages/configuration/serving-pages/"
+   ]
+  ]
+ },
+ {
+  "id": "double-run",
+  "kind": "symptom",
+  "tool": "react",
+  "message": "한 번 눌렀는데 실행 기록이나 점수가 두 번씩 쌓입니다",
+  "variants": [],
+  "where": "React 개발 화면과 실제 저장 결과",
+  "meaning": "그리기 횟수와 실제로 저장된 건수를 따로 셉니다.",
+  "causes": [
+   {
+    "cause": "개발 때만 추가 실행됩니다.",
+    "tell": "1. 개발 모드에서만 렌더 로그나 Effect가 반복되고 실제 저장은 한 건인지 봅니다.",
+    "fix": "렌더는 계산만 하고 Effect는 구독 해제를 돌려주게 합니다."
+   },
+   {
+    "cause": "이벤트를 중복 연결했습니다.",
+    "tell": "2. 배포에서도 클릭 한 번에 요청이 둘이면 재입장할 때마다 리스너 수가 늘어나는지 봅니다.",
+    "fix": "등록한 함수를 같은 참조로 해제하고 제출 경로를 하나로 모읍니다."
+   }
+  ],
+  "ask": "클릭, 핸들러 진입, 저장 요청, 실제 행 개수를 따로 기록해 주십시오. StrictMode를 끄거나 두 번째 클릭을 무조건 버리지 마십시오.",
+  "dont": "개발 검사를 끄면 해제하지 않은 구독이 다음 장면에서도 계속 실행될 수 있습니다.",
+  "done": "장면을 다시 연 뒤에도 한 번 누르면 실제 저장은 한 건입니다.",
+  "link": "react",
+  "refs": [
+   [
+    "React · StrictMode",
+    "https://react.dev/reference/react/StrictMode"
+   ],
+   [
+    "React · useState",
+    "https://react.dev/reference/react/useState"
+   ],
+   [
+    "MDN · addEventListener",
+    "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener"
+   ]
+  ]
+ },
+ {
+  "id": "only-local",
+  "kind": "symptom",
+  "tool": "vite",
+  "message": "내 컴퓨터에서만 되고 학생 기기에서는 열리지 않습니다",
+  "variants": [],
+  "where": "QR로 배포 주소를 공유할 때",
+  "meaning": "학생 기기가 어느 주소로 문서와 데이터를 요청하는지 확인합니다.",
+  "causes": [
+   {
+    "cause": "개발 주소를 공유했습니다.",
+    "tell": "1. QR을 풀어 주소가 localhost나 127.0.0.1로 시작하는지 봅니다.",
+    "fix": "다른 기기에서 접근 가능한 승인된 수업용 HTTPS 주소를 사용합니다."
+   },
+   {
+    "cause": "화면만 공개 주소를 씁니다.",
+    "tell": "2. 첫 화면은 열린다면 점수 요청이 교사 PC용 주소나 http로 향하는지 봅니다.",
+    "fix": "공개 환경에서 접근 가능한 HTTPS API 주소로 연결합니다."
+   },
+   {
+    "cause": "학교망에서만 차단됩니다.",
+    "tell": "3. 동일 링크의 실패 요청과 학교의 차단 안내를 확인합니다. 허용된 다른 시험망 결과와 비교합니다.",
+    "fix": "차단된 필수 호스트만 정리해 학교 담당자와 허용 가능한 제공 방식을 정합니다."
+   }
+  ],
+  "ask": "QR 목적지와 실제 API 호스트를 따로 적어 주십시오. 개발 서버를 인터넷에 노출하거나 학교 차단을 우회하는 조치는 제외합니다.",
+  "dont": "모든 호스트를 허용하면 개발 소스가 의도치 않게 노출될 수 있습니다.",
+  "done": "기존 로그인 정보가 없는 학생 기기에서 링크로 입장해 시험 기록까지 저장합니다.",
+  "link": "vite",
+  "refs": [
+   [
+    "Vite · Server Options",
+    "https://vite.dev/config/server-options.html"
+   ],
+   [
+    "web.dev · What is mixed content?",
+    "https://web.dev/articles/what-is-mixed-content"
+   ],
+   [
+    "Implement error handling when using the Fetch API  |  Articles  |  web.dev",
+    "https://web.dev/articles/fetch-api-error-handling"
+   ]
+  ]
+ },
+ {
+  "id": "empty-scores",
+  "kind": "symptom",
+  "tool": "supabase",
+  "message": "관리 화면에는 점수가 있는데 게임 순위표에는 아무도 없습니다",
+  "variants": [],
+  "where": "Supabase 조회 결과가 빈 배열일 때",
+  "meaning": "오류 응답을 빈 배열로 바꾸는 코드부터 제외하고 조회 조건을 좁힙니다.",
+  "causes": [
+   {
+    "cause": "다른 반이나 회차를 고릅니다.",
+    "tell": "1. 같은 시험 기록의 반과 회차 값을 쿼리 조건과 비교합니다.",
+    "fix": "시험 자료로 필터를 하나씩 맞추고 ID 형식을 통일합니다."
+   },
+   {
+    "cause": "로그인 전 요청입니다.",
+    "tell": "2. 필터가 맞으면 요청 시점에 사용자 세션이 확정됐는지 확인합니다.",
+    "fix": "로그인 상태가 준비된 뒤 조회합니다."
+   },
+   {
+    "cause": "조회 정책이 허용하지 않습니다.",
+    "tell": "3. 같은 역할의 시험 계정으로 SELECT 정책의 대상과 조건을 확인합니다.",
+    "fix": "수업에 필요한 범위의 기록만 읽도록 정책 또는 공개용 집계 범위를 검토합니다."
+   }
+  ],
+  "ask": "오류, 실제 빈 결과, 정책 때문에 안 보이는 행을 구분해 주십시오. 서비스 역할 키를 화면에 넣어 전체 학생 자료를 조회하지 마십시오.",
+  "dont": "권한 문제를 확인하려고 실데이터의 보안을 끄면 다른 반 자료까지 보일 수 있습니다.",
+  "done": "시험 학생의 허용된 기록은 보이고 비공개 자료는 보이지 않습니다.",
+  "link": "supabase",
+  "refs": [
+   [
+    "Supabase · Why is my select returning an empty data array?",
+    "https://supabase.com/docs/guides/troubleshooting/why-is-my-select-returning-an-empty-data-array-and-i-have-data-in-the-table-xvOPgx"
+   ],
+   [
+    "Supabase · Row Level Security",
+    "https://supabase.com/docs/guides/database/postgres/row-level-security"
+   ]
+  ]
+ },
+ {
+  "id": "touch-offset",
+  "kind": "symptom",
+  "tool": "browser",
+  "message": "그림을 눌러도 옆 칸이 선택됩니다",
+  "variants": [],
+  "where": "캔버스 게임을 모바일에서 조작할 때",
+  "meaning": "어긋나는 방향과 거리가 일정한지 먼저 봅니다.",
+  "causes": [
+   {
+    "cause": "화면상의 시작점을 빼지 않았습니다.",
+    "tell": "1. 모서리와 중앙에서 같은 거리만큼 밀리는지, 스크롤 후 오차가 바뀌는지 봅니다.",
+    "fix": "clientX와 clientY에서 현재 캔버스의 표시 영역 시작 좌표를 빼고 테두리도 구분합니다."
+   },
+   {
+    "cause": "표시 크기와 게임 좌표의 비율이 다릅니다.",
+    "tell": "2. 시작점은 맞지만 반대편 모서리에서 더 어긋나는지 봅니다.",
+    "fix": "실제 그려진 영역과 게임의 논리 크기 비율을 축별로 적용하고 회전 후 다시 계산합니다."
+   }
+  ],
+  "ask": "화면 좌표를 게임 좌표로 바꾸는 한 곳을 찾아 주십시오. 엔진이 이미 보정한 좌표에 기기 픽셀 비율을 또 곱하지 마십시오.",
+  "dont": "특정 기기의 오차만큼 고정값을 더하면 화면을 돌렸을 때 다시 틀어집니다.",
+  "done": "가로와 세로에서 네 모서리 및 가운데를 누르면 같은 칸이 선택됩니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · getBoundingClientRect",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Element/getBoundingClientRect"
+   ],
+   [
+    "MDN · canvas",
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/canvas"
+   ]
+  ]
+ },
+ {
+  "id": "touch-drag",
+  "kind": "symptom",
+  "tool": "browser",
+  "message": "드래그 중 조각이 멈추거나 페이지까지 움직입니다",
+  "variants": [],
+  "where": "터치로 낱말을 옮기는 게임",
+  "meaning": "브라우저가 손동작을 넘겨받았는지, 조각 밖에서 이벤트가 끊겼는지 봅니다.",
+  "causes": [
+   {
+    "cause": "페이지 스크롤이 시작됐습니다.",
+    "tell": "1. 중단 직전 pointercancel과 페이지 이동이 함께 있는지 확인합니다.",
+    "fix": "조작 영역에만 필요한 touch-action을 지정하고 취소 시 선택 상태를 풉니다."
+   },
+   {
+    "cause": "손가락이 작은 조각을 벗어납니다.",
+    "tell": "2. 페이지는 그대로인데 조각 경계를 넘을 때만 이동이 끊기는지 봅니다.",
+    "fix": "누른 포인터를 해당 요소가 계속 받도록 캡처하고 놓거나 취소할 때 정리합니다."
+   }
+  ],
+  "ask": "pointercancel과 경계 이탈을 각각 재현해 주십시오. 문서 전체의 스크롤과 확대를 끄지 말고 조작판에서만 처리합니다.",
+  "dont": "전체 확대를 막으면 읽기 어려운 글씨도 키울 수 없습니다.",
+  "done": "조각 밖으로 빠르게 움직여도 놓을 수 있고 설명 영역은 스크롤됩니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · touch-action",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/touch-action"
+   ],
+   [
+    "MDN · setPointerCapture",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Element/setPointerCapture"
+   ]
+  ]
+ },
+ {
+  "id": "hidden-clock",
+  "kind": "symptom",
+  "tool": "browser",
+  "message": "다른 탭에 다녀오면 제한 시간이 멈추거나 갑자기 줄어듭니다",
+  "variants": [],
+  "where": "문제 풀이 중 탭 전환",
+  "meaning": "숨겨진 동안에도 시간이 가야 하는 수업인지 정한 다음 시간 계산 방식을 봅니다.",
+  "causes": [
+   {
+    "cause": "호출 횟수를 시간으로 셉니다.",
+    "tell": "1. 남은 시간을 setTimeout 호출마다 고정량 줄이는지, 탭 전환 후 호출 간격이 길어지는지 봅니다.",
+    "fix": "계속 흐르는 시험은 정한 종료 시각에서 현재 시각을 빼서 다시 표시합니다."
+   },
+   {
+    "cause": "복귀한 첫 프레임에 공백 전체를 반영합니다.",
+    "tell": "2. 복귀 직후 프레임 간격이 유독 큰지 봅니다.",
+    "fix": "멈춰야 할 연습 게임은 숨김 상태에서 일시정지하고 복귀 시 기준 시각을 다시 잡습니다."
+   }
+  ],
+  "ask": "시험은 계속 흐르고 개인 연습은 멈추는 두 동작을 구분해 주십시오. 백그라운드에서 더 자주 호출하는 방법에 의존하지 마십시오.",
+  "dont": "호출 수로만 시간을 세면 기기마다 실제 풀이 시간이 달라집니다.",
+  "done": "같은 시간 동안 탭을 떠났다가 돌아와도 각 모드의 규칙대로 시간이 표시됩니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · Page Visibility API",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API"
+   ]
+  ]
+ },
+ {
+  "id": "progress-gone",
+  "kind": "symptom",
+  "tool": "browser",
+  "message": "다시 열었더니 지난번에 푼 기록이 사라졌습니다",
+  "variants": [],
+  "where": "브라우저 저장형 게임의 이어하기",
+  "meaning": "기록을 덮어쓰기 전에 원래 저장한 위치가 같은지 확인합니다.",
+  "causes": [
+   {
+    "cause": "접속 주소가 바뀌었습니다.",
+    "tell": "1. 이전 링크와 현재 링크의 프로토콜, 호스트, 포트를 비교합니다.",
+    "fix": "원래 신뢰하던 주소의 기록을 먼저 확인하고 필요한 경우 내보내기와 가져오기를 제공합니다."
+   },
+   {
+    "cause": "임시 저장을 썼습니다.",
+    "tell": "2. 탭을 닫았는지와 sessionStorage 사용 여부, 비공개 창이었는지 확인합니다.",
+    "fix": "계속 보존할 기록은 학교에서 허용한 지속 저장 방식으로 분리하고 임시 모드는 안내합니다."
+   },
+   {
+    "cause": "마지막 저장이 실패했습니다.",
+    "tell": "3. 저장 직후 다시 읽은 값과 용량 초과 기록을 확인합니다.",
+    "fix": "쓰기 성공을 확인한 뒤에만 완료로 표시하고 실패한 입력은 보존합니다."
+   }
+  ],
+  "ask": "빈 화면이 보인다고 빈 진행도로 즉시 저장하지 마십시오. 원래 출처와 저장소 종류부터 찾고 남아 있는 기록을 보존해 주십시오.",
+  "dont": "처음부터 시작을 자동 저장하면 복구할 수 있던 이전 기록도 덮어씁니다.",
+  "done": "같은 주소와 프로필에서 다시 열면 마지막으로 저장한 문제로 돌아갑니다.",
+  "link": "debug",
+  "refs": [
+   [
+    "MDN · Origin",
+    "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin"
+   ],
+   [
+    "MDN · localStorage",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage"
+   ],
+   [
+    "Storage: setItem() method - Web APIs | MDN",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem"
+   ]
+  ]
+ },
+ {
+  "id": "sheet-race",
+  "kind": "symptom",
+  "tool": "deploy",
+  "message": "제출 완료가 떴는데 시트에는 기록이 없거나 직전 점수가 보입니다",
+  "variants": [],
+  "where": "Apps Script 웹앱에서 제출한 직후",
+  "meaning": "화면이 완료라고 말한 시점과 서버가 처리를 마친 시점을 비교합니다.",
+  "causes": [
+   {
+    "cause": "응답 전에 성공을 표시합니다.",
+    "tell": "1. google.script.run 바로 다음 줄에서 완료로 바꾸는지 확인합니다.",
+    "fix": "서버가 저장 결과를 반환한 뒤 성공 처리하고 실패하면 입력과 오류 안내를 남깁니다."
+   },
+   {
+    "cause": "조회가 저장을 앞질렀습니다.",
+    "tell": "2. 새로고침하면 맞는 경우 저장과 조회 요청을 나란히 보냈는지 봅니다.",
+    "fix": "저장 성공 처리 안에서 목록을 다시 읽거나 서버가 확정한 값을 사용합니다."
+   }
+  ],
+  "ask": "저장 요청과 목록 읽기를 순서대로 연결해 주십시오. 몇 초 대기한 뒤 무조건 성공으로 바꾸거나 저장을 다시 호출하지 마십시오.",
+  "dont": "고정 대기 시간은 여러 명이 동시에 제출하면 부족할 수 있고 재전송은 중복 행을 만듭니다.",
+  "done": "응답이 느려도 제출 완료와 시트의 새 행이 일치하고 실패는 따로 표시됩니다.",
+  "link": "deploy",
+  "refs": [
+   [
+    "Apps Script · HTML Service communication",
+    "https://developers.google.com/apps-script/guides/html/communication"
+   ]
+  ]
+ },
+ {
+  "id": "game-speed",
+  "kind": "symptom",
+  "tool": "phaser",
+  "message": "같은 게임인데 기기마다 캐릭터가 달리는 속도가 다릅니다",
+  "variants": [],
+  "where": "게임 이동·시간 비교",
+  "meaning": "같은 시간 동안 이동한 거리와 화면을 그린 횟수를 따로 비교합니다.",
+  "causes": [
+   {
+    "cause": "매 프레임 같은 거리만큼 움직입니다.",
+    "tell": "1. 화면 갱신이 빠른 기기에서만 더 멀리 가면 update에서 고정 거리만 더하는지 봅니다.",
+    "fix": "직접 계산하는 이동은 경과 시간과 초당 속도를 곱합니다."
+   },
+   {
+    "cause": "게임 시간 배율이 다릅니다.",
+    "tell": "2. 프레임 보정 뒤에도 타이머로 움직이는 개체만 다르면 장면 Clock과 TimerEvent의 시간 배율 및 정지 상태를 비교합니다.",
+    "fix": "의도한 시간 배율을 장면 시작 때 맞추고 일시정지 상태를 복구합니다."
+   }
+  ],
+  "ask": "프레임마다 직접 좌표를 더하는 부분과 엔진이 이미 시간을 반영하는 부분을 나눠 주십시오. 모든 속도에 delta를 한 번 더 곱하지 마십시오.",
+  "dont": "기기 이름별로 보정값을 고정하면 같은 기기에서 프레임 수만 바뀌어도 다시 달라집니다.",
+  "done": "서로 다른 기기에서 같은 시간 동안 이동한 거리와 타이머 진행이 의도한 범위에서 같습니다.",
+  "link": "phaser",
+  "refs": [
+   [
+    "MDN · requestAnimationFrame",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame"
+   ],
+   [
+    "Phaser 4.3.0 · TimerEvent",
+    "https://raw.githubusercontent.com/phaserjs/phaser/v4.3.0/src/time/TimerEvent.js"
+   ]
+  ]
+ }
+]
