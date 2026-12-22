@@ -24,7 +24,7 @@
 - [ADR-0004-beginner-learning-path-and-low-complexity.md](decisions/ADR-0004-beginner-learning-path-and-low-complexity.md) — 초보자 러닝 패스·퀴즈·프롬프트 빌더 저복잡도 설계
 - [ADR-0005-sidebar-by-task.md](decisions/ADR-0005-sidebar-by-task.md) — 사이드바를 하는 일 기준 5묶음·9분야로 재편
 - [ADR-0006-hybrid-presentation-and-style-system.md](decisions/ADR-0006-hybrid-presentation-and-style-system.md) — 토스페이먼츠 Clarity × Stripe 스펙 × 클리닉 하이브리드 소개 체계
-- [ADR-0007-what-to-include.md](decisions/ADR-0007-what-to-include.md) — 글과 용어를 넣고 버리는 기준, 뺀 글의 주소 연결
+- [ADR-0008-what-to-include.md](decisions/ADR-0008-what-to-include.md) — 글과 용어를 넣고 버리는 기준, 뺀 글의 주소 연결
 
 ## 운영·스키마
 - [SCHEMA.md](SCHEMA.md) · [log.md](log.md)
