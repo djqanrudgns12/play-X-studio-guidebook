@@ -4,7 +4,7 @@ import {readdirSync} from 'node:fs'
 // 이전 용어집, 분류·크레딧, 평가·예상 질문은 답변 근거에서 제외한다.
 const files = new Set([
   'records.json','fieldnotes.json','v2/terms.json','v2/practice.json','v2/cases.json','v2/hosts.json',
-  'lexicon.json','v2/creators.json','v2/lexicon-groups.json','chat-eval.json','chat-questions.json'
+  'lexicon.json','v2/creators.json','v2/lexicon-groups.json','chat-eval.json','chat-questions.json','chat-synonyms.json'
 ])
 const fields = {
   assembled: 'items cats groups moved tracks pairs choices galleries routes',
