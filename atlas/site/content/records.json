@@ -1555,31 +1555,8 @@
     "id": "webui",
     "name": "프런트엔드와 게임 화면",
     "alias": "게임 UI 프론트앤드 프론트엔드 프런트앤드 웹 메뉴 HUD DOM 캔버스",
-    "lead": "설정과 점수표는 문서 요소로, 매 프레임 움직이는 캐릭터는 게임 장면으로 관리할 수 있습니다.",
-    "fit": "게임에서 점수가 바뀐 순간에만 화면에 알리면 메뉴와 게임이 서로의 내부 상태를 몰라도 됩니다.",
-    "risk": "게임 장면을 다시 열 때 입력 이벤트를 해제하지 않으면 한 번 누른 버튼이 여러 번 작동합니다.",
-    "refs": [
-      [
-        "developer.mozilla.org · 프런트엔드와 게임 화면",
-        "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API"
-      ]
-    ],
-    "essay": [
-      [
-        "점수판이 바뀌는 순간",
-        "캐릭터의 위치는 게임이 매 프레임 계산합니다. 기록판에는 점수가 바뀔 때만 새 값을 전달합니다. 점수판을 닫아도 게임의 시간은 별도로 흐릅니다."
-      ],
-      [
-        "키보드와 포커스",
-        "설정 창을 열면 게임의 이동 입력을 잠시 끕니다. 창을 닫으면 원래 누른 버튼으로 포커스를 돌려보냅니다."
-      ]
-    ],
-    "prompt": "설정 창이 열리면 방향키로 메뉴만 이동합니다. 창을 닫으면 캐릭터 조작을 다시 시작합니다.",
-    "next": [
-      "react",
-      "vue",
-      "svelte"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "react",
@@ -1592,268 +1569,64 @@
     "id": "vue",
     "name": "Vue",
     "alias": "뷰 뷰제이에스 Vue3 SFC 단일파일컴포넌트 script setup",
-    "lead": "HTML에 가까운 템플릿에 데이터와 동작을 연결하는 UI 프레임워크입니다.",
-    "fit": "HTML과 CSS에 익숙한 팀에서 메뉴의 구조와 동작을 함께 읽고 수정할 때 적합합니다.",
-    "risk": "게임 엔진 객체 전체를 변경 감지 대상으로 두면 내부 속성까지 추적할 수 있습니다. 메뉴에 필요한 값만 연결합니다.",
-    "refs": [
-      [
-        "Vue: 공식 입문 가이드",
-        "https://vuejs.org/guide/introduction.html"
-      ],
-      [
-        "Vue: 고급 반응성 API shallowRef와 markRaw",
-        "https://vuejs.org/api/reactivity-advanced.html#shallowref"
-      ],
-      [
-        "Vue: 생명주기 훅 공식 문서",
-        "https://vuejs.org/guide/essentials/lifecycle.html"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "게임 엔진 인스턴스를 shallowRef나 markRaw로 보관했는지 코드에서 확인합니다. 컴포넌트를 닫고 다시 열 때 onUnmounted에서 엔진 파괴와 이벤트 버스 해제가 함께 실행되는지 콘솔 로그로 검증합니다."
-      ]
-    ],
-    "next": [
-      "webui",
-      "react",
-      "svelte"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "svelte",
     "name": "Svelte",
     "alias": "스벨트 스벨트5 Runes 룬 컴파일러 경량 UI",
-    "lead": "작성한 화면 부품을 빌드할 때 브라우저에서 실행할 코드로 변환합니다.",
-    "fit": "점수와 남은 시간을 함께 쓰는 작은 화면에서 값과 표시 규칙을 한 파일에 정리할 수 있습니다.",
-    "risk": "이전 문법을 쓰는 예제와 Svelte 5의 반응형 문법을 한 부품에 섞으면 동작이 달라질 수 있습니다.",
-    "refs": [
-      [
-        "Svelte: 공식 개요 문서",
-        "https://svelte.dev/docs/svelte/overview"
-      ],
-      [
-        "Svelte: $state와 $state.raw 룬 문서",
-        "https://svelte.dev/docs/svelte/$state"
-      ],
-      [
-        "Svelte: $effect 룬 문서",
-        "https://svelte.dev/docs/svelte/$effect"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "프로젝트 전체에서 export let 대신 $props와 $state 문법으로 통일되었는지 확인합니다. 화면 전환 시 onMount가 반환하는 정리 함수에서 게임 엔진 destroy와 이벤트 해제가 호출되는지 직접 실행해 검증합니다."
-      ]
-    ],
-    "next": [
-      "webui",
-      "react",
-      "vue"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "astro",
     "name": "Astro",
     "alias": "아스트로 아일랜드 정적사이트 가이드북 문서 웹포털",
-    "lead": "문서와 이미지를 HTML로 만들고, 필요한 부분에만 상호작용을 더합니다.",
-    "fit": "문서가 많고 일부 장면에만 별도의 조작 화면이 필요한 가이드북에 적합합니다.",
-    "risk": "서로 떨어진 여러 화면이 한 게임의 상태를 공유하면 값의 전달 경로를 따로 설계해야 합니다.",
-    "refs": [
-      [
-        "Astro: Why Astro 공식 문서",
-        "https://docs.astro.build/en/concepts/why-astro/"
-      ],
-      [
-        "Astro: Islands architecture 공식 문서",
-        "https://docs.astro.build/en/concepts/islands/"
-      ],
-      [
-        "Astro: Astro 7.0 공식 발표",
-        "https://astro.build/blog/astro-7/"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "빌드 결과물에서 정적 본문 페이지에 불필요한 프레임워크 스크립트가 실리지 않았는지 네트워크 탭으로 확인합니다. 게임 시연 컴포넌트가 사용자 화면 진입이나 실행 버튼 이후에만 스크립트를 불러오는지 점검합니다."
-      ]
-    ],
-    "next": [
-      "nextjs",
-      "nuxt",
-      "sveltekit"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "nextjs",
     "name": "Next.js",
     "alias": "넥스트 넥스트제이에스 App Router SSR 풀스택 React 프레임워크",
-    "lead": "React로 만든 화면에 주소별 페이지와 서버 처리를 연결합니다.",
-    "fit": "React로 구성한 수업별 페이지에 로그인과 서버 요청을 연결할 때 적합합니다.",
-    "risk": "정적 파일로 내보내면 요청 시 서버에서 실행할 기능을 그대로 쓸 수 없습니다.",
-    "refs": [
-      [
-        "Next.js: App Router 공식 문서",
-        "https://nextjs.org/docs/app"
-      ],
-      [
-        "Next.js: Static Exports 제약 공식 문서",
-        "https://nextjs.org/docs/app/guides/static-exports"
-      ],
-      [
-        "React: Server Components 보안 공지",
-        "https://react.dev/blog/2025/12/03/critical-security-vulnerability-in-react-server-components"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "브라우저 전용 캔버스와 엔진 파일 최상단에 use client 경계가 있는지, 정적 배포라면 next build 후 out 폴더가 서버 없이 열리는지 확인합니다. 서버 기능을 실제로 쓰지 않는다면 Vite 단독 구성으로 단순화할 수 있는지 대조합니다."
-      ]
-    ],
-    "next": [
-      "astro",
-      "nuxt",
-      "sveltekit"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "nuxt",
     "name": "Nuxt",
     "alias": "넉스트 Nuxt4 Vue 풀스택 프레임워크 하이브리드 렌더링",
-    "lead": "Vue로 만든 페이지의 경로, 데이터 요청, 서버 렌더링을 관리합니다.",
-    "fit": "Vue로 만든 게임 목록과 안내 문서, 서버 API를 한 프로젝트에서 관리할 때 적합합니다.",
-    "risk": "서버에서 페이지를 만드는 동안에는 브라우저의 창과 캔버스에 접근할 수 없습니다.",
-    "refs": [
-      [
-        "Nuxt: v4 공식 입문 문서",
-        "https://nuxt.com/docs/4.x/getting-started/introduction"
-      ],
-      [
-        "Nuxt: v4 렌더링 모드 공식 문서",
-        "https://nuxt.com/docs/4.x/guide/concepts/rendering"
-      ],
-      [
-        "Nuxt: Nuxt 4.0 공식 발표",
-        "https://nuxt.com/blog/v4"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "게임 실행 경로의 렌더링 모드를 클라이언트 전용으로 분리했거나 ClientOnly 경계 안에서 캔버스를 초기화하는지 확인합니다. 프로덕션 빌드 후 새로고침과 직접 URL 접속에서 하이드레이션 경고가 나오지 않는지 개발자 도구로 검증합니다."
-      ]
-    ],
-    "next": [
-      "astro",
-      "nextjs",
-      "sveltekit"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "sveltekit",
     "name": "SvelteKit",
     "alias": "스벨트킷 SvelteKit3 어댑터 정적생성 서버함수",
-    "lead": "Svelte 화면에 페이지 이동과 서버 데이터 처리를 연결합니다.",
-    "fit": "Svelte로 만든 자료실에서 공개 문서는 미리 만들고 계정별 페이지는 요청 시 열 때 적합합니다.",
-    "risk": "배포 방식에 맞는 어댑터를 골라야 합니다. 브라우저 전용 게임은 화면이 열린 뒤에 시작합니다.",
-    "refs": [
-      [
-        "SvelteKit: 공식 소개 문서",
-        "https://svelte.dev/docs/kit/introduction"
-      ],
-      [
-        "SvelteKit: Static site generation 공식 문서",
-        "https://svelte.dev/docs/kit/adapter-static"
-      ],
-      [
-        "SvelteKit: SvelteKit 3 공식 발표",
-        "https://svelte.dev/blog/sveltekit-3-is-here"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "정적 배포 시 adapter-static 설정과 게임 라우트의 ssr false 또는 동적 임포트 분리가 적용되었는지 확인합니다. 빌드된 정적 산출물을 로컬 정적 서버로 열어 새로고침과 하위 경로 이동이 정상 동작하는지 점검합니다."
-      ]
-    ],
-    "next": [
-      "astro",
-      "nextjs",
-      "nuxt"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "tailwind",
     "name": "Tailwind CSS",
     "alias": "테일윈드 유틸리티 CSS 스타일링 HUD 레이아웃 반응형",
-    "lead": "여백과 색, 반응형 배치 규칙을 미리 정의한 CSS 클래스로 적용합니다.",
-    "fit": "게임 위에 겹치는 메뉴의 버튼 간격과 화면 크기별 배치를 일정하게 유지할 때 유용합니다.",
-    "risk": "화면 크기에 따라 같은 스타일 조합을 여러 곳에 복사하면 수정할 때 빠진 부분이 생깁니다.",
-    "refs": [
-      [
-        "Tailwind CSS: Vite 설치 공식 문서",
-        "https://tailwindcss.com/docs/installation/using-vite"
-      ],
-      [
-        "Tailwind CSS: Theme 변수 공식 문서",
-        "https://tailwindcss.com/docs/theme"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "vite.config.ts에 @tailwindcss/vite 플러그인이 등록되고 최종 CSS 번들에 사용한 클래스만 포함되는지 빌드 산출물로 확인합니다. 좁은 모바일 폭에서 HUD 버튼이 캔버스 조작 영역을 가리지 않고 눌러지는지 점검합니다."
-      ]
-    ],
-    "next": [
-      "responsive",
-      "motionpref",
-      "webui"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "responsive",
     "name": "모바일·태블릿 대응",
     "alias": "반응형 가로모드 폴드 safe area",
-    "lead": "화면 너비, 높이와 입력 방식에 따라 정보 배치를 조정합니다.",
-    "fit": "좁은 기기는 목차를 서랍으로, 큰 기기는 본문과 나란히 볼 수 있습니다.",
-    "risk": "가로 모드에서 높이가 부족하면 고정된 조작 막대가 장면을 가릴 수 있습니다.",
-    "refs": [
-      [
-        "developer.mozilla.org · 모바일·태블릿 대응",
-        "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "tailwind",
-      "motionpref",
-      "webui"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "motionpref",
     "name": "동작 줄이기와 수동 재생",
     "alias": "prefers-reduced-motion 접근성 Windows",
-    "lead": "꾸밈 효과를 줄이는 기기 설정과 학습자가 직접 재생한 시연을 분리합니다.",
-    "fit": "움직임이 필요한 개념도 정지 상태로 시작해 각자 속도로 읽을 수 있습니다.",
-    "risk": "모든 애니메이션을 일괄 중지하면 재생을 눌러도 시연이 멈출 수 있습니다.",
-    "refs": [
-      [
-        "developer.mozilla.org · 동작 줄이기와 수동 재생",
-        "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "tailwind",
-      "responsive",
-      "webui"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "vite",
@@ -1866,54 +1639,15 @@
     "id": "typescript",
     "name": "TypeScript",
     "alias": "타입스크립트 TS 정적타입 타입검사 tsc tsgo",
-    "lead": "JavaScript 코드에 데이터의 형태를 적어 실행 전에 잘못된 사용을 찾습니다.",
-    "fit": "지도 좌표와 점수 기록의 형태를 함께 정의하면 AI가 수정한 뒤에도 빠진 항목을 찾기 쉽습니다.",
-    "risk": "서버에서 도착하는 실제 값은 실행 중에 따로 검사해야 합니다.",
-    "refs": [
-      [
-        "TypeScript: 공식 문서",
-        "https://www.typescriptlang.org/docs/"
-      ],
-      [
-        "TypeScript: TSConfig 참조 문서",
-        "https://www.typescriptlang.org/tsconfig/"
-      ],
-      [
-        "Microsoft: TypeScript 7.0 공식 발표",
-        "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "tsconfig.json에서 strict 모드를 활성화하고 빌드 전 단계에 tsc --noEmit 명령이 오류 없이 통과하는지 확인합니다. 게임 상태 인터페이스의 속성 이름을 하나 바꾸었을 때 관련 파일에서 즉시 컴파일 오류가 잡히는지 시험합니다."
-      ]
-    ],
-    "next": [
-      "vite",
-      "rust",
-      "webui"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "rust",
     "name": "Rust",
     "alias": "러스트 언어",
-    "lead": "소유권 규칙을 이용해 메모리를 관리하는 프로그래밍 언어입니다.",
-    "fit": "Tauri 앱의 파일 처리나 성능에 민감한 네이티브 모듈을 작성할 수 있습니다.",
-    "risk": "Tauri와 Rust는 역할이 다릅니다. 언어만 바꾼다고 느린 화면이 해결되지는 않습니다.",
-    "refs": [
-      [
-        "doc.rust-lang.org · Rust",
-        "https://doc.rust-lang.org/book/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "vite",
-      "typescript",
-      "webui"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "serverapi",
@@ -2087,134 +1821,36 @@
     "id": "pwa",
     "name": "웹 앱과 PWA",
     "alias": "Progressive Web App 바로가기",
-    "lead": "브라우저에서 여는 웹에 설치 경험과 오프라인 기능을 선택해 더합니다.",
-    "fit": "하나의 주소로 배포하고 필요한 자료를 기기에 남길 수 있습니다.",
-    "risk": "설치 후에도 원격 자료는 네트워크가 필요할 수 있습니다. 첫 방문과 재방문을 분리해 점검합니다.",
-    "refs": [
-      [
-        "developer.mozilla.org · 웹 앱과 PWA",
-        "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "tauri",
-      "electron",
-      "flutter"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "tauri",
     "name": "Tauri",
     "alias": "타우리 WebView 설치 앱",
-    "lead": "웹 화면을 운영체제의 웹 표시 기능과 연결해 설치형 앱으로 만듭니다.",
-    "fit": "기존 웹 UI를 재사용하며 브라우저 전체를 앱에 포함하는 부담을 줄일 수 있습니다.",
-    "risk": "Windows WebView2와 macOS의 WebKit은 다릅니다. 설치 크기와 실행 메모리는 별도 지표입니다.",
-    "refs": [
-      [
-        "Tauri · Windows 설치 방식",
-        "https://v2.tauri.app/distribute/windows-installer/"
-      ],
-      [
-        "v2.tauri.app · Tauri",
-        "https://v2.tauri.app/reference/webview-versions/"
-      ],
-      [
-        "Tauri: 시작하기 (영어)",
-        "https://v2.tauri.app/start/"
-      ],
-      [
-        "Tauri: Windows 설치 파일과 WebView2 설치 방식 (영어)",
-        "https://github.com/tauri-apps/tauri-docs/blob/v2/src/content/docs/distribute/windows-installer.mdx"
-      ],
-      [
-        "Tauri: capabilities 권한 설정 (영어)",
-        "https://v2.tauri.app/security/capabilities/"
-      ],
-      [
-        "Electron: 공식 문서 (영어)",
-        "https://www.electronjs.org/docs/latest/"
-      ]
-    ],
-    "essay": [
-      [
-        "설치 용량과 실행 비용",
-        "운영체제의 WebView를 사용하면 브라우저 전체를 앱에 넣는 비용을 줄일 수 있습니다. 실제 메모리 사용량은 페이지와 모델의 크기, 창 수에 따라서도 달라집니다."
-      ],
-      [
-        "운영체제별 확인",
-        "같은 장면을 Windows와 macOS에서 열고 글꼴, 파일 접근, 3D 렌더링을 확인합니다. Rust 사용 여부만으로 화면 성능을 예측하기는 어렵습니다."
-      ],
-      [
-        "WebView2 오프라인 설치",
-        "Windows에 필요한 런타임이 없고 인터넷도 쓸 수 없다면 설치 파일에 WebView2 오프라인 설치 프로그램을 포함할 수 있습니다. 이때 설치 용량이 늘어납니다."
-      ]
-    ],
-    "next": [
-      "rust",
-      "electron",
-      "pwa"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "electron",
     "name": "Electron",
     "alias": "일렉트론 데스크톱",
-    "lead": "Chromium과 Node.js를 앱에 담아 데스크톱 환경을 구성합니다.",
-    "fit": "배포할 브라우저 버전을 제작자가 맞출 수 있습니다.",
-    "risk": "실행 환경까지 배포하고 정기적으로 보안 업데이트를 관리해야 합니다.",
-    "refs": [
-      [
-        "electronjs.org · Electron",
-        "https://www.electronjs.org/docs/latest/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "pwa",
-      "tauri",
-      "flutter"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "flutter",
     "name": "Flutter",
     "alias": "플러터 Dart",
-    "lead": "한 코드베이스에서 여러 기기의 화면과 입력을 구성하는 앱 프레임워크입니다.",
-    "fit": "문제 목록, 설정, 프로필과 짧은 게임이 함께 있는 앱에 알맞습니다.",
-    "risk": "물리나 연속적인 게임 루프까지 필요하면 Flame 등 게임 라이브러리와 조합합니다.",
-    "refs": [
-      [
-        "docs.flutter.dev · Flutter",
-        "https://docs.flutter.dev/resources/games-toolkit"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "flame",
-      "pwa",
-      "tauri"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "flame",
     "name": "Flame",
     "alias": "플레임 Flutter game engine",
-    "lead": "Flutter 앱 안에서 게임 루프와 카메라, 구성 요소를 관리합니다.",
-    "fit": "기존 Flutter 화면에 실시간 미니게임을 넣기 좋습니다.",
-    "risk": "정적인 퀴즈와 버튼 전환만 있다면 별도의 게임 루프가 과할 수 있습니다.",
-    "refs": [
-      [
-        "docs.flame-engine.org · Flame",
-        "https://docs.flame-engine.org/latest/"
-      ]
-    ],
-    "essay": null,
-    "next": [
-      "flutter",
-      "pwa",
-      "tauri"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "deploy",
@@ -2416,6 +2052,76 @@
     "id": "pygame",
     "name": "Pygame",
     "alias": "파이게임 Python SDL",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "angular",
+    "name": "Angular",
+    "alias": "앵귤러 TypeScript",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "htmx",
+    "name": "htmx",
+    "alias": "에이치티엠엑스 HTML 조각",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "ionic",
+    "name": "Ionic Framework",
+    "alias": "아이오닉 하이브리드",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "reactnative",
+    "name": "React Native",
+    "alias": "리액트 네이티브 RN",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "expo",
+    "name": "Expo",
+    "alias": "엑스포 EAS Expo Go",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "kmp",
+    "name": "Kotlin Multiplatform",
+    "alias": "KMP 코틀린 멀티플랫폼",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "maui",
+    "name": ".NET MAUI",
+    "alias": "닷넷 마우이 C# XAML",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "swiftui",
+    "name": "SwiftUI",
+    "alias": "스위프트 애플 iOS macOS",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "jetpack",
+    "name": "Jetpack Compose",
+    "alias": "젯팩 컴포즈 안드로이드 Kotlin",
+    "refs": [],
+    "next": []
+  },
+  {
+    "id": "winui",
+    "name": "WinUI 3",
+    "alias": "윈유아이 Windows App SDK",
     "refs": [],
     "next": []
   }
