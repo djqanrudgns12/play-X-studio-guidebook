@@ -76,10 +76,14 @@ code_refs:
 - 서비스 분야를 먼저 하는 이유: 요금·한도·학교 약관이 틀리면 수업 당일 멈추므로 독자의 손해가 가장 큽니다.
 - 분야 상위 탭과 특수 뷰는 **그 분야의 내용이 들어오는 단계에서 함께** 바꿉니다. 데이터 없이 패널부터 만들면 빈 틀이 되거나 지어낸 내용으로 채워지기 때문입니다.
 
-### 7. 오류 메시지 사전
+### 7. 오류 메시지 사전 (구현 완료)
 - 주소는 `#errors/<slug>`, 위치는 `홈 › 용어 백과 › 오류 메시지`입니다. 사이드바 항목(16개)은 늘리지 않습니다.
-- 70건, 항목마다 원인 2~4개와 원인을 가르는 판별법(`만약 ~이면 → ~`)을 둡니다. 데이터는 `atlas/site/content/v2/errors.json`(예정), 화면 스크립트는 `scripts/errors.js`로 처음 열 때만 불러옵니다.
-- `⌘K` 검색은 오류 문구의 대소문자·따옴표·경로·숫자를 정규화해 맞춥니다.
+- 70건(`atlas/site/content/v2/errors.json`), 항목마다 원인 2~4개와 원인을 가르는 판별법(`이렇게 구분합니다` / `조치`), AI 질문 복사 스테이지, 피해야 할 행동·해결 확인을 둡니다. 상세 데이터 `scripts/errors.js`는 `#errors`를 처음 열 때만 불러옵니다.
+- `⌘K` 검색과 사전 검색은 오류 문구의 대소문자·따옴표·경로·행/열 숫자를 정규화(HTTP 4xx/5xx 보존)해 맞춥니다.
+
+### 구현 현황 (2026-12-22 기준)
+- **완료(코드·인프라·검증·오류 사전)**: Phase 0b(`fields/` 9개 분할·`versus.mjs`·`library.mjs` 14키/SSOT/7대 금지선·바이트 동일 리팩터), Phase 1a(P0 10건·3축 반응형·CI 5번째 게이트·`±1px` 경계·200% 확대), Phase 1b(4-`kind` 통합 렌더러·일반 분야 진입 패널·`#compare` `versus` 스트립·`#scenes` `observe[0]` 투영), Phase 5 인프라(오류 메시지 사전 `#errors/<slug>` 70건·`⌘K` 정규화 검색·`catalog.js` O(N) 색인·`relatedTerms` 빌드 사전 계산·`PX_VERSION` 전 자산 해시).
+- **순차 투입 예정(내용 보강 트랙)**: 나머지 8개 분야 원고 확장(`fields/{design,mechanics,art,engine,frontend,platform,backend,deploy}.mjs`), `versus.mjs` 33쌍 채우기, 새 글 18편, `terms.json` 보정.
 
 ## 결과
 - 내용 보강의 조사 항목이 각 칸으로 1:1 대응됩니다(대응표는 [style-guide.md](../content/style-guide.md) 5절).

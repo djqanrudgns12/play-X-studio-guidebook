@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="pxBg" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#eef2f8"/>
+    </radialGradient>
+    <linearGradient id="pxMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5ebf3"/>
+      <stop offset="48%" stop-color="#b9c4d3"/>
+      <stop offset="100%" stop-color="#8b98ab"/>
+    </linearGradient>
+    <linearGradient id="pxMetalEdge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#64748b" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="pxPrism" x1="0.1" y1="0.05" x2="0.9" y2="0.95">
+      <stop offset="0%" stop-color="#5cc4ff"/>
+      <stop offset="45%" stop-color="#2b7df5"/>
+      <stop offset="100%" stop-color="#154cc2"/>
+    </linearGradient>
+    <linearGradient id="pxPrismHi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#bce7ff" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#3182f6" stop-opacity="0.12"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="url(#pxBg)" stroke="#dce3ee" stroke-width="1.5"/>
+  <!-- Brushed Platinum X -->
+  <path d="M29.8 32 L42.4 13.8 C43 13 43.8 12.6 44.8 12.6 H51.2 C52.4 12.6 53 13.9 52.3 14.9 L40.3 32 L52.3 49.1 C53 50.1 52.4 51.4 51.2 51.4 H44.8 C43.8 51.4 43 51 42.4 50.2 Z" fill="url(#pxMetal)" stroke="url(#pxMetalEdge)" stroke-width="0.9" stroke-linejoin="round"/>
+  <!-- Translucent Sapphire Play Prism -->
+  <path fill-rule="evenodd" d="M13 15.2 C13 13 15.4 11.7 17.3 12.8 L44.3 29.6 C46 30.7 46 33.3 44.3 34.4 L17.3 51.2 C15.4 52.3 13 51 13 48.8 Z M20.5 23.4 V40.6 L34.6 32 Z" fill="url(#pxPrism)"/>
+  <path d="M14.3 15.2 C14.3 14.1 15.5 13.4 16.5 14 L43.4 30.7 C44 31.1 44 31.9 43.4 32 L36.6 32 L20.5 22.1 L14.3 18.6 Z" fill="url(#pxPrismHi)"/>
+</svg>

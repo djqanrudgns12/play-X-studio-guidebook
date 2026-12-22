@@ -138,6 +138,12 @@ function breadcrumbHTML(key,c,o,sub){
  }else if(key==='recommend'){
   const ch=CHOICES[rankIndex(location.hash.split('/')[1])]
   parts.push(['recommend/0',shell.recommend],['',ch[0]])
+ }else if(key==='errors'){
+  const slug=location.hash.split('/')[1]||''
+  const errItem=slug&&(DATA.errorIndex||[]).find(e=>e.id===slug)
+  parts.push(['lexicon','용어 백과'])
+  if(errItem)parts.push(['errors','오류 메시지'],['',errItem.message])
+  else parts.push(['','오류 메시지'])
  }else if(key!=='home'){
   parts.push(['',shell[key]||'찾을 수 없는 페이지'])
  }
@@ -166,7 +172,7 @@ function renderTabBar(key,isGate){
  const tabs=[
   ['home','house','홈',key==='home'],
   ['contents','list-tree','목차',key==='contents'||key==='topic'||key==='read'],
-  ['lexicon','library-big','용어',key==='lexicon'],
+  ['lexicon','library-big','용어',key==='lexicon'||key==='errors'],
   ['saved','bookmark','보관함',key==='saved']
  ]
  barEl.innerHTML=tabs.map(([to,i,label,active])=>`<a href="#${to}"${active?' aria-current="page"':''}>${icon(i,20)}<span>${label}</span></a>`).join('')

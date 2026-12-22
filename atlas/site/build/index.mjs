@@ -26,17 +26,35 @@ const extra=json('site/content/fieldnotes.json'),terms=JSON.parse(include('site/
 const practice=JSON.parse(include('site/content/v2/practice.json','{}'))
 const termGroups=JSON.parse(include('site/content/v2/lexicon-groups.json','[]'))
 const creators=JSON.parse(include('site/content/v2/creators.json','[]'))
+const errors=JSON.parse(include('site/content/v2/errors.json','[]'))
 const conceptJs=include('site/ui/v2/concepts.js','window.PX_CONCEPTS={html(){return ""}}')
 if(!preview&&(terms.length<110||new Set(terms.map(t=>t.term)).size!==terms.length||terms.some(t=>!t.group||!t.example||!t.contrast)||Object.keys(practice).length<20))throw Error('용어 또는 실무 원고를 확인합니다.')
 
 const ids=new Set(data.items.map(o=>o.id))
 const refsOK=([label,url])=>label&&url.startsWith('https://')
+const stripMarkup=x=>String(x??'').replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/`([^`\n]+)`/g,'$1')
+const BAD_GLYPH_RE=/[→←↔⇒⇐⚡💡🔥✅❌⚠️🎯📌👍👉⭐✨🚀💪🎉🙌]/
+const NON_HAPSYO_RE=/[가-힣]+(?:해요|세요|할까요|볼까요|거든요|네요|아요|어요|예요|이에요|돼요|줘요|나요|군요|데요|잖아요|할게요|볼게요|을게요)[.?!]?(?:\s|$)/
 for(const t of terms)if((t.id&&!ids.has(t.id))||!refsOK(t.ref))throw Error('용어 연결 오류 '+t.term)
 if(!preview){
  const shelves=new Map(termGroups.map(g=>[g.name,new Set(g.subs)]))
  for(const t of terms){
   if(!shelves.get(t.group)?.has(t.sub))throw Error('용어 분류 오류 '+t.term+' · '+t.group+' / '+t.sub)
   if(!(Number.isInteger(t.star)&&t.star>=1&&t.star<=5)||!['legacy','core','trend'].includes(t.era)||!t.ko||!t.short||!t.meaning||!t.say||!Array.isArray(t.aka)||(t.code||'').length>240||(t.checked&&!/^\d{4}\.\d{2}\.\d{2}$/.test(t.checked)))throw Error('용어 원고 오류 '+t.term)
+ }
+ if(!Array.isArray(errors)||errors.length<60)throw Error('오류 사전 항목 수 부족 '+errors.length)
+ const errIds=new Set()
+ for(const e of errors){
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e.id||'')||errIds.has(e.id))throw Error('오류 사전 id 오류 '+e.id)
+  errIds.add(e.id)
+  if(!['message','symptom'].includes(e.kind))throw Error('오류 사전 kind 오류 '+e.id)
+  if(!e.tool||!e.message||!e.where||!e.meaning||!e.ask||!e.dont||!e.done)throw Error('오류 사전 필수 칸 누락 '+e.id)
+  if(!Array.isArray(e.causes)||e.causes.length<2||e.causes.some(c=>!c.cause||!c.tell||!c.fix))throw Error('오류 사전 causes 오류 '+e.id)
+  if(e.link&&!ids.has(e.link))throw Error('오류 사전 link 오류 '+e.id+' -> '+e.link)
+  if(!Array.isArray(e.refs)||!e.refs.length||!e.refs.every(refsOK))throw Error('오류 사전 refs 오류 '+e.id)
+  const koFields=[e.where,e.meaning,e.ask,e.dont,e.done,...e.causes.flatMap(c=>[c.cause,c.tell,c.fix])].join('\n')
+  if(BAD_GLYPH_RE.test(koFields))throw Error('오류 사전 금지 글리프 '+e.id)
+  if(NON_HAPSYO_RE.test(koFields))throw Error('오류 사전 비합쇼체 '+e.id)
  }
 }
 const termCard=({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short})
@@ -65,6 +83,7 @@ for(const o of data.items){
  const chap={id,name,cat,sub,slug,lead,signals,alias,en,demo,archived,topics,deep:!!o.essay,badge:o.extras?.badge||''}
  if(o.extras?.depth)chap.depth=o.extras.depth
  if(o.extras?.scope)chap.scope=o.extras.scope
+ if(o.extras?.observe?.[0])chap.obs=o.extras.observe[0].control+' · '+stripMarkup(o.extras.observe[0].see)
  if(flags.length)chap.flags=flags
  chapters.push(chap)
 }
@@ -76,6 +95,8 @@ data.terms=[]
 data.termGroups=termGroups.length?termGroups:undefined
 data.creators=creators
 const lexicon=termGroups.map(g=>Object.fromEntries(terms.filter(t=>t.group===g.name).map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1],...(t.seen||t.code||t.checked?[t.seen||'',t.code||'',t.checked||'']:[])]])))
+data.errorIndex=errors.map(({id,kind,tool,message,variants,meaning})=>({id,kind,tool,message,variants:variants||[],meaning}))
+const errorDict=Object.fromEntries(errors.map(e=>[e.id,e]))
 // Ubuntu 24.04의 ImageMagick 6은 convert를 제공합니다.
 const imageCommand=process.platform==='linux'&&spawnSync('magick',['-version']).error?.code==='ENOENT'?'convert':'magick'
 const image=(key,file,max=1500,quality=88,variants=[])=>{
@@ -131,6 +152,47 @@ if(fs.existsSync(tierDir)){
   art[key]=dest
  }
 }
+// 브랜드 마스터 아이콘 (Prism Play-X) 다규격 생성 및 Web App Manifest 출력
+const brandDir='site/media/brand'
+let brandHash=''
+if(fs.existsSync(brandDir)){
+ const lightMaster=path.join(brandDir,'master-light.png')
+ const darkMaster=path.join(brandDir,'master-dark.png')
+ const favSvg=path.join(brandDir,'favicon.svg')
+ const ogImg=path.join(brandDir,'og-image.png')
+ const lightBuf=fs.readFileSync(lightMaster)
+ const darkBuf=fs.readFileSync(darkMaster)
+ const svgBuf=fs.readFileSync(favSvg)
+ const ogBuf=fs.readFileSync(ogImg)
+ const lightHash8=createHash('sha256').update(lightBuf).digest('hex').slice(0,8)
+ const darkHash8=createHash('sha256').update(darkBuf).digest('hex').slice(0,8)
+ brandHash=createHash('sha256').update(lightBuf).update(darkBuf).update(svgBuf).update(ogBuf).digest('hex').slice(0,12)
+ const markDest='images/brand-mark-'+lightHash8+'.webp'
+ const darkMarkDest='images/brand-mark-dark-'+darkHash8+'.webp'
+ execFileSync(imageCommand,[lightMaster,'-resize','144x144','-strip','-quality','88',out(markDest)])
+ execFileSync(imageCommand,[darkMaster,'-resize','144x144','-strip','-quality','88',out(darkMarkDest)])
+ art['brand-mark']=markDest
+ art['brand-mark-dark']=darkMarkDest
+ copy(favSvg,'favicon.svg')
+ copy(ogImg,'og-image.png')
+ execFileSync(imageCommand,[lightMaster,'-define','icon:auto-resize=48,32,16',out('favicon.ico')])
+ for(const [sz,name] of [[16,'favicon-16x16.png'],[32,'favicon-32x32.png'],[180,'apple-touch-icon.png'],[192,'icon-192.png'],[512,'icon-512.png']]){
+  execFileSync(imageCommand,[lightMaster,'-resize',`${sz}x${sz}`,'-unsharp','0x0.5+0.4+0.02','-strip',out(name)])
+ }
+ write('site.webmanifest',JSON.stringify({
+  name:'Play-X Studio · 게임 제작 가이드북',
+  short_name:'Play-X Studio',
+  description:'School-X 교사를 위한 게임 제작 가이드북',
+  start_url:'./',
+  display:'standalone',
+  background_color:'#ffffff',
+  theme_color:'#f6f8fb',
+  icons:[
+   {src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any maskable'},
+   {src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any maskable'}
+  ]
+ },null,2)+'\n')
+}
 const iconNames=new Set([...data.cats.map(c=>c.icon),'users','flask-conical','arrow-left','chevron-right','layers','target','clock-3','list-ordered','square-stack','book-open','rotate-3d','chevron-down','book-open-check','pencil-ruler','play','pause','bookmark','bookmark-check','bookmark-plus','check','check-check','download','route','book-open-text','columns-2','house','search','panels-top-left','list-tree','info','folder-open','list','x','panel-left','move-horizontal','circle-check','a-large-small','rotate-ccw','circle-play','arrow-up-right','arrow-right','copy','box','link','external-link','library-big','text-search','chevron-left','arrow-up','list-filter','file-text','scan','arrow-down','maximize-2','check-check','expand','shrink','camera','eye','menu','image','compass','notebook-tabs','chart-no-axes-combined','globe','focus','printer','split','files','wrench','send','shield-check','circle-x','stethoscope','terminal','refresh-cw','sliders-horizontal','file-check','life-buoy','sparkles',...Array.from(ui.matchAll(/icon\('([a-z0-9-]+)'/g),m=>m[1])])
 for(const name of iconNames){
  const f='node_modules/lucide/dist/esm/icons/'+name+'.mjs'
@@ -149,6 +211,7 @@ write('scripts/refs.js','window.PX_REFS='+JSON.stringify(refs)+';window.PX_LICEN
 write('scripts/concepts.js',transformSync(conceptJs,compiler).code)
 write('scripts/terms.js','DATA.terms='+JSON.stringify(termList)+';')
 lexicon.forEach((part,i)=>write('scripts/lexicon-'+i+'.js','Object.assign(window.PX_LEXICON=window.PX_LEXICON||{},'+JSON.stringify(part)+');'))
+write('scripts/errors.js','window.PX_ERRORS='+JSON.stringify(errorDict)+';')
 write('scripts/reader.js',transformSync(ui+';adapt();render()',{...compiler,minifyIdentifiers:false}).code)
 const tokensCss=read('site/ui/tokens.css')
 const baseCss=['style','edition','reading'].map(f=>read('site/ui/'+f+'.css')).join('\n')+'\n'+read('site/ui/v2/book.css')
@@ -159,10 +222,15 @@ const componentsCss=include('site/ui/v2/components.css','')
 const indexTemplate=read('site/ui/index.html')
 const notFoundTemplate=read('site/ui/not-found.html')
 const metaDesc='School-X 교사를 위한 게임 제작 가이드북. 장르와 엔진, 시각 제작, 웹과 서버 도구를 실제 장면과 비교합니다.'
-const corpus=JSON.stringify([data,termList,lexicon,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
+const corpus=JSON.stringify([data,termList,lexicon,errors,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
 execFileSync('uv',['run','--with','fonttools[woff]==4.69.1','--with','brotli==1.2.1','python','site/build/fonts.py',path.resolve(root),'--source',FONT_SOURCE],{input:corpus,stdio:['pipe','inherit','inherit']})
-const fontHash=createHash('sha256').update(fs.readFileSync(out('fonts/ui.woff2'))).digest('hex').slice(0,12)
-const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,termList,lexicon,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,art,widths,icons,BRAND_ICONS,fontHash])).digest('hex').slice(0,12)
+const hashFile=p=>createHash('sha256').update(fs.readFileSync(out(p))).digest('hex').slice(0,12)
+const fontHash=hashFile('fonts/ui.woff2')
+const assetHashes=[
+ ...['images','models','engines','licenses'].flatMap(d=>fs.readdirSync(out(d)).sort().map(f=>d+'/'+f+':'+hashFile(d+'/'+f))),
+ ...['scripts/optics.js','scripts/refs.js','scripts/concepts.js','scripts/terms.js',...lexicon.map((_,i)=>'scripts/lexicon-'+i+'.js'),'scripts/errors.js'].map(p=>p+':'+hashFile(p))
+]
+const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,termList,lexicon,errors,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,art,widths,icons,BRAND_ICONS,fontHash,brandHash,assetHashes])).digest('hex').slice(0,12)
 const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,BRAND_ICONS,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
 write('scripts/catalog.js','Object.assign(window,'+JSON.stringify(index)+')')
 const layerOrder='@layer reset, tokens, base, shell, components, views, demos;'
@@ -173,12 +241,12 @@ const styles=`${layerOrder}\n${fontFace}\n@layer tokens{\n${tokensCss}\n}\n@laye
 write('styles/guide.css',transformSync(styles,{loader:'css',minify:true,charset:'utf8'}).code)
 const fontPreload='<link rel="preload" as="font" type="font/woff2" href="fonts/ui.woff2?v='+fontHash+'" crossorigin>'
 const tags=['catalog','reader'].map(k=>'<script src="scripts/'+k+'.js?v='+version+'" defer></script>').join('')
-const html=indexTemplate.replace('<style>/*STYLE*/</style>','<meta name="description" content="'+metaDesc+'">'+fontPreload+'<link rel="stylesheet" href="styles/guide.css?v='+version+'">'+tags).replace('<!--BUNDLE-->','')
+const html=indexTemplate.replace('<style>/*STYLE*/</style>','<meta name="description" content="'+metaDesc+'"><meta property="og:description" content="'+metaDesc+'">'+fontPreload+'<link rel="stylesheet" href="styles/guide.css?v='+version+'">'+tags).replace('<!--BUNDLE-->','')
 write('index.html',html)
-write('404.html',notFoundTemplate.replace('{{HOME}}',release?'/':'index.html'))
+write('404.html',notFoundTemplate.replaceAll('{{HOME}}',release?'/':'index.html').replaceAll('{{BASE}}',release?'/':''))
 copy('site/build/headers.txt','_headers')
 write('robots.txt','User-agent: *\nDisallow: /\n')
-console.log(JSON.stringify({root,version,articles:chapters.length,refs:new Set(Object.values(refs).flat().map(r=>r[1])).size,terms:terms.length,studies:Object.keys(extra).length,practice:Object.keys(practice).length,rankings:data.choices.length,icons:iconNames.size}))
+console.log(JSON.stringify({root,version,articles:chapters.length,refs:new Set(Object.values(refs).flat().map(r=>r[1])).size,terms:terms.length,errors:errors.length,studies:Object.keys(extra).length,practice:Object.keys(practice).length,rankings:data.choices.length,icons:iconNames.size}))
 
 if(!release){
  const ledger=['# 사이트 원고와 근거 대장','','2026.12.21 · [가이드북](../../Play-X-Guide/index.html) · 링크별 근거의 범위는 각 글과 조사 보고서에 기록합니다.','']
