@@ -95,7 +95,7 @@ export async function buildChat({assembled,terms,practice,fieldnotes,notes=[],er
   }
 
   const engine = searchEngine()
-  const limit = 540000
+  const limit = 640000
   let indexJs
   for (const scale of [1,.75,.5,.25,.125]) {
     const index = engine.compile(docs,derived,scale)

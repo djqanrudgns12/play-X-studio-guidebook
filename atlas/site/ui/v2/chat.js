@@ -14,7 +14,7 @@ const guideChat=(()=>{
  function rich(text,sources=[]){
   const inline=s=>esc(s).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[(\d\d?)\]/g,(m,n)=>sources.some(v=>v.n===+n)?`<button class="cite" data-cite="${n}" aria-label="출처 ${n}">${n}</button>`:'')
   return text.split(/(```[\s\S]*?(?:```|$))/).map(part=>{
-   if(part.startsWith('```')){const code=part.replace(/^```[^\n]*\n?/,'').replace(/```$/,'').trimEnd();return `<div class="codeBox"><button data-copy-code aria-label="코드 복사">${icon('copy',16)}</button><pre><code>${esc(code)}</code></pre></div>`}
+   if(part.startsWith('```')){const code=part.replace(/^```[^\n]*\n?/,'').replace(/```$/,'').trimEnd();return /^```(?:요청문|프롬프트|prompt)/.test(part)?`<div class="codeBox askBox"><p>AI에게 붙여 넣을 요청문</p><button data-copy-code="요청문" aria-label="요청문 복사">${icon('copy',16)}</button><pre><code>${esc(code)}</code></pre></div>`:`<div class="codeBox"><button data-copy-code="코드" aria-label="코드 복사">${icon('copy',16)}</button><pre><code>${esc(code)}</code></pre></div>`}
    return part.split(/\n{2,}/).map(block=>{
     const rows=block.split('\n').filter(r=>r.trim());if(!rows.length)return ''
     const out=[];let kind='',items=[]
@@ -25,7 +25,7 @@ const guideChat=(()=>{
   }).join('')
  }
  const card=s=>`<a class="sourceCard" data-source-n="${s.n}" href="${esc(s.link)}"><i>${s.n}</i><span>${esc(s.title)}</span></a>`
- const note={direct:'가이드북에서 바로 찾은 답',found:'가이드북에서 찾은 자료',general:'일반 지식 답변 · 가이드북에 없는 내용입니다',stopped:'여기까지 답하고 멈췄습니다',error:''}
+ const note={ai:'번호가 붙은 문장은 가이드북, 나머지는 AI의 일반 지식입니다',direct:'가이드북에서 바로 찾은 답',found:'가이드북에서 찾은 자료',general:'일반 지식 답변 · 가이드북에 없는 내용입니다',stopped:'여기까지 답하고 멈췄습니다',error:''}
  function bubble(m,i,last){
   if(m.role==='user')return `<div class="mine"><p>${esc(m.text)}</p></div>`
   const busy=last&&run
@@ -267,7 +267,7 @@ const guideChat=(()=>{
   else if(d.choose){const c=talk.messages.at(-1);c.choices=null;await answer(d.choose.slice(2)+' 뜻',{chosen:d.choose})}
   else if(d.deeper!=null){const last=talk.messages.findLast(m=>m.role==='user');await answer(last.text,{force:'deep',effort:'high'})}
   else if(d.cite){const c=b.closest('.reply').querySelector(`[data-source-n="${d.cite}"]`);c?.focus();c?.scrollIntoView({block:'nearest'})}
-  else if(d.copyCode!=null){navigator.clipboard?.writeText(b.parentElement.querySelector('code').textContent).then(()=>say('코드를 복사했습니다.'),()=>say('복사하지 못했습니다.'))}
+  else if(d.copyCode!=null){navigator.clipboard?.writeText(b.parentElement.querySelector('code').textContent).then(()=>say(d.copyCode==='요청문'?'요청문을 복사했습니다.':'코드를 복사했습니다.'),()=>say('복사하지 못했습니다.'))}
   else if(d.copyTurn){navigator.clipboard?.writeText(talk.messages[d.copyTurn].text.replace(/\s?\[\d\]/g,'')).then(()=>say('답변을 복사했습니다.'),()=>say('복사하지 못했습니다.'))}
   else if(d.effort!=null)openPopup(b,Object.entries(EFFORT).map(([k,[n,h]])=>`<button role="menuitemradio" aria-checked="${S.settings.effort===k}" data-level="${k}"><span><b>${n}</b><small>${h}</small></span>${S.settings.effort===k?icon('check',17):''}</button>`).join(''))
   else if(d.level){S.save({effort:d.level});q('[data-effort] b').textContent=EFFORT[d.level][0];closePopup(true)}
