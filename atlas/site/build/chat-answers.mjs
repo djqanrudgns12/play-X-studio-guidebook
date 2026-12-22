@@ -36,7 +36,7 @@ async function run(c) {
   if (process.env.PX_REVIEW) a = await claude('claude-haiku-5-5', effort, systemText, content + '\n<draft>\n' + a.result + '\n</draft>\ndraft는 이 질문의 초안입니다. 질문의 조건을 빠뜨린 곳, 상황을 잘못 읽은 곳, 자료와 어긋난 번호, 과장을 찾아 고친 최종 답만 씁니다.')
   const j = await claude('claude-sonnet-5-6', 'medium', judge, content + '\n<answer>\n' + a.result + '\n</answer>')
   const verdict = jsonOf(j.result)
-  results.push({id: c.id, type: c.type, q: c.q, kind: data.kind, ids: docs.map(d => d.id), answer: a.result, tokens: a.usage, ...verdict})
+  results.push({id: c.id, type: c.type, q: c.q, kind: data.kind, ids: docs.map(d => d.id), answer: a.result, tokens: a.usage, ms: a.duration_api_ms, ...verdict})
 }
 let failed = 0
 await pool(cases, 5, c => run(c).catch(() => run(c)).catch(e => { failed++; console.log('실행 실패', c.id, e.message.slice(0, 120)) }))
