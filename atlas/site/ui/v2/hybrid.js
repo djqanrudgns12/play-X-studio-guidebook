@@ -304,11 +304,10 @@ function renderVersusStrip(x,y){
  const pairKey=x.id<y.id?x.id+'|'+y.id:y.id+'|'+x.id
  const v=DATA.versus?.[pairKey]
  if(!v)return ''
- const pickX=x.id<y.id?v.pickA:v.pickB
- const pickY=x.id<y.id?v.pickB:v.pickA
+ const side=(o,first)=>`<div><b>${esc(o.name)} 고를 때</b><p>${rich(first?v.pickA:v.pickB)}</p><a target="_blank" rel="noopener noreferrer" href="${esc(first?v.srcA:v.srcB)}" aria-label="${esc(o.name)} 근거 문서 새 창으로 열기">근거 문서${icon('arrow-up-right',14)}</a></div>`
  return `<section class="px-versus-strip" aria-label="선택 요약">
-  <div><b>${esc(x.name)} 고를 때</b><p>${rich(pickX)}</p></div>
-  <div><b>${esc(y.name)} 고를 때</b><p>${rich(pickY)}</p></div>
+  ${side(x,x.id<y.id)}
+  ${side(y,y.id<x.id)}
  </section>`
 }
 
