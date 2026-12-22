@@ -7,6 +7,7 @@ import {execFileSync,spawnSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {build,transformSync} from 'esbuild'
 import {assemble} from '../content/library.mjs'
+import {keyTerms,leadTerms} from '../content/term-links.mjs'
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'))
 const release=process.argv.includes('--public'),root=release?'../pages-v2':'../Play-X-Guide'
 const FONT_SOURCE='variable'
@@ -39,7 +40,7 @@ if(!preview){
  const shelves=new Map(termGroups.map(g=>[g.name,new Set(g.subs)]))
  for(const t of terms){
   if(!shelves.get(t.group)?.has(t.sub))throw Error('용어 분류 오류 '+t.term+' · '+t.group+' / '+t.sub)
-  if(!(Number.isInteger(t.star)&&t.star>=1&&t.star<=5)||!['legacy','core','trend'].includes(t.era)||!t.ko||!t.short||!t.meaning||!t.say||!Array.isArray(t.aka))throw Error('용어 원고 오류 '+t.term)
+  if(!(Number.isInteger(t.star)&&t.star>=1&&t.star<=5)||!['legacy','core','trend'].includes(t.era)||!t.ko||!t.short||!t.meaning||!t.say||!Array.isArray(t.aka)||(t.code||'').length>240||(t.checked&&!/^\d{4}\.\d{2}\.\d{2}$/.test(t.checked)))throw Error('용어 원고 오류 '+t.term)
  }
  if(!Array.isArray(errors)||errors.length<60)throw Error('오류 사전 항목 수 부족 '+errors.length)
  const errIds=new Set()
@@ -56,8 +57,7 @@ if(!preview){
   if(NON_HAPSYO_RE.test(koFields))throw Error('오류 사전 비합쇼체 '+e.id)
  }
 }
-const areaByCat={basics:'바이브코딩·AI',design:'게임 개발','design/view':'그래픽·렌더링','design/depth':'그래픽·렌더링',mechanics:'게임 개발','mechanics/speed':'그래픽·렌더링',art:'그래픽·렌더링','art/motion':'애니메이션·리깅',engine:'게임 개발',frontend:'프런트엔드',platform:'웹·앱 플랫폼',backend:'백엔드·데이터',deploy:'배포·인프라'}
-const termRegexes=terms.map(t=>t.term.length>=2&&(t.star||3)>=3?new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i'):null)
+const termCard=({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short})
 for(const [k,f] of Object.entries(extra))if(!ids.has(k)||!f.refs.every(refsOK))throw Error('원고 참조 오류 '+k)
 for(const o of data.items){
  const {id,name,cat,sub,slug,lead,signals,alias,en,demo,archived}=o
@@ -71,18 +71,9 @@ for(const o of data.items){
   o.refs=[...new Map([...o.refs,...extra[id].refs].map(r=>[r[1],r])).values()]
  }
  if(!preview&&!o.archived&&!(o.practice?.prompt||o.prompt||o.project?.prompt))throw Error('요청 예시 누락 '+id)
- const matchedTerms=terms.filter(t=>t.id===id)
- const matchedSet=new Set(matchedTerms)
- const ctxText=stripMarkup([o.lead,o.fit,o.risk,o.essay?.flat().join(' '),o.howto?.steps.flat().join(' '),o.caseStudy?.decision].join(' '))
- for(let ti=0;ti<terms.length;ti++){
-  const t=terms[ti]
-  if(matchedSet.has(t)||!termRegexes[ti])continue
-  if(termRegexes[ti].test(ctxText)||(t.ko.length>1&&ctxText.includes(t.ko))){matchedTerms.push(t);matchedSet.add(t)}
- }
- const field=areaByCat[cat+'/'+slug]||areaByCat[cat]
- const termWeight=t=>(t.id===id?8:0)+(field===t.group?2:0)+(o.lead.includes(t.term)?1:0)+(t.star||3)*.3
- o.relatedTerms=matchedTerms.sort((a,b)=>termWeight(b)-termWeight(a)).slice(0,5).map(t=>t.term)
  refs[id]=o.refs
+ o.keyTerms=keyTerms(o,terms).map(termCard)
+ o.leadTerms=leadTerms(o,terms)
  entries[id]=o
  write('entries/'+id+'.js','PX_PAGES.'+id+'='+JSON.stringify(o)+';')
  const topics=[...(o.essay||[]).map(s=>s[0]),o.caseStudy?.title,...(o.howto?.traps||[]).map(t=>t[0]),...(o.extras?.traps||[]).map(t=>t.symptom)].filter(Boolean)
@@ -97,12 +88,14 @@ for(const o of data.items){
  chapters.push(chap)
 }
 data.items=chapters
-// 목록과 검색에 쓰는 요약만 첫 화면에 싣고, 뜻·예시·차이·요청 문장은 용어를 펼칠 때 lexicon.js로 받습니다.
-data.terms=terms.map(({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short}))
+// 용어는 첫 화면에 싣지 않습니다. 글에 보일 용어는 글 파일에 넣고, 전체 요약(terms.js)은 백과·검색·질문을 열 때,
+// 뜻·예시·차이·요청 문장은 용어를 펼칠 때 분야별 파일(lexicon-0.js부터)로 받습니다.
+const termList=terms.map(termCard)
+data.terms=[]
 data.termGroups=termGroups.length?termGroups:undefined
 data.creators=creators
+const lexicon=termGroups.map(g=>Object.fromEntries(terms.filter(t=>t.group===g.name).map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1],...(t.seen||t.code||t.checked?[t.seen||'',t.code||'',t.checked||'']:[])]])))
 data.errorIndex=errors.map(({id,kind,tool,message,variants,meaning})=>({id,kind,tool,message,variants:variants||[],meaning}))
-const lexicon=Object.fromEntries(terms.map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1]]]))
 const errorDict=Object.fromEntries(errors.map(e=>[e.id,e]))
 // Ubuntu 24.04의 ImageMagick 6은 convert를 제공합니다.
 const imageCommand=process.platform==='linux'&&spawnSync('magick',['-version']).error?.code==='ENOENT'?'convert':'magick'
@@ -216,7 +209,8 @@ const optics=read('site/ui/optics.js')
 write('scripts/optics.js',transformSync(optics,compiler).code)
 write('scripts/refs.js','window.PX_REFS='+JSON.stringify(refs)+';window.PX_LICENSES='+JSON.stringify(licenses))
 write('scripts/concepts.js',transformSync(conceptJs,compiler).code)
-write('scripts/lexicon.js','window.PX_LEXICON='+JSON.stringify(lexicon)+';')
+write('scripts/terms.js','DATA.terms='+JSON.stringify(termList)+';')
+lexicon.forEach((part,i)=>write('scripts/lexicon-'+i+'.js','Object.assign(window.PX_LEXICON=window.PX_LEXICON||{},'+JSON.stringify(part)+');'))
 write('scripts/errors.js','window.PX_ERRORS='+JSON.stringify(errorDict)+';')
 write('scripts/reader.js',transformSync(ui+';adapt();render()',{...compiler,minifyIdentifiers:false}).code)
 const tokensCss=read('site/ui/tokens.css')
@@ -228,15 +222,15 @@ const componentsCss=include('site/ui/v2/components.css','')
 const indexTemplate=read('site/ui/index.html')
 const notFoundTemplate=read('site/ui/not-found.html')
 const metaDesc='School-X 교사를 위한 게임 제작 가이드북. 장르와 엔진, 시각 제작, 웹과 서버 도구를 실제 장면과 비교합니다.'
-const corpus=JSON.stringify([data,lexicon,errors,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
+const corpus=JSON.stringify([data,termList,lexicon,errors,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
 execFileSync('uv',['run','--with','fonttools[woff]==4.69.1','--with','brotli==1.2.1','python','site/build/fonts.py',path.resolve(root),'--source',FONT_SOURCE],{input:corpus,stdio:['pipe','inherit','inherit']})
 const hashFile=p=>createHash('sha256').update(fs.readFileSync(out(p))).digest('hex').slice(0,12)
 const fontHash=hashFile('fonts/ui.woff2')
 const assetHashes=[
  ...['images','models','engines','licenses'].flatMap(d=>fs.readdirSync(out(d)).sort().map(f=>d+'/'+f+':'+hashFile(d+'/'+f))),
- ...['scripts/optics.js','scripts/refs.js','scripts/concepts.js','scripts/lexicon.js','scripts/errors.js'].map(p=>p+':'+hashFile(p))
+ ...['scripts/optics.js','scripts/refs.js','scripts/concepts.js','scripts/terms.js',...lexicon.map((_,i)=>'scripts/lexicon-'+i+'.js'),'scripts/errors.js'].map(p=>p+':'+hashFile(p))
 ]
-const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,lexicon,errors,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,art,widths,icons,BRAND_ICONS,fontHash,brandHash,assetHashes])).digest('hex').slice(0,12)
+const version=createHash('sha256').update(JSON.stringify([release,askEndpoint,data,termList,lexicon,errors,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,art,widths,icons,BRAND_ICONS,fontHash,brandHash,assetHashes])).digest('hex').slice(0,12)
 const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,BRAND_ICONS,PX_VERSION:version,PX_RELEASE:release,PX_ASK_ENDPOINT:askEndpoint}
 write('scripts/catalog.js','Object.assign(window,'+JSON.stringify(index)+')')
 const layerOrder='@layer reset, tokens, base, shell, components, views, demos;'

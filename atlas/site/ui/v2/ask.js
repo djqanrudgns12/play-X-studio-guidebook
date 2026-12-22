@@ -58,6 +58,7 @@ async function openAsk(focus,question=''){
  form.onsubmit=async e=>{
   e.preventDefault()
   const q=box.value.trim()
+  await termsReady().catch(()=>null)
   if(!q||inference)return
   const {term,ids}=selectedSources(q,entry?.id)
   const ctrl=inference=new AbortController()
