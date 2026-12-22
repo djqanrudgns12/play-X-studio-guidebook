@@ -31,8 +31,8 @@
       "이터레이션"
     ],
     "ref": [
-      "Wikipedia · Iterative and incremental development",
-      "https://en.wikipedia.org/wiki/Iterative_and_incremental_development"
+      "What is Iterative Development? | Agile Alliance (영어)",
+      "https://agilealliance.org/glossary/iterative-development/"
     ],
     "group": "바이브코딩·AI",
     "sub": "바이브코딩 기본",
@@ -54,8 +54,8 @@
       "기능 명세서"
     ],
     "ref": [
-      "Wikipedia · Software specification",
-      "https://en.wikipedia.org/wiki/Software_specification"
+      "GitHub Spec Kit · README (영어)",
+      "https://raw.githubusercontent.com/github/spec-kit/main/README.md"
     ],
     "group": "바이브코딩·AI",
     "sub": "바이브코딩 기본",
@@ -76,8 +76,8 @@
       "AI 코딩"
     ],
     "ref": [
-      "Wikipedia · Vibe coding",
-      "https://en.wikipedia.org/wiki/Vibe_coding"
+      "Vibe Coding Explained: Tools and Guides | Google Cloud (영어)",
+      "https://cloud.google.com/discover/what-is-vibe-coding"
     ],
     "group": "바이브코딩·AI",
     "sub": "바이브코딩 기본",
@@ -120,8 +120,8 @@
       "스펙 기반 개발"
     ],
     "ref": [
-      "Wikipedia · Software specification",
-      "https://en.wikipedia.org/wiki/Software_specification"
+      "Spec-driven development with AI: Get started with a new open source toolkit - The GitHub B (영어)",
+      "https://github.blog/ai-and-ml/generative-ai/spec-driven-development-with-ai-get-started-with-a-new-open-source-toolkit/"
     ],
     "group": "바이브코딩·AI",
     "sub": "바이브코딩 기본",
@@ -335,7 +335,7 @@
   {
     "term": "Structured Output",
     "ko": "구조화 출력",
-    "meaning": "API 차원에서 데이터 타입과 필수 키가 정의된 스키마를 전달해, 파싱 오류 없이 프로그램이 바로 쓸 수 있는 JSON 응답만 받도록 보장합니다.",
+    "meaning": "API에 데이터 형식과 필수 키를 적은 스키마를 넘겨, 프로그램이 바로 읽을 수 있는 JSON을 받는 기능입니다. 형식은 응답이 끝까지 완성됐을 때만 지켜집니다. AI가 답을 거절하거나 중간에 끊긴 경우를 먼저 걸러야 합니다.",
     "id": "api",
     "aka": [
       "구조적 출력",
@@ -541,15 +541,15 @@
   {
     "term": "Knowledge Cutoff",
     "ko": "지식 기준 시점",
-    "meaning": "모델 학습이 완료된 시점까지의 정보만 내부 기억에 담겨 있어, 그 이후 출시된 라이브러리 버전이나 최신 사건은 검색 없이 알지 못하는 한계입니다.",
+    "meaning": "모델이 믿을 만하게 아는 정보의 기준일입니다. 학습 자료의 마지막 날짜와 다를 수 있습니다. 기준일 뒤에 나온 라이브러리는 모르거나 옛 사용법으로 답하므로 공식 문서를 함께 줍니다.",
     "id": "api",
     "aka": [
       "지식 컷오프",
       "학습 시점 한계"
     ],
     "ref": [
-      "Wikipedia · Knowledge cutoff",
-      "https://en.wikipedia.org/wiki/Knowledge_cutoff"
+      "Claude models overview · Reliable knowledge cutoff (영어)",
+      "https://platform.claude.com/docs/en/about-claude/models/overview.md"
     ],
     "group": "바이브코딩·AI",
     "sub": "모델과 토큰",
@@ -725,8 +725,8 @@
       "모델 크기"
     ],
     "ref": [
-      "Wikipedia · Large language model",
-      "https://en.wikipedia.org/wiki/Large_language_model"
+      "Machine Learning Glossary | Google for Developers (영어)",
+      "https://developers.google.com/machine-learning/glossary"
     ],
     "group": "바이브코딩·AI",
     "sub": "모델과 토큰",
@@ -791,8 +791,8 @@
       "어텐션 아키텍처"
     ],
     "ref": [
-      "Wikipedia · Transformer",
-      "https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)"
+      "[1706.03762] Attention Is All You Need (영어)",
+      "https://arxiv.org/abs/1706.03762"
     ],
     "group": "바이브코딩·AI",
     "sub": "모델과 토큰",
@@ -950,8 +950,8 @@
       "사람 승인 단계"
     ],
     "ref": [
-      "Wikipedia · Human-in-the-loop",
-      "https://en.wikipedia.org/wiki/Human-in-the-loop"
+      "Human-in-the-loop - Docs by LangChain (영어)",
+      "https://docs.langchain.com/oss/python/langchain/human-in-the-loop"
     ],
     "group": "바이브코딩·AI",
     "sub": "에이전트와 도구 연결",
@@ -1018,8 +1018,8 @@
       "안전 실행 공간"
     ],
     "ref": [
-      "Wikipedia · Sandbox (computer security)",
-      "https://en.wikipedia.org/wiki/Sandbox_(computer_security)"
+      "Sandbox | ChatGPT Learn (영어)",
+      "https://developers.openai.com/codex/concepts/sandboxing/"
     ],
     "group": "바이브코딩·AI",
     "sub": "에이전트와 도구 연결",
@@ -1115,7 +1115,7 @@
     "era": "trend",
     "short": "에이전트 동작 전후에 정해진 검사나 명령을 자동 실행하는 장치",
     "example": "AI가 코드를 수정할 때마다 훅이 자동으로 코드 포맷터와 문법 검사를 돌립니다.",
-    "contrast": "프롬프트 규칙은 AI가 깜빡할 수 있고, 훅은 시스템이 정해진 시점에 무조건 실행합니다.",
+    "contrast": "프롬프트 규칙은 AI가 놓칠 수 있습니다. 훅은 정해 둔 이벤트와 조건이 맞을 때 프로그램이 직접 실행합니다. 조건에 맞지 않는 도구에는 작동하지 않으므로 걸려야 할 경우와 걸리지 않아야 할 경우를 모두 시험합니다.",
     "say": "파일 수정 직후 자동으로 린트를 실행하는 Hook 설정을 만들어 주세요."
   },
   {
@@ -1128,8 +1128,8 @@
       "에이전트 협업"
     ],
     "ref": [
-      "Wikipedia · Multi-agent system",
-      "https://en.wikipedia.org/wiki/Multi-agent_system"
+      "Agent orchestration - OpenAI Agents SDK (영어)",
+      "https://openai.github.io/openai-agents-python/multi_agent/"
     ],
     "group": "바이브코딩·AI",
     "sub": "에이전트와 도구 연결",
@@ -1216,8 +1216,8 @@
       "래그"
     ],
     "ref": [
-      "Wikipedia · Retrieval-augmented generation",
-      "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+      "[2005.11401] Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (영어)",
+      "https://arxiv.org/abs/2005.11401"
     ],
     "group": "바이브코딩·AI",
     "sub": "RAG와 모델 맞춤",
@@ -1238,8 +1238,8 @@
       "텍스트 분할"
     ],
     "ref": [
-      "Wikipedia · Retrieval-augmented generation",
-      "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+      "Chunk Documents - Foundry IQ (Azure AI Search) | Microsoft Learn (영어)",
+      "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-chunk-documents"
     ],
     "group": "바이브코딩·AI",
     "sub": "RAG와 모델 맞춤",
@@ -1304,8 +1304,8 @@
       "Vector DB"
     ],
     "ref": [
-      "Wikipedia · Vector database",
-      "https://en.wikipedia.org/wiki/Vector_database"
+      "What is a Vector Database? Vector Databases Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/vector-databases/"
     ],
     "group": "바이브코딩·AI",
     "sub": "RAG와 모델 맞춤",
@@ -1401,7 +1401,7 @@
     "era": "trend",
     "short": "프로젝트 폴더에 두어 AI 에이전트가 매번 먼저 읽는 작업 규칙서",
     "example": "학급 앱 저장소에 한국어 주석 규칙과 실행 명령을 AGENTS.md에 적어 둡니다.",
-    "contrast": "채팅 지시는 그 대화에서만 유지되고, 지침 파일은 프로젝트의 모든 새 세션에 자동 적용됩니다.",
+    "contrast": "채팅으로 한 말은 그 대화에만 남고, 지침 파일은 새 대화에서도 읽힙니다. 도구마다 읽는 파일 이름이 다릅니다. 여러 도구를 함께 쓴다면 한 파일에 규칙을 적고 다른 파일이 그것을 가리키게 한 뒤, 실제로 읽었는지 확인합니다.",
     "say": "이 프로젝트의 구조와 규칙을 담은 AGENTS.md / CLAUDE.md 초안을 작성해 주세요."
   },
   {
@@ -1579,7 +1579,7 @@
     "era": "trend",
     "short": "길어진 대화 기록을 핵심만 요약해 컨텍스트 창 공간을 확보하는 작업",
     "example": "오래 작업해 응답이 느려지자 대화를 압축해 핵심 설계만 남기고 계속 진행합니다.",
-    "contrast": "새 대화 시작은 기억을 완전히 비우고, 대화 압축은 핵심 맥락만 남긴 채 용량을 비웁니다.",
+    "contrast": "새 대화는 앞서 나눈 말을 비우고, 압축은 핵심만 요약해 같은 대화를 잇습니다. Claude Code는 새 대화에서도 CLAUDE.md와 자동 메모리를 다시 읽으므로 완전히 빈 상태는 아닙니다.",
     "say": "대화가 길어졌으니 핵심 결정과 남은 작업만 남기는 Compaction 요약을 해 주세요."
   },
   {
@@ -2028,7 +2028,7 @@
     "era": "core",
     "short": "한 번 정하면 바뀌지 않는 고정 값",
     "example": "제한 시간 60초나 최대 학생 수 30명을 MAX_STUDENTS 상수로 고정합니다.",
-    "contrast": "변수는 실행 중 재할당할 수 있고, 상수는 처음 대입한 값에서 바꿀 수 없습니다.",
+    "contrast": "변수에는 다른 값을 다시 넣을 수 있고 상수에는 넣을 수 없습니다. JavaScript의 const는 이름을 다른 값으로 바꾸는 것만 막습니다. const로 만든 배열에 항목을 더하거나 객체의 속성을 고치는 일은 그대로 됩니다.",
     "say": "제한 시간 60초를 Constant로 선언해 코드 상단에 모아 주세요."
   },
   {
@@ -2188,7 +2188,7 @@
     "era": "core",
     "short": "실행 전에 잘못된 자료형 사용을 미리 잡아내는 성질",
     "example": "점수 객체의 score 철자를 scroe로 잘못 적자 브라우저를 열기도 전에 TypeScript 컴파일러가 빨간 밑줄로 정확한 줄을 알려 줍니다.",
-    "contrast": "Vite는 개발 속도를 위해 TypeScript 문법만 벗겨 낼 뿐 타입 검사를 하지 않으므로, 배포 전 반드시 tsc --noEmit 명령을 따로 실행해야 타입 안전성이 보장됩니다.",
+    "contrast": "Vite는 TypeScript를 JavaScript로 바꾸기만 하고 타입이 맞는지는 보지 않습니다. 배포 전에 tsc --noEmit으로 따로 검사합니다. 서버나 사용자가 보낸 값은 타입 검사로 걸러지지 않아 실행 중에도 확인합니다.",
     "say": "any를 없애고 퀴즈 데이터 구조에 Type Safety를 엄격히 적용해 주세요."
   },
   {
@@ -2469,8 +2469,8 @@
       "가드 절"
     ],
     "ref": [
-      "위키백과 · Guard (computer science)",
-      "https://en.wikipedia.org/wiki/Guard_(computer_science)"
+      "Replace Nested Conditional with Guard Clauses (영어)",
+      "https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "흐름 제어",
@@ -2693,8 +2693,8 @@
       "인수"
     ],
     "ref": [
-      "위키백과 · Parameter",
-      "https://en.wikipedia.org/wiki/Parameter_(computer_programming)"
+      "Parameter - Glossary · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Parameter"
     ],
     "group": "프로그래밍 기초",
     "sub": "함수와 모듈",
@@ -2716,8 +2716,8 @@
       "결과값"
     ],
     "ref": [
-      "위키백과 · Return statement",
-      "https://en.wikipedia.org/wiki/Return_statement"
+      "Function return values - Learn web development · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Return_values"
     ],
     "group": "프로그래밍 기초",
     "sub": "함수와 모듈",
@@ -2747,7 +2747,7 @@
     "era": "core",
     "short": "변수나 함수에 접근할 수 있는 코드 구역",
     "example": "함수 안에서 만든 임시 변수 total을 함수 바깥에서 부르면 스코프 밖이라 오류가 납니다.",
-    "contrast": "전역 스코프는 파일 어디서나 접근되지만, 지역 스코프는 선언된 블록 안에서만 쓸 수 있습니다.",
+    "contrast": "전역 스코프의 이름은 어디서나 보입니다. let과 const는 중괄호 블록 안에서만, var는 함수 전체에서 보입니다.",
     "say": "변수 충돌이 나지 않게 함수 내부 Scope로 제한해 주세요."
   },
   {
@@ -2760,8 +2760,8 @@
       "부작용"
     ],
     "ref": [
-      "위키백과 · Side effect",
-      "https://en.wikipedia.org/wiki/Side_effect_(computer_science)"
+      "Components and Hooks must be pure – React (영어)",
+      "https://react.dev/reference/rules/components-and-hooks-must-be-pure"
     ],
     "group": "프로그래밍 기초",
     "sub": "함수와 모듈",
@@ -2804,8 +2804,8 @@
       "일급 함수 활용"
     ],
     "ref": [
-      "위키백과 · Higher-order function",
-      "https://en.wikipedia.org/wiki/Higher-order_function"
+      "Higher-Order Functions :: Eloquent JavaScript (영어)",
+      "https://eloquentjavascript.net/05_higher_order.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "함수와 모듈",
@@ -2826,8 +2826,8 @@
       "무상태 함수"
     ],
     "ref": [
-      "위키백과 · Pure function",
-      "https://en.wikipedia.org/wiki/Pure_function"
+      "Keeping Components Pure – React (영어)",
+      "https://react.dev/learn/keeping-components-pure"
     ],
     "group": "프로그래밍 기초",
     "sub": "함수와 모듈",
@@ -2893,8 +2893,8 @@
       "Immutable"
     ],
     "ref": [
-      "위키백과 · Immutable object",
-      "https://en.wikipedia.org/wiki/Immutable_object"
+      "Updating Objects in State – React (영어)",
+      "https://react.dev/learn/updating-objects-in-state"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -2937,8 +2937,8 @@
       "객체 조합"
     ],
     "ref": [
-      "위키백과 · Object composition",
-      "https://en.wikipedia.org/wiki/Object_composition"
+      "Composition vs Inheritance – React (영어)",
+      "https://legacy.reactjs.org/docs/composition-vs-inheritance.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -2959,8 +2959,8 @@
       "GoF 패턴"
     ],
     "ref": [
-      "위키백과 · Software design pattern",
-      "https://en.wikipedia.org/wiki/Software_design_pattern"
+      "Introduction · Game Programming Patterns (영어)",
+      "https://gameprogrammingpatterns.com/introduction.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -2981,8 +2981,8 @@
       "private 필드"
     ],
     "ref": [
-      "위키백과 · Encapsulation",
-      "https://en.wikipedia.org/wiki/Encapsulation_(computer_programming)"
+      "Encapsulation - Glossary · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Encapsulation"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -3003,8 +3003,8 @@
       "함수형 패러다임"
     ],
     "ref": [
-      "위키백과 · Functional programming",
-      "https://en.wikipedia.org/wiki/Functional_programming"
+      "Functional programming guide — Python 3.15.3 documentation (영어)",
+      "https://docs.python.org/3/howto/functional.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -3025,8 +3025,8 @@
       "클래스 상속"
     ],
     "ref": [
-      "위키백과 · Inheritance",
-      "https://en.wikipedia.org/wiki/Inheritance_(object-oriented_programming)"
+      "Inheritance - Glossary · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Inheritance"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -3047,8 +3047,8 @@
       "개체"
     ],
     "ref": [
-      "위키백과 · Instance",
-      "https://en.wikipedia.org/wiki/Instance_(computer_science)"
+      "Object-oriented programming - Learn web development · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -3069,8 +3069,8 @@
       "관찰자 패턴"
     ],
     "ref": [
-      "위키백과 · Observer pattern",
-      "https://en.wikipedia.org/wiki/Observer_pattern"
+      "Observer · Design Patterns Revisited · Game Programming Patterns (영어)",
+      "https://gameprogrammingpatterns.com/observer.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -3091,8 +3091,8 @@
       "Singleton Pattern"
     ],
     "ref": [
-      "위키백과 · Singleton pattern",
-      "https://en.wikipedia.org/wiki/Singleton_pattern"
+      "Singleton · Design Patterns Revisited · Game Programming Patterns (영어)",
+      "https://gameprogrammingpatterns.com/singleton.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "객체지향과 패러다임",
@@ -3244,8 +3244,8 @@
       "경합 조건"
     ],
     "ref": [
-      "위키백과 · Race condition",
-      "https://en.wikipedia.org/wiki/Race_condition"
+      "useEffect – React (영어)",
+      "https://react.dev/reference/react/useEffect"
     ],
     "group": "프로그래밍 기초",
     "sub": "비동기와 동시성",
@@ -3421,8 +3421,8 @@
       "sort"
     ],
     "ref": [
-      "위키백과 · Sorting algorithm",
-      "https://en.wikipedia.org/wiki/Sorting_algorithm"
+      "Array.prototype.sort() - JavaScript · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort"
     ],
     "group": "프로그래밍 기초",
     "sub": "자료구조와 알고리즘",
@@ -3444,8 +3444,8 @@
       "대기열"
     ],
     "ref": [
-      "위키백과 · Queue",
-      "https://en.wikipedia.org/wiki/Queue_(abstract_data_type)"
+      "5. Data Structures — Python 3.15.3 documentation (영어)",
+      "https://docs.python.org/3/tutorial/datastructures.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "자료구조와 알고리즘",
@@ -3466,8 +3466,8 @@
       "후입선출"
     ],
     "ref": [
-      "위키백과 · Stack",
-      "https://en.wikipedia.org/wiki/Stack_(abstract_data_type)"
+      "5. Data Structures — Python 3.15.3 documentation (영어)",
+      "https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-stacks"
     ],
     "group": "프로그래밍 기초",
     "sub": "자료구조와 알고리즘",
@@ -3488,8 +3488,8 @@
       "계층 구조"
     ],
     "ref": [
-      "위키백과 · Tree",
-      "https://en.wikipedia.org/wiki/Tree_(abstract_data_type)"
+      "tree (영어)",
+      "https://xlinux.nist.gov/dads/HTML/tree.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "자료구조와 알고리즘",
@@ -3707,8 +3707,8 @@
       "무한 렌더링"
     ],
     "ref": [
-      "Wikipedia · Infinite loop",
-      "https://en.wikipedia.org/wiki/Infinite_loop"
+      "Loops and iteration - JavaScript · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration"
     ],
     "group": "프로그래밍 기초",
     "sub": "오류와 예외",
@@ -3797,8 +3797,8 @@
       "검증문"
     ],
     "ref": [
-      "위키백과 · Assertion",
-      "https://en.wikipedia.org/wiki/Assertion_(software_development)"
+      "Assert | Node.js v26.15.1 Documentation (영어)",
+      "https://nodejs.org/api/assert.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "오류와 예외",
@@ -3841,8 +3841,8 @@
       "인덱스 1 오차"
     ],
     "ref": [
-      "위키백과 · Off-by-one error",
-      "https://en.wikipedia.org/wiki/Off-by-one_error"
+      "MITRE CWE-193 · Off-by-one Error (영어)",
+      "https://cwe.mitre.org/data/definitions/193.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "오류와 예외",
@@ -3973,8 +3973,8 @@
       "실행 시점"
     ],
     "ref": [
-      "위키백과 · Runtime system",
-      "https://en.wikipedia.org/wiki/Runtime_system"
+      "Lambda Event Function runtimes - AWS Lambda (영어)",
+      "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "언어와 런타임",
@@ -4017,8 +4017,8 @@
       "번역기"
     ],
     "ref": [
-      "위키백과 · Compiler",
-      "https://en.wikipedia.org/wiki/Compiler"
+      "Compile - Glossary · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Compile"
     ],
     "group": "프로그래밍 기초",
     "sub": "언어와 런타임",
@@ -4039,8 +4039,8 @@
       "스크립트 실행기"
     ],
     "ref": [
-      "위키백과 · Interpreter",
-      "https://en.wikipedia.org/wiki/Interpreter_(computing)"
+      "2. Using the Python Interpreter — Python 3.15.3 documentation (영어)",
+      "https://docs.python.org/3/tutorial/interpreter.html"
     ],
     "group": "프로그래밍 기초",
     "sub": "언어와 런타임",
@@ -4048,7 +4048,7 @@
     "era": "core",
     "short": "코드를 미리 묶지 않고 실행하며 바로 해석",
     "example": "파이썬 스크립트를 수정하자마자 빌드 대기 없이 python main.py로 바로 돌려 봅니다.",
-    "contrast": "컴파일러는 실행 전 번역 시간이 들지만 빠르고, 인터프리터는 즉시 실행해 수정·확인이 빠릅니다.",
+    "contrast": "컴파일러는 실행 전에 코드를 다른 형태로 바꾸고, 인터프리터는 코드를 읽으며 실행합니다. 둘을 함께 쓰는 언어도 많습니다. Python은 코드를 중간 형태로 바꾼 뒤 인터프리터가 실행합니다.",
     "say": "파이썬 Interpreter 버전 차이로 오류가 나지 않게 표준 문법으로 써 주세요."
   },
   {
@@ -4171,8 +4171,8 @@
       "커맨드라인"
     ],
     "ref": [
-      "Wikipedia · Command-line interface",
-      "https://en.wikipedia.org/wiki/Command-line_interface"
+      "What is a CLI? - Command Line Interface Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/cli/"
     ],
     "group": "개발 도구·협업",
     "sub": "터미널과 환경",
@@ -4238,8 +4238,8 @@
       "시스템 경로"
     ],
     "ref": [
-      "Wikipedia · PATH (variable)",
-      "https://en.wikipedia.org/wiki/PATH_(variable)"
+      "Bourne Shell Variables (Bash Reference Manual) (영어)",
+      "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Variables.html"
     ],
     "group": "개발 도구·협업",
     "sub": "터미널과 환경",
@@ -4329,8 +4329,8 @@
       "pwd"
     ],
     "ref": [
-      "Wikipedia · Working directory",
-      "https://en.wikipedia.org/wiki/Working_directory"
+      "Bourne Shell Builtins (Bash Reference Manual) (영어)",
+      "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html"
     ],
     "group": "개발 도구·협업",
     "sub": "터미널과 환경",
@@ -4375,8 +4375,8 @@
       "리턴 코드"
     ],
     "ref": [
-      "Wikipedia · Exit status",
-      "https://en.wikipedia.org/wiki/Exit_status"
+      "Exit Status (Bash Reference Manual) (영어)",
+      "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html"
     ],
     "group": "개발 도구·협업",
     "sub": "터미널과 환경",
@@ -4420,8 +4420,8 @@
       "Standard Streams"
     ],
     "ref": [
-      "Wikipedia · Standard streams",
-      "https://en.wikipedia.org/wiki/Standard_streams"
+      "sys — System-specific parameters and functions — Python 3.15.3 documentation (영어)",
+      "https://docs.python.org/3/library/sys.html"
     ],
     "group": "개발 도구·협업",
     "sub": "터미널과 환경",
@@ -4429,7 +4429,7 @@
     "era": "core",
     "short": "정상 결과와 오류 메시지를 따로 내보내는 통로",
     "example": "퀴즈 채점 스크립트의 정상 결과는 파일에 저장하고 오류만 화면에 남깁니다.",
-    "contrast": "stdout은 정상 출력 스트림이고, stderr은 오류 전용 출력 스트림입니다.",
+    "contrast": "stdout에는 결과가, stderr에는 오류와 진행 안내가 함께 나옵니다. stderr에 글이 있다고 실패한 것은 아니므로 내용과 종료 코드를 같이 봅니다.",
     "say": "실행 결과를 stdout / stderr로 나눠 각각 로그 파일에 기록해 주세요."
   },
   {
@@ -4501,15 +4501,15 @@
   {
     "term": "Dependency",
     "ko": "의존성",
-    "meaning": "프로젝트가 정상적으로 실행되기 위해 반드시 필요한 외부 라이브러리나 모듈을 뜻합니다. 설정 파일에 목록으로 기록해 두면 다른 컴퓨터에서도 같은 패키지를 복원할 수 있습니다.",
+    "meaning": "프로젝트가 돌아가는 데 필요한 외부 패키지입니다. package.json의 dependencies에는 실행에 필요한 것을, devDependencies에는 개발과 시험에만 쓰는 것을 적습니다. 목록이 있으면 다른 컴퓨터에서도 같은 패키지를 설치합니다.",
     "id": "",
     "aka": [
       "의존 패키지",
       "디펜던시"
     ],
     "ref": [
-      "npm 공식 문서",
-      "https://docs.npmjs.com/"
+      "docs.npmjs.com 공식 문서 (영어)",
+      "https://docs.npmjs.com/specifying-dependencies-and-devdependencies-in-a-package-json-file/"
     ],
     "group": "개발 도구·협업",
     "sub": "패키지와 의존성",
@@ -4523,15 +4523,15 @@
   {
     "term": "npm",
     "ko": "노드 패키지 관리자",
-    "meaning": "Node.js를 설치하면 함께 제공되는 기본 패키지 관리자이자 세계 최대 자바스크립트 패키지 저장소입니다. package.json을 기준으로 라이브러리 설치와 프로젝트 스크립트 실행을 담당합니다.",
+    "meaning": "JavaScript 패키지를 찾는 웹사이트, 설치하는 명령, 패키지를 보관하는 저장소를 함께 부르는 이름입니다. 명령은 Node.js를 설치하면 따라옵니다. package.json을 읽어 패키지를 설치하고 적어 둔 실행 명령을 돌립니다.",
     "id": "harness",
     "aka": [
       "Node Package Manager",
       "엔피엠"
     ],
     "ref": [
-      "npm 공식 문서",
-      "https://docs.npmjs.com/"
+      "docs.npmjs.com 공식 문서 (영어)",
+      "https://docs.npmjs.com/about-npm/"
     ],
     "group": "개발 도구·협업",
     "sub": "패키지와 의존성",
@@ -4551,8 +4551,8 @@
       "패키지 매니저"
     ],
     "ref": [
-      "Wikipedia · Package manager",
-      "https://en.wikipedia.org/wiki/Package_manager"
+      "Package management basics - Learn web development · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_tools/Package_management"
     ],
     "group": "개발 도구·협업",
     "sub": "패키지와 의존성",
@@ -4588,7 +4588,7 @@
   {
     "term": "Lockfile",
     "ko": "잠금 파일",
-    "meaning": "직접 설치한 패키지와 그 하위 패키지의 정확한 버전 번호 및 무결성 해시를 기록한 파일입니다. package-lock.json이나 pnpm-lock.yaml이 있으며 팀원 모두 같은 버전을 쓰게 보장합니다.",
+    "meaning": "설치한 패키지와 그 패키지가 다시 부른 패키지까지, 실제로 깔린 판을 그대로 적은 파일입니다. package-lock.json이나 pnpm-lock.yaml이 있습니다. 함께 커밋하면 다른 컴퓨터에서도 같은 구성으로 설치합니다.",
     "id": "",
     "aka": [
       "락파일",
@@ -4596,8 +4596,8 @@
       "pnpm-lock.yaml"
     ],
     "ref": [
-      "npm 공식 문서",
-      "https://docs.npmjs.com/"
+      "docs.npmjs.com 공식 문서 (영어)",
+      "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
     ],
     "group": "개발 도구·협업",
     "sub": "패키지와 의존성",
@@ -4611,7 +4611,7 @@
   {
     "term": "node_modules",
     "ko": "노드 모듈 폴더",
-    "meaning": "npm이나 pnpm 등으로 내려받은 모든 외부 라이브러리 파일이 저장되는 디렉터리입니다. 파일 수와 용량이 매우 커서 Git에 올리지 않고 .gitignore에 등록해 제외합니다.",
+    "meaning": "npm이 내려받은 패키지 파일을 두는 폴더로, 프로젝트 폴더 바로 아래에 생깁니다. 파일이 매우 많고 package.json으로 언제든 다시 만들 수 있어 Git에는 올리지 않습니다.",
     "id": "",
     "aka": [
       "노드 모듈스",
@@ -4633,15 +4633,15 @@
   {
     "term": "npx",
     "ko": "패키지 즉시 실행기",
-    "meaning": "npm과 함께 제공되는 실행 도구로, 패키지를 컴퓨터에 영구 설치하지 않고 임시로 내려받거나 로컬 프로젝트 안의 실행 도구를 바로 호출합니다. 초기 프로젝트 생성 명령에 자주 씁니다.",
+    "meaning": "npm 패키지에 든 명령을 바로 실행하는 도구입니다. 프로젝트에 이미 설치된 명령이면 그것을 쓰고, 없으면 내려받아 실행합니다. 새 프로젝트를 만드는 명령에 자주 나옵니다.",
     "id": "harness",
     "aka": [
       "엔피엑스",
       "npm exec"
     ],
     "ref": [
-      "npm 공식 문서",
-      "https://docs.npmjs.com/"
+      "docs.npmjs.com 공식 문서 (영어)",
+      "https://docs.npmjs.com/cli/v11/commands/npx/"
     ],
     "group": "개발 도구·협업",
     "sub": "패키지와 의존성",
@@ -4698,7 +4698,7 @@
   {
     "term": "devDependency",
     "ko": "개발 의존성",
-    "meaning": "테스트 도구, 린터, 포매터, 타입 검사기처럼 개발 과정에는 필요하지만 최종 사용자가 실행할 결과물에는 포함되지 않는 패키지입니다. 배포 번들 크기를 줄이기 위해 일반 의존성과 구분합니다.",
+    "meaning": "시험 도구, 코드 검사기처럼 만들고 확인할 때만 쓰는 패키지입니다. package.json의 devDependencies에 적습니다. 여기에 적었더라도 화면 코드에서 불러오면 배포 파일에 들어갈 수 있으므로 빌드 결과를 봅니다.",
     "id": "",
     "aka": [
       "개발용 의존성",
@@ -4850,7 +4850,7 @@
     "era": "core",
     "short": "코드 변경 이력을 스냅샷으로 기록하고 되돌리는 도구",
     "example": "점프 물리 수정 전에 커밋을 한 번 남겨 두면, AI가 코드를 꼬아 놓아도 git diff로 바뀐 줄을 확인하고 몇 초 만에 원상 복구합니다.",
-    "contrast": "폴더를 '게임_최종_진짜최종'처럼 복사해 쌓는 방식과 달리 변경된 줄만 기록하며, 온라인 저장소 사이트인 GitHub와 별개로 내 컴퓨터에서 혼자서도 완전히 작동합니다.",
+    "contrast": "'게임_최종_진짜최종' 폴더를 쌓는 대신 커밋한 순간의 프로젝트 전체를 한 장면으로 남깁니다. 바뀐 줄은 두 장면을 비교해 보여 주는 것입니다. GitHub는 온라인 저장소 사이트이고, Git은 인터넷 없이 내 컴퓨터에서도 씁니다.",
     "say": "큰 수정 전에 현재 잘 되는 상태를 Git 커밋으로 먼저 저장해 주세요."
   },
   {
@@ -4916,7 +4916,7 @@
     "era": "core",
     "short": "Git이 추적하지 않을 파일과 폴더를 적어 두는 목록",
     "example": "API 키가 담긴 .env 파일이 GitHub에 올라가지 않게 .gitignore에 추가합니다.",
-    "contrast": "파일 삭제는 디스크에서 지우는 것이고, .gitignore는 파일은 남기되 Git 추적만 제외합니다.",
+    "contrast": "아직 Git이 추적하지 않는 파일에만 통합니다. 이미 커밋한 .env는 목록에 적어도 계속 올라가므로 추적을 끊고, 한 번이라도 공개됐다면 키를 새로 발급합니다.",
     "say": "Node.js와 .env 파일이 제외되도록 .gitignore를 작성해 주세요."
   },
   {
@@ -5105,15 +5105,15 @@
   {
     "term": "Fork",
     "ko": "포크",
-    "meaning": "수정 권한이 없는 공개 저장소를 GitHub 등의 서버 상에서 내 계정 아래 독립된 복사본으로 만드는 기능입니다. 내 복사본에서 자유롭게 고친 뒤 원본 저장소에 Pull Request를 보낼 수 있습니다.",
+    "meaning": "다른 사람의 저장소를 내 계정에 따로 떼어 만드는 기능입니다. 원본과 설정·권한이 나뉘어 마음껏 고칠 수 있고, 고친 내용은 Pull Request로 원본에 제안합니다. 같은 저장소 안에서 갈래를 나누는 브랜치와 다릅니다.",
     "id": "git",
     "aka": [
       "포크 뜨기",
       "계정 복제"
     ],
     "ref": [
-      "GitHub 공식 문서",
-      "https://docs.github.com/"
+      "docs.github.com 공식 문서 (영어)",
+      "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-forks"
     ],
     "group": "개발 도구·협업",
     "sub": "버전 관리",
@@ -5360,8 +5360,8 @@
       "정지점"
     ],
     "ref": [
-      "Wikipedia · Breakpoint",
-      "https://en.wikipedia.org/wiki/Breakpoint"
+      "Pause your code with breakpoints | Chrome DevTools | Chrome for Developers (영어)",
+      "https://developer.chrome.com/docs/devtools/javascript/breakpoints"
     ],
     "group": "개발 도구·협업",
     "sub": "편집기와 디버깅",
@@ -5405,8 +5405,8 @@
       "단계 실행기"
     ],
     "ref": [
-      "Wikipedia · Debugger",
-      "https://en.wikipedia.org/wiki/Debugger"
+      "Debug code with Visual Studio Code (영어)",
+      "https://code.visualstudio.com/docs/debugtest/debugging"
     ],
     "group": "개발 도구·협업",
     "sub": "편집기와 디버깅",
@@ -5427,8 +5427,8 @@
       "통합 개발 도구"
     ],
     "ref": [
-      "Wikipedia · Integrated development environment",
-      "https://en.wikipedia.org/wiki/Integrated_development_environment"
+      "What is an IDE? - Integrated Development Environment Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/ide/"
     ],
     "group": "개발 도구·협업",
     "sub": "편집기와 디버깅",
@@ -5543,7 +5543,7 @@
     "sub": "테스트",
     "star": 4,
     "era": "trend",
-    "short": "크롬·파이어폭스·사파리를 자동 조종해 웹을 시험하는 최신 도구",
+    "short": "Chromium·Firefox·WebKit을 자동으로 조작해 웹을 시험하는 도구",
     "example": "웹 타이머 앱을 고칠 때마다 Playwright로 버튼 클릭과 반응형 화면을 자동 점검합니다.",
     "contrast": "Vitest는 코드 단위 테스트에 강하고, Playwright는 실제 브라우저를 띄워 화면과 상호작용을 시험합니다.",
     "say": "모바일과 데스크톱 화면에서 주요 버튼을 누르는 Playwright 테스트를 추가해 주세요."
@@ -5558,8 +5558,8 @@
       "단위 시험"
     ],
     "ref": [
-      "Wikipedia · Unit testing",
-      "https://en.wikipedia.org/wiki/Unit_testing"
+      "What is Unit Testing? - Unit Testing Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/unit-testing/"
     ],
     "group": "개발 도구·협업",
     "sub": "테스트",
@@ -5602,8 +5602,8 @@
       "연동 테스트"
     ],
     "ref": [
-      "Wikipedia · Integration testing",
-      "https://en.wikipedia.org/wiki/Integration_testing"
+      "Integration Test (영어)",
+      "https://martinfowler.com/bliki/IntegrationTest.html"
     ],
     "group": "개발 도구·협업",
     "sub": "테스트",
@@ -5625,8 +5625,8 @@
       "가짜 객체"
     ],
     "ref": [
-      "Wikipedia · Mock object",
-      "https://en.wikipedia.org/wiki/Mock_object"
+      "Mock Functions · Jest (영어)",
+      "https://jestjs.io/docs/mock-functions"
     ],
     "group": "개발 도구·협업",
     "sub": "테스트",
@@ -5647,8 +5647,8 @@
       "Code Coverage"
     ],
     "ref": [
-      "Wikipedia · Code coverage",
-      "https://en.wikipedia.org/wiki/Code_coverage"
+      "What is Code Coverage? | Atlassian (영어)",
+      "https://www.atlassian.com/continuous-delivery/software-testing/code-coverage"
     ],
     "group": "개발 도구·협업",
     "sub": "테스트",
@@ -5777,8 +5777,8 @@
       "자동 정렬기"
     ],
     "ref": [
-      "Wikipedia · Pretty-printing",
-      "https://en.wikipedia.org/wiki/Pretty-printing"
+      "What is Prettier? · Prettier (영어)",
+      "https://prettier.io/docs/"
     ],
     "group": "개발 도구·협업",
     "sub": "코드 품질",
@@ -5799,8 +5799,8 @@
       "린트"
     ],
     "ref": [
-      "Wikipedia · Lint (software)",
-      "https://en.wikipedia.org/wiki/Lint_(software)"
+      "Getting Started with ESLint - ESLint - Pluggable JavaScript Linter (영어)",
+      "https://eslint.org/docs/latest/use/getting-started"
     ],
     "group": "개발 도구·협업",
     "sub": "코드 품질",
@@ -5865,8 +5865,8 @@
       "기본 템플릿"
     ],
     "ref": [
-      "Wikipedia · Boilerplate code",
-      "https://en.wikipedia.org/wiki/Boilerplate_code"
+      "HTML5 Boilerplate · README (영어)",
+      "https://raw.githubusercontent.com/h5bp/html5-boilerplate/main/README.md"
     ],
     "group": "개발 도구·협업",
     "sub": "코드 품질",
@@ -5887,8 +5887,8 @@
       "리뷰"
     ],
     "ref": [
-      "Wikipedia · Code review",
-      "https://en.wikipedia.org/wiki/Code_review"
+      "Google Engineering Practices · Code Review (영어)",
+      "https://google.github.io/eng-practices/review/"
     ],
     "group": "개발 도구·협업",
     "sub": "코드 품질",
@@ -5909,8 +5909,8 @@
       "불필요 코드"
     ],
     "ref": [
-      "Wikipedia · Dead code",
-      "https://en.wikipedia.org/wiki/Dead_code"
+      "no-unreachable - ESLint - Pluggable JavaScript Linter (영어)",
+      "https://eslint.org/docs/latest/rules/no-unreachable"
     ],
     "group": "개발 도구·협업",
     "sub": "코드 품질",
@@ -5931,8 +5931,8 @@
       "중복 제거 원칙"
     ],
     "ref": [
-      "Wikipedia · Don't repeat yourself",
-      "https://en.wikipedia.org/wiki/Don%27t_repeat_yourself"
+      "Pragmatic Programmer Tips (영어)",
+      "https://pragprog.com/tips/"
     ],
     "group": "개발 도구·협업",
     "sub": "코드 품질",
@@ -5974,8 +5974,8 @@
       "이름 짓기 규칙"
     ],
     "ref": [
-      "Wikipedia · Naming convention (programming)",
-      "https://en.wikipedia.org/wiki/Naming_convention_(programming)"
+      "PEP 8 – Style Guide for Python Code | peps.python.org (영어)",
+      "https://peps.python.org/pep-0008/"
     ],
     "group": "개발 도구·협업",
     "sub": "코드 품질",
@@ -6017,8 +6017,8 @@
       "테크니컬 데트"
     ],
     "ref": [
-      "Wikipedia · Technical debt",
-      "https://en.wikipedia.org/wiki/Technical_debt"
+      "Technical Debt (영어)",
+      "https://martinfowler.com/bliki/TechnicalDebt.html"
     ],
     "group": "개발 도구·협업",
     "sub": "코드 품질",
@@ -6120,7 +6120,7 @@
   {
     "term": "README",
     "ko": "리드미 안내 문서",
-    "meaning": "저장소 최상단에 README.md 이름으로 두어 이 프로그램이 무엇인지, 어떻게 설치하고 실행하는지, 주의할 점이 무엇인지 정리하는 대표 문서입니다. GitHub 저장소에 들어가면 가장 먼저 화면에 표시됩니다.",
+    "meaning": "무엇을 하는 프로그램인지, 어떻게 실행하는지 적는 안내 문서입니다. GitHub는 저장소 맨 위나 .github, docs 폴더에 있는 README를 찾아 첫 화면에 보여 줍니다.",
     "id": "git",
     "aka": [
       "README.md",
@@ -6279,15 +6279,15 @@
   {
     "term": "Sprint",
     "ko": "스프린트",
-    "meaning": "애자일 스크럼에서 팀이 고정된 짧은 기간(보통 1~4주)을 정해 선정한 할 일을 집중 구현하고, 끝나면 결과를 점검하고 회고하는 반복 실행 단위입니다.",
+    "meaning": "스크럼에서 한 달을 넘지 않는 고정된 기간을 정해, 고른 일을 끝내고 결과를 점검하는 단위입니다. 수업 프로젝트라면 한 주를 한 스프린트로 잡을 수 있습니다.",
     "id": "prd",
     "aka": [
       "스크럼 스프린트",
       "작업 주기"
     ],
     "ref": [
-      "The Scrum Guide",
-      "https://scrumguides.org/"
+      "scrumguides.org 공식 문서 (영어)",
+      "https://scrumguides.org/scrum-guide.html"
     ],
     "group": "개발 도구·협업",
     "sub": "협업과 문서",
@@ -7502,7 +7502,7 @@
     "star": 2,
     "era": "trend",
     "short": "자바스크립트 없이 툴팁·메뉴 팝업을 최상단에 띄우는 HTML 표준",
-    "example": "단어 뜻 도움말 말풍선을 별도 라이브러리 없이 popover 속성만으로 구현합니다.",
+    "example": "낱말 버튼의 popovertarget에 도움말 상자의 id를 적고 상자에 popover 속성을 붙이면, 버튼을 누를 때 뜻풀이가 열리고 닫힙니다.",
     "contrast": "dialog 모달은 배경 조작을 막지만, Popover API는 배경을 열어 둔 가벼운 팝업에 씁니다.",
     "say": "단어 뜻 말풍선을 간단한 Popover API 속성으로 만들어 주세요."
   },
@@ -8133,8 +8133,8 @@
       "페이지 경로 연결"
     ],
     "ref": [
-      "React Router 공식 사이트",
-      "https://reactrouter.com/"
+      "reactrouter.com 공식 문서 (영어)",
+      "https://reactrouter.com/start/declarative/routing"
     ],
     "group": "프런트엔드",
     "sub": "렌더링 전략",
@@ -8274,7 +8274,7 @@
     "era": "trend",
     "short": "프런트엔드 폼이나 버튼에서 서버 함수를 직접 호출해 데이터를 바꾸는 기능",
     "example": "학생이 제출 버튼을 누르면 Server Actions가 서버에서 답안을 검증하고 DB에 저장합니다.",
-    "contrast": "기존 방식은 fetch로 API 주소를 호출하고, Server Actions는 서버 함수를 직접 호출합니다.",
+    "contrast": "API 방식은 주소를 만들어 fetch로 부르고, 서버 액션은 폼의 action에 서버 함수를 바로 연결합니다. 서버 함수 가운데 폼 제출처럼 액션으로 부르는 것만 서버 액션이라고 합니다.",
     "say": "알림장 작성 폼 제출을 별도 API 없이 Server Actions로 저장하게 구현해 주세요."
   },
   {
@@ -8413,7 +8413,7 @@
     "star": 3,
     "era": "core",
     "short": "미리 만든 정적 페이지를 일정 주기나 요청 때 부분 갱신하는 방식",
-    "example": "학교 급식표 페이지를 ISR로 설정해 하루에 한 번만 최신 식단으로 갱신합니다.",
+    "example": "급식표 페이지의 갱신 주기를 하루로 정합니다. 하루가 지난 뒤 처음 연 사람은 이전 식단을 보고, 그 요청을 계기로 새로 만든 페이지가 다음 사람부터 보입니다.",
     "contrast": "SSG는 다시 빌드해야 내용이 바뀌고, ISR은 운영 중에도 개별 페이지를 주기적으로 갱신합니다.",
     "say": "공지사항 상세 페이지에 ISR을 적용해 60초마다 최신 내용으로 갱신되게 해 주세요."
   },
@@ -8525,7 +8525,7 @@
     "era": "core",
     "short": "서버나 외부 API에서 화면에 띄울 데이터를 비동기로 받아 오는 과정",
     "example": "학급 퀴즈 목록을 불러올 때 로딩 스피너와 오류 재시도 버튼을 함께 구현합니다.",
-    "contrast": "정적 import는 빌드 때 파일을 묶고, Data Fetching은 실행 시점에 네트워크로 최신 데이터를 받습니다.",
+    "contrast": "정적 import는 코드와 파일을 묶는 일이고, 데이터 가져오기는 서버나 DB에서 내용을 읽는 일입니다. 가져오는 시점은 빌드할 때일 수도, 화면을 열 때일 수도 있습니다. 급식표처럼 자주 바뀌는 자료는 시점을 먼저 정합니다.",
     "say": "학생 목록 Data Fetching에 로딩 표시와 실패 시 재시도 버튼을 넣어 주세요."
   },
   {
@@ -8678,7 +8678,7 @@
     "star": 4,
     "era": "core",
     "short": "서버 데이터 캐싱·재시도·동기화를 자동화하는 비동기 상태 라이브러리",
-    "example": "출석부 목록을 TanStack Query로 불러와 출석 수정 뒤 목록을 자동으로 최신화합니다.",
+    "example": "출석을 고친 뒤 출석부 조회를 무효화하면 목록을 서버에서 다시 받아 화면이 최신 상태로 바뀝니다. 무효화하지 않으면 옛 목록이 남습니다.",
     "contrast": "Zustand는 UI 로컬/전역 상태에 어울리고, TanStack Query는 서버에서 받아 온 데이터 관리에 특화됩니다.",
     "say": "게시판 목록 조회를 useEffect 대신 TanStack Query로 바꿔 캐싱과 자동 갱신을 넣어 주세요."
   },
@@ -8802,8 +8802,8 @@
       "Vercel SWR"
     ],
     "ref": [
-      "SWR 공식 문서",
-      "https://swr.vercel.app/"
+      "swr.vercel.app 공식 문서 (영어)",
+      "https://swr.vercel.app/docs/revalidation"
     ],
     "group": "프런트엔드",
     "sub": "상태와 데이터 흐름",
@@ -8839,7 +8839,7 @@
   {
     "term": "Vite",
     "ko": "비트(차세대 프런트엔드 빌드 도구)",
-    "meaning": "개발 중에는 브라우저의 네이티브 ES Modules를 활용해 번들 없이 즉시 화면을 띄우고, 배포 시에는 Rollup 기반으로 최적화된 정적 파일을 생성하는 프런트엔드 빌드 도구입니다.",
+    "meaning": "개발 중에는 고친 파일만 브라우저에 바로 보내 화면을 띄우고, 배포할 때는 파일을 묶어 정적 폴더로 만드는 빌드 도구입니다. Vite 8부터는 개발과 배포 모두 Rolldown으로 묶으므로 예전 강좌의 Rollup 설정과 이름이 다를 수 있습니다.",
     "id": "vite",
     "aka": [
       "바이트",
@@ -9109,7 +9109,7 @@
   {
     "term": "esbuild",
     "ko": "이에스빌드",
-    "meaning": "병렬 처리와 네이티브 컴파일을 활용해 기존 JS 기반 도구보다 훨씬 빠르게 TypeScript·JSX 변환과 코드 압축을 수행하는 도구입니다. Vite의 개발 서버 사전 번들링 엔진으로 쓰입니다.",
+    "meaning": "TypeScript와 JSX를 JavaScript로 바꾸고 코드를 압축하는 빠른 변환 도구입니다. Vite 7까지는 패키지를 미리 묶는 일을 맡았고, Vite 8부터는 그 일을 Rolldown이 합니다.",
     "id": "vite",
     "aka": [
       "고속 번들러"
@@ -9130,7 +9130,7 @@
   {
     "term": "Polyfill",
     "ko": "폴리필(구형 브라우저 기능 보완 코드)",
-    "meaning": "구형 브라우저에 없는 최신 API(예: Promise, Array.at 등)가 실행될 수 있도록, 같은 이름과 동작을 자바스크립트로 대신 구현해 채워 넣는 보완 조각입니다.",
+    "meaning": "오래된 브라우저에 없는 기능을 같은 이름과 동작의 JavaScript로 채워 넣는 코드입니다. 예를 들어 배열의 마지막 값을 꺼내는 answers.at(-1)이 안 되는 기기에서 at 기능을 대신 만들어 줍니다.",
     "id": "",
     "aka": [
       "호환성 보완",
@@ -9167,7 +9167,7 @@
     "star": 2,
     "era": "core",
     "short": "ES Modules 기반으로 깔끔하고 작은 번들을 만드는 JS 번들러",
-    "example": "Vite 설정의 build.rollupOptions로 여러 HTML 진입점 페이지를 함께 빌드합니다.",
+    "example": "Vite 7 이하에서 build.rollupOptions에 여러 HTML을 적어 학생용과 교사용 화면을 함께 빌드합니다. Vite 8에서는 같은 설정의 이름이 build.rolldownOptions입니다.",
     "contrast": "webpack은 폭넓은 레거시·앱 생태계에 강하고, Rollup은 간결한 ESM 출력과 트리 셰이킹에 강합니다.",
     "say": "Vite의 Rollup 설정에서 외부 공유용 오디오 라이브러리를 별도 청크로 분리해 주세요."
   },
@@ -9189,7 +9189,7 @@
     "star": 2,
     "era": "trend",
     "short": "Rust로 작성된 Next.js 차세대 고속 증분 번들러",
-    "example": "화면이 수십 개인 Next.js 앱에서 Turbopack을 켜 저장 후 갱신 대기 시간을 줄입니다.",
+    "example": "Next.js 16으로 만든 학급 누리집은 따로 켜지 않아도 Turbopack으로 실행됩니다. 예전 강좌를 따라 하다 느리면 실행 명령에 webpack이 적혀 있는지 봅니다.",
     "contrast": "webpack은 JS 기반이라 대형 앱에서 느려지고, Turbopack은 Rust 증분 계산으로 속도를 높입니다.",
     "say": "Next.js 개발 서버가 느리니 Turbopack 옵션으로 실행되게 스크립트를 바꿔 주세요."
   },
@@ -9731,7 +9731,7 @@
   {
     "term": "LCP",
     "ko": "최대 콘텐츠풀 페인트(LCP)",
-    "meaning": "Largest Contentful Paint의 약자로, 페이지 로딩을 시작한 뒤 핵심 시각 요소가 화면에 완전히 표시되기까지의 체감 로딩 지표입니다.",
+    "meaning": "화면에 보이는 가장 큰 이미지나 글 덩어리, 동영상이 그려지기까지 걸린 시간입니다. 첫 화면이 느리다면 어떤 요소가 LCP로 잡혔는지 먼저 찾고 그 파일부터 줄입니다.",
     "id": "",
     "aka": [
       "Largest Contentful Paint",
@@ -10102,7 +10102,7 @@
     "era": "core",
     "short": "로그인 필요(401)와 접근 권한 없음(403)을 뜻하는 HTTP 코드",
     "example": "API 키가 빠지면 401이, 학생 계정으로 교사 관리 페이지에 접근하면 403이 반환됩니다.",
-    "contrast": "401은 누구인지 모르는 인증 실패이고, 403은 누군지는 알지만 허가되지 않은 권한 거절입니다.",
+    "contrast": "401은 로그인 정보가 없거나 맞지 않을 때, 403은 서버가 요청을 이해했지만 거절할 때 나옵니다. 403은 권한이 아닌 이유로도 나오므로 로그인 상태만 보고 원인을 단정하지 않습니다.",
     "say": "API 응답이 401이면 로그인 화면으로, 403이면 권한 없음 안내로 분기해 주세요."
   },
   {
@@ -10124,7 +10124,7 @@
     "era": "core",
     "short": "요청한 주소나 자원이 서버에 없다는 상태 코드",
     "example": "이미 삭제된 알림장 링크를 열거나 API 경로에 오타가 나면 404가 뜹니다.",
-    "contrast": "404는 요청한 대상이 없는 오류이고, 500은 서버 내부 코드가 터진 오류입니다.",
+    "contrast": "500은 서버 코드가 처리하다 실패한 오류입니다. 404는 대상이 없을 때뿐 아니라, 권한이 없는 사람에게 있다는 사실을 숨길 때도 씁니다. 주소가 맞다면 어떤 계정으로 열었는지도 확인합니다.",
     "say": "존재하지 않는 학급 번호로 요청하면 404 응답을 보내 주세요."
   },
   {
@@ -10412,8 +10412,8 @@
       "인증 키"
     ],
     "ref": [
-      "위키백과 · API key",
-      "https://en.wikipedia.org/wiki/API_key"
+      "Manage API keys | Authentication | Google Cloud Documentation (영어)",
+      "https://cloud.google.com/docs/authentication/api-keys"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10434,8 +10434,8 @@
       "크러드"
     ],
     "ref": [
-      "위키백과 · CRUD",
-      "https://en.wikipedia.org/wiki/Create,_read,_update_and_delete"
+      "MongoDB CRUD Operations - Database Manual - MongoDB Docs (영어)",
+      "https://www.mongodb.com/docs/manual/crud/"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10457,8 +10457,8 @@
       "API 주소"
     ],
     "ref": [
-      "위키백과 · Web API",
-      "https://en.wikipedia.org/wiki/Web_API"
+      "What Is an API Endpoint? | IBM (영어)",
+      "https://www.ibm.com/think/topics/api-endpoint"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10480,8 +10480,8 @@
       "커서 페이징"
     ],
     "ref": [
-      "위키백과 · Pagination",
-      "https://en.wikipedia.org/wiki/Pagination"
+      "Using pagination in the REST API - GitHub Docs (영어)",
+      "https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10527,8 +10527,8 @@
       "클라이언트 라이브러리"
     ],
     "ref": [
-      "위키백과 · Software development kit",
-      "https://en.wikipedia.org/wiki/Software_development_kit"
+      "What is SDK? - SDK Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/sdk/"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10549,8 +10549,8 @@
       "HTTP 콜백"
     ],
     "ref": [
-      "위키백과 · Webhook",
-      "https://en.wikipedia.org/wiki/Webhook"
+      "About webhooks - GitHub Docs (영어)",
+      "https://docs.github.com/en/webhooks/about-webhooks"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10572,8 +10572,8 @@
       "재시도 전략"
     ],
     "ref": [
-      "위키백과 · Exponential backoff",
-      "https://en.wikipedia.org/wiki/Exponential_backoff"
+      "Timeouts, retries, and backoff with jitter | AWS Builder Center (영어)",
+      "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10738,7 +10738,7 @@
     "era": "core",
     "short": "같은 요청을 여러 번 보내도 결과가 한 번과 같은 성질",
     "example": "매 판마다 고유 번호(round_id)를 붙여 점수를 제출하고 서버가 이미 기록된 번호는 무시하도록 짜면 제출을 세 번 눌러도 1건만 저장됩니다.",
-    "contrast": "프런트엔드에서 버튼만 비활성화(disabled)하는 것으로는 페이지 새로고침이나 재전송 패킷을 막지 못하므로 반드시 서버 데이터베이스 고유 키로 멱등성을 지켜야 합니다.",
+    "contrast": "제출 버튼을 잠그는 것만으로는 새로고침이나 재전송을 막지 못합니다. 요청마다 고유 번호를 붙이고, 서버가 같은 번호를 다시 받으면 처음 결과를 돌려주게 합니다.",
     "say": "제출 버튼을 연타해도 중복 저장되지 않게 Idempotency 키를 넣어 주세요."
   },
   {
@@ -10795,8 +10795,8 @@
       "웹 백엔드 프레임워크"
     ],
     "ref": [
-      "위키백과 · Web framework",
-      "https://en.wikipedia.org/wiki/Web_framework"
+      "Server-side web frameworks - Learn web development · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Web_frameworks"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -10818,8 +10818,8 @@
       "크론탭"
     ],
     "ref": [
-      "위키백과 · Cron",
-      "https://en.wikipedia.org/wiki/Cron"
+      "crontab(5) - Linux manual page (영어)",
+      "https://man7.org/linux/man-pages/man5/crontab.5.html"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -10884,8 +10884,8 @@
       "인터셉터"
     ],
     "ref": [
-      "위키백과 · Middleware",
-      "https://en.wikipedia.org/wiki/Middleware"
+      "Using middleware · Express.js (영어)",
+      "https://expressjs.com/en/guide/using-middleware.html"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -10906,8 +10906,8 @@
       "무서버 운영"
     ],
     "ref": [
-      "위키백과 · Serverless computing",
-      "https://en.wikipedia.org/wiki/Serverless_computing"
+      "What is Serverless Computing? - Serverless Computing Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/serverless-computing/"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -10929,8 +10929,8 @@
       "워커 작업"
     ],
     "ref": [
-      "위키백과 · Background process",
-      "https://en.wikipedia.org/wiki/Background_process"
+      "Best Practices for Background Jobs - Azure Architecture Center | Microsoft Learn (영어)",
+      "https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -11018,8 +11018,8 @@
       "배치 큐"
     ],
     "ref": [
-      "위키백과 · Job queue",
-      "https://en.wikipedia.org/wiki/Job_queue"
+      "Queues | BullMQ (영어)",
+      "https://docs.bullmq.io/guide/queues"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -11040,8 +11040,8 @@
       "단일 서버 구조"
     ],
     "ref": [
-      "위키백과 · Monolithic application",
-      "https://en.wikipedia.org/wiki/Monolithic_application"
+      "Microservices vs. monolithic architecture | Atlassian (영어)",
+      "https://www.atlassian.com/microservices/microservices-architecture/microservices-vs-monolith"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -11174,8 +11174,8 @@
       "데이터 저장소"
     ],
     "ref": [
-      "Wikipedia · Database",
-      "https://en.wikipedia.org/wiki/Database"
+      "What Is a Database? | Oracle (영어)",
+      "https://www.oracle.com/database/what-is-database/"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터베이스",
@@ -11309,8 +11309,8 @@
       "노에스큐엘"
     ],
     "ref": [
-      "Wikipedia · NoSQL",
-      "https://en.wikipedia.org/wiki/NoSQL"
+      "What is a NoSQL Database? - Nonrelational Databases Explained - AWS (영어)",
+      "https://aws.amazon.com/nosql/"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터베이스",
@@ -11331,8 +11331,8 @@
       "객체 매핑 도구"
     ],
     "ref": [
-      "Wikipedia · Object-relational mapping",
-      "https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping"
+      "ORM Quick Start — SQLAlchemy 2.0 Documentation (영어)",
+      "https://docs.sqlalchemy.org/en/20/orm/quickstart.html"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터베이스",
@@ -11468,8 +11468,8 @@
       "문서 DB"
     ],
     "ref": [
-      "Wikipedia · Document-oriented database",
-      "https://en.wikipedia.org/wiki/Document-oriented_database"
+      "Documents - Database Manual - MongoDB Docs (영어)",
+      "https://www.mongodb.com/docs/manual/core/document/"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터베이스",
@@ -11557,8 +11557,8 @@
       "키값 DB"
     ],
     "ref": [
-      "Wikipedia · Key-value database",
-      "https://en.wikipedia.org/wiki/Key%E2%80%93value_database"
+      "How KV works · Cloudflare Workers KV docs (영어)",
+      "https://developers.cloudflare.com/kv/concepts/how-kv-works/"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터베이스",
@@ -11720,7 +11720,7 @@
     "era": "core",
     "short": "여러 DB 작업을 전부 성공하거나 전부 취소 처리",
     "example": "학급 포인트 송금에서 차감과 적립을 하나의 Transaction으로 묶습니다.",
-    "contrast": "단일 쿼리는 한 문장만 실행하지만, Transaction은 여러 쿼리의 일관성을 보장합니다.",
+    "contrast": "PostgreSQL은 한 문장도 하나의 트랜잭션으로 처리합니다. 직접 묶는 것은 여러 문장이 모두 성공하거나 모두 취소돼야 할 때입니다.",
     "say": "포인트 차감과 상점 아이템 지급을 하나의 Transaction으로 묶어 주세요."
   },
   {
@@ -11981,8 +11981,8 @@
       "Role-Based Access Control"
     ],
     "ref": [
-      "Wikipedia · Role-based access control",
-      "https://en.wikipedia.org/wiki/Role-based_access_control"
+      "Role-Based Access Control - Auth0 Docs (영어)",
+      "https://auth0.com/docs/manage-users/access-control/rbac"
     ],
     "group": "백엔드·데이터",
     "sub": "인증과 권한",
@@ -12014,7 +12014,7 @@
     "era": "core",
     "short": "데이터베이스 행마다 읽기·수정 권한을 거는 보안 규칙",
     "example": "점수 표에 본인 user_id와 일치하는 행만 조회·수정하도록 RLS 정책을 켜면 다른 학생 계정으로 내 점수를 읽을 수 없습니다.",
-    "contrast": "화면 코드에서 내 점수만 필터링하는 것은 보안이 아니며, Supabase에서 표를 만든 뒤 RLS를 켜지 않으면 공개 API 키만으로 전체 학급 데이터가 노출됩니다.",
+    "contrast": "화면에서 내 점수만 골라 보여 주는 것은 보안이 아닙니다. 접근 권한(GRANT)은 표에 손댈 수 있는지를, RLS는 그중 어느 행을 볼 수 있는지를 정합니다. 로그인 안 한 사람, 본인, 다른 학생으로 각각 열어 확인합니다.",
     "say": "학생이 본인 기록만 수정할 수 있게 테이블에 RLS 정책을 걸어 주세요."
   },
   {
@@ -12096,8 +12096,8 @@
       "비밀번호 해싱 라이브러리"
     ],
     "ref": [
-      "Wikipedia · bcrypt",
-      "https://en.wikipedia.org/wiki/Bcrypt"
+      "Password Storage - OWASP Cheat Sheet Series (영어)",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
     ],
     "group": "백엔드·데이터",
     "sub": "인증과 권한",
@@ -12213,8 +12213,8 @@
       "통합 인증"
     ],
     "ref": [
-      "Wikipedia · Single sign-on",
-      "https://en.wikipedia.org/wiki/Single_sign-on"
+      "What is SSO? - Single Sign-On Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/sso/"
     ],
     "group": "백엔드·데이터",
     "sub": "인증과 권한",
@@ -12439,8 +12439,8 @@
       "다이제스트"
     ],
     "ref": [
-      "Wikipedia · Cryptographic hash function",
-      "https://en.wikipedia.org/wiki/Cryptographic_hash_function"
+      "Hash function - Glossary · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Hash_function"
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
@@ -12473,7 +12473,7 @@
     "era": "core",
     "short": "브라우저와 서버 간 통신을 암호화해 보호하는 웹 규약",
     "example": "게임을 https:// 주소로 배포하자 '주의 요함' 경고가 사라지고 학생 태블릿에서 홈 화면 설치와 음성 녹음 권한이 정상 열립니다.",
-    "contrast": "암호화되지 않은 http:// 사이트는 학교 보안 필터에서 차단되거나 최신 브라우저 API가 꺼지며, HTTPS 페이지 안에서 http:// 이미지를 불러오면 혼합 콘텐츠(Mixed Content)로 차단됩니다.",
+    "contrast": "http:// 주소로 열면 카메라나 마이크 같은 기능을 쓸 수 없습니다. HTTPS 페이지 안의 http:// 이미지는 브라우저가 HTTPS로 바꿔 요청하기도 하고, http:// 스크립트는 막습니다. 주소를 모두 https로 고치면 이런 차이가 없어집니다.",
     "say": "카메라와 마이크가 열리도록 외부 요청을 HTTPS / TLS 주소로 맞춰 주세요."
   },
   {
@@ -12486,8 +12486,8 @@
       "PoLP"
     ],
     "ref": [
-      "Wikipedia · Principle of least privilege",
-      "https://en.wikipedia.org/wiki/Principle_of_least_privilege"
+      "least privilege - Glossary | CSRC (영어)",
+      "https://csrc.nist.gov/glossary/term/least_privilege"
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
@@ -12957,7 +12957,7 @@
   {
     "term": "Mixed Content",
     "ko": "혼합 콘텐츠(HTTP·HTTPS 혼용)",
-    "meaning": "보안 연결(HTTPS)로 열린 웹페이지가 구식 `http://` 이미지나 스크립트를 불러올 때 발생하며, 브라우저가 차단하거나 경고를 띄웁니다.",
+    "meaning": "HTTPS로 연 페이지가 http:// 주소의 파일을 부를 때 생깁니다. 이미지·소리·영상은 브라우저가 HTTPS로 바꿔 요청하고, 스크립트처럼 위험한 파일은 막습니다. 바꾼 주소에 파일이 없으면 그림이 빠져 보입니다.",
     "id": "",
     "aka": [
       "혼합 콘텐츠 경고",
@@ -13079,8 +13079,8 @@
       "메시지 대기열"
     ],
     "ref": [
-      "위키백과 · Message queue",
-      "https://en.wikipedia.org/wiki/Message_queue"
+      "What is a Message Queue? (영어)",
+      "https://aws.amazon.com/message-queue/"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
@@ -13102,8 +13102,8 @@
       "정기 요청"
     ],
     "ref": [
-      "위키백과 · Polling",
-      "https://en.wikipedia.org/wiki/Polling_(computer_science)"
+      "Long polling (영어)",
+      "https://javascript.info/long-polling"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
@@ -13125,8 +13125,8 @@
       "실시간 참여 상태"
     ],
     "ref": [
-      "위키백과 · Presence information",
-      "https://en.wikipedia.org/wiki/Presence_information"
+      "Presence | Supabase Docs (영어)",
+      "https://supabase.com/docs/guides/realtime/presence"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
@@ -13148,8 +13148,8 @@
       "펍섭"
     ],
     "ref": [
-      "위키백과 · Publish-subscribe pattern",
-      "https://en.wikipedia.org/wiki/Publish-subscribe_pattern"
+      "What is Pub/Sub? | Google Cloud Documentation (영어)",
+      "https://cloud.google.com/pubsub/docs/overview"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
@@ -13329,8 +13329,8 @@
       "데이터 유효성 검사"
     ],
     "ref": [
-      "위키백과 · Data validation",
-      "https://en.wikipedia.org/wiki/Data_validation"
+      "Schema Validation - Database Manual - MongoDB Docs (영어)",
+      "https://www.mongodb.com/docs/manual/core/schema-validation/"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터 형식",
@@ -13469,7 +13469,7 @@
     "star": 3,
     "era": "core",
     "short": "JSON 데이터의 허용 구조와 규칙을 JSON 자체로 기술하는 표준",
-    "example": "AI 모델이 항상 정해진 형식의 퀴즈 JSON만 출력하도록 JSON Schema를 함께 넘깁니다.",
+    "example": "퀴즈의 문항, 보기 네 개, 정답 번호를 JSON Schema로 적어 구조화 출력을 지원하는 API에 넘깁니다. AI가 답을 거절하면 채점으로 넘기지 않고 다시 요청합니다.",
     "contrast": "JSON이 실제 데이터 값이라면, JSON Schema는 그 데이터가 지켜야 할 설계도입니다.",
     "say": "LLM 응답이 깨지지 않도록 퀴즈 결과의 JSON Schema를 정의해 주세요."
   },
@@ -13740,7 +13740,7 @@
     "era": "core",
     "short": "브라우저 안에 소량 문자열을 영구 저장하는 키-값 공간",
     "example": "학생이 태블릿에서 푼 단어장 진행도와 음소거 설정을 localStorage에 저장해 다음 날 같은 브라우저를 열면 이어서 풉니다.",
-    "contrast": "다른 컴퓨터나 옆 학생 태블릿과는 기록이 전혀 공유되지 않으며, 학교 공용 PC의 시크릿 모드나 브라우저 캐시 초기화 정책이 켜져 있으면 수업이 끝나자마자 사라집니다.",
+    "contrast": "같은 기기의 같은 브라우저에만 남습니다. 옆 학생 태블릿에서는 보이지 않고, 시크릿 창에서는 마지막 창을 닫을 때 지워집니다. 공용 PC라면 학교가 방문 기록을 자동으로 지우는지도 확인합니다.",
     "say": "최고 점수와 음량 설정이 남도록 localStorage에 저장해 주세요."
   },
   {
@@ -13880,7 +13880,7 @@
   {
     "term": "AudioContext",
     "ko": "웹 오디오 컨텍스트",
-    "meaning": "브라우저에서 효과음과 배경음을 합성·재생·음량 조절하는 Web Audio API의 중심 실행 장치입니다. 모바일과 최신 브라우저의 자동 재생 차단 정책 때문에 반드시 사용자의 첫 클릭이나 터치 이후에 잠금을 풀어야 소리가 납니다.",
+    "meaning": "브라우저에서 효과음과 배경음을 재생하고 음량을 조절하는 Web Audio API의 중심 객체입니다. 많은 브라우저가 사용자가 누르기 전의 소리를 막으므로, 시작 버튼을 누를 때 소리를 켜도록 만듭니다.",
     "id": "audio",
     "aka": [
       "Web Audio API",
@@ -14108,7 +14108,7 @@
   {
     "term": "WebRTC",
     "ko": "웹 실시간 통신",
-    "meaning": "별도 플러그인 없이 브라우저 간 P2P 연결을 맺어 화상 통화, 화면 공유, 저지연 데이터 교환을 수행하는 웹 표준 기술입니다. 초기 연결 때만 중계 서버가 돕습니다.",
+    "meaning": "브라우저끼리 직접 연결해 화상 통화, 화면 공유, 빠른 데이터 교환을 하는 웹 표준입니다. 학교 망처럼 직접 연결이 막힌 곳에서는 중계 서버(TURN)가 통신이 끝날 때까지 데이터를 전달해야 합니다.",
     "id": "sync",
     "aka": [
       "Web Real-Time Communication",
@@ -14301,8 +14301,8 @@
       "교차 플랫폼"
     ],
     "ref": [
-      "Wikipedia · Cross-platform software",
-      "https://en.wikipedia.org/wiki/Cross-platform_software"
+      "Flutter architectural overview (영어)",
+      "https://docs.flutter.dev/overview"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "모바일 앱",
@@ -14388,8 +14388,8 @@
       "전용 앱"
     ],
     "ref": [
-      "Wikipedia · Mobile app",
-      "https://en.wikipedia.org/wiki/Mobile_app"
+      "Web Apps vs. Native Apps vs. Hybrid Apps - Difference Between Types of Web and Mobile Appl (영어)",
+      "https://aws.amazon.com/compare/the-difference-between-web-apps-native-apps-and-hybrid-apps/"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "모바일 앱",
@@ -14676,8 +14676,8 @@
       "DMG"
     ],
     "ref": [
-      "Wikipedia · Installation",
-      "https://en.wikipedia.org/wiki/Installation_(computer_programs)"
+      "Windows Installer - Win32 apps | Microsoft Learn (영어)",
+      "https://learn.microsoft.com/en-us/windows/win32/msi/windows-installer-portal"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "데스크톱 앱",
@@ -14728,7 +14728,7 @@
     "star": 3,
     "era": "core",
     "short": "앱이 새 버전을 스스로 확인해 내려받고 교체하는 기능",
-    "example": "버그를 고친 새 버전을 GitHub Releases에 올리자 교실 PC에 깔린 앱이 다음 실행 때 자동으로 갱신되었습니다.",
+    "example": "새 판을 배포 서버에 올리고, 앱에는 켜질 때 새 판을 확인하는 코드를 넣습니다. 그러면 교실 PC마다 설치 파일을 다시 돌리지 않아도 됩니다. 먼저 한 대에 설치한 판으로 갱신되는지 확인합니다.",
     "contrast": "수동 업데이트는 사용자가 새 설치 파일을 직접 받아 덮어쓰고, Auto Update는 앱 내부 업데이터가 버전 확인과 교체를 자동 처리합니다.",
     "say": "앱 시작 시 GitHub Releases를 확인해 새 버전이 있으면 Auto Update 안내를 띄워 주세요."
   },
@@ -14764,8 +14764,8 @@
       "무설치 실행 파일"
     ],
     "ref": [
-      "Wikipedia · Portable application",
-      "https://en.wikipedia.org/wiki/Portable_application"
+      "What is a portable app? | PortableApps.com (영어)",
+      "https://portableapps.com/about/what_is_a_portable_app"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "데스크톱 앱",
@@ -15286,8 +15286,8 @@
       "아이폰 설치 파일"
     ],
     "ref": [
-      "Wikipedia · .ipa",
-      "https://en.wikipedia.org/wiki/.ipa"
+      "Build and release an iOS app (영어)",
+      "https://docs.flutter.dev/deployment/ios"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "앱 배포와 스토어",
@@ -15301,7 +15301,7 @@
   {
     "term": "OTA Update",
     "ko": "무선 즉시 업데이트(OTA)",
-    "meaning": "Over-the-Air Update의 약자로, Expo나 하이브리드 앱에서 네이티브 코드 변경이 없을 때 JavaScript 번들과 리소스만 서버에서 직접 내려받아 앱을 즉시 고치는 방식입니다.",
+    "meaning": "스토어 심사를 다시 거치지 않고 JavaScript 코드와 그림만 새로 내려보내는 방식입니다. Expo에서는 보통 앱을 켤 때 새 판을 내려받고 그다음에 열 때 적용됩니다. 카메라 권한처럼 네이티브 코드가 바뀌면 스토어로 다시 배포합니다.",
     "id": "expo",
     "aka": [
       "Over-the-Air Update",
@@ -15436,7 +15436,7 @@
   {
     "term": "GitHub Pages",
     "ko": "깃허브 페이지스",
-    "meaning": "별도 호스팅 가입 없이 GitHub 저장소 설정만으로 정적 웹사이트를 무료 공개하는 서비스입니다. HTML·CSS·JavaScript만으로 만든 수업 자료나 웹 게임 배포에 알맞습니다.",
+    "meaning": "GitHub 저장소의 HTML·CSS·JavaScript를 웹 주소로 공개하는 서비스입니다. 무료 계정에서는 공개 저장소로만 쓸 수 있어 코드도 함께 공개됩니다. 학생 이름이나 키가 든 파일이 저장소에 없는지 먼저 봅니다.",
     "id": "githubpages",
     "aka": [
       "깃허브 페이지",
@@ -15465,8 +15465,8 @@
       "Web Hosting"
     ],
     "ref": [
-      "Wikipedia · Web hosting service",
-      "https://en.wikipedia.org/wiki/Web_hosting_service"
+      "What is Web Hosting? - Web Hosting Service Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/web-hosting/"
     ],
     "group": "배포·인프라",
     "sub": "호스팅과 도메인",
@@ -15526,7 +15526,7 @@
   {
     "term": "Netlify",
     "ko": "네틀리파이(웹 배포 플랫폼)",
-    "meaning": "Git 저장소와 연동해 정적 웹사이트 빌드, 폼 수집, 리다이렉트 규칙, 서버리스 함수를 손쉽게 운영하는 호스팅 플랫폼입니다. 드래그 앤 드롭 수동 배포도 지원합니다.",
+    "meaning": "완성한 폴더나 Git 저장소를 웹 주소로 공개하는 호스팅 서비스입니다. 저장소를 연결하면 푸시할 때마다 새로 배포하고, 폴더를 끌어다 놓아 직접 올릴 수도 있습니다. 폼 접수와 서버 함수도 붙일 수 있습니다.",
     "id": "netlify",
     "aka": [
       "네트리파이",
@@ -15548,7 +15548,7 @@
   {
     "term": "SSL Certificate",
     "ko": "SSL 인증서(보안 인증서)",
-    "meaning": "브라우저와 서버 사이의 통신을 암호화하고 사이트가 진짜 소유자의 것임을 증명하는 전자 인증서입니다. 현재는 TLS 프로토콜을 쓰지만 관례상 SSL 인증서로 부릅니다.",
+    "meaning": "브라우저와 서버의 통신을 암호화하는 데 쓰는 전자 인증서입니다. Let’s Encrypt 같은 무료 인증서는 신청한 사람이 그 도메인을 관리한다는 것만 확인합니다. 자물쇠가 보인다고 운영자가 믿을 만하다는 뜻은 아닙니다.",
     "id": "",
     "aka": [
       "TLS 인증서",
@@ -15578,8 +15578,8 @@
       "보조 도메인"
     ],
     "ref": [
-      "Wikipedia · Subdomain",
-      "https://en.wikipedia.org/wiki/Subdomain"
+      "Create subdomain records · Cloudflare DNS docs (영어)",
+      "https://developers.cloudflare.com/dns/manage-dns-records/how-to/create-subdomain/"
     ],
     "group": "배포·인프라",
     "sub": "호스팅과 도메인",
@@ -16035,7 +16035,7 @@
     "star": 3,
     "era": "core",
     "short": "이미지·영상·3D 같은 큰 파일을 객체 단위로 담는 저장소",
-    "example": "정적 호스팅 한도(25MB)를 넘는 40MB짜리 3D 교구 모델과 음성 파일을 Cloudflare R2에 올리고 게임에서 주소로 불러옵니다.",
+    "example": "Cloudflare Pages는 파일 하나가 25 MiB를 넘으면 올릴 수 없습니다. 40 MB짜리 3D 모형은 R2에 두고 게임에서 주소로 불러옵니다.",
     "contrast": "행과 열을 검색·집계하는 관계형 데이터베이스(SQL)와 역할이 다르며, 대용량 이미지나 오디오를 DB 안에 직접 집어넣으면 백업과 조회가 급격히 느려집니다.",
     "say": "학생이 올린 큰 영상 파일은 DB 대신 Object Storage에 저장해 주세요."
   },
@@ -16095,8 +16095,8 @@
       "가상 컴퓨터"
     ],
     "ref": [
-      "Wikipedia · Virtual machine",
-      "https://en.wikipedia.org/wiki/Virtual_machine"
+      "What is a Virtual Machine? | Microsoft Azure (영어)",
+      "https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-a-virtual-machine"
     ],
     "group": "배포·인프라",
     "sub": "클라우드 서비스 모델",
@@ -16234,8 +16234,8 @@
       "로컬 서버"
     ],
     "ref": [
-      "Wikipedia · Localhost",
-      "https://en.wikipedia.org/wiki/Localhost"
+      "RFC 6761 · Special-Use Domain Names (영어)",
+      "https://www.rfc-editor.org/rfc/rfc6761.html"
     ],
     "group": "배포·인프라",
     "sub": "컨테이너와 서버 관리",
@@ -16312,7 +16312,7 @@
     "era": "core",
     "short": "코드와 실행 환경을 한 상자에 묶어 어디서나 돌리는 기술",
     "example": "Python FastAPI 채점 서버를 Dockerfile로 컨테이너 이미지화해 Cloud Run과 Render 어디든 같은 환경으로 배포합니다.",
-    "contrast": "운영체제 전체를 가상화하는 가상 머신(VM)보다 가볍지만, 컨테이너 안의 임시 파일은 서버가 재시작되면 사라지므로 학생 데이터는 반드시 외부 DB나 객체 저장소에 저장해야 합니다.",
+    "contrast": "가상 머신은 운영체제까지 통째로 흉내 내고, 컨테이너는 앱과 실행에 필요한 파일만 묶습니다. 컨테이너를 지우면 그 안에 저장한 파일도 사라지므로 학생 기록은 볼륨이나 외부 DB에 둡니다.",
     "say": "어느 컴퓨터에서도 똑같이 실행되게 Docker Container 설정 파일을 만들어 주세요."
   },
   {
@@ -16415,8 +16415,8 @@
       "리눅스 서버"
     ],
     "ref": [
-      "Wikipedia · Linux",
-      "https://en.wikipedia.org/wiki/Linux"
+      "What is Linux? (영어)",
+      "https://www.redhat.com/en/topics/linux/what-is-linux"
     ],
     "group": "배포·인프라",
     "sub": "컨테이너와 서버 관리",
@@ -16451,7 +16451,7 @@
   {
     "term": "SSH",
     "ko": "보안 셸 접속",
-    "meaning": "Secure Shell의 약자로, 비밀번호나 공개키 인증을 통해 원격 리눅스 서버에 안전하게 로그인해 명령을 실행하거나 파일을 옮기는 네트워크 프로토콜입니다.",
+    "meaning": "다른 컴퓨터에 암호화된 통로로 접속해 로그인하거나 명령을 실행하는 방법입니다. 서버를 직접 빌려 쓰거나 비밀번호 없이 GitHub에 푸시할 때 씁니다.",
     "id": "iaas",
     "aka": [
       "Secure Shell",
@@ -16480,8 +16480,8 @@
       "Virtual Private Server"
     ],
     "ref": [
-      "Wikipedia · Virtual private server",
-      "https://en.wikipedia.org/wiki/Virtual_private_server"
+      "What is VPS? - Virtual Private Server Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/vps/"
     ],
     "group": "배포·인프라",
     "sub": "컨테이너와 서버 관리",
@@ -16525,8 +16525,8 @@
       "서비스 배포"
     ],
     "ref": [
-      "Wikipedia · Software deployment",
-      "https://en.wikipedia.org/wiki/Software_deployment"
+      "Deploy overview · Netlify Docs (영어)",
+      "https://docs.netlify.com/deploy/deploy-overview/"
     ],
     "group": "배포·인프라",
     "sub": "CI/CD와 자동화",
@@ -16641,8 +16641,8 @@
       "이전 버전 복원"
     ],
     "ref": [
-      "Wikipedia · Rollback",
-      "https://en.wikipedia.org/wiki/Rollback_(data_management)"
+      "Rollbacks · Cloudflare Pages docs (영어)",
+      "https://developers.cloudflare.com/pages/configuration/rollbacks/"
     ],
     "group": "배포·인프라",
     "sub": "CI/CD와 자동화",
@@ -16664,8 +16664,8 @@
       "Artifact"
     ],
     "ref": [
-      "Wikipedia · Artifact (software development)",
-      "https://en.wikipedia.org/wiki/Artifact_(software_development)"
+      "Workflow artifacts - GitHub Docs (영어)",
+      "https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts"
     ],
     "group": "배포·인프라",
     "sub": "CI/CD와 자동화",
@@ -16686,8 +16686,8 @@
       "배포 파이프라인"
     ],
     "ref": [
-      "Wikipedia · Pipeline (software)",
-      "https://en.wikipedia.org/wiki/Pipeline_(software)"
+      "CI/CD pipelines | GitLab Docs (영어)",
+      "https://docs.gitlab.com/ci/pipelines/"
     ],
     "group": "배포·인프라",
     "sub": "CI/CD와 자동화",
@@ -16846,8 +16846,8 @@
       "설정 문서"
     ],
     "ref": [
-      "Wikipedia · Configuration file",
-      "https://en.wikipedia.org/wiki/Configuration_file"
+      "User and workspace settings (영어)",
+      "https://code.visualstudio.com/docs/configure/settings"
     ],
     "group": "배포·인프라",
     "sub": "환경과 설정",
@@ -16869,8 +16869,8 @@
       "배포 환경"
     ],
     "ref": [
-      "Wikipedia · Deployment environment",
-      "https://en.wikipedia.org/wiki/Deployment_environment"
+      "Environments | GitLab Docs (영어)",
+      "https://docs.gitlab.com/ci/environments/"
     ],
     "group": "배포·인프라",
     "sub": "환경과 설정",
@@ -16938,8 +16938,8 @@
       "콘솔 로그"
     ],
     "ref": [
-      "Wikipedia · Logging (computing)",
-      "https://en.wikipedia.org/wiki/Logging_(computing)"
+      "Logs | OpenTelemetry (영어)",
+      "https://opentelemetry.io/docs/concepts/signals/logs/"
     ],
     "group": "배포·인프라",
     "sub": "관측과 운영",
@@ -16961,8 +16961,8 @@
       "Web Analytics"
     ],
     "ref": [
-      "Wikipedia · Web analytics",
-      "https://en.wikipedia.org/wiki/Web_analytics"
+      "How Google Analytics works - Analytics Help (영어)",
+      "https://support.google.com/analytics/answer/12159447?hl=en"
     ],
     "group": "배포·인프라",
     "sub": "관측과 운영",
@@ -16984,8 +16984,8 @@
       "스냅샷 복원"
     ],
     "ref": [
-      "Wikipedia · Backup",
-      "https://en.wikipedia.org/wiki/Backup"
+      "PostgreSQL: Documentation: 19: 25.1. SQL Dump (영어)",
+      "https://www.postgresql.org/docs/current/backup-dump.html"
     ],
     "group": "배포·인프라",
     "sub": "관측과 운영",
@@ -17014,7 +17014,7 @@
     "sub": "관측과 운영",
     "star": 4,
     "era": "core",
-    "short": "클라우드 예상 요금이 정한 금액을 넘기 전에 메일로 경고해 주는 안전장치",
+    "short": "클라우드 요금이 정한 금액에 가까워지면 메일로 알려 주는 설정",
     "example": "OpenAI와 AWS 계정을 만들자마자 월 10달러 Billing Alert와 지출 상한을 걸어 둡니다.",
     "contrast": "Free Tier는 무료 사용 한도 자체이고, Billing Alert는 유료 초과를 조기에 막는 예산 경보입니다.",
     "say": "API 호출 폭주를 막는 코드 제한과 함께 Billing Alert 설정 항목을 체크리스트로 써 주세요."
@@ -17022,7 +17022,7 @@
   {
     "term": "Error Tracking",
     "ko": "오류 추적",
-    "meaning": "실제 사용자가 앱을 쓰다 만난 런타임 오류, 스택 트레이스, 브라우저 정보를 자동 수집해 같은 오류끼리 묶고 발생 빈도를 알려 주는 운영 도구 체계입니다.",
+    "meaning": "실제 사용자가 만난 오류와 그때의 브라우저·코드 위치를 모으는 도구입니다. 비슷한 오류를 하나로 묶어 몇 번 일어났는지 보여 주므로 무엇부터 고칠지 정할 수 있습니다.",
     "id": "debug",
     "aka": [
       "에러 트래킹",
@@ -17257,8 +17257,8 @@
       "가용성"
     ],
     "ref": [
-      "Wikipedia · Uptime",
-      "https://en.wikipedia.org/wiki/Uptime"
+      "Create public uptime checks | Cloud Monitoring | Google Cloud Documentation (영어)",
+      "https://docs.cloud.google.com/monitoring/uptime-checks"
     ],
     "group": "배포·인프라",
     "sub": "관측과 운영",
@@ -17414,8 +17414,8 @@
       "픽셀 크기"
     ],
     "ref": [
-      "Wikipedia · Display resolution",
-      "https://en.wikipedia.org/wiki/Display_resolution"
+      "Format - Blender 5.3 Manual (영어)",
+      "https://docs.blender.org/manual/en/latest/render/output/properties/format.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
@@ -17505,8 +17505,8 @@
       "도트 아트"
     ],
     "ref": [
-      "Wikipedia · Pixel art",
-      "https://en.wikipedia.org/wiki/Pixel_art"
+      "Crisp pixel art look with image-rendering - Game development · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Games/Techniques/Crisp_pixel_art_look"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
@@ -17596,8 +17596,8 @@
       "도형 그래픽"
     ],
     "ref": [
-      "Wikipedia · Vector graphics",
-      "https://en.wikipedia.org/wiki/Vector_graphics"
+      "Including vector graphics in HTML - Learn web development · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Including_vector_graphics_in_HTML"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
@@ -17688,8 +17688,8 @@
       "색역"
     ],
     "ref": [
-      "Wikipedia · Color space",
-      "https://en.wikipedia.org/wiki/Color_space"
+      "Color space - Glossary · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Color_space"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
@@ -17756,8 +17756,8 @@
       "Standard RGB"
     ],
     "ref": [
-      "Wikipedia · sRGB",
-      "https://en.wikipedia.org/wiki/SRGB"
+      "color() CSS function - CSS · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value/color"
     ],
     "group": "그래픽·렌더링",
     "sub": "2D 그래픽",
@@ -17938,8 +17938,8 @@
       "Y-up / Z-up"
     ],
     "ref": [
-      "Wikipedia · Cartesian coordinate system",
-      "https://en.wikipedia.org/wiki/Cartesian_coordinate_system"
+      "Drawing shapes with canvas - Web APIs · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes"
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
@@ -18101,8 +18101,8 @@
       "XYZ 회전각"
     ],
     "ref": [
-      "Wikipedia · Euler angles",
-      "https://en.wikipedia.org/wiki/Euler_angles"
+      "Euler - Three.js Docs (영어)",
+      "https://threejs.org/docs/pages/Euler.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "3D 기초",
@@ -18628,8 +18628,8 @@
       "카툰 렌더링"
     ],
     "ref": [
-      "Wikipedia · Cel shading",
-      "https://en.wikipedia.org/wiki/Cel_shading"
+      "MeshToonMaterial - Three.js Docs (영어)",
+      "https://threejs.org/docs/pages/MeshToonMaterial.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "재질과 셰이더",
@@ -18807,8 +18807,8 @@
       ".hdr / .exr"
     ],
     "ref": [
-      "Wikipedia · High dynamic range",
-      "https://en.wikipedia.org/wiki/High_dynamic_range"
+      "HDRI Sky | High Definition RP | 14.0.12 (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@14.0/manual/Override-HDRI-Sky.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
@@ -18875,8 +18875,8 @@
       "틈새 음영"
     ],
     "ref": [
-      "Wikipedia · Ambient occlusion",
-      "https://en.wikipedia.org/wiki/Ambient_occlusion"
+      "Ambient Occlusion Node - Blender 5.3 Manual (영어)",
+      "https://docs.blender.org/manual/en/latest/render/shader_nodes/input/ao.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
@@ -18942,8 +18942,8 @@
       "Shadow Mapping"
     ],
     "ref": [
-      "Wikipedia · Shadow mapping",
-      "https://en.wikipedia.org/wiki/Shadow_mapping"
+      "3D lights and shadows — Godot Engine (stable) documentation (영어)",
+      "https://docs.godotengine.org/en/stable/tutorials/3d/lights_and_shadows.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "조명과 그림자",
@@ -19193,8 +19193,8 @@
       "View Frustum"
     ],
     "ref": [
-      "Wikipedia · Viewing frustum",
-      "https://en.wikipedia.org/wiki/Viewing_frustum"
+      "Frustum - Three.js Docs (영어)",
+      "https://threejs.org/docs/pages/Frustum.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "카메라와 투영",
@@ -19311,8 +19311,8 @@
       "그래픽 프로세서"
     ],
     "ref": [
-      "Wikipedia · Graphics processing unit",
-      "https://en.wikipedia.org/wiki/Graphics_processing_unit"
+      "What is a GPU? - Graphics Processing Unit Explained - AWS (영어)",
+      "https://aws.amazon.com/what-is/gpu/"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
@@ -19377,8 +19377,8 @@
       "Nearest / Bilinear / Anisotropic"
     ],
     "ref": [
-      "Wikipedia · Texture filtering",
-      "https://en.wikipedia.org/wiki/Texture_filtering"
+      "FilterMode • UnityEngine • 6000.7 · Unity Editor (영어)",
+      "https://docs.unity3d.com/ScriptReference/FilterMode.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
@@ -19493,8 +19493,8 @@
       "Mipmapping"
     ],
     "ref": [
-      "Wikipedia · Mipmap",
-      "https://en.wikipedia.org/wiki/Mipmap"
+      "WebGLRenderingContext: generateMipmap() method - Web APIs · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/generateMipmap"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
@@ -19537,8 +19537,8 @@
       "그래픽 메모리"
     ],
     "ref": [
-      "Wikipedia · Video RAM",
-      "https://en.wikipedia.org/wiki/Video_RAM"
+      "graphicsMemorySize • SystemInfo • 6000.7 · Unity Editor (영어)",
+      "https://docs.unity3d.com/ScriptReference/SystemInfo-graphicsMemorySize.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "렌더링 성능",
@@ -19546,7 +19546,7 @@
     "era": "core",
     "short": "GPU가 텍스처와 메시 데이터를 올려두고 쓰는 전용 메모리",
     "example": "배경 이미지를 4K 대신 1024 크기로 줄여 모바일 브라우저의 VRAM 사용량을 낮춥니다.",
-    "contrast": "RAM은 CPU가 프로그램 전체를 돌리는 메모리이고, VRAM은 GPU가 그래픽 자원을 올리는 메모리입니다.",
+    "contrast": "RAM은 프로그램 전체가 쓰는 메모리이고, VRAM은 그림과 모형을 올리는 그래픽용 메모리입니다. 태블릿과 노트북은 둘을 나눠 쓰는 경우가 많아, 모형이 크면 브라우저 전체가 느려지거나 꺼질 수 있습니다.",
     "say": "안 쓰는 스테이지 텍스처를 dispose해서 VRAM 누수가 없게 해 주세요."
   },
   {
@@ -19649,8 +19649,8 @@
       "빛 번짐"
     ],
     "ref": [
-      "Wikipedia · Bloom (shader effect)",
-      "https://en.wikipedia.org/wiki/Bloom_(shader_effect)"
+      "Bloom | Post Processing | 3.2.2 (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.postprocessing@3.2/manual/Bloom.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
@@ -19720,8 +19720,8 @@
       "색감 보정"
     ],
     "ref": [
-      "Wikipedia · Color grading",
-      "https://en.wikipedia.org/wiki/Color_grading"
+      "Color Grading | Post Processing | 3.2.2 (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.postprocessing@3.2/manual/Color-Grading.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
@@ -19743,8 +19743,8 @@
       "심도 흐림"
     ],
     "ref": [
-      "Wikipedia · Depth of field",
-      "https://en.wikipedia.org/wiki/Depth_of_field"
+      "Depth of Field | Post Processing | 3.2.2 (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.postprocessing@3.2/manual/Depth-of-Field.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
@@ -19766,8 +19766,8 @@
       "ACES"
     ],
     "ref": [
-      "Wikipedia · Tone mapping",
-      "https://en.wikipedia.org/wiki/Tone_mapping"
+      "Tonemapping Volume Override reference for URP • Post-processing Volume Overrides reference (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/post-processing-tonemapping.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "후처리 효과",
@@ -19935,7 +19935,7 @@
   {
     "term": "GLB",
     "ko": "단일 파일 3D 형식",
-    "meaning": "glTF 모델의 형상, 텍스처 이미지, 애니메이션을 바이너리 파일 하나로 묶어 저장하는 형식입니다. 파일 하나만 복사하면 되므로 웹에 올리거나 다른 컴퓨터로 옮길 때 그림이 빠질 위험이 줄어듭니다.",
+    "meaning": "glTF 모형의 모양, 표면 그림, 움직임을 파일 하나에 담는 형식입니다. 옮길 때 그림이 빠질 위험이 줄어듭니다. 다만 바깥 그림을 참조하는 GLB도 만들 수 있으므로 배포한 주소에서 색이 모두 보이는지 확인합니다.",
     "id": "glb",
     "aka": [
       "Binary glTF",
@@ -19966,8 +19966,8 @@
       "그래픽 파이프라인"
     ],
     "ref": [
-      "Wikipedia · Graphics pipeline",
-      "https://en.wikipedia.org/wiki/Graphics_pipeline"
+      "Render pipelines • Unity 6.0 User Manual • 6000.0 · Unity Editor (영어)",
+      "https://docs.unity3d.com/6000.0/Documentation/Manual/render-pipelines.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
@@ -19987,8 +19987,8 @@
       "Filmbox"
     ],
     "ref": [
-      "Wikipedia · FBX",
-      "https://en.wikipedia.org/wiki/FBX"
+      "FBX - Blender 5.3 Manual (영어)",
+      "https://docs.blender.org/manual/en/latest/files/import_export/fbx.html"
     ],
     "group": "그래픽·렌더링",
     "sub": "파이프라인과 파일 형식",
@@ -20093,7 +20093,7 @@
   {
     "term": "KTX2 / Basis Universal",
     "ko": "GPU 압축 텍스처 형식(KTX2)",
-    "meaning": "Basis Universal 초압축 데이터를 KTX2 컨테이너에 담아 브라우저·모바일 GPU가 압축을 풀지 않고 바로 읽도록 돕는 최신 텍스처 표준입니다. PNG·JPEG는 VRAM에 풀릴 때 용량이 폭증하지만 KTX2는 VRAM까지 크게 절약합니다.",
+    "meaning": "표면 그림을 그래픽 장치가 읽을 수 있는 압축 형식으로 담는 파일입니다. PNG와 JPEG는 화면에 올릴 때 압축이 모두 풀려 그래픽 메모리를 크게 차지합니다. KTX2는 기기가 지원하는 압축 형식으로 바꿔 올리므로 메모리를 아낍니다.",
     "id": "glb",
     "aka": [
       "KTX2",
@@ -20155,7 +20155,7 @@
     "era": "legacy",
     "short": "URP·HDRP 등장 전까지 Unity가 기본 제공하던 구형 렌더링 방식",
     "example": "오래된 Unity 튜토리얼의 빌트인 렌더 파이프라인 재질을 현재 URP 재질로 업그레이드합니다.",
-    "contrast": "URP는 커스터마이징과 셰이더 그래프를 지원하는 현행 표준이고, 빌트인은 유지보수 위주의 구형 파이프라인입니다.",
+    "contrast": "Unity는 Built-in을 사용 중단 예정으로 표시하고 새 프로젝트에 URP를 권합니다. 옛 교재의 재질을 URP 프로젝트에 넣으면 분홍색으로 보일 수 있어 재질을 바꿔야 합니다.",
     "say": "Built-in Render Pipeline용 오래된 셰이더를 URP 환경에 맞게 변환해 주세요."
   },
   {
@@ -20211,8 +20211,8 @@
       "탄성 변형"
     ],
     "ref": [
-      "Wikipedia · Squash and stretch",
-      "https://en.wikipedia.org/wiki/Squash_and_stretch"
+      "Maintain Volume Constraint - Blender 5.3 Manual (영어)",
+      "https://docs.blender.org/manual/en/latest/animation/constraints/transform/maintain_volume.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20233,8 +20233,8 @@
       "선행 동작"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "About the 12 Principles of Animation – Toon Boom Help Centre (영어)",
+      "https://helpcentre.toonboom.com/hc/en-ca/articles/57087608774931-About-the-12-Principles-of-Animation"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20255,8 +20255,8 @@
       "가감속"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "animation-timing-function CSS property - CSS · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timing-function"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20277,8 +20277,8 @@
       "프레임 배분"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "Animation Timeline Docker — Krita Manual 5.3.0 documentation (영어)",
+      "https://docs.krita.org/en/reference_manual/dockers/animation_timeline.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20299,8 +20299,8 @@
       "애니메이션 기본 원리"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "Animation (영어)",
+      "https://disneyanimation.com/process/animation/"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20343,8 +20343,8 @@
       "과장 표현"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "About the 12 Principles of Animation – Toon Boom Help Centre (영어)",
+      "https://helpcentre.toonboom.com/hc/en-ca/articles/57087608774931-About-the-12-Principles-of-Animation"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20387,8 +20387,8 @@
       "주요 자세 우선"
     ],
     "ref": [
-      "Wikipedia · Twelve basic principles of animation",
-      "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+      "About the 12 Principles of Animation – Toon Boom Help Centre (영어)",
+      "https://helpcentre.toonboom.com/hc/en-ca/articles/57087608774931-About-the-12-Principles-of-Animation"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 원리",
@@ -20564,8 +20564,8 @@
       "cubic-bezier"
     ],
     "ref": [
-      "Wikipedia · Bézier curve",
-      "https://en.wikipedia.org/wiki/B%C3%A9zier_curve"
+      "cubic-bezier() CSS function - CSS · MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/cubic-bezier"
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
@@ -20751,8 +20751,8 @@
       "트윈 프레임"
     ],
     "ref": [
-      "Wikipedia · Inbetweening",
-      "https://en.wikipedia.org/wiki/Inbetweening"
+      "Interpolation - Blender 5.3 Manual (영어)",
+      "https://docs.blender.org/manual/en/latest/grease_pencil/animation/interpolation.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "키프레임과 보간",
@@ -20930,8 +20930,8 @@
       "양파 껍질 보기"
     ],
     "ref": [
-      "Wikipedia · Onion skinning",
-      "https://en.wikipedia.org/wiki/Onion_skinning"
+      "Onion Skinning - Blender 5.3 Manual (영어)",
+      "https://docs.blender.org/manual/en/latest/grease_pencil/properties/onion_skinning.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
@@ -20998,8 +20998,8 @@
       "파츠 애니메이션"
     ],
     "ref": [
-      "Wikipedia · Cutout animation",
-      "https://en.wikipedia.org/wiki/Cutout_animation"
+      "Cutout animation — Godot Engine (stable) documentation (영어)",
+      "https://docs.godotengine.org/en/stable/tutorials/animation/cutout_animation.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "2D 애니메이션",
@@ -21223,8 +21223,8 @@
       "포워드 키네마틱스"
     ],
     "ref": [
-      "Wikipedia · Forward kinematics",
-      "https://en.wikipedia.org/wiki/Forward_kinematics"
+      "Unity - Manual: Glossary (영어)",
+      "https://docs.unity3d.com/2019.4/Documentation/Manual/Glossary.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "3D 리깅",
@@ -21560,8 +21560,8 @@
       "Mocap"
     ],
     "ref": [
-      "Wikipedia · Motion capture",
-      "https://en.wikipedia.org/wiki/Motion_capture"
+      "What Is Motion Capture, How It Works, and What It’s Used For (영어)",
+      "https://www.vicon.com/about-us/what-is-motion-capture/"
     ],
     "group": "애니메이션·리깅",
     "sub": "모션 데이터와 리타깃",
@@ -21871,8 +21871,8 @@
       "수식 기반 모션"
     ],
     "ref": [
-      "Wikipedia · Procedural animation",
-      "https://en.wikipedia.org/wiki/Procedural_animation"
+      "Ragdoll system — Godot Engine (stable) documentation (영어)",
+      "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
@@ -21893,8 +21893,8 @@
       "봉제인형 물리"
     ],
     "ref": [
-      "Wikipedia · Ragdoll physics",
-      "https://en.wikipedia.org/wiki/Ragdoll_physics"
+      "Ragdoll system — Godot Engine (stable) documentation (영어)",
+      "https://docs.godotengine.org/en/stable/tutorials/physics/ragdoll_system.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "애니메이션 시스템",
@@ -22380,8 +22380,8 @@
       "Camera Shake"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "Phaser.Cameras.Scene2D.Effects.Shake - Phaser v4.3.0 · Phaser (영어)",
+      "https://docs.phaser.io/api-documentation/class/cameras-scene2d-effects-shake"
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
@@ -22402,8 +22402,8 @@
       "게임 이펙트"
     ],
     "ref": [
-      "Wikipedia · Visual effects",
-      "https://en.wikipedia.org/wiki/Visual_effects"
+      "Visual Effect Graph | Visual Effect Graph | 17.0.4 (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.visualeffectgraph@17.0/manual/index.html"
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
@@ -22425,8 +22425,8 @@
       "Hit Flash"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "Phaser.Cameras.Scene2D.Effects.Flash - Phaser v4.3.0 · Phaser (영어)",
+      "https://docs.phaser.io/api-documentation/class/cameras-scene2d-effects-flash"
     ],
     "group": "애니메이션·리깅",
     "sub": "이펙트와 손맛",
@@ -22537,8 +22537,8 @@
       "엔진"
     ],
     "ref": [
-      "Wikipedia · Game engine",
-      "https://en.wikipedia.org/wiki/Game_engine"
+      "Introduction to Godot — Godot Engine (stable) documentation (영어)",
+      "https://docs.godotengine.org/en/stable/getting_started/introduction/introduction_to_godot.html"
     ],
     "group": "게임 개발",
     "sub": "엔진 구조",
@@ -23084,8 +23084,8 @@
       "표면 저항"
     ],
     "ref": [
-      "Wikipedia · Friction",
-      "https://en.wikipedia.org/wiki/Friction"
+      "Box2D: Simulation (영어)",
+      "https://box2d.org/documentation/md_simulation.html"
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
@@ -23313,8 +23313,8 @@
       "Bounciness"
     ],
     "ref": [
-      "Wikipedia · Coefficient of restitution",
-      "https://en.wikipedia.org/wiki/Coefficient_of_restitution"
+      "Box2D: Simulation (영어)",
+      "https://box2d.org/documentation/md_simulation.html"
     ],
     "group": "게임 개발",
     "sub": "물리와 충돌",
@@ -23519,8 +23519,8 @@
       "주스(Juice)"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "Game Feel: The Secret Ingredient (영어)",
+      "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient"
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
@@ -23556,15 +23556,15 @@
   {
     "term": "Camera Follow",
     "ko": "카메라 추적",
-    "meaning": "캐릭터를 화면 중앙에 딱 고정하지 않고 약간의 지연 보간이나 시선 앞당김, 맵 경계 제한을 더해 멀미 없이 진행 방향을 보여 주는 기법입니다.",
+    "meaning": "카메라가 주인공을 따라 움직이게 하는 기능입니다. 따라가는 속도를 늦추면 화면이 부드럽게 뒤따르고, 지도 경계를 정하면 바깥 빈 곳이 보이지 않습니다. Phaser에서는 startFollow에 대상과 가로·세로 속도를 넘깁니다.",
     "id": "follow",
     "aka": [
       "추적 카메라",
       "팔로우 캠"
     ],
     "ref": [
-      "Phaser 공식 문서",
-      "https://docs.phaser.io/"
+      "docs.phaser.io 공식 문서 (영어)",
+      "https://docs.phaser.io/api-documentation/class/cameras-scene2d-camera"
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
@@ -23585,8 +23585,8 @@
       "소점프/대점프"
     ],
     "ref": [
-      "Wikipedia · Game feel",
-      "https://en.wikipedia.org/wiki/Game_feel"
+      "Jumping | Character Controller | 1.2.4 (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.charactercontroller@1.2/manual/jumping.html"
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
@@ -23607,8 +23607,8 @@
       "조준 보조"
     ],
     "ref": [
-      "Wikipedia · Video game accessibility",
-      "https://en.wikipedia.org/wiki/Video_game_accessibility"
+      "Player Settings in Fortnite Creative | Fortnite Documentation | Epic Developer Community (영어)",
+      "https://dev.epicgames.com/documentation/fortnite/player-settings-in-fortnite-creative"
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
@@ -23629,8 +23629,8 @@
       "도움 모드"
     ],
     "ref": [
-      "Wikipedia · Video game accessibility",
-      "https://en.wikipedia.org/wiki/Video_game_accessibility"
+      "Celeste - Changelog - v1.4.1.0 (영어)",
+      "https://www.celestegame.com/changelog.html"
     ],
     "group": "게임 개발",
     "sub": "조작과 게임 감각",
@@ -23834,8 +23834,8 @@
       "아이템 슬롯"
     ],
     "ref": [
-      "Wikipedia · Inventory (video games)",
-      "https://en.wikipedia.org/wiki/Inventory_(video_games)"
+      "Custom Items and Inventory Overview in Fortnite | Fortnite Documentation | Epic Developer  (영어)",
+      "https://dev.epicgames.com/documentation/en-us/fortnite/custom-items-and-inventory-overview-in-fortnite"
     ],
     "group": "게임 개발",
     "sub": "게임 규칙과 AI",
@@ -23856,8 +23856,8 @@
       "길찾기 알고리즘"
     ],
     "ref": [
-      "Wikipedia · Pathfinding",
-      "https://en.wikipedia.org/wiki/Pathfinding"
+      "Introduction to the A* Algorithm (영어)",
+      "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
     ],
     "group": "게임 개발",
     "sub": "게임 규칙과 AI",
@@ -23878,8 +23878,8 @@
       "PRNG"
     ],
     "ref": [
-      "Wikipedia · Random number generation",
-      "https://en.wikipedia.org/wiki/Random_number_generation"
+      "RandomNumberGenerator — Godot Engine (stable) documentation (영어)",
+      "https://docs.godotengine.org/en/stable/classes/class_randomnumbergenerator.html"
     ],
     "group": "게임 개발",
     "sub": "게임 규칙과 AI",
@@ -23968,8 +23968,8 @@
       "생성형 NPC"
     ],
     "ref": [
-      "Wikipedia · Artificial intelligence in video games",
-      "https://en.wikipedia.org/wiki/Artificial_intelligence_in_video_games"
+      "Artificial Intelligence in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Develope (영어)",
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/artificial-intelligence-in-unreal-engine"
     ],
     "group": "게임 개발",
     "sub": "게임 규칙과 AI",
@@ -23990,8 +23990,8 @@
       "행동 나무"
     ],
     "ref": [
-      "Wikipedia · Behavior tree",
-      "https://en.wikipedia.org/wiki/Behavior_tree_(artificial_intelligence,_robotics_and_control)"
+      "Introduction to Behavior Trees — LimboAI 1.0 documentation (영어)",
+      "https://limboai.readthedocs.io/en/stable/behavior-trees/introduction.html"
     ],
     "group": "게임 개발",
     "sub": "게임 규칙과 AI",
@@ -24034,8 +24034,8 @@
       "아이템 드롭 표"
     ],
     "ref": [
-      "Wikipedia · Random number generation",
-      "https://en.wikipedia.org/wiki/Random_number_generation"
+      "Introduction to Loot and Trade Tables | Microsoft Learn (영어)",
+      "https://learn.microsoft.com/en-us/minecraft/creator/documents/introductiontoloottables?view=minecraft-bedrock-stable"
     ],
     "group": "게임 개발",
     "sub": "게임 규칙과 AI",
@@ -24124,8 +24124,8 @@
       "스테이지 설계"
     ],
     "ref": [
-      "Wikipedia · Level design",
-      "https://en.wikipedia.org/wiki/Level_design"
+      "Level Design Basics: How Games Guide Players Without Words (영어)",
+      "https://unity.com/blog/level-design-basics"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24146,8 +24146,8 @@
       "진행 저장"
     ],
     "ref": [
-      "Wikipedia · Saved game",
-      "https://en.wikipedia.org/wiki/Saved_game"
+      "Saving games — Godot Engine (stable) documentation (영어)",
+      "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24168,8 +24168,8 @@
       "세이브 포인트"
     ],
     "ref": [
-      "Wikipedia · Checkpoint (video games)",
-      "https://en.wikipedia.org/wiki/Checkpoint_(video_games)"
+      "Using Player Checkpoint Devices in Fortnite Creative | Fortnite Documentation | Epic Devel (영어)",
+      "https://dev.epicgames.com/documentation/en-us/fortnite/using-player-checkpoint-devices-in-fortnite-creative"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24258,8 +24258,8 @@
       "배지 시스템"
     ],
     "ref": [
-      "Wikipedia · Achievement (video games)",
-      "https://en.wikipedia.org/wiki/Achievement_(video_games)"
+      "Achievements | Android game development | Android Developers (영어)",
+      "https://developers.google.com/games/services/common/concepts/achievements"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24280,8 +24280,8 @@
       "월드 청크"
     ],
     "ref": [
-      "Wikipedia · Procedural generation",
-      "https://en.wikipedia.org/wiki/Procedural_generation"
+      "TMX Map Format — Tiled 1.12.2 documentation (영어)",
+      "https://doc.mapeditor.org/en/stable/reference/tmx-map-format/"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24347,8 +24347,8 @@
       "단기 게임 제작"
     ],
     "ref": [
-      "Wikipedia · Game jam",
-      "https://en.wikipedia.org/wiki/Game_jam"
+      "Hosting a game jam - itch.io (영어)",
+      "https://itch.io/docs/creators/game-jams"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24391,8 +24391,8 @@
       "경사 노이즈"
     ],
     "ref": [
-      "Wikipedia · Perlin noise",
-      "https://en.wikipedia.org/wiki/Perlin_noise"
+      "noise (영어)",
+      "https://p5js.org/reference/p5/noise/"
     ],
     "group": "게임 개발",
     "sub": "레벨과 콘텐츠",
@@ -24575,8 +24575,8 @@
       "멀티플레이 동기화 코드"
     ],
     "ref": [
-      "Wikipedia · Netcode",
-      "https://en.wikipedia.org/wiki/Netcode"
+      "Netcode for GameObjects | Netcode for GameObjects | 2.4.4 (영어)",
+      "https://docs.unity3d.com/Packages/com.unity.netcode.gameobjects@2.4/manual/index.html"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
@@ -24643,8 +24643,8 @@
       "전용 게임 서버"
     ],
     "ref": [
-      "Wikipedia · Game server",
-      "https://en.wikipedia.org/wiki/Game_server"
+      "Setting Up Dedicated Servers in Unreal Engine | Unreal Engine 5.9 Documentation | Epic Dev (영어)",
+      "https://dev.epicgames.com/documentation/en-us/unreal-engine/setting-up-dedicated-servers-in-unreal-engine"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
@@ -24665,8 +24665,8 @@
       "대기열 매칭"
     ],
     "ref": [
-      "Wikipedia · Matchmaking (video games)",
-      "https://en.wikipedia.org/wiki/Matchmaking_(video_games)"
+      "What is Amazon GameLift Servers FlexMatch? - Amazon GameLift Servers (영어)",
+      "https://docs.aws.amazon.com/gameliftservers/latest/flexmatchguide/match-intro.html"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
@@ -24687,15 +24687,15 @@
       "직접 연결"
     ],
     "ref": [
-      "Wikipedia · Peer-to-peer",
-      "https://en.wikipedia.org/wiki/Peer-to-peer"
+      "Getting started with peer connections | WebRTC (영어)",
+      "https://webrtc.org/getting-started/peer-connections"
     ],
     "group": "게임 개발",
     "sub": "멀티플레이와 네트워크",
     "star": 3,
     "era": "core",
     "short": "중앙 게임 서버 없이 참가자 기기끼리 데이터를 직접 주고받는 방식",
-    "example": "소규모 2인 협동 웹 게임을 서버 비용 없이 WebRTC Peer-to-Peer로 연결합니다.",
+    "example": "둘이 하는 협동 퍼즐에서 두 태블릿이 WebRTC로 직접 신호를 주고받습니다. 학교 망에서 직접 연결이 막히면 중계 서버가 필요하고 그때는 비용이 생길 수 있습니다.",
     "contrast": "Dedicated Server는 중앙 서버가 판정을 독점하지만, Peer-to-Peer는 참가자 기기가 통신을 분담합니다.",
     "say": "서버 부담을 줄이기 위해 2인 대전 모드는 Peer-to-Peer 연결로 설계해 주세요."
   },
@@ -24841,8 +24841,8 @@
       "Background Music"
     ],
     "ref": [
-      "Wikipedia · Video game music",
-      "https://en.wikipedia.org/wiki/Video_game_music"
+      "AudioStreamPlayer — Godot Engine (stable) documentation (영어)",
+      "https://docs.godotengine.org/en/stable/classes/class_audiostreamplayer.html"
     ],
     "group": "게임 개발",
     "sub": "게임 사운드",
@@ -24863,8 +24863,8 @@
       "Sound Effect"
     ],
     "ref": [
-      "Wikipedia · Sound effect",
-      "https://en.wikipedia.org/wiki/Sound_effect"
+      "Audio - Phaser Guide · Phaser (영어)",
+      "https://docs.phaser.io/phaser/concepts/audio"
     ],
     "group": "게임 개발",
     "sub": "게임 사운드",
@@ -25333,8 +25333,8 @@
       "Req"
     ],
     "ref": [
-      "Wikipedia · Software requirements",
-      "https://en.wikipedia.org/wiki/Software_requirements"
+      "What is a Product Requirements Document (PRD)? (영어)",
+      "https://www.atlassian.com/agile/product-management/requirements"
     ],
     "group": "기획·디자인",
     "sub": "제품 기획",
@@ -25424,8 +25424,8 @@
       "우선순위 매기기"
     ],
     "ref": [
-      "Wikipedia · MoSCoW method",
-      "https://en.wikipedia.org/wiki/MoSCoW_method"
+      "Prioritization Matrix: Organize Allthethings Your Team Does | Atlassian (영어)",
+      "https://www.atlassian.com/team-playbook/plays/prioritization-matrix"
     ],
     "group": "기획·디자인",
     "sub": "제품 기획",
@@ -25472,8 +25472,8 @@
       "기능 욕심"
     ],
     "ref": [
-      "Wikipedia · Scope creep",
-      "https://en.wikipedia.org/wiki/Scope_creep"
+      "Scope Creep in Project Management: How to Manage It (영어)",
+      "https://www.atlassian.com/work-management/project-management/scope-creep"
     ],
     "group": "기획·디자인",
     "sub": "제품 기획",
@@ -25516,8 +25516,8 @@
       "MoSCoW Method"
     ],
     "ref": [
-      "Wikipedia · MoSCoW method",
-      "https://en.wikipedia.org/wiki/MoSCoW_method"
+      "What is MoSCoW Prioritization? - Agile Business Consortium (영어)",
+      "https://www.agilebusiness.org/dsdm-project-framework/moscow-prioritisation.html"
     ],
     "group": "기획·디자인",
     "sub": "제품 기획",
@@ -25538,8 +25538,8 @@
       "가상 사용자상"
     ],
     "ref": [
-      "Wikipedia · Persona (user experience)",
-      "https://en.wikipedia.org/wiki/Persona_(user_experience)"
+      "Personas Make Users Memorable - NN/G (영어)",
+      "https://www.nngroup.com/articles/persona/"
     ],
     "group": "기획·디자인",
     "sub": "제품 기획",
@@ -25605,8 +25605,8 @@
       "행동 유도"
     ],
     "ref": [
-      "Wikipedia · Call to action (marketing)",
-      "https://en.wikipedia.org/wiki/Call_to_action_(marketing)"
+      "What is Call-to-Action (CTA)? CTA Definition (영어)",
+      "https://www.wix.com/encyclopedia/definition/call-to-action"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -25650,8 +25650,8 @@
       "시선 흐름"
     ],
     "ref": [
-      "Wikipedia · Visual hierarchy",
-      "https://en.wikipedia.org/wiki/Visual_hierarchy"
+      "Visual Hierarchy in UX: Definition - NN/G (영어)",
+      "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -25673,8 +25673,8 @@
       "선화 시안"
     ],
     "ref": [
-      "Wikipedia · Website wireframe",
-      "https://en.wikipedia.org/wiki/Website_wireframe"
+      "What is Wireframing? Types, Steps, and Examples | Figma (영어)",
+      "https://www.figma.com/resource-library/what-is-wireframing/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -25874,8 +25874,8 @@
       "컬럼 그리드"
     ],
     "ref": [
-      "Wikipedia · Grid (graphic design)",
-      "https://en.wikipedia.org/wiki/Grid_(graphic_design)"
+      "2x Grid | Carbon Design System (영어)",
+      "https://carbondesignsystem.com/elements/2x-grid/overview/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -25943,8 +25943,8 @@
       "비주얼 시안"
     ],
     "ref": [
-      "Wikipedia · Mockup",
-      "https://en.wikipedia.org/wiki/Mockup"
+      "What Is a Mockup? Definition, Examples & How to Create UI Mockups (2026) | UXPin (영어)",
+      "https://www.uxpin.com/studio/blog/what-is-a-mockup-the-final-layer-of-ui-design/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26053,8 +26053,8 @@
       "글자 디자인"
     ],
     "ref": [
-      "Wikipedia · Typography",
-      "https://en.wikipedia.org/wiki/Typography"
+      "What is Typography? — updated 2026 | IxDF (영어)",
+      "https://www.interaction-design.org/literature/topics/typography"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26076,8 +26076,8 @@
       "여백 공간"
     ],
     "ref": [
-      "Wikipedia · Negative space",
-      "https://en.wikipedia.org/wiki/Negative_space"
+      "What is Negative Space? — updated 2026 | IxDF (영어)",
+      "https://www.interaction-design.org/literature/topics/white-space"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26099,8 +26099,8 @@
       "시그니파이어"
     ],
     "ref": [
-      "Wikipedia · Affordance",
-      "https://en.wikipedia.org/wiki/Affordance"
+      "What are Affordances? — updated 2026 | IxDF (영어)",
+      "https://www.interaction-design.org/literature/topics/affordances"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26189,8 +26189,8 @@
       "메뉴 구조"
     ],
     "ref": [
-      "Wikipedia · Information architecture",
-      "https://en.wikipedia.org/wiki/Information_architecture"
+      "The Difference Between Information Architecture (IA) and Navigation - NN/G (영어)",
+      "https://www.nngroup.com/articles/ia-vs-navigation/"
     ],
     "group": "기획·디자인",
     "sub": "UX·UI 디자인",
@@ -26325,8 +26325,8 @@
       "게임 설계 문서"
     ],
     "ref": [
-      "Wikipedia · Game design document",
-      "https://en.wikipedia.org/wiki/Game_design_document"
+      "Game Design For Beginners: How to Plan and Build Your First Video Game (영어)",
+      "https://unity.com/resources/game-design-for-beginners"
     ],
     "group": "기획·디자인",
     "sub": "게임 기획",
@@ -26371,8 +26371,8 @@
       "유지율"
     ],
     "ref": [
-      "Wikipedia · Customer retention",
-      "https://en.wikipedia.org/wiki/Customer_retention"
+      "[GA4] Retention overview report - Computer - Analytics Help (영어)",
+      "https://support.google.com/analytics/answer/11004084?hl=en"
     ],
     "group": "기획·디자인",
     "sub": "게임 기획",
@@ -26552,8 +26552,8 @@
       "UT"
     ],
     "ref": [
-      "Wikipedia · Usability testing",
-      "https://en.wikipedia.org/wiki/Usability_testing"
+      "Usability Testing 101 - NN/G (영어)",
+      "https://www.nngroup.com/articles/usability-testing-101/"
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
@@ -26574,8 +26574,8 @@
       "피드백 주기"
     ],
     "ref": [
-      "Wikipedia · Feedback",
-      "https://en.wikipedia.org/wiki/Feedback"
+      "5 Fundamentals for Launching & Operating Web Games | Unity (영어)",
+      "https://unity.com/resources/fundamentals-for-launching-and-operating-web-games"
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
@@ -26596,8 +26596,8 @@
       "성과 지표"
     ],
     "ref": [
-      "Wikipedia · Performance indicator",
-      "https://en.wikipedia.org/wiki/Performance_indicator"
+      "What is a Key Performance Indicator (KPI)? Guide & Examples (영어)",
+      "https://www.qlik.com/us/kpi"
     ],
     "group": "기획·디자인",
     "sub": "검증과 데이터",
@@ -26611,7 +26611,7 @@
   {
     "term": "Session Replay",
     "ko": "세션 리플레이(사용 녹화 재생)",
-    "meaning": "실제 화면을 동영상으로 찍는 대신 DOM 변화와 마우스·터치 이벤트를 기록해 사용자의 이용 흐름을 영상처럼 재생하며 UX 문제와 버그 원인을 찾는 도구입니다.",
+    "meaning": "사용자가 누르고 스크롤한 과정을 다시 재생해 어디서 막혔는지 보는 도구입니다. 학생이 쓰는 화면에 붙이면 행동 기록을 수집하게 되므로 개인정보 처리부터 확인합니다.",
     "id": "",
     "aka": [
       "세션 녹화",
@@ -26731,8 +26731,8 @@
       "소프트웨어 결함"
     ],
     "ref": [
-      "Wikipedia · Software bug",
-      "https://en.wikipedia.org/wiki/Software_bug"
+      "Define, capture, triage, and manage bugs in Azure Boards - Azure Boards | Microsoft Learn (영어)",
+      "https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/manage-bugs?view=azure-devops"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
@@ -26746,7 +26746,7 @@
   {
     "term": "QA",
     "ko": "품질 보증(품질 검증)",
-    "meaning": "Quality Assurance의 약자로, 만든 웹·앱·게임을 다양한 기기, 화면 크기, 예외 입력으로 직접 시험해 치명적인 버그 없이 출시되도록 품질을 확인하는 과정입니다.",
+    "meaning": "만든 것이 정한 기준을 채우도록 만드는 과정 전체를 관리하는 일입니다. 공개 전에 여러 기기에서 눌러 보는 시험은 그 일부입니다. 무엇을 통과로 볼지 먼저 적어 두는 것도 QA입니다.",
     "id": "debug",
     "aka": [
       "품질 관리",
@@ -26754,8 +26754,8 @@
       "테스트 검증"
     ],
     "ref": [
-      "Wikipedia · Software quality assurance",
-      "https://en.wikipedia.org/wiki/Software_quality_assurance"
+      "quality assurance - Glossary | CSRC (영어)",
+      "https://csrc.nist.gov/glossary/term/quality_assurance"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
@@ -26847,8 +26847,8 @@
       "긴급 수정"
     ],
     "ref": [
-      "Wikipedia · Hotfix",
-      "https://en.wikipedia.org/wiki/Hotfix"
+      "A successful Git branching model » nvie.com (영어)",
+      "https://nvie.com/posts/a-successful-git-branching-model/"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
@@ -26870,8 +26870,8 @@
       "패치 노트"
     ],
     "ref": [
-      "Wikipedia · Release notes",
-      "https://en.wikipedia.org/wiki/Release_notes"
+      "Automatically generated release notes - GitHub Docs (영어)",
+      "https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
@@ -26892,8 +26892,8 @@
       "버그 등급"
     ],
     "ref": [
-      "Wikipedia · Bug tracking system",
-      "https://en.wikipedia.org/wiki/Bug_tracking_system"
+      "Define, capture, triage, and manage bugs in Azure Boards - Azure Boards | Microsoft Learn (영어)",
+      "https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/manage-bugs?view=azure-devops"
     ],
     "group": "기획·디자인",
     "sub": "품질과 이슈 관리",
