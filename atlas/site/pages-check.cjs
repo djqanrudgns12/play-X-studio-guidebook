@@ -36,6 +36,9 @@ const mascot = async p => {
 const conversation = async (p,asked) => {
   // 끌기로는 열리지 않고 놓은 자리에 머물며, 집에 넣고 꺼낼 수 있고, 누르면 열립니다.
   const settled=()=>p.waitForFunction(()=>{const d=PXPet.debug();return !d.busy&&d.z===0})
+  await p.waitForFunction(()=>PXPet.debug().live||PXPet.debug().failed)
+  assert(await p.evaluate(()=>PXPet.debug().live),'고양이 3D 모형을 표시하지 못했습니다.')
+  await settled()
   const at=await p.locator('#pet .petHit').boundingBox(),x=at.x+at.width/2,y=at.y+at.height/2
   await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x-60,y-80,{steps:4})
   // 움직이던 중에 바로 놓으면 던지기로 받아들여 멀리 날아갑니다. 잠깐 멈췄다가 놓습니다.
@@ -84,7 +87,7 @@ const conversation = async (p,asked) => {
   await p.keyboard.press('Escape')
   assert(await p.evaluate(()=>document.querySelector('#chat').hidden&&document.activeElement.classList.contains('petHit')),'닫은 뒤 초점이 고양이로 돌아오지 않았습니다.')
 }
-// 그래픽 카드가 없는 기계에서는 고양이와 모형을 CPU로 그려 오래 걸립니다. 서로 독립인 마스코트·대화(pet)와 글·목록(read)을 새 브라우저에서 따로 확인합니다.
+// 그래픽 카드가 없는 기계에서는 고양이와 모형을 CPU로 그려 오래 걸립니다. 서로 독립인 마스코트(pet)·대화(talk)·글과 목록(read)을 새 브라우저에서 따로 확인합니다.
 const run = async (type,width,height,part) => {
   const name = (type===chromium&&width<600?'chromium-mobile':type.name())+(part?'-'+part:'')
   const browser = await type.launch({args:type===chromium?['--enable-unsafe-swiftshader']:[]})
@@ -159,12 +162,12 @@ const run = async (type,width,height,part) => {
     await p.evaluate(()=>window.scrollTo(0,0))
     await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode())))
     await snap('home')
-    if(part!=='read')await mascot(p)
+    if(!part||part==='pet')await mascot(p)
     if(width>=600){
       remaining=40
-      if(part!=='read')await conversation(p,asked)
+      if(!part||part==='talk')await conversation(p,asked)
     }
-    if(part!=='pet'){
+    if(!part||part==='read'){
     if(width>=600){
       await p.click('.cover a[href="#read/station"]')
       await ready('read/station')
@@ -483,6 +486,7 @@ const runResponsiveMatrix = async (engine, list) => {
   assert(browsers.every(n=>['chromium','chromium-mobile','webkit'].includes(n)),'검사 대상 브라우저가 올바르지 않습니다.')
   if(!browsers.length||browsers.includes('chromium')){
     await run(chromium,1440,900,'pet')
+    await run(chromium,1440,900,'talk')
     await run(chromium,1440,900,'read')
     await runFreshGate()
     await runBoundaryAndZoom()
