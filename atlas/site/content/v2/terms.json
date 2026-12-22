@@ -7005,7 +7005,12 @@
     "aka": [
       "vw / vh",
       "dvh",
-      "vh"
+      "vh",
+      "Dynamic Viewport",
+      "동적 뷰포트",
+      "svh",
+      "lvh",
+      "동적 뷰포트 단위"
     ],
     "ref": [
       "MDN · CSS length",
@@ -10098,7 +10103,8 @@
     "short": "요청하는 쪽과 처리해 응답하는 쪽을 나눈 구조",
     "example": "학생 브라우저가 퀴즈 점수를 보내면 학급 서버가 저장하고 순위를 돌려줍니다.",
     "contrast": "P2P는 기기끼리 직접 주고받지만, Client-Server는 중앙 서버를 거칩니다.",
-    "say": "점수 저장 기능을 Client-Server 구조로 분리해 주세요."
+    "say": "점수 저장 기능을 Client-Server 구조로 분리해 주세요.",
+    "seen": "브라우저 화면(클라이언트)과 /api 서버 코드 분리 구조"
   },
   {
     "term": "HTTP",
@@ -10120,12 +10126,13 @@
     "short": "웹에서 요청과 응답을 주고받는 기본 통신 규칙",
     "example": "학급 게시판 앱이 새 글 목록을 불러올 때 서버와 HTTP로 통신합니다.",
     "contrast": "HTTPS는 HTTP에 암호화 계층을 더해 전송 내용을 보호하는 방식입니다.",
-    "say": "로컬 테스트 서버와 HTTP 통신이 잘 되는지 확인해 주세요."
+    "say": "로컬 테스트 서버와 HTTP 통신이 잘 되는지 확인해 주세요.",
+    "seen": "개발 서버 주소 http://localhost:3000과 Network 탭"
   },
   {
     "term": "HTTP Method",
     "ko": "HTTP 메서드",
-    "meaning": "서버에 어떤 작업을 원하는지 명시하는 명령입니다. 주로 조회는 GET, 생성은 POST, 전체 수정은 PUT, 일부 수정은 PATCH, 삭제는 DELETE를 씁니다.",
+    "meaning": "서버에 어떤 동작을 원하는지 알리는 요청 명령입니다. GET은 조회, POST는 생성뿐 아니라 서버에 처리를 맡기는 동작 전반에 쓰고, PUT은 지정한 주소에 자원을 만들거나 전체를 교체하며 PATCH는 일부 수정, DELETE는 삭제에 씁니다. 브라우저 개발자 도구에서는 사전 확인용 OPTIONS와 헤더만 받는 HEAD도 자주 보입니다.",
     "id": "serverapi",
     "aka": [
       "HTTP 동사",
@@ -10139,10 +10146,11 @@
     "sub": "HTTP 기초",
     "star": 5,
     "era": "core",
-    "short": "요청이 조회·생성·수정·삭제 중 무엇인지 적는 동사",
+    "short": "서버에 요청하는 동작의 종류를 지정하는 HTTP 동사",
     "example": "퀴즈 목록을 읽을 때는 GET, 새 문제를 등록할 때는 POST를 사용합니다.",
     "contrast": "Endpoint가 대상 주소를 가리킨다면, HTTP Method는 그 대상에 할 행동을 뜻합니다.",
-    "say": "게시글 수정 API의 HTTP Method를 PATCH로 바꿔 주세요."
+    "say": "게시글 수정 API의 HTTP Method를 PATCH로 바꿔 주세요.",
+    "seen": "Chrome Network 탭의 Method 열(GET·POST·OPTIONS)"
   },
   {
     "term": "Request / Response",
@@ -10168,12 +10176,13 @@
     "short": "클라이언트가 묻고 서버가 답하는 한 쌍의 통신",
     "example": "학생이 출석 버튼을 누르면 요청이 가고 서버가 완료 응답을 보냅니다.",
     "contrast": "WebSocket은 양쪽이 자유롭게 보내지만, Request / Response는 요청 뒤에 응답이 옵니다.",
-    "say": "출석 API의 Request / Response 구조를 JSON으로 통일해 주세요."
+    "say": "출석 API의 Request / Response 구조를 JSON으로 통일해 주세요.",
+    "seen": "Chrome Network 탭의 Headers · Payload · Response 보기"
   },
   {
     "term": "Status Code",
     "ko": "HTTP 상태 코드",
-    "meaning": "서버가 응답에 실어 보내는 3자리 숫자입니다. 2xx는 성공, 3xx는 이동, 4xx는 요청 오류, 5xx는 서버 오류를 나타냅니다.",
+    "meaning": "서버가 응답에 실어 보내는 세 자리 숫자입니다. 1xx는 중간 안내, 2xx는 성공, 3xx는 주소 이동이나 캐시 재사용(304) 같은 추가 조치, 4xx는 요청 오류, 5xx는 서버 오류를 나타냅니다.",
     "id": "serverapi",
     "aka": [
       "상태 코드",
@@ -10191,8 +10200,9 @@
     "era": "core",
     "short": "요청 처리 결과를 세 자리 숫자로 알리는 신호",
     "example": "과제 제출이 성공하면 201, 로그인이 필요하면 401 상태 코드가 돌아옵니다.",
-    "contrast": "응답 본문은 사람용 메시지를 담고, Status Code는 프로그램이 결과를 판별하는 표준 숫자입니다.",
-    "say": "잘못된 입력이 오면 400 Status Code를 반환하게 해 주세요."
+    "contrast": "응답 본문은 비어 있거나 JSON 같은 프로그램용 자료를 담고, Status Code는 처리 결과를 판별하는 표준 숫자입니다.",
+    "say": "잘못된 입력이 오면 400 Status Code를 반환하게 해 주세요.",
+    "seen": "Chrome Network 탭의 Status 열(200·304·404·500)"
   },
   {
     "term": "URL",
@@ -10205,22 +10215,23 @@
       "URI"
     ],
     "ref": [
-      "WHATWG · URL 표준",
-      "https://url.spec.whatwg.org/"
+      "What is a URL? - Learn web development | MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_URL"
     ],
     "group": "백엔드·데이터",
     "sub": "HTTP 기초",
     "star": 5,
     "era": "core",
     "short": "인터넷 자원의 위치와 접근 방법을 적는 주소",
-    "example": "학급 퀴즈의 3번 문제 주소처럼 브라우저 주소창과 API 호출에 쓰입니다.",
-    "contrast": "도메인은 서버의 이름만 가리키지만, URL은 프로토콜과 세부 경로까지 모두 포함합니다.",
-    "say": "API 호출용 기본 URL을 설정 파일로 분리해 주세요."
+    "example": "학급 퀴즈의 3번 문제 주소처럼 브라우저 주소창과 API 호출에 쓰이며, 주소 끝의 #section 같은 조각은 일반 HTTP 요청으로 서버에 전송되지 않습니다.",
+    "contrast": "도메인은 서버 이름만 가리키고, URI는 자원을 식별하는 더 넓은 개념이며, URL은 프로토콜과 세부 경로로 자원의 위치와 접근 방법까지 적습니다.",
+    "say": "API 호출용 기본 URL을 설정 파일로 분리해 주세요.",
+    "seen": "브라우저 주소창과 fetch(\"https://.../api/quiz\") 호출문"
   },
   {
     "term": "401 / 403",
     "ko": "인증·권한 오류 코드(401/403)",
-    "meaning": "401 Unauthorized는 유효한 인증(로그인·API 키)이 없음을, 403 Forbidden은 신원은 확인됐지만 해당 자원 접근 권한이 없음을 알리는 상태 코드입니다.",
+    "meaning": "401 Unauthorized는 요청에 유효한 인증 정보가 없어 서버가 WWW-Authenticate 헤더로 인증 방식을 알리는 응답입니다. 403 Forbidden은 서버가 요청을 이해했지만 처리를 거절한 상태이며, 응답만으로 신원 확인이 끝났다고 단정할 수 없습니다.",
     "id": "serverapi",
     "aka": [
       "Unauthorized",
@@ -10239,15 +10250,16 @@
     "sub": "HTTP 기초",
     "star": 4,
     "era": "core",
-    "short": "로그인 필요(401)와 접근 권한 없음(403)을 뜻하는 HTTP 코드",
+    "short": "유효한 인증 필요(401)와 요청 거절(403)을 뜻하는 HTTP 코드",
     "example": "API 키가 빠지면 401이, 학생 계정으로 교사 관리 페이지에 접근하면 403이 반환됩니다.",
     "contrast": "401은 로그인 정보가 없거나 맞지 않을 때, 403은 서버가 요청을 이해했지만 거절할 때 나옵니다. 403은 권한이 아닌 이유로도 나오므로 로그인 상태만 보고 원인을 단정하지 않습니다.",
-    "say": "API 응답이 401이면 로그인 화면으로, 403이면 권한 없음 안내로 분기해 주세요."
+    "say": "API 응답이 401이면 로그인 화면으로, 403이면 권한 없음 안내로 분기해 주세요.",
+    "seen": "API 호출 실패 콘솔의 401 Unauthorized · 403 Forbidden"
   },
   {
     "term": "404",
     "ko": "404 오류(찾을 수 없음)",
-    "meaning": "클라이언트가 요청한 경로에 해당하는 페이지나 데이터가 서버에 존재하지 않을 때 반환하는 4xx 계열 HTTP 상태 코드입니다.",
+    "meaning": "서버가 요청한 경로의 자원을 찾지 못했거나, 권한이 없는 요청자에게 자원의 존재 여부를 알리지 않으려 할 때 반환하는 4xx 상태 코드입니다.",
     "id": "serverapi",
     "aka": [
       "404 Not Found",
@@ -10262,14 +10274,15 @@
     "star": 4,
     "era": "core",
     "short": "요청한 주소나 자원이 서버에 없다는 상태 코드",
-    "example": "이미 삭제된 알림장 링크를 열거나 API 경로에 오타가 나면 404가 뜹니다.",
+    "example": "삭제된 링크나 경로 오타에서 뜨며, 정적 웹 앱을 배포한 뒤 하위 주소에서 새로고침할 때 호스팅 경로 설정이 빠졌거나 허용되지 않은 계정으로 열었을 때도 404가 나타납니다.",
     "contrast": "500은 서버 코드가 처리하다 실패한 오류입니다. 404는 대상이 없을 때뿐 아니라, 권한이 없는 사람에게 있다는 사실을 숨길 때도 씁니다. 주소가 맞다면 어떤 계정으로 열었는지도 확인합니다.",
-    "say": "존재하지 않는 학급 번호로 요청하면 404 응답을 보내 주세요."
+    "say": "존재하지 않는 학급 번호로 요청하면 404 응답을 보내 주세요.",
+    "seen": "브라우저 Console·Network의 404 Not Found 오류 응답"
   },
   {
     "term": "429 Too Many Requests",
     "ko": "요청 한도 초과 오류(429)",
-    "meaning": "서버의 Rate Limit을 넘겨 요청이 일시 차단됐음을 알리는 HTTP 상태 코드입니다. AI API나 외부 서비스를 연속 호출할 때 흔히 만나며, Retry-After 헤더만큼 쉬었다 재시도합니다.",
+    "meaning": "서버의 호출 속도 제한을 넘어 요청이 일시 차단됐음을 알리는 상태 코드입니다. 응답에 Retry-After 헤더가 포함될 수도 있어 값이 있으면 그 대기 시간을 따르고, 없으면 횟수 상한을 둔 지수 백오프와 지터로 간격을 늘려 재시도합니다.",
     "id": "api",
     "aka": [
       "429 에러",
@@ -10288,7 +10301,8 @@
     "short": "정해진 시간 안에 API 요청을 너무 많이 보냈을 때의 응답 코드",
     "example": "학생 30명이 동시에 AI 피드백 버튼을 눌러 429 Too Many Requests 오류가 뜹니다.",
     "contrast": "500은 서버 내부 장애이고, 429는 호출 횟수 제한에 걸린 클라이언트 측 속도 초과입니다.",
-    "say": "429 Too Many Requests가 오면 2초 기다렸다가 지수 백오프로 재시도해 주세요."
+    "say": "429 Too Many Requests가 오면 Retry-After 헤더가 있을 때 그 시간만큼 기다리고, 없으면 최대 3회까지 지터가 섞인 지수 백오프로 재시도해 주세요.",
+    "seen": "AI API 호출 로그의 HTTP 429 Too Many Requests 오류"
   },
   {
     "term": "500",
@@ -10308,9 +10322,10 @@
     "star": 4,
     "era": "core",
     "short": "서버 코드 실행 중 예상치 못한 오류가 난 상태 코드",
-    "example": "점수 계산 코드에서 0으로 나누기 예외가 나면 서버가 500 오류를 반환합니다.",
-    "contrast": "400대는 요청한 쪽의 실수가 원인이고, 500은 서버 쪽 처리 실패가 원인입니다.",
-    "say": "예기치 못한 예외가 나도 500 오류 원인을 로그에 남겨 주세요."
+    "example": "서버 코드가 비어 있는(null) 값의 속성을 읽다가 처리되지 않은 예외가 나거나 데이터베이스 연결이 끊기면 500 오류가 반환됩니다.",
+    "contrast": "4xx는 잘못된 경로·권한·형식처럼 요청 조건 문제로 응답하는 코드이고, 500은 서버가 예상하지 못한 상황으로 요청을 완료하지 못한 오류입니다. 500이 나면 같은 시각의 요청 번호로 서버 로그를 확인합니다.",
+    "say": "예기치 못한 예외가 나도 500 오류 원인을 로그에 남겨 주세요.",
+    "seen": "호스팅 로그와 응답의 500 Internal Server Error"
   },
   {
     "term": "Header",
@@ -10333,9 +10348,10 @@
     "star": 4,
     "era": "core",
     "short": "요청과 응답에 붙이는 부가 정보(메타데이터)",
-    "example": "API 키를 Authorization 헤더에 담아 AI 서버에 요청을 보냅니다.",
+    "example": "외부 AI 서비스의 비밀 키는 서버에서 Authorization 헤더에 담아 보내고, 브라우저는 자기 서비스 API로만 사용자 인증 헤더를 보냅니다.",
     "contrast": "Header는 전송 규칙과 메타데이터를 담고, Request Body는 실제 전달할 내용물을 담습니다.",
-    "say": "API 요청 Header에 인증 토큰을 자동으로 넣어 주세요."
+    "say": "신뢰하는 우리 API 주소에만 사용자 인증 Header를 붙이고, 오류 화면을 공유할 때 Authorization·Cookie·Set-Cookie 값은 가리게 해 주세요.",
+    "seen": "Chrome Network → Headers의 Request·Response Headers"
   },
   {
     "term": "Path Parameter",
@@ -10357,13 +10373,14 @@
     "era": "core",
     "short": "URL 경로 안에 직접 넣어 특정 대상을 가리키는 값",
     "example": "/quizzes/7 주소에서 7을 Path Parameter로 읽어 7번 퀴즈를 조회합니다.",
-    "contrast": "Path Parameter는 필수 대상 식별에 쓰고, Query String은 선택적 필터와 옵션에 씁니다.",
-    "say": "학생 상세 조회 주소를 Path Parameter로 id를 받게 해 주세요."
+    "contrast": "Path Parameter와 Query String의 차이는 필수 여부가 아니라 주소에서의 위치입니다. 보통 경로는 가리킬 항목을, 쿼리는 조회 조건을 적지만 쿼리에도 필수 항목을 둘 수 있고 경로 번호만 믿지 않고 서버에서 열람 권한을 검사합니다.",
+    "say": "학생 상세 조회 주소에서 Path Parameter로 id를 받되, 서버에서 해당 교사가 열람할 수 있는 항목인지 권한을 확인해 주세요.",
+    "seen": "Express·Next.js 경로 정의의 /quizzes/:id와 [id]"
   },
   {
     "term": "Query String",
     "ko": "쿼리 스트링",
-    "meaning": "URL 끝의 물음표(?) 뒤에 키=값 형태로 붙어 검색어, 정렬 기준, 페이지 번호 같은 선택 옵션을 서버에 전달하는 문자열입니다.",
+    "meaning": "URL의 물음표(?) 뒤부터 해시(#) 앞까지 키=값 형태로 붙어 검색·정렬 조건이나 필수 조회 기준을 서버에 전달하는 문자열입니다. 주소가 방문 기록과 서버 로그에 남을 수 있어 실명·토큰·긴 답안은 넣지 않습니다.",
     "id": "serverapi",
     "aka": [
       "Query Parameter",
@@ -10371,22 +10388,23 @@
       "질의 문자열"
     ],
     "ref": [
-      "WHATWG · URL 표준",
-      "https://url.spec.whatwg.org/"
+      "URI query - URIs | MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Query"
     ],
     "group": "백엔드·데이터",
     "sub": "HTTP 기초",
     "star": 4,
     "era": "core",
     "short": "URL 물음표 뒤에 붙이는 검색·필터용 매개변수",
-    "example": "학생 목록 주소 뒤에 ?grade=5&sort=name을 붙여 5학년만 이름순으로 조회합니다.",
-    "contrast": "Path Parameter는 특정 대상을 지정하고, Query String은 검색·정렬 같은 조건을 붙입니다.",
-    "say": "학생 검색 API가 Query String으로 학년과 반을 받게 해 주세요."
+    "example": "반별 점수 주소 뒤에 필수 학급 번호와 선택 정렬 조건을 붙여 ?classId=5-2&sort=score처럼 조회합니다.",
+    "contrast": "Path Parameter는 경로 칸에 대상을 적고, Query String은 물음표 뒤에 조회 조건을 적습니다. 둘 다 필수 값을 받을 수 있지만 URL 전체가 기록에 남으므로 민감한 정보는 넣지 않습니다.",
+    "say": "학생 검색 API가 Query String으로 학년과 반을 받게 해 주세요.",
+    "seen": "주소창의 ?classId=5-2&sort=score와 URLSearchParams"
   },
   {
     "term": "Request Body",
     "ko": "요청 본문",
-    "meaning": "클라이언트가 서버로 새 데이터를 등록하거나 수정할 때 HTTP 메시지 본문에 JSON이나 폼 형태로 담아 전송하는 내용입니다.",
+    "meaning": "클라이언트가 서버로 데이터를 등록하거나 수정할 때 POST·PUT·PATCH 메시지의 본문에 JSON이나 폼 형태로 담아 보내는 내용입니다. 주소창에 보이지 않아도 개발자 도구와 서버에서 읽을 수 있으므로 HTTPS로 전송합니다.",
     "id": "serverapi",
     "aka": [
       "Payload Body",
@@ -10405,15 +10423,16 @@
     "sub": "HTTP 기초",
     "star": 4,
     "era": "core",
-    "short": "POST·PUT 요청에 실어 보내는 실제 데이터 영역",
-    "example": "학생이 제출한 답안지와 이름을 JSON으로 만들어 Request Body에 보냅니다.",
-    "contrast": "Query String은 주소창 뒤에 노출되지만, Request Body는 메시지 본문에 숨겨 보냅니다.",
-    "say": "퀴즈 제출 요청의 Request Body에 학생 이름과 답안을 넣어 주세요."
+    "short": "POST·PUT·PATCH 요청에 실어 보내는 실제 데이터 영역",
+    "example": "실명 대신 제출 번호와 선택 답안을 JSON으로 묶어 POST나 PATCH 요청의 Request Body로 보냅니다.",
+    "contrast": "Query String은 주소창과 방문 기록에 드러나고, Request Body는 메시지 본문 영역에 실려 전송됩니다. 본문도 개발자 도구에서 그대로 보이므로 암호화는 HTTPS가 맡습니다.",
+    "say": "퀴즈 제출 요청의 Request Body에 학생 실명 대신 제출 번호와 답안만 JSON으로 담아 보내게 해 주세요.",
+    "seen": "fetch()의 body: JSON.stringify(...)와 Payload 탭"
   },
   {
     "term": "Content-Type",
     "ko": "콘텐츠 타입 헤더",
-    "meaning": "요청이나 응답 본문이 JSON인지, HTML인지, 파일인지 수신 측이 올바르게 해석하도록 MIME 타입과 문자 인코딩을 적는 헤더입니다.",
+    "meaning": "요청이나 응답 본문이 JSON인지 HTML인지 파일인지 수신 측이 바르게 해석하도록 미디어 형식(MIME 타입)을 적는 헤더입니다. charset 같은 문자 인코딩은 형식에 따라 선택 사항이며, 실제 본문 형식과 반드시 일치해야 합니다.",
     "id": "serverapi",
     "aka": [
       "컨텐츠 타입",
@@ -10429,13 +10448,14 @@
     "era": "core",
     "short": "전송 본문이 어떤 데이터 형식인지 알리는 HTTP 헤더",
     "example": "JSON 데이터를 보낼 때 Content-Type을 application/json으로 지정합니다.",
-    "contrast": "MIME Type은 형식 이름 자체이고, Content-Type은 그 이름을 싣는 HTTP 헤더입니다.",
-    "say": "파일 다운로드 응답의 Content-Type을 CSV 형식으로 지정해 주세요."
+    "contrast": "MIME Type은 application/json 같은 형식 이름이고, Content-Type은 그 값을 싣는 HTTP 헤더입니다. 브라우저에서 FormData로 파일을 올릴 때는 경계값(boundary)이 자동 생성되도록 Content-Type을 직접 지정하지 않습니다.",
+    "say": "파일 다운로드 응답의 Content-Type을 CSV 형식으로 지정해 주세요.",
+    "seen": "fetch headers의 \"Content-Type\": \"application/json\""
   },
   {
     "term": "Redirect",
     "ko": "리다이렉트(경로 이동)",
-    "meaning": "서버가 301·302 같은 3xx 상태 코드와 Location 헤더를 보내 브라우저가 새 주소로 다시 요청하게 만드는 동작입니다.",
+    "meaning": "서버가 301·302 같은 3xx 상태 코드와 Location 헤더를 보내 클라이언트가 새 주소로 다시 요청하게 만드는 동작입니다. 일반 페이지 탐색에서는 주소창이 바뀌지만, 자바스크립트 fetch()는 기본 설정에서 이동을 내부적으로 따라갈 뿐 현재 페이지 주소를 바꾸지 않습니다.",
     "id": "serverapi",
     "aka": [
       "리디렉션",
@@ -10452,13 +10472,14 @@
     "era": "core",
     "short": "요청한 주소를 다른 주소로 자동 이동시키는 응답",
     "example": "로그인하지 않은 사용자가 교사 페이지에 들어가면 로그인 화면으로 자동 이동합니다.",
-    "contrast": "Redirect는 브라우저 주소를 실제로 바꾸고, Reverse Proxy는 주소를 유지한 채 내부로 전달합니다.",
-    "say": "로그인에 성공하면 대시보드 주소로 Redirect해 주세요."
+    "contrast": "일반 페이지 Redirect는 브라우저 주소창을 새 URL로 옮기지만, API fetch() 응답의 Redirect는 데이터 요청만 따라가므로 화면 주소창이 자동으로 바뀌지 않습니다. Reverse Proxy는 주소를 유지한 채 서버 내부로 전달합니다.",
+    "say": "로그인에 성공하면 대시보드 주소로 Redirect해 주세요.",
+    "seen": "Network 탭의 302 응답과 Location 응답 헤더"
   },
   {
     "term": "Session",
     "ko": "HTTP 세션",
-    "meaning": "요청마다 연결이 끊어지는 HTTP 환경에서 특정 사용자의 로그인 여부나 진행 상태를 서버 쪽에 보관하고 쿠키 ID로 이어 주는 방식입니다.",
+    "meaning": "HTTP는 이전 요청을 스스로 기억하지 않는 무상태 규약이므로, 여러 요청을 같은 사용자의 로그인 상태와 연결해 유지하는 방식입니다. 네트워크 연결 자체는 재사용할 수 있고, 로그인 유지 기간은 서버의 세션 만료 설정과 쿠키 정책에 따라 결정됩니다.",
     "id": "serverapi",
     "aka": [
       "서버 세션",
@@ -10474,14 +10495,15 @@
     "star": 3,
     "era": "core",
     "short": "상태가 없는 HTTP에서 사용자 방문 정보를 유지하는 저장소",
-    "example": "교사가 관리 페이지에 로그인하면 브라우저를 닫기 전까지 세션으로 상태를 유지합니다.",
+    "example": "교사가 관리 페이지에 로그인하면 서버가 발급한 세션 ID 쿠키로 인증을 이어 가고, 정해진 만료 시간이 지나거나 로그아웃하면 세션이 끝납니다.",
     "contrast": "JWT는 정보를 토큰 자체에 담아 검증하고, Session은 상태 정보를 서버 저장소에 둡니다.",
-    "say": "교사 관리 화면의 Session 만료 시간을 2시간으로 설정해 주세요."
+    "say": "교사 관리 화면의 Session 만료 시간을 2시간으로 설정해 주세요.",
+    "seen": "Supabase Auth의 session 객체와 세션 쿠키"
   },
   {
     "term": "HTTP/3",
     "ko": "HTTP 3세대 규약",
-    "meaning": "기존 TCP 대신 UDP 기반의 QUIC 프로토콜 위에서 동작해 연결 설정이 빠르고 패킷 손실 시 전체 지연을 막아 주는 최신 HTTP 버전입니다.",
+    "meaning": "TCP 대신 UDP 기반의 QUIC 전송 규약 위에서 동작하는 HTTP 표준입니다. 한 스트림에서 패킷 손실이 생겨도 다른 독립 스트림이 함께 멈추는 지연 전파를 줄여 줍니다.",
     "id": "",
     "aka": [
       "QUIC 기반 HTTP"
@@ -10495,14 +10517,15 @@
     "star": 2,
     "era": "trend",
     "short": "QUIC 기반으로 연결 지연을 줄인 최신 HTTP 표준",
-    "example": "학교 와이파이처럼 불안정한 무선 망에서도 이미지와 API 응답이 덜 끊깁니다.",
-    "contrast": "HTTP/2는 TCP 위에서 한 패킷이 밀리면 전체가 멈추지만, HTTP/3는 스트림별로 독립 전송합니다.",
-    "say": "CDN 설정에서 HTTP/3 지원이 켜져 있는지 확인해 주세요."
+    "example": "학교망에서 UDP가 차단돼 있으면 브라우저가 자동으로 HTTP/2로 내려가므로 Chrome Network 탭의 Protocol 열에서 h3 적용 여부를 확인합니다.",
+    "contrast": "HTTP/2는 하나의 TCP 연결을 공유해 패킷 손실 시 다른 스트림까지 순서를 기다릴 수 있지만, HTTP/3는 QUIC 위에서 스트림을 독립적으로 처리합니다.",
+    "say": "CDN 설정에서 HTTP/3 지원이 켜져 있는지 확인해 주세요.",
+    "seen": "Chrome Network 탭 Protocol 열의 h3 표시"
   },
   {
     "term": "MIME Type",
     "ko": "파일 형식 응답 표식",
-    "meaning": "웹 서버가 파일을 내려 보낼 때 이 파일이 HTML인지, 자바스크립트인지, WebAssembly(.wasm)인지 브라우저에 알려 주는 표준 형식 표식(Content-Type)입니다. 이 표식이 잘못 붙으면 파일이 정상 업로드돼도 브라우저가 보안상 실행을 거부합니다.",
+    "meaning": "text/css, application/json, application/wasm처럼 파일이나 바이트 묶음의 형식을 나타내는 표준 미디어 유형 이름입니다. 서버가 이 값을 Content-Type 응답 헤더에 실어 보내며, 형식이 틀리면 브라우저가 스크립트나 모듈 실행을 거부합니다.",
     "id": "deploy",
     "aka": [
       "Multipurpose Internet Mail Extensions",
@@ -10519,14 +10542,15 @@
     "star": 2,
     "era": "core",
     "short": "서버가 내려 보내는 파일의 종류를 브라우저에 알리는 표식",
-    "example": "서버가 .wasm 파일을 application/octet-stream이 아닌 application/wasm으로 응답하도록 맞추자 Godot 웹 게임 로딩 오류가 사라집니다.",
-    "contrast": "파일 이름 확장자(.js, .wasm)만 맞는다고 브라우저가 믿어 주지 않으며, 특히 ES 모듈과 WebAssembly는 서버의 정확한 MIME Type 헤더가 일치해야 실행됩니다.",
-    "say": "WASM 파일이 실행되도록 서버의 MIME Type 설정을 확인해 주세요."
+    "example": "WebAssembly.instantiateStreaming()으로 Godot 웹 빌드를 읽을 때 서버가 .wasm 파일을 application/wasm으로 응답하게 맞추자 로딩 오류가 해결됩니다.",
+    "contrast": "MIME Type은 형식 이름 값이고, Content-Type은 그 값을 전달하는 HTTP 헤더 이름입니다. 브라우저는 파일 확장자보다 서버의 MIME Type 응답을 기준으로 처리하므로 ES 모듈과 스트리밍 WebAssembly는 정확한 형식 지정이 필요합니다.",
+    "say": "WASM 파일이 실행되도록 서버의 MIME Type 설정을 확인해 주세요.",
+    "seen": "콘솔 오류 \"MIME type ('text/html') is not executable\""
   },
   {
     "term": "API",
     "ko": "요청·응답 인터페이스",
-    "meaning": "게임 화면과 서버, 또는 두 프로그램이 정해진 주소와 형식으로 데이터를 주고받도록 약속한 창구입니다. API를 거치면 비밀 키를 브라우저에 노출하지 않고 점수를 검증하거나 순위표를 받아 올 수 있습니다.",
+    "meaning": "화면과 서버, 또는 두 프로그램이 정해진 주소와 형식으로 데이터를 주고받도록 약속한 창구입니다. 외부 AI 호출을 서버 API 안에서 실행하면 비밀 키를 브라우저에 노출하지 않을 수 있고, 클라이언트가 보낸 점수와 권한도 서버에서 검증합니다.",
     "id": "serverapi",
     "aka": [
       "Application Programming Interface",
@@ -10544,13 +10568,14 @@
     "era": "core",
     "short": "프로그램끼리 정해진 형식으로 데이터를 주고받는 창구",
     "example": "게임이 끝나면 브라우저가 /api/scores 주소로 학급 코드와 점수를 보내고, 서버가 저장 뒤 상위 10명 목록을 돌려줍니다.",
-    "contrast": "프런트엔드에서 데이터베이스나 유료 AI 서비스의 비밀 키를 직접 호출하면 누구나 개발자 도구에서 키를 복사할 수 있어 반드시 서버 API를 거쳐야 합니다.",
-    "say": "퀴즈 점수를 저장하고 불러오는 API 경로 두 개를 만들어 주세요."
+    "contrast": "브라우저에서 유료 AI 비밀 키로 직접 호출하면 개발자 도구에서 키가 노출됩니다. 비밀 키 호출과 점수·권한 검증은 모두 서버 API에서 처리해야 합니다.",
+    "say": "퀴즈 점수를 저장하고 불러오는 API 경로 두 개를 만들어 주세요.",
+    "seen": "코드의 fetch(\"/api/scores\")와 외부 서비스 API 문서"
   },
   {
     "term": "API Key",
     "ko": "API 키",
-    "meaning": "서비스 제공자가 발급하는 고유 문자열로, 요청이 허가된 앱에서 왔는지 확인하고 호출 횟수나 요금을 계산할 때 사용합니다.",
+    "meaning": "서비스 제공자가 발급해 어떤 앱이나 프로젝트의 요청인지 식별하고 권한·사용량을 관리하는 문자열입니다. 브라우저에 두어도 되는 공개 식별 키와 서버에만 숨겨야 하는 비밀 키를 반드시 구분해서 다룹니다.",
     "id": "api",
     "aka": [
       "API 토큰",
@@ -10564,10 +10589,11 @@
     "sub": "API 설계",
     "star": 5,
     "era": "core",
-    "short": "외부 API 호출 권한과 사용량을 식별하는 비밀 문자열",
+    "short": "외부 API 호출 프로젝트나 권한을 식별하는 문자열 키",
     "example": "날씨나 AI 모델 API를 부를 때 발급받은 API Key를 서버 환경 변수에 넣어 둡니다.",
-    "contrast": "API Key는 앱·계정 단위의 호출 식별자이고, OAuth는 개별 사용자 권한을 위임받는 절차입니다.",
-    "say": "API Key가 브라우저 코드에 노출되지 않게 서버에서 호출해 주세요."
+    "contrast": "Supabase의 publishable key(옛 anon key)와 Firebase 웹 설정의 apiKey는 화면 코드에 넣어도 되는 공개 식별 키이며 권한 통제는 RLS·보안 규칙이 맡습니다. 반면 AI 서비스 API 키, Supabase secret key(옛 service_role key), Firebase Admin 키는 서버에서만 써야 하는 비밀값입니다.",
+    "say": "API Key가 브라우저 코드에 노출되지 않게 서버에서 호출해 주세요.",
+    "seen": "AI·클라우드 콘솔의 API Keys 화면과 .env 설정"
   },
   {
     "term": "CRUD",
@@ -10589,7 +10615,8 @@
     "short": "데이터를 생성·조회·수정·삭제하는 네 가지 기본 기능",
     "example": "학급 단어장 앱에서 단어를 추가하고 보고 고치고 지우는 기능이 CRUD입니다.",
     "contrast": "REST는 API를 설계하는 스타일이고, CRUD는 데이터가 거치는 네 가지 기본 작업입니다.",
-    "say": "알림장 테이블에 대한 CRUD API를 한 세트로 만들어 주세요."
+    "say": "알림장 테이블에 대한 CRUD API를 한 세트로 만들어 주세요.",
+    "seen": "AI 설계안의 \"게시글 CRUD API(조회·생성·수정·삭제)\""
   },
   {
     "term": "Endpoint",
@@ -10614,7 +10641,8 @@
     "short": "API 기능을 호출할 수 있도록 열어 둔 구체적 URL",
     "example": "POST /api/scores처럼 게임 점수를 저장하는 주소 하나하나가 엔드포인트입니다.",
     "contrast": "API가 서비스 전체의 창구 묶음이라면, Endpoint는 그 안의 개별 창구 주소입니다.",
-    "say": "학급 공지사항을 등록하는 새 Endpoint를 만들어 주세요."
+    "say": "학급 공지사항을 등록하는 새 Endpoint를 만들어 주세요.",
+    "seen": "API 문서의 POST /api/scores 경로와 호출 오류 주소"
   },
   {
     "term": "Pagination",
@@ -10636,12 +10664,13 @@
     "short": "많은 목록 데이터를 일정 개수씩 끊어 내려 주는 기법",
     "example": "게시판 글이 500개일 때 한 화면에 20개씩 나눠 다음 페이지 버튼으로 불러옵니다.",
     "contrast": "오프셋 방식은 앞에서 몇 건을 건너뛸지 정하고, 커서 방식은 마지막으로 본 항목 다음부터 읽습니다. 작성 시각이 같은 글이 있으면 순서가 뒤바뀌므로 ID까지 정렬 기준에 넣습니다.",
-    "say": "게시글 목록 API에 한 번에 20개씩 주는 Pagination을 넣어 주세요."
+    "say": "게시글 목록 API에 한 번에 20개씩 주는 Pagination을 넣어 주세요.",
+    "seen": "목록 API의 ?page=2&limit=20과 cursor 매개변수"
   },
   {
     "term": "REST",
     "ko": "레스트 API 방식",
-    "meaning": "웹 주소(URL)로 다룰 대상을 가리키고 GET(조회)·POST(생성)·PUT(수정)·DELETE(삭제) 같은 HTTP 동작으로 요청을 정리하는 가장 보편적인 서버 API 설계 규약입니다. 구조가 예측 가능해 프런트엔드와 서버가 매끄럽게 연결됩니다.",
+    "meaning": "자원을 URL로 식별하고 표준 HTTP 메서드와 상태 코드 등 통일된 인터페이스로 상호작용하는 API 설계 방식입니다. 규칙이 일관돼 클라이언트와 서버를 독립적으로 발전시키기 좋습니다.",
     "id": "serverapi",
     "aka": [
       "Representational State Transfer",
@@ -10660,8 +10689,9 @@
     "era": "core",
     "short": "URL과 HTTP 메서드로 자원을 다루는 표준 API 방식",
     "example": "GET /api/classes/3/scores로 3반 점수를 조회하고, POST /api/classes/3/scores로 새 학생 점수를 제출합니다.",
-    "contrast": "요청할 때만 응답을 돌려주는 단방향 구조이므로, 1초에 10번씩 캐릭터 위치를 주고받는 실시간 대전에는 REST 반복 호출 대신 WebSocket을 써야 합니다.",
-    "say": "할 일 목록의 조회·추가·삭제를 REST API 규칙에 맞춰 설계해 주세요."
+    "contrast": "REST는 클라이언트가 필요할 때 자원을 요청하고 응답을 받는 구조이고, WebSocket은 연결을 유지한 채 서버가 변경을 즉시 밀어 줄 수 있는 양방향 통로입니다.",
+    "say": "할 일 목록의 조회·추가·삭제를 REST API 규칙에 맞춰 설계해 주세요.",
+    "seen": "Supabase의 REST API(PostgREST) 주소와 API 문서 표기"
   },
   {
     "term": "SDK",
@@ -10684,7 +10714,8 @@
     "short": "특정 서비스나 API를 쉽게 쓰도록 묶어 둔 도구 모음",
     "example": "Supabase나 OpenAI의 공식 SDK를 설치해 짧은 코드로 데이터베이스와 AI를 호출합니다.",
     "contrast": "API는 서버가 열어 둔 통신 규격이고, SDK는 그 API를 편하게 부르도록 감싼 코드 도구입니다.",
-    "say": "직접 fetch를 쓰지 말고 공식 SDK로 AI 호출 코드를 바꿔 주세요."
+    "say": "직접 fetch를 쓰지 말고 공식 SDK로 AI 호출 코드를 바꿔 주세요.",
+    "seen": "설치 명령의 @supabase/supabase-js · openai 공식 SDK"
   },
   {
     "term": "Webhook",
@@ -10704,14 +10735,15 @@
     "star": 4,
     "era": "core",
     "short": "특정 사건이 생기면 외부 서비스가 내 서버로 보내는 요청",
-    "example": "구글 폼에 과제가 제출되면 Webhook이 학급 서버로 알림 데이터를 바로 보냅니다.",
+    "example": "Supabase Database Webhooks를 걸어 두면 점수 테이블에 INSERT·UPDATE·DELETE가 일어날 때 Edge Function이나 외부 URL이 비동기로 호출됩니다.",
     "contrast": "Polling은 내가 계속 물어보는 방식이고, Webhook은 사건이 날 때 상대가 알려 주는 방식입니다.",
-    "say": "결제 완료 Webhook을 받아 수강 상태를 갱신하는 주소를 만들어 주세요."
+    "say": "외부 서비스의 Webhook을 받는 엔드포인트를 만들고, 서명 비밀키 검증과 같은 이벤트 중복 처리 방지를 함께 넣어 주세요.",
+    "seen": "Supabase Database → Webhooks와 GitHub Webhooks 메뉴"
   },
   {
     "term": "Backoff / Retry",
     "ko": "지연 재시도(백오프와 리트라이)",
-    "meaning": "일시적인 네트워크 끊김이나 서버 혼잡으로 요청이 실패했을 때 1초, 2초, 4초처럼 대기 시간을 늘려 가며 안전하게 재요청하는 기법입니다.",
+    "meaning": "Retry는 일시적인 네트워크 끊김이나 429·503 같은 일시 장애 요청을 다시 보내는 동작이고, Backoff는 재시도 간격을 점점 늘리는 방식입니다. 최대 횟수와 대기 상한을 두고 무작위 지연(지터)을 섞어야 여러 기기가 동시에 몰리지 않으며, 저장 요청은 중복 처리 방지(멱등성)도 챙겨야 합니다.",
     "id": "api",
     "aka": [
       "Exponential Backoff",
@@ -10730,14 +10762,15 @@
     "star": 3,
     "era": "core",
     "short": "실패한 요청을 간격을 점점 늘리며 다시 시도하는 전략",
-    "example": "외부 AI API가 일시적으로 429 오류를 내면 지수 백오프로 3번까지 다시 시도합니다.",
+    "example": "반 학생 30명이 동시에 호출해 429나 일시 장애가 나면 Retry-After를 먼저 확인하고, 없을 때 지터를 섞은 지수 백오프로 최대 3회만 재시도합니다.",
     "contrast": "단순 재시도는 실패 직후 몰려 서버를 더 괴롭히고, Backoff / Retry는 간격을 넓혀 부담을 줄입니다.",
-    "say": "외부 API 호출이 실패하면 최대 3회 Backoff / Retry를 적용해 주세요."
+    "say": "일시 장애(네트워크 오류·429·503)에서만 Retry-After와 지터를 반영한 Backoff / Retry를 최대 3회 적용하고, 저장 요청은 중복 기록되지 않게 해 주세요.",
+    "seen": "API 호출 코드의 retry · exponential backoff · jitter"
   },
   {
     "term": "GraphQL",
     "ko": "그래프큐엘",
-    "meaning": "단일 엔드포인트에 원하는 데이터 구조를 질의문으로 보내면 서버가 정확히 그 항목만 채워 돌려주는 API 규격입니다.",
+    "meaning": "단일 엔드포인트에 필요한 필드를 질의문으로 보내 원하는 구조로 응답을 받는 API 질의 언어입니다. HTTP 200 응답이라도 일부 데이터와 함께 errors 배열이 올 수 있어 응답 오류를 함께 확인해야 합니다.",
     "id": "serverapi",
     "aka": [
       "GQL",
@@ -10754,12 +10787,13 @@
     "short": "클라이언트가 필요한 항목만 골라 요청하는 API 질의 언어",
     "example": "학생 프로필 카드에 이름과 배지만 필요할 때 GraphQL로 두 필드만 골라 받아 옵니다.",
     "contrast": "REST는 주소마다 정해진 데이터를 주지만, GraphQL은 클라이언트가 받을 필드를 직접 고릅니다.",
-    "say": "학생 정보 조회를 필요한 필드만 받는 GraphQL 쿼리로 작성해 주세요."
+    "say": "학생 카드에 필요한 필드만 받는 GraphQL 쿼리를 만들고, 서버 리졸버의 필드별 권한 검사와 응답 errors 배열 처리를 함께 넣어 주세요.",
+    "seen": "GitHub·Shopify API 문서의 GraphQL query와 /graphql"
   },
   {
     "term": "OpenAPI",
     "ko": "오픈API 명세",
-    "meaning": "API의 모든 엔드포인트, 요청 형식, 응답 구조를 YAML이나 JSON으로 기록해 자동 문서화와 테스트 도구 생성을 돕는 표준입니다.",
+    "meaning": "HTTP API의 엔드포인트, 매개변수, 요청·응답 구조를 JSON이나 YAML로 기술하는 표준 명세입니다. 이 명세 파일을 바탕으로 별도 도구가 대화형 문서 화면이나 클라이언트 코드를 생성합니다.",
     "id": "serverapi",
     "aka": [
       "OpenAPI Specification",
@@ -10767,8 +10801,8 @@
       "스웨거"
     ],
     "ref": [
-      "OpenAPI Initiative",
-      "https://www.openapis.org/"
+      "OpenAPI Specification (영어)",
+      "https://spec.openapis.org/oas/latest.html"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10776,8 +10810,9 @@
     "era": "core",
     "short": "REST API의 주소와 입출력 형식을 적는 표준 문서 규격",
     "example": "FastAPI로 서버를 만들면 OpenAPI 명세가 자동 생성되어 웹 화면에서 바로 시험합니다.",
-    "contrast": "OpenAPI는 API 설명서 표준 규격이고, Swagger UI는 그 문서를 화면에 띄우는 도구입니다.",
-    "say": "지금 만든 백엔드 API의 OpenAPI 명세 파일을 생성해 주세요."
+    "contrast": "OpenAPI(옛 Swagger 명세)는 API를 적는 표준 파일 규격이고, Swagger UI나 코드 생성기는 그 명세를 읽어 화면을 띄우거나 호출 코드를 만드는 별도 도구입니다.",
+    "say": "지금 만든 백엔드 API의 OpenAPI 명세 파일을 생성해 주세요.",
+    "seen": "FastAPI의 /openapi.json 경로와 /docs(Swagger UI)"
   },
   {
     "term": "Throttling",
@@ -10799,7 +10834,8 @@
     "short": "과도한 요청을 늦추거나 조절해 서버 과부하를 막는 기법",
     "example": "학생 30명이 동시에 AI 채점 버튼을 눌러도 API 한도를 넘지 않게 요청 속도를 조절합니다.",
     "contrast": "Rate Limit은 허용 횟수 상한선 자체이고, Throttling은 그 한도에 맞춰 속도를 제어하는 동작입니다.",
-    "say": "AI 요약 API에 사용자당 분당 5회로 Throttling을 걸어 주세요."
+    "say": "AI 요약 API에 사용자당 분당 5회로 Throttling을 걸어 주세요.",
+    "seen": "API 미들웨어와 게이트웨이의 throttle 속도 제한 설정"
   },
   {
     "term": "tRPC",
@@ -10821,7 +10857,8 @@
     "short": "TypeScript 서버와 프런트의 타입을 자동 공유하는 RPC 도구",
     "example": "Next.js 학급 앱에서 서버 함수 인자를 바꾸면 프런트 호출부에 즉시 타입 오류가 뜹니다.",
     "contrast": "OpenAPI는 명세 파일로 타입을 생성하지만, tRPC는 TypeScript 타입 자체를 바로 공유합니다.",
-    "say": "퀴즈 저장 API를 프런트와 타입이 연동되는 tRPC 프로시저로 만들어 주세요."
+    "say": "퀴즈 저장 API를 프런트와 타입이 연동되는 tRPC 프로시저로 만들어 주세요.",
+    "seen": "Next.js 풀스택 코드의 trpc.quiz.save.useMutation()"
   },
   {
     "term": "API Versioning",
@@ -10844,12 +10881,13 @@
     "short": "기존 앱이 깨지지 않게 API 변경을 버전별로 나누는 방식",
     "example": "앱 업데이트를 안 한 태블릿은 v1을 쓰고, 새 앱은 바뀐 v2 응답을 받도록 나눕니다.",
     "contrast": "단순 수정은 기존 호출을 깨뜨릴 수 있지만, API Versioning은 구버전 호환을 유지합니다.",
-    "say": "기존 앱이 멈추지 않게 경로에 v1을 붙이는 API Versioning을 넣어 주세요."
+    "say": "기존 앱이 멈추지 않게 경로에 v1을 붙이는 API Versioning을 넣어 주세요.",
+    "seen": "외부 API 주소의 /v1/responses · /rest/v1/ 경로 표기"
   },
   {
     "term": "gRPC",
     "ko": "지알피씨(고속 원격 호출)",
-    "meaning": "구글이 만든 고성능 RPC 시스템으로, 이진 직렬화와 HTTP/2 스트리밍을 사용해 서버 간 통신 속도와 데이터 효율을 높입니다.",
+    "meaning": "Protocol Buffers 스키마와 HTTP/2 기반으로 서버 간 원격 함수를 호출하는 RPC 프레임워크입니다. 일반 브라우저에서는 바로 호출하기 어려워 gRPC-Web과 프록시 같은 호환 경로가 필요합니다.",
     "id": "serverapi",
     "aka": [
       "gRPC Remote Procedure Calls",
@@ -10864,14 +10902,15 @@
     "star": 2,
     "era": "core",
     "short": "HTTP/2와 이진 형식으로 빠르게 통신하는 RPC 프레임워크",
-    "example": "게임 매칭 서버와 랭킹 서버가 초당 수천 건의 데이터를 gRPC로 빠르게 주고받습니다.",
-    "contrast": "REST는 사람이 읽기 쉬운 텍스트 기반이고, gRPC는 기계 처리에 최적화된 이진 통신입니다.",
-    "say": "내부 점수 집계 서버 간 통신을 gRPC 서비스 정의로 바꿔 주세요."
+    "example": "Firebase Admin이나 Google Cloud 서버 SDK가 내부적으로 gRPC를 쓰기 때문에, 네트워크 장애 시 로그에 @grpc/grpc-js 상태 코드가 찍힙니다.",
+    "contrast": "REST는 HTTP 위에서 JSON뿐 아니라 이진 자료도 주고받을 수 있어 텍스트 전용이 아닙니다. gRPC는 인터페이스 정의 파일로 통신 규약을 엄격히 맞추며 브라우저 연결에는 gRPC-Web 호환 설정을 확인합니다.",
+    "say": "Firebase 서버 SDK에서 난 gRPC 오류 코드의 원인을 찾고, 브라우저 코드에 서버용 gRPC 패키지가 섞이지 않게 분리해 주세요.",
+    "seen": "Firebase Admin·Google Cloud SDK 오류의 @grpc/grpc-js"
   },
   {
     "term": "Idempotency",
     "ko": "멱등성(중복 방지)",
-    "meaning": "같은 요청을 네트워크 지연 때문에 두 번, 세 번 다시 보내더라도 결과가 처음 한 번 처리한 것과 똑같이 유지되는 성질입니다. 학생이 느린 와이파이에서 제출 버튼을 연타해도 점수가 두 번 합산되지 않게 막아 줍니다.",
+    "meaning": "같은 요청을 여러 번 보내더라도 의도한 서버 측 상태 변화가 한 번 처리한 것과 같게 유지되는 성질입니다. 매번 돌아오는 응답 코드나 본문은 달라질 수 있으며, 중복 검사와 점수 반영을 한 작업으로 묶어야 안전합니다.",
     "id": "hono",
     "aka": [
       "Idempotent",
@@ -10889,8 +10928,9 @@
     "era": "core",
     "short": "같은 요청을 여러 번 보내도 결과가 한 번과 같은 성질",
     "example": "매 판마다 고유 번호(round_id)를 붙여 점수를 제출하고 서버가 이미 기록된 번호는 무시하도록 짜면 제출을 세 번 눌러도 1건만 저장됩니다.",
-    "contrast": "제출 버튼을 잠그는 것만으로는 새로고침이나 재전송을 막지 못합니다. 요청마다 고유 번호를 붙이고, 서버가 같은 번호를 다시 받으면 처음 결과를 돌려주게 합니다.",
-    "say": "제출 버튼을 연타해도 중복 저장되지 않게 Idempotency 키를 넣어 주세요."
+    "contrast": "버튼 비활성화만으로는 새로고침이나 네트워크 재전송을 막지 못합니다. DB 고유 키 제약이나 요청별 멱등 키와 처리 결과 보관처럼 서버 측 기록으로 중복 실행을 막아야 하며, 응답 코드는 첫 호출과 재시도에서 다를 수 있습니다.",
+    "say": "제출 버튼을 연타해도 중복 저장되지 않게 Idempotency 키를 넣어 주세요.",
+    "seen": "결제·API 문서의 Idempotency-Key 헤더와 중복 제출 방지"
   },
   {
     "term": "RPC",
@@ -10902,8 +10942,8 @@
       "원격 함수 호출"
     ],
     "ref": [
-      "위키백과 · Remote procedure call",
-      "https://en.wikipedia.org/wiki/Remote_procedure_call"
+      "RPC vs REST - Difference Between API Architectures - AWS (영어)",
+      "https://aws.amazon.com/compare/the-difference-between-rpc-and-rest/"
     ],
     "group": "백엔드·데이터",
     "sub": "API 설계",
@@ -10912,7 +10952,8 @@
     "short": "다른 서버의 함수를 내 코드의 함수처럼 호출하는 통신 방식",
     "example": "게임 클라이언트가 자원 주소 대신 submitScore(score) 같은 원격 함수를 바로 실행합니다.",
     "contrast": "REST는 자원(명사) 중심 설계이고, RPC는 실행할 동작(동사·함수) 중심 설계입니다.",
-    "say": "복잡한 채점 동작은 REST 대신 RPC 스타일 엔드포인트로 설계해 주세요."
+    "say": "복잡한 채점 동작은 REST 대신 RPC 스타일 엔드포인트로 설계해 주세요.",
+    "seen": "Supabase 코드의 supabase.rpc(\"add_score\") 호출"
   },
   {
     "term": "API Routing",
@@ -10934,7 +10975,8 @@
     "short": "요청 URL과 메서드에 맞춰 알맞은 처리 함수를 연결하는 일",
     "example": "/quiz 요청은 퀴즈 함수로, /attendance 요청은 출석 함수로 나눠 연결합니다.",
     "contrast": "프런트엔드 라우팅은 화면 전환을 맡고, 서버 Routing은 데이터 처리 엔드포인트를 연결합니다.",
-    "say": "학생과 교사 API Routing 파일을 기능별로 분리해 주세요."
+    "say": "학생과 교사 API Routing 파일을 기능별로 분리해 주세요.",
+    "seen": "Express·Hono의 app.get(\"/api/scores\", ...) 경로 등록"
   },
   {
     "term": "Backend Framework",
@@ -10956,12 +10998,13 @@
     "short": "라우팅·미들웨어 등 서버 제작 기본 뼈대를 제공하는 도구",
     "example": "JavaScript는 Hono·Express, Python은 FastAPI 같은 백엔드 프레임워크로 API를 만듭니다.",
     "contrast": "라이브러리는 필요한 부품만 골라 쓰고, Backend Framework는 서버 전체의 구조와 흐름을 제공합니다.",
-    "say": "가벼운 학급 API 서버에 맞는 Backend Framework로 Hono를 적용해 주세요."
+    "say": "가벼운 학급 API 서버에 맞는 Backend Framework로 Hono를 적용해 주세요.",
+    "seen": "AI 기술 스택 제안의 Express · Hono · FastAPI 선택지"
   },
   {
     "term": "Cron Job",
     "ko": "크론 작업(예약 실행)",
-    "meaning": "매일 오전 8시, 매주 월요일처럼 시간 표현식에 맞춰 서버가 사람 개입 없이 반복 작업을 자동으로 수행하도록 걸어 두는 스케줄러입니다.",
+    "meaning": "정해진 시각이나 주기마다 크론 표현식에 맞춰 서버가 반복 작업을 자동 실행하는 예약 기능입니다. Supabase pg_cron과 Cloudflare Cron Triggers는 모두 UTC 기준이라 한국 시각(UTC+9)보다 9시간 앞당겨 적어야 하며, 실패 후 재실행 시 중복 처리가 생기지 않게 설계합니다.",
     "id": "",
     "aka": [
       "스케줄 작업",
@@ -10977,31 +11020,33 @@
     "star": 4,
     "era": "core",
     "short": "정해진 시각이나 주기마다 자동으로 실행되는 예약 작업",
-    "example": "매일 아침 8시에 오늘의 학급 일정 알림을 자동으로 보내는 데 Cron Job을 씁니다.",
+    "example": "한국 시각 매일 오전 8시에 알림을 보내려면 UTC 기준 전날 23시(0 23 * * *)로 Supabase pg_cron이나 Cloudflare Cron Trigger를 설정합니다.",
     "contrast": "Webhook은 외부 사건이 날 때 실행되고, Cron Job은 정해진 시계 일정에 따라 실행됩니다.",
-    "say": "매일 밤 자정에 출석 통계를 정리하는 Cron Job을 설정해 주세요."
+    "say": "한국 시각(UTC+9) 매일 자정에 출석 통계를 정리하는 Cron Job을 UTC 기준으로 설정하고, 같은 날짜가 두 번 집계되지 않게 중복 방지까지 넣어 주세요.",
+    "seen": "Cloudflare Cron Triggers·Supabase pg_cron의 0 23 * * *"
   },
   {
     "term": "Express",
     "ko": "익스프레스",
-    "meaning": "라우팅과 미들웨어 파이프라인을 간결하게 구성해 REST API와 웹 서버를 빠르게 만들 수 있는 Node.js 프레임워크입니다. 생태계와 예제 자료가 방대합니다.",
+    "meaning": "경로별 요청 처리기와 공통 미들웨어 함수를 순서대로 등록해 HTTP API와 웹 서버를 구성하는 경량 Node.js 프레임워크입니다.",
     "id": "express",
     "aka": [
       "Express.js",
       "익스프레스 서버"
     ],
     "ref": [
-      "Express 공식 문서",
-      "https://expressjs.com/"
+      "Hello world example · Express.js (영어)",
+      "https://expressjs.com/en/starter/hello-world.html"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
     "star": 4,
     "era": "core",
-    "short": "Node.js에서 가장 널리 쓰이는 경량 웹 서버 프레임워크",
-    "example": "학생 퀴즈 점수를 받아 DB에 저장하는 Node.js API 서버를 Express로 작성합니다.",
+    "short": "라우팅과 미들웨어로 구성하는 경량 Node.js 웹 프레임워크",
+    "example": "Express에서 express.json() 공통 미들웨어를 등록하고 /api/scores 경로의 GET·POST 처리 함수를 연결합니다.",
     "contrast": "NestJS는 엄격한 모듈 구조를 강제하고, Express는 최소 기능만 제공해 자유롭게 조합합니다.",
-    "say": "Express로 /api/scores GET과 POST 엔드포인트를 만들어 주세요."
+    "say": "Express로 /api/scores GET과 POST 엔드포인트를 만들어 주세요.",
+    "seen": "Node.js 서버의 import express from \"express\"와 app.get()"
   },
   {
     "term": "FastAPI",
@@ -11012,8 +11057,8 @@
       "파이썬 FastAPI"
     ],
     "ref": [
-      "FastAPI 공식 문서",
-      "https://fastapi.tiangolo.com/"
+      "Features - FastAPI (영어)",
+      "https://fastapi.tiangolo.com/features/"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -11022,7 +11067,8 @@
     "short": "타입 힌트로 검증과 문서를 자동화하는 Python API 프레임워크",
     "example": "Python AI 모델을 웹 앱과 연결하는 백엔드 서버를 FastAPI로 빠르게 띄웁니다.",
     "contrast": "Django는 관리자 페이지·ORM까지 모두 내장하고, FastAPI는 빠르고 간결한 API 서버에 집중합니다.",
-    "say": "FastAPI로 학생 답안을 JSON으로 받아 채점 결과를 돌려주는 엔드포인트를 만들어 주세요."
+    "say": "FastAPI로 학생 답안을 JSON으로 받아 채점 결과를 돌려주는 엔드포인트를 만들어 주세요.",
+    "seen": "Python 서버의 from fastapi import FastAPI와 /docs 화면"
   },
   {
     "term": "Middleware",
@@ -11045,12 +11091,13 @@
     "short": "요청이 본 기능에 닿기 전후에 거쳐 가는 공통 처리 계층",
     "example": "모든 교사 전용 API 앞에 로그인 확인 미들웨어를 두어 권한 없는 요청을 막습니다.",
     "contrast": "Controller는 특정 주소의 핵심 기능을 맡고, Middleware는 여러 주소의 공통 전처리를 맡습니다.",
-    "say": "모든 API 요청 시간을 기록하는 로깅 Middleware를 추가해 주세요."
+    "say": "모든 API 요청 시간을 기록하는 로깅 Middleware를 추가해 주세요.",
+    "seen": "Next.js의 middleware.ts와 Express의 app.use() 함수"
   },
   {
     "term": "Serverless",
     "ko": "서버리스 구조",
-    "meaning": "개발자가 서버 설치·확장·패치를 맡지 않고 코드만 올리면, 클라우드가 요청량에 따라 자동으로 실행하고 대기 중에는 자원을 줄이는 모델입니다.",
+    "meaning": "서버 설치·패치·확장 같은 인프라 운영을 클라우드 제공자에게 맡기고 코드만 올려 실행하는 모델입니다. 요청량에 따라 자원을 조절하지만 최소 인스턴스, 호출 횟수, 전송량 같은 과금 조건을 함께 확인해야 합니다.",
     "id": "faas",
     "aka": [
       "서버리스 아키텍처",
@@ -11064,10 +11111,11 @@
     "sub": "서버 구조",
     "star": 4,
     "era": "core",
-    "short": "서버 컴퓨터를 직접 관리하지 않고 실행한 만큼만 쓰는 방식",
+    "short": "서버 설치와 운영을 클라우드에 맡기고 코드만 배포하는 방식",
     "example": "평소엔 요청이 거의 없다가 수업 시간에만 몰리는 학급 퀴즈 백엔드를 서버리스로 올립니다.",
     "contrast": "FaaS는 함수 실행 형태 자체를 뜻하고, Serverless는 DB·스토리지까지 포함한 무관리 운영 패러다임입니다.",
-    "say": "수업 시간에만 트래픽이 몰리니 Serverless 구조로 백엔드를 설계해 주세요."
+    "say": "수업 시간에만 트래픽이 몰리니 Serverless 구조로 백엔드를 설계해 주세요.",
+    "seen": "Vercel Functions·Cloudflare Workers의 서버리스 배포 설정"
   },
   {
     "term": "Background Job",
@@ -11090,7 +11138,8 @@
     "short": "사용자 응답과 별개로 서버 뒤편에서 비동기로 돌리는 작업",
     "example": "학급 보고서 PDF 생성을 백그라운드 작업으로 넘겨 사용자는 바로 다음 화면을 봅니다.",
     "contrast": "동기 요청은 끝날 때까지 브라우저가 기다리지만, Background Job은 접수만 받고 뒤에서 끝냅니다.",
-    "say": "대량 알림 발송을 응답을 막지 않게 Background Job으로 분리해 주세요."
+    "say": "대량 알림 발송을 응답을 막지 않게 Background Job으로 분리해 주세요.",
+    "seen": "서버 로그의 background job·worker 비동기 처리 상태"
   },
   {
     "term": "Controller",
@@ -11112,12 +11161,13 @@
     "short": "요청을 받아 로직을 호출하고 응답을 조립하는 중간 관리자",
     "example": "QuizController가 제출된 답안을 받아 채점 함수를 호출하고 점수 JSON을 응답합니다.",
     "contrast": "Routing은 어느 함수로 보낼지 정하고, Controller는 요청 해석과 응답 반환을 담당합니다.",
-    "say": "라우터에 몰린 코드를 Controller와 서비스 파일로 나눠 주세요."
+    "say": "라우터에 몰린 코드를 Controller와 서비스 파일로 나눠 주세요.",
+    "seen": "MVC 백엔드 폴더의 controllers/quizController.ts 파일"
   },
   {
     "term": "Edge Function",
     "ko": "엣지 함수",
-    "meaning": "중앙 데이터센터까지 왕복하지 않고 접속자 근처의 엣지 서버에서 요청을 바로 처리해 응답 지연 시간을 크게 줄이는 서버리스 실행 방식입니다.",
+    "meaning": "접속자와 가까운 분산 거점에서 실행되는 서버리스 함수로, Deno나 웹 표준 런타임 위에서 동작하며 일반 Node.js API 일부 제약과 실행 시간·CPU 한도가 있습니다. 데이터베이스와 거리가 멀면 오히려 왕복 지연이 커질 수 있어 DB 작업이 많으면 같은 리전 실행을 검토합니다.",
     "id": "cloudflareworkers",
     "aka": [
       "엣지 컴퓨팅 함수",
@@ -11131,23 +11181,24 @@
     "sub": "서버 구조",
     "star": 3,
     "era": "trend",
-    "short": "사용자와 가까운 전 세계 CDN 거점에서 실행되는 초경량 함수",
-    "example": "Cloudflare Workers 같은 Edge Function으로 로그인 검사나 짧은 API 응답을 빠르게 처리합니다.",
+    "short": "사용자와 가까운 분산 거점에서 실행되는 서버리스 함수",
+    "example": "Supabase Edge Functions에 AI 서비스 키를 Secrets로 넣고, verify_jwt 설정으로 로그인한 사용자의 요청만 받아 AI API에 전달합니다.",
     "contrast": "일반 서버리스 함수는 지정 리전 한 곳에서 돌고, Edge Function은 전 세계 거점에 분산 실행됩니다.",
-    "say": "간단한 단축 URL 이동 기능을 Edge Function으로 배포하게 짜 주세요."
+    "say": "간단한 단축 URL 이동 기능을 Edge Function으로 배포하게 짜 주세요.",
+    "seen": "Supabase 대시보드 Edge Functions 메뉴와 verify_jwt 설정"
   },
   {
     "term": "Hono",
     "ko": "호노",
-    "meaning": "웹 표준 Request/Response API 기반으로 설계되어 Cloudflare Workers, Deno, Bun, Node.js 어디서나 똑같이 동작하는 초경량 TypeScript 웹 프레임워크입니다.",
+    "meaning": "웹 표준 Request/Response API를 바탕으로 Cloudflare Workers, Deno, Bun, Node.js 등 여러 환경에서 라우팅 코드를 공유하는 경량 TypeScript 웹 프레임워크입니다. Node.js에서는 별도 어댑터(@hono/node-server)를 붙이며 저장소 연결과 바인딩은 플랫폼마다 다릅니다.",
     "id": "hono",
     "aka": [
       "Hono.js",
       "엣지 웹 프레임워크"
     ],
     "ref": [
-      "Hono 공식 문서",
-      "https://hono.dev/"
+      "Hono - Web framework built on Web Standards (영어)",
+      "https://hono.dev/docs/"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -11156,12 +11207,13 @@
     "short": "엣지 런타임과 Node에서 초경량으로 도는 웹 프레임워크",
     "example": "Cloudflare Workers 위에 가벼운 API 프록시 서버를 Hono로 작성해 배포합니다.",
     "contrast": "Express는 Node.js 전용 API에 의존하고, Hono는 웹 표준 기반이라 엣지 환경에서도 그대로 돕니다.",
-    "say": "Cloudflare Workers에 올릴 API 라우터를 Hono로 구성해 주세요."
+    "say": "Cloudflare Workers에 올릴 API 라우터를 Hono로 구성해 주세요.",
+    "seen": "Workers·Node 코드의 import { Hono } from \"hono\""
   },
   {
     "term": "Job Queue",
     "ko": "작업 큐(대기열)",
-    "meaning": "처리할 작업을 목록에 쌓아 두면 워커가 하나씩 꺼내 실행하고, 실패한 작업은 재시도하도록 관리하는 작업 대기열 시스템입니다.",
+    "meaning": "바로 끝내기 어려운 작업을 목록에 보관해 실행 담당자(워커)에게 나눠 주는 대기열 시스템입니다. 동시 실행 수, 순서 보장, 실패 재시도, 중복 수신 여부는 선택한 대기열 도구와 설정에 따라 달라집니다.",
     "id": "",
     "aka": [
       "작업 대기열",
@@ -11176,15 +11228,16 @@
     "sub": "서버 구조",
     "star": 3,
     "era": "core",
-    "short": "백그라운드 작업을 줄 세워 순서대로 처리하는 대기열",
+    "short": "백그라운드 작업을 보관해 워커에 분배하고 재시도를 관리하는 대기열",
     "example": "학생 30명이 동시에 올린 이미지 압축 요청을 Job Queue에 넣어 서버가 뻗지 않게 처리합니다.",
     "contrast": "Background Job이 뒤에서 실행할 작업 자체라면, Job Queue는 그 작업들을 보관하고 배분하는 대기열입니다.",
-    "say": "AI 채점 요청이 몰릴 때 순차 처리하도록 Job Queue를 붙여 주세요."
+    "say": "AI 채점 요청이 몰릴 때 동시 실행 상한과 재시도·중복 방지를 설정한 Job Queue로 처리하게 붙여 주세요.",
+    "seen": "BullMQ 코드의 new Queue(\"grading\")와 new Worker(...)"
   },
   {
     "term": "Monolith",
     "ko": "모놀리스 구조",
-    "meaning": "인증, 게시판, 채점, 알림 같은 기능을 여러 서버로 쪼개지 않고 단일 코드베이스와 배포 단위로 개발·운영하는 아키텍처입니다.",
+    "meaning": "인증, 게시판, 채점 같은 기능을 하나의 코드베이스와 배포 단위로 묶어 개발·운영하는 구조입니다. 같은 앱을 여러 서버 인스턴스에 띄워 확장할 수도 있어 물리 서버 한 대만을 뜻하지는 않습니다.",
     "id": "serverapi",
     "aka": [
       "모놀리식 아키텍처",
@@ -11198,10 +11251,11 @@
     "sub": "서버 구조",
     "star": 3,
     "era": "core",
-    "short": "모든 백엔드 기능을 하나의 프로젝트와 서버에 묶은 구조",
+    "short": "모든 백엔드 기능을 하나의 코드베이스와 배포 단위로 묶은 구조",
     "example": "교사 1인이 만드는 학급 앱은 관리가 단순한 모놀리스 구조로 시작하는 편이 훨씬 빠릅니다.",
-    "contrast": "Microservices는 기능마다 별도 서버로 나누고, Monolith는 한 서버 안에서 모듈로 묶어 운영합니다.",
-    "say": "초기 학급 서비스는 관리가 쉬운 Monolith 구조로 단순하게 잡아 주세요."
+    "contrast": "Microservices는 기능마다 별도 서비스로 나누어 배포하고, Monolith는 하나의 배포 단위 안에서 모듈로 묶어 운영합니다.",
+    "say": "초기 학급 서비스는 관리가 쉬운 Monolith 구조로 단순하게 잡아 주세요.",
+    "seen": "AI 아키텍처 제안의 \"초기엔 Monolith 단일 프로젝트로 시작\""
   },
   {
     "term": "MVC",
@@ -11223,7 +11277,8 @@
     "short": "데이터·화면·제어 역할을 세 덩어리로 나누는 설계 구조",
     "example": "Django나 Rails로 학급 관리 웹을 만들 때 데이터·템플릿·처리 로직을 MVC로 나눕니다.",
     "contrast": "SPA API 서버는 화면을 프런트로 분리하지만, 전통적 MVC는 서버 안에서 View까지 함께 다룹니다.",
-    "say": "학생 관리 서버 코드를 MVC 패턴에 맞게 폴더별로 정리해 주세요."
+    "say": "학생 관리 서버 코드를 MVC 패턴에 맞게 폴더별로 정리해 주세요.",
+    "seen": "웹 프레임워크 폴더 구조의 models/ · views/ · controllers/"
   },
   {
     "term": "API Gateway",
@@ -11245,7 +11300,8 @@
     "short": "여러 백엔드 API의 인증·제한·라우팅을 한곳에서 맡는 관문",
     "example": "프런트엔드는 API Gateway 주소 하나만 부르고, 게이트웨이가 인증 후 내부 서버로 넘깁니다.",
     "contrast": "Reverse Proxy는 일반 웹 트래픽 중계에 쓰이고, API Gateway는 API 인증·과금·제한 기능까지 품습니다.",
-    "say": "여러 내부 서비스 앞단에 API Gateway 역할을 할 진입 경로를 설계해 주세요."
+    "say": "여러 내부 서비스 앞단에 API Gateway 역할을 할 진입 경로를 설계해 주세요.",
+    "seen": "AWS API Gateway 콘솔과 Supabase Kong 라우팅 설정"
   },
   {
     "term": "Load Balancer",
@@ -11258,8 +11314,8 @@
       "부하 분산"
     ],
     "ref": [
-      "위키백과 · Load balancing",
-      "https://en.wikipedia.org/wiki/Load_balancing_(computing)"
+      "What is Load Balancing? - AWS (영어)",
+      "https://aws.amazon.com/what-is/load-balancing/"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
@@ -11268,50 +11324,53 @@
     "short": "들어오는 트래픽을 여러 서버에 고르게 나눠 주는 장치",
     "example": "전교생이 동시에 시험 앱에 접속할 때 로드 밸런서가 요청을 서버 3대로 나눠 보냅니다.",
     "contrast": "Load Balancer는 여러 서버에 트래픽을 고르게 나누는 데 집중하고, Reverse Proxy는 보안·캐싱까지 맡습니다.",
-    "say": "서버를 두 대로 늘려도 세션이 안 끊기게 Load Balancer 구성을 안내해 주세요."
+    "say": "서버를 두 대로 늘려도 세션이 안 끊기게 Load Balancer 구성을 안내해 주세요.",
+    "seen": "클라우드 콘솔의 Load Balancing과 다중 서버 대상 그룹"
   },
   {
     "term": "Microservices",
     "ko": "마이크로서비스 구조",
-    "meaning": "결제, 알림, 검색 같은 업무 영역마다 별도의 서버와 데이터베이스를 두고 API나 메시지로 협업하게 설계하는 대규모 서버 구조입니다.",
+    "meaning": "결제, 알림, 검색 같은 업무 영역마다 독립적으로 배포하고 자기 데이터 경계를 책임지는 작은 서비스로 나누어 API나 메시지로 협업하는 구조입니다. 서비스마다 반드시 물리 서버와 DB 장비를 따로 둬야 하는 것은 아니며, 논리적 경계와 독립 배포 단위가 핵심입니다.",
     "id": "serverapi",
     "aka": [
       "MSA",
       "마이크로서비스 아키텍처"
     ],
     "ref": [
-      "위키백과 · Microservices",
-      "https://en.wikipedia.org/wiki/Microservices"
+      "Monolithic vs Microservices - AWS (영어)",
+      "https://aws.amazon.com/compare/the-difference-between-monolithic-and-microservices-architecture/"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
     "star": 2,
     "era": "core",
-    "short": "기능별로 독립 배포 가능한 작은 서버들로 나눈 아키텍처",
+    "short": "업무 영역별로 독립 배포와 데이터 경계를 나눈 분산 아키텍처",
     "example": "대형 교육 플랫폼에서 영상 스트리밍 서버와 결제 서버를 각각 독립적으로 확장합니다.",
     "contrast": "Monolith는 한 프로젝트로 함께 배포하지만, Microservices는 서비스마다 독립 배포·운영합니다.",
-    "say": "우리 앱은 소규모라 Microservices 대신 모듈형 단일 서버로 유지해 주세요."
+    "say": "우리 앱은 소규모라 Microservices 대신 모듈형 단일 서버로 유지해 주세요.",
+    "seen": "AI 아키텍처 비교표의 Monolith vs Microservices 항목"
   },
   {
     "term": "Reverse Proxy",
     "ko": "리버스 프록시",
-    "meaning": "외부 요청을 앞단에서 먼저 받아 내부의 실제 애플리케이션 서버로 전달하며, HTTPS 처리, 주소 분기, 보안 은닉 역할을 맡는 서버입니다.",
+    "meaning": "원본 애플리케이션 서버 앞단에서 외부 요청을 대신 받아 HTTPS 처리와 주소 분기를 맡고, 원본 서버 주소를 드러내지 않은 채 내부 서버로 넘기는 중계 서버입니다. 정적 파일은 잘 열리는데 WebSocket만 실패한다면 Upgrade·Connection 헤더 전달과 유휴 연결 시간 제한을 확인합니다.",
     "id": "",
     "aka": [
       "역방향 프록시"
     ],
     "ref": [
-      "위키백과 · Reverse proxy",
-      "https://en.wikipedia.org/wiki/Reverse_proxy"
+      "What Is A Reverse Proxy? | Cloudflare (영어)",
+      "https://www.cloudflare.com/learning/cdn/glossary/reverse-proxy/"
     ],
     "group": "백엔드·데이터",
     "sub": "서버 구조",
     "star": 2,
     "era": "core",
-    "short": "클라이언트 앞에서 요청을 받아 내부 서버로 대신 넘기는 중계기",
+    "short": "원본 서버 앞에서 요청을 받아 내부 서버로 넘기는 중계 서버",
     "example": "Nginx를 리버스 프록시로 두고 /api는 백엔드로, 나머지는 정적 파일 서버로 넘깁니다.",
-    "contrast": "포워드 프록시는 클라이언트를 대리하고, Reverse Proxy는 내부 서버 앞을 대신 지킵니다.",
-    "say": "Nginx Reverse Proxy 설정으로 /api 경로를 3000번 포트로 연결해 주세요."
+    "contrast": "포워드 프록시는 클라이언트 대신 바깥 인터넷에 요청을 보내고, Reverse Proxy는 원본 서버 앞에서 외부 요청을 받아 /api 같은 경로를 내부 서버로 넘깁니다.",
+    "say": "Nginx Reverse Proxy 설정으로 /api 경로를 3000번 포트로 연결해 주세요.",
+    "seen": "Nginx 설정의 proxy_pass와 웹소켓 Upgrade 전달 오류"
   },
   {
     "term": "Database",
@@ -11334,7 +11393,8 @@
     "short": "앱의 데이터를 체계적으로 저장하고 꺼내는 창고",
     "example": "학급 출석부 앱을 껐다 켜도 출석 기록이 남도록 Database에 저장합니다.",
     "contrast": "화면의 변수는 앱을 닫으면 사라지지만 데이터베이스는 저장 장치에 기록을 남깁니다. 다만 메모리에만 두는 방식도 있고 실수로 지울 수도 있으니, 앱을 다시 켜서 기록이 남는지 확인하고 백업을 따로 둡니다.",
-    "say": "학생 퀴즈 점수를 영구 저장할 Database를 연결해 주세요."
+    "say": "학생 퀴즈 점수를 영구 저장할 Database를 연결해 주세요.",
+    "seen": "Supabase·Firebase 콘솔의 Database 메뉴와 데이터 저장"
   },
   {
     "term": "Row / Column",
@@ -11360,7 +11420,8 @@
     "short": "테이블의 가로 한 줄 데이터와 세로 항목 이름",
     "example": "학생 테이블에 새 전학생을 추가하면 Row가 한 줄 늘어납니다.",
     "contrast": "Row는 데이터 개체 한 건이고, Column은 그 개체가 가지는 항목 종류입니다.",
-    "say": "출석부 테이블의 Row / Column 구조를 날짜와 학생 이름으로 잡아 주세요."
+    "say": "출석부 테이블의 Row / Column 구조를 날짜와 학생 이름으로 잡아 주세요.",
+    "seen": "Supabase Table Editor의 가로 행(Row)과 세로 열(Column)"
   },
   {
     "term": "Schema",
@@ -11383,7 +11444,8 @@
     "short": "테이블·열 이름과 자료형을 정해 둔 설계도",
     "example": "과제 마감일 열을 날짜 형식으로 지정한 Schema를 먼저 작성합니다.",
     "contrast": "스키마는 자료를 담을 틀이고, 행은 그 틀에 채운 값입니다. PostgreSQL에서는 표 이름을 구분하는 공간도 스키마라고 부릅니다. public.notes와 archive.notes는 같은 데이터베이스 안의 서로 다른 표입니다.",
-    "say": "학급 게시판에 필요한 테이블과 열을 Schema로 먼저 설계해 주세요."
+    "say": "학급 게시판에 필요한 테이블과 열을 Schema로 먼저 설계해 주세요.",
+    "seen": "PostgreSQL의 public 스키마와 prisma/schema.prisma"
   },
   {
     "term": "Table",
@@ -11407,7 +11469,8 @@
     "short": "관계형 DB에서 데이터를 행과 열로 담는 표",
     "example": "학생 명단 Table과 과제 제출 Table을 따로 만들어 관리합니다.",
     "contrast": "데이터베이스의 표는 저장하는 곳이라 꺼내는 순서를 보장하지 않습니다. 화면의 데이터 표(Data Table)는 보여 주는 부품이라 정렬하거나 숨겨도 저장된 행은 그대로입니다.",
-    "say": "학생 정보와 제출 과제를 담을 Table을 각각 만들어 주세요."
+    "say": "학생 정보와 제출 과제를 담을 Table을 각각 만들어 주세요.",
+    "seen": "Supabase Table Editor의 New table 생성 화면"
   },
   {
     "term": "Foreign Key",
@@ -11428,7 +11491,8 @@
     "short": "다른 표의 행을 가리켜 관계를 잇는 열",
     "example": "제출물 테이블의 student_id를 학생 테이블의 id와 Foreign Key로 잇습니다.",
     "contrast": "기본 키는 자기 표의 행을 구별하고, 외래 키는 다른 행을 가리킵니다. 외래 키 열에는 빈값(NULL)이 들어갈 수 있으므로 연결이 꼭 있어야 하면 NOT NULL도 겁니다.",
-    "say": "댓글 테이블의 post_id가 게시글 테이블을 참조하도록 Foreign Key를 걸어 주세요."
+    "say": "댓글 테이블의 post_id가 게시글 테이블을 참조하도록 Foreign Key를 걸어 주세요.",
+    "seen": "DB 오류 \"violates foreign key constraint\" 문구"
   },
   {
     "term": "Migration",
@@ -11451,7 +11515,8 @@
     "short": "DB 구조 변경을 파일로 기록해 순서대로 반영",
     "example": "학생 테이블에 모둠 번호 열을 추가하는 Migration 파일을 만들어 반영합니다.",
     "contrast": "Schema는 현재 구조의 결과이고, Migration은 구조를 바꾸는 단계별 변경 이력입니다.",
-    "say": "사용자 테이블에 nickname 열을 추가하는 Migration 파일을 만들어 주세요."
+    "say": "사용자 테이블에 nickname 열을 추가하는 Migration 파일을 만들어 주세요.",
+    "seen": "터미널의 prisma migrate dev와 supabase/migrations 폴더"
   },
   {
     "term": "NoSQL",
@@ -11473,7 +11538,8 @@
     "short": "고정된 표 대신 문서·키-값 등으로 담는 DB 계열",
     "example": "게임 아이템마다 속성이 제각각이라 NoSQL 문서 형태로 저장합니다.",
     "contrast": "관계형은 표를 나눠 두고 조회할 때 이어 붙입니다. 문서형은 화면에서 함께 읽을 값을 한 문서에 모아 두는 일이 많아, 어떤 조건으로 읽을지부터 정하고 구조를 짭니다.",
-    "say": "카드마다 능력치 항목이 달라서 NoSQL 문서 구조로 저장하게 설계해 주세요."
+    "say": "카드마다 능력치 항목이 달라서 NoSQL 문서 구조로 저장하게 설계해 주세요.",
+    "seen": "Firestore·MongoDB 선택 시 AI의 SQL vs NoSQL 비교"
   },
   {
     "term": "ORM",
@@ -11495,7 +11561,8 @@
     "short": "SQL 대신 코드의 객체·함수로 DB를 다루는 도구",
     "example": "TypeScript 프로젝트에서 Prisma ORM으로 학생 목록을 타입 안전하게 불러옵니다.",
     "contrast": "SQL을 직접 쓰면 실행되는 문장이 그대로 보입니다. ORM은 자동 완성과 타입 검사가 편한 대신 어떤 SQL이 몇 번 나가는지 로그로 확인해야 합니다.",
-    "say": "직접 SQL 문자열 대신 ORM을 써서 학생 목록 조회 코드를 바꿔 주세요."
+    "say": "직접 SQL 문자열 대신 ORM을 써서 학생 목록 조회 코드를 바꿔 주세요.",
+    "seen": "프로젝트 의존성의 Prisma·Drizzle·SQLAlchemy 패키지"
   },
   {
     "term": "PostgreSQL",
@@ -11518,7 +11585,8 @@
     "short": "안정성과 확장 기능이 뛰어난 대표 오픈소스 RDB",
     "example": "Supabase로 학급 웹 앱을 만들면 내부 데이터베이스로 PostgreSQL이 동작합니다.",
     "contrast": "PostgreSQL은 여러 기기가 네트워크로 접속하는 서버이고, SQLite는 앱이 파일을 직접 읽고 쓰는 방식입니다.",
-    "say": "JSON 설정 열과 관계형 테이블을 함께 쓰도록 PostgreSQL 기준으로 짜 주세요."
+    "say": "JSON 설정 열과 관계형 테이블을 함께 쓰도록 PostgreSQL 기준으로 짜 주세요.",
+    "seen": "Supabase Database 설정과 postgresql:// 연결 문자열"
   },
   {
     "term": "Primary Key",
@@ -11540,7 +11608,8 @@
     "short": "표에서 행 하나를 정확히 집어내는 열",
     "example": "이름이 같은 학생 두 명도 학생 ID가 다르므로 기록이 섞이지 않습니다. 출석 표는 학생 ID와 날짜를 묶어 하루에 한 건만 받습니다.",
     "contrast": "고유 제약(UNIQUE)도 겹치는 값을 막지만 한 표에 여러 개 둘 수 있고 빈값도 받을 수 있습니다. 기본 키는 표마다 하나입니다.",
-    "say": "모든 테이블에 UUID 형식의 Primary Key를 기본으로 넣어 주세요."
+    "say": "모든 테이블에 UUID 형식의 Primary Key를 기본으로 넣어 주세요.",
+    "seen": "테이블 생성 화면의 Primary Key(id)와 PK 아이콘"
   },
   {
     "term": "Query",
@@ -11563,7 +11632,8 @@
     "short": "데이터베이스에 데이터를 묻거나 바꾸는 요청문",
     "example": "이번 주에 과제를 미제출한 학생만 뽑는 Query를 실행합니다.",
     "contrast": "조건에 맞는 행이 없으면 오류가 아니라 빈 결과가 나옵니다. 화면이 비었을 때는 쿼리가 실패했는지, 성공했는데 0건인지부터 구분합니다.",
-    "say": "점수가 80점 이상인 학생만 이름순으로 가져오는 Query를 작성해 주세요."
+    "say": "점수가 80점 이상인 학생만 이름순으로 가져오는 Query를 작성해 주세요.",
+    "seen": "Supabase SQL Editor의 SELECT 문과 Prisma findMany()"
   },
   {
     "term": "SQL",
@@ -11587,7 +11657,8 @@
     "short": "표 형태 데이터베이스를 조회·합산·수정하는 언어",
     "example": "학생 표와 점수 표를 학생 ID로 연결해 3반에서 80점 이상 받은 인원수를 한 번의 SQL 문으로 집계합니다.",
     "contrast": "SQL은 언어이고 PostgreSQL과 SQLite는 그 언어를 알아듣는 제품이라 제품마다 문법이 조금씩 다릅니다. 학생이 입력한 글자를 SQL 문장에 이어 붙이면 SQL 인젝션 위험이 생기므로 값을 따로 넘깁니다.",
-    "say": "반별 평균 점수를 내림차순으로 뽑는 SQL 조회문을 작성해 주세요."
+    "say": "반별 평균 점수를 내림차순으로 뽑는 SQL 조회문을 작성해 주세요.",
+    "seen": "Supabase SQL Editor에 붙여 넣는 CREATE TABLE · SELECT"
   },
   {
     "term": "SQLite",
@@ -11609,12 +11680,13 @@
     "short": "별도 서버 없이 파일 하나로 쓰는 경량 관계형 DB",
     "example": "오프라인 교실 도구의 기록을 별도 서버 없이 SQLite 파일 하나에 저장합니다.",
     "contrast": "PostgreSQL은 서버에 접속해서 쓰고 SQLite는 앱이 파일을 직접 엽니다. 앱이 켜져 있을 때 그 파일만 복사하면 최근 기록이 빠질 수 있으니 SQLite의 백업 기능으로 사본을 만듭니다.",
-    "say": "설치 부담이 없도록 로컬 파일 기반 SQLite로 먼저 동작하게 만들어 주세요."
+    "say": "설치 부담이 없도록 로컬 파일 기반 SQLite로 먼저 동작하게 만들어 주세요.",
+    "seen": "로컬 앱의 app.db 파일과 Cloudflare D1 안내 문구"
   },
   {
     "term": "Document DB",
     "ko": "문서형 데이터베이스",
-    "meaning": "관련된 값을 문서 한 건에 묶어 저장하는 데이터베이스입니다. 문서 안에 목록이나 하위 항목을 넣을 수 있고, 다른 문서를 가리키게 할 수도 있습니다.",
+    "meaning": "관련된 값을 JSON 비슷한 문서 단위로 묶어 컬렉션에 저장하는 비관계형 데이터베이스입니다. Cloud Firestore처럼 컬렉션·문서·하위 컬렉션 구조로 관리하며, 문서 1개 크기 한도(Firestore는 1 MiB)와 문서 읽기·쓰기 횟수 기준 과금을 함께 고려해 설계합니다.",
     "id": "firebase",
     "aka": [
       "도큐먼트 DB",
@@ -11630,8 +11702,9 @@
     "era": "core",
     "short": "JSON 같은 계층형 문서 단위로 저장하는 NoSQL",
     "example": "Firestore 같은 Document DB에 게임 스테이지 설정을 JSON 그대로 저장합니다.",
-    "contrast": "관계형은 여러 표를 조회할 때 잇습니다. 문서형은 함께 읽을 값을 한 문서에 두면 한 번에 읽지만, 같은 값을 여러 문서에 적으면 고칠 때 모두 고쳐야 합니다.",
-    "say": "학생 포트폴리오 항목을 Document DB 문서 하나로 저장하게 설계해 주세요."
+    "contrast": "관계형은 여러 표를 조회할 때 잇고, 문서형은 함께 읽을 값을 한 문서나 하위 컬렉션에 모아 둡니다. Cloud Firestore는 읽은 문서 수만큼 과금되므로 불필요한 전체 목록 읽기를 피하고, 여러 문서에 복사해 둔 값은 고칠 때 함께 갱신해야 합니다.",
+    "say": "학생 포트폴리오 항목을 Document DB 문서 하나로 저장하게 설계해 주세요.",
+    "seen": "Firebase Firestore 콘솔의 컬렉션·문서 트리 화면"
   },
   {
     "term": "Drizzle",
@@ -11653,7 +11726,8 @@
     "short": "표를 TypeScript로 적고 SQL과 비슷하게 조회하는 ORM",
     "example": "학급 퀴즈 앱의 문항 표를 schema.ts에 적고 학년으로 골라 읽습니다.",
     "contrast": "Prisma는 전용 스키마 파일에서 클라이언트를 생성하고, Drizzle은 TypeScript 코드가 곧 표 정의입니다.",
-    "say": "Cloudflare Workers에서 가볍게 돌도록 Drizzle로 DB 스키마를 작성해 주세요."
+    "say": "Cloudflare Workers에서 가볍게 돌도록 Drizzle로 DB 스키마를 작성해 주세요.",
+    "seen": "프로젝트의 drizzle.config.ts와 schema.ts 테이블 정의"
   },
   {
     "term": "Index",
@@ -11675,7 +11749,8 @@
     "short": "조건에 맞는 행을 빨리 찾게 따로 만들어 둔 찾아보기",
     "example": "제출 날짜로 과제를 자주 검색해 created_at 열에 Index를 추가합니다.",
     "contrast": "인덱스를 늘리면 저장 공간이 더 들고, 행을 넣고 고칠 때마다 인덱스도 고쳐야 합니다. 실제로 쓰이는지는 EXPLAIN으로 확인합니다.",
-    "say": "학생 이메일로 자주 검색하니 email 열에 Index를 추가해 주세요."
+    "say": "학생 이메일로 자주 검색하니 email 열에 Index를 추가해 주세요.",
+    "seen": "SQL 최적화 안내의 CREATE INDEX와 EXPLAIN 조회 계획"
   },
   {
     "term": "Join",
@@ -11697,12 +11772,13 @@
     "short": "두 테이블을 공통 키로 합쳐 한 번에 조회",
     "example": "과제 제출 목록에 학생 이름을 함께 보려고 두 테이블을 Join 합니다.",
     "contrast": "INNER JOIN은 양쪽에 짝이 있는 행만 남기고, LEFT JOIN은 짝이 없는 왼쪽 행도 남깁니다. 미제출 학생까지 보려면 학생 표를 왼쪽에 둔 LEFT JOIN을 씁니다.",
-    "say": "제출 기록과 학생 이름을 한 번에 보도록 두 테이블을 Join 해 주세요."
+    "say": "제출 기록과 학생 이름을 한 번에 보도록 두 테이블을 Join 해 주세요.",
+    "seen": "SQL 조회문의 INNER JOIN · LEFT JOIN 절"
   },
   {
     "term": "Key-Value Store",
     "ko": "키-값 저장소",
-    "meaning": "이름표(키) 하나로 값 하나를 바로 꺼내는 저장소입니다. 값의 내용으로 검색하기는 어렵습니다. 일정 시간이 지나면 지우는 만료 기능은 제품마다 있는지 확인합니다.",
+    "meaning": "고유 이름표(키) 하나로 값 하나를 바로 꺼내는 단순한 저장소입니다. 값 내부 조건으로 검색하기 어렵고, Cloudflare Workers KV 같은 전역 캐시형 제품은 최종 일관성 구조라 쓰기 직후 다른 지역에서 최대 수십 초간 옛 값이 보일 수 있습니다.",
     "id": "local",
     "aka": [
       "KV 저장소",
@@ -11718,8 +11794,9 @@
     "era": "core",
     "short": "고유 키 하나로 값을 바로 꺼내는 단순한 DB 구조",
     "example": "사용자별 테마 설정이나 짧은 만료 토큰을 Key-Value Store에 보관합니다.",
-    "contrast": "관계형은 조건을 조합해 찾고 합산할 수 있습니다. 키-값 저장소는 어떤 키로 꺼낼지 미리 정해져 있을 때 씁니다.",
-    "say": "짧은 퀴즈 초대 코드를 만료 시간과 함께 Key-Value Store에 넣어 주세요."
+    "contrast": "관계형 DB는 조건 검색·합산과 즉시 일관성에 강하고, Key-Value Store는 키가 정해진 빠른 읽기·캐시에 적합합니다. 최종 일관성 KV에는 즉시 정합성이 필요한 선착순 정원이나 포인트 차감을 두지 않습니다.",
+    "say": "짧은 퀴즈 초대 코드를 만료 시간과 함께 Key-Value Store에 넣어 주세요.",
+    "seen": "Cloudflare Workers KV 바인딩의 KV.get()·KV.put()"
   },
   {
     "term": "MongoDB",
@@ -11740,7 +11817,8 @@
     "short": "JSON과 비슷한 문서 형태로 저장하는 대표 NoSQL",
     "example": "설문 문항 구조가 매번 달라지는 앱의 응답 데이터를 MongoDB에 저장합니다.",
     "contrast": "PostgreSQL도 JSONB 열에 중첩된 값을 담을 수 있습니다. 문항 구조만 들쭉날쭉한 정도라면 제품을 바꾸지 않고도 처리할 수 있습니다.",
-    "say": "문항 수가 제각각인 설문 응답을 MongoDB 문서 구조로 저장해 주세요."
+    "say": "문항 수가 제각각인 설문 응답을 MongoDB 문서 구조로 저장해 주세요.",
+    "seen": "연결 주소 mongodb+srv://와 Atlas Collections 화면"
   },
   {
     "term": "MySQL",
@@ -11761,7 +11839,8 @@
     "short": "웹 서비스에서 오랫동안 널리 쓰인 오픈소스 RDB",
     "example": "오래된 웹 호스팅 환경의 PHP 게시판 코드를 옮길 때 MySQL을 마주칩니다.",
     "contrast": "MariaDB는 MySQL에서 갈라져 나온 별도 제품입니다. 옮기기 전에 어느 제품의 몇 버전인지, 한글이 깨지지 않게 문자 집합이 utf8mb4인지 확인합니다.",
-    "say": "기존 MySQL 덤프 파일의 테이블 구조를 현재 앱에 맞게 옮겨 주세요."
+    "say": "기존 MySQL 덤프 파일의 테이블 구조를 현재 앱에 맞게 옮겨 주세요.",
+    "seen": "호스팅 DB 설정의 MySQL과 utf8mb4 문자 집합 옵션"
   },
   {
     "term": "Prisma",
@@ -11782,7 +11861,8 @@
     "short": "스키마 파일로 표를 정의하고 조회 코드를 만드는 TypeScript ORM",
     "example": "Next.js 학급 앱에서 Prisma로 학생과 과제 모델을 선언하고 조회합니다.",
     "contrast": "Prisma는 전용 스키마 언어 기반이고, Drizzle은 TypeScript 코드 안에서 바로 정의합니다.",
-    "say": "Prisma 스키마에 Quiz와 Submission 모델을 정의하고 마이그레이션해 주세요."
+    "say": "Prisma 스키마에 Quiz와 Submission 모델을 정의하고 마이그레이션해 주세요.",
+    "seen": "프로젝트의 prisma/schema.prisma와 npx prisma generate"
   },
   {
     "term": "Realtime Database",
@@ -11803,8 +11883,9 @@
     "era": "core",
     "short": "JSON 트리의 값이 바뀌면 구독한 기기에 알려 주는 Firebase 제품",
     "example": "학급 투표 결과를 교실 대형 화면에 즉시 띄우려고 Realtime Database를 씁니다.",
-    "contrast": "같은 Firebase의 Firestore는 문서와 컬렉션으로 나눠 저장합니다. Supabase Realtime은 PostgreSQL 표의 변경이나 메시지를 전하는 기능으로, 별도의 데이터베이스가 아닙니다.",
-    "say": "학생들이 답안을 제출하면 칠판 화면이 바로 갱신되게 Realtime Database로 연결해 주세요."
+    "contrast": "같은 Firebase의 Cloud Firestore는 컬렉션·문서 구조로 여러 조건을 묶는 복합 정렬·필터 쿼리를 지원하지만, Realtime Database는 단일 JSON 트리 구조라 복합 쿼리에 제약이 큽니다. Supabase Realtime은 별도 DB가 아니라 PostgreSQL 변경과 메시지를 전하는 기능입니다.",
+    "say": "학생들이 답안을 제출하면 칠판 화면이 바로 갱신되게 Realtime Database로 연결해 주세요.",
+    "seen": "Firebase 콘솔의 Realtime Database 메뉴와 JSON 트리"
   },
   {
     "term": "Redis",
@@ -11826,7 +11907,8 @@
     "short": "데이터를 메모리에 두고 빠르게 읽고 쓰는 저장소",
     "example": "실시간 퀴즈 게임의 현재 순위표를 빠르게 갱신하려고 Redis를 붙입니다.",
     "contrast": "디스크에 저장하도록 설정할 수 있지만, 설정에 따라 꺼지기 직전 기록을 잃을 수 있습니다. 점수 원본은 일반 데이터베이스에 두고 Redis에는 다시 만들 수 있는 순위만 둡니다.",
-    "say": "실시간 퀴즈 점수와 접속자 수를 Redis에 캐시하도록 구성해 주세요."
+    "say": "실시간 퀴즈 점수와 접속자 수를 Redis에 캐시하도록 구성해 주세요.",
+    "seen": "Upstash·서버 설정의 REDIS_URL과 캐시·순위표 코드"
   },
   {
     "term": "Seed Data",
@@ -11849,7 +11931,8 @@
     "short": "개발·테스트를 위해 DB에 미리 채워 넣는 기본값",
     "example": "퀴즈 앱을 처음 실행해도 바로 풀어볼 수 있게 예시 10문제를 Seed Data로 넣습니다.",
     "contrast": "마이그레이션은 표의 구조를 바꾸고 시드는 처음 쓸 자료를 채웁니다. 시드를 두 번 실행하면 예시 문제가 두 벌 생길 수 있으니 이미 있으면 건너뛰게 만듭니다. 운영용 데이터베이스에는 시험 계정을 넣지 않습니다.",
-    "say": "수업 시연용 가짜 학생 5명과 예시 과제를 넣는 Seed Data 스크립트를 짜 주세요."
+    "say": "수업 시연용 가짜 학생 5명과 예시 과제를 넣는 Seed Data 스크립트를 짜 주세요.",
+    "seen": "초기화 파일 prisma/seed.ts와 supabase/seed.sql"
   },
   {
     "term": "Transaction",
@@ -11872,7 +11955,8 @@
     "short": "여러 DB 작업을 전부 성공하거나 전부 취소 처리",
     "example": "학급 포인트 송금에서 차감과 적립을 하나의 Transaction으로 묶습니다.",
     "contrast": "PostgreSQL은 한 문장도 하나의 트랜잭션으로 처리합니다. 직접 묶는 것은 여러 문장이 모두 성공하거나 모두 취소돼야 할 때입니다. 취소해도 이미 올린 사진 같은 바깥 파일은 되돌아가지 않습니다.",
-    "say": "포인트 차감과 상점 아이템 지급을 하나의 Transaction으로 묶어 주세요."
+    "say": "포인트 차감과 상점 아이템 지급을 하나의 Transaction으로 묶어 주세요.",
+    "seen": "SQL의 BEGIN · COMMIT · ROLLBACK과 prisma.$transaction()"
   },
   {
     "term": "ACID",
@@ -11894,7 +11978,8 @@
     "short": "트랜잭션이 지켜야 할 네 가지 성질",
     "example": "포인트를 한 학생에게서 빼고 다른 학생에게 더하는 도중 오류가 나면 두 기록이 모두 원래대로 돌아갑니다.",
     "contrast": "ACID를 지키는 데이터베이스를 써도 마지막 좌석이 두 명에게 배정될 수 있습니다. 좌석마다 한 건만 저장되도록 고유 제약을 걸고 두 기기에서 동시에 눌러 확인합니다.",
-    "say": "동시 신청 시 정원이 초과되지 않게 ACID 트랜잭션 잠금으로 처리해 주세요."
+    "say": "동시 신청 시 정원이 초과되지 않게 ACID 트랜잭션 잠금으로 처리해 주세요.",
+    "seen": "동시 신청·포인트 정합성 설명에 나오는 ACID 4대 속성"
   },
   {
     "term": "Connection Pool",
@@ -11917,7 +12002,8 @@
     "short": "미리 열어 둔 DB 연결을 재사용해 부하를 줄임",
     "example": "서버리스 함수가 동시에 몰릴 때 연결 수 초과 오류를 막으려 Connection Pool을 씁니다.",
     "contrast": "서버리스 함수는 여러 개가 동시에 뜨면서 저마다 풀을 만들 수 있습니다. 그래서 연결 수는 풀 크기에 실행 중인 함수 수를 곱해 계산하고, 넘치면 서비스가 주는 풀러 주소로 접속합니다.",
-    "say": "서버리스 배포에서 연결 초과가 나지 않게 Connection Pool 주소를 적용해 주세요."
+    "say": "서버리스 배포에서 연결 초과가 나지 않게 Connection Pool 주소를 적용해 주세요.",
+    "seen": "Supabase 연결 설정의 Transaction Pooler 주소(6543 포트)"
   },
   {
     "term": "N+1 Query",
@@ -11939,7 +12025,8 @@
     "short": "목록 1번 조회 뒤 항목마다 N번 추가 쿼리가 나가는 병목",
     "example": "학생 30명의 출석 카드를 띄울 때 ORM 반복문 안에서 N+1 Query가 발생합니다.",
     "contrast": "작성자 ID를 모아 한 번에 조회하거나 조인으로 함께 읽으면 한두 번으로 줄어듭니다. 고친 뒤에는 쿼리 로그에서 학생이 10명일 때와 30명일 때 조회 횟수가 같은지 봅니다.",
-    "say": "과제 목록 조회에서 발생하는 N+1 Query를 join이나 include로 한 번에 줄여 주세요."
+    "say": "과제 목록 조회에서 발생하는 N+1 Query를 join이나 include로 한 번에 줄여 주세요.",
+    "seen": "ORM 쿼리 로그에 반복 SELECT가 찍히는 N+1 경고"
   },
   {
     "term": "Normalization",
@@ -11961,7 +12048,8 @@
     "short": "데이터 중복과 수정 오류를 줄이려 표를 나누는 설계",
     "example": "학생 이름을 제출물마다 중복 저장하지 않고 학생 테이블로 분리하는 것이 Normalization입니다.",
     "contrast": "제출물마다 학생 ID가 반복되는 것은 중복이 아니라 연결입니다. 일부러 값을 겹쳐 두는 비정규화는 조회가 실제로 느릴 때 검토합니다.",
-    "say": "중복 저장된 학급과 교사 정보를 Normalization해서 테이블을 분리해 주세요."
+    "say": "중복 저장된 학급과 교사 정보를 Normalization해서 테이블을 분리해 주세요.",
+    "seen": "AI의 테이블 분리 제안(학생 표·제출 표 정규화)"
   },
   {
     "term": "Replica",
@@ -11984,7 +12072,8 @@
     "short": "원본 데이터베이스의 변경을 계속 따라가는 사본",
     "example": "전교생이 동시에 성적을 조회할 때 읽기 전용 Replica로 트래픽을 분산합니다.",
     "contrast": "원본에서 실수로 지운 행은 복제본에서도 지워집니다. 지운 자료를 되찾으려면 과거 시점을 담은 백업이 따로 있어야 합니다.",
-    "say": "통계 대시보드 조회는 읽기 전용 Replica 연결을 쓰도록 분리해 주세요."
+    "say": "통계 대시보드 조회는 읽기 전용 Replica 연결을 쓰도록 분리해 주세요.",
+    "seen": "Supabase·클라우드 DB 설정의 Read Replica 추가 메뉴"
   },
   {
     "term": "Serverless Database",
@@ -12003,14 +12092,15 @@
     "star": 2,
     "era": "trend",
     "short": "서버 크기를 직접 정하지 않고 쓰는 클라우드 데이터베이스",
-    "example": "방학 동안 접속이 없는 학급 앱을 옮기기 전에, 멈춤 조건과 저장 공간 요금을 비교합니다.",
-    "contrast": "멈춰 있어도 저장 공간 요금은 나올 수 있고, 다시 켜지는 첫 접속은 느릴 수 있습니다.",
-    "say": "접속이 없을 때 비용이 줄도록 Serverless Database에 맞게 연결을 설정해 주세요."
+    "example": "서버리스 Postgres인 Neon, SQLite 계열인 Turso와 Cloudflare D1, 그리고 Supabase 무료 플랜을 비교할 때 비활성 일시 중지 조건과 저장 공간 요금을 함께 확인합니다.",
+    "contrast": "유휴 시 자동 축소되는 Neon·D1과 달리 Supabase 무료 플랜은 7일간 활동이 적으면 프로젝트가 일시 중지(Project Pausing)돼 대시보드에서 직접 복구해야 합니다. 멈춰 있어도 저장 공간 요금이 나오거나 재기동 첫 접속이 느릴 수 있습니다.",
+    "say": "접속이 없을 때 비용이 줄도록 Serverless Database에 맞게 연결을 설정해 주세요.",
+    "seen": "Neon·Turso·Cloudflare D1 선택지와 일시 중지 안내"
   },
   {
     "term": "Authentication",
     "ko": "인증(본인 확인)",
-    "meaning": "아이디·비밀번호, 소셜 로그인, 생체 인증 등으로 요청을 보낸 사람이 등록된 본인이 맞는지 신원을 증명하는 단계입니다.",
+    "meaning": "이메일·비밀번호, 외부 계정, 패스키 같은 인증 수단으로 요청자가 어떤 계정인지 확인하는 과정입니다. 익명 로그인 사용자도 세션을 가질 수 있으므로 실제 신원이나 학교·교사 소속 여부는 별도로 검증합니다.",
     "id": "baas",
     "aka": [
       "AuthN",
@@ -12028,7 +12118,8 @@
     "short": "접속한 사용자가 실제로 누구인지 확인하는 과정",
     "example": "학급 앱에 들어가기 전에 구글 계정으로 로그인하는 과정이 Authentication입니다.",
     "contrast": "Authentication은 누구인지 확인하고, Authorization은 무엇을 할 수 있는지 결정합니다.",
-    "say": "이메일과 비밀번호 기반의 기본 Authentication 로그인 화면을 만들어 주세요."
+    "say": "이메일과 비밀번호 기반의 기본 Authentication 로그인 화면을 만들어 주세요.",
+    "seen": "Supabase·Firebase 콘솔의 Authentication 사용자 목록"
   },
   {
     "term": "Authorization",
@@ -12051,12 +12142,13 @@
     "short": "인증된 사용자가 특정 작업을 할 권한이 있는지 검사",
     "example": "로그인한 학생이 다른 학생의 과제 점수를 수정하지 못하게 Authorization으로 막습니다.",
     "contrast": "Authentication은 신원 확인이고, Authorization은 접근 권한 판별입니다.",
-    "say": "게시글 삭제 API에 작성자나 교사만 통과하는 Authorization 검사를 넣어 주세요."
+    "say": "게시글 삭제 API에 작성자나 교사만 통과하는 Authorization 검사를 넣어 주세요.",
+    "seen": "API 권한 오류 403과 교사·작성자 소유권 확인 코드"
   },
   {
     "term": "Access Token / Refresh Token",
     "ko": "액세스·리프레시 토큰",
-    "meaning": "매 API 요청에는 수명이 짧은 Access Token을 쓰고, 만료되면 안전하게 보관한 Refresh Token으로 새 토큰을 받아 보안을 높입니다.",
+    "meaning": "Access Token은 허용된 API 요청에 쓰는 짧은 수명의 출입증이고, Refresh Token은 만료 시 인증 서버의 토큰 갱신 절차에 보내 새 Access Token을 받는 자격 증명입니다. 모든 클라이언트 유형에 Refresh Token이 발급되거나 항상 더 오래 유효한 것은 아니며, 학교 공용 기기에서는 짧은 만료와 즉시 폐기(로그아웃)를 챙겨야 합니다.",
     "id": "baas",
     "aka": [
       "액세스 토큰",
@@ -12075,13 +12167,14 @@
     "era": "core",
     "short": "짧게 쓰는 출입증 토큰과 재발급용 장기 토큰 짝",
     "example": "퀴즈 앱을 15분 넘게 써도 로그인 풀림 없이 Refresh Token이 Access Token을 갱신합니다.",
-    "contrast": "Access Token은 매 요청에 쓰여 수명이 짧고, Refresh Token은 재발급 전용이라 수명이 깁니다.",
-    "say": "Access Token / Refresh Token 만료 시간을 각각 15분과 7일로 설정해 주세요."
+    "contrast": "Access Token은 API 서버로 보내고 Refresh Token은 인증 서버의 갱신 엔드포인트에만 보냅니다. Refresh Token이 유출되면 폐기될 때까지 새 토큰을 계속 발급받을 수 있어 안전한 저장과 회전(Rotation)·폐기 정책이 중요합니다.",
+    "say": "Access Token은 짧게 유지하고, 공용 교실 기기에서 로그아웃할 때 서버의 Refresh Token도 함께 폐기되도록 설정해 주세요.",
+    "seen": "Supabase Auth 세션의 access_token · refresh_token"
   },
   {
     "term": "Bearer Token",
     "ko": "베어러 토큰",
-    "meaning": "HTTP 요청 헤더에 Authorization: Bearer <토큰> 형식으로 문자열을 담아 인증하는 표준 방식입니다. 토큰을 가진 주체에게 권한을 부여하므로 반드시 HTTPS로 전송합니다.",
+    "meaning": "HTTP 요청 헤더에 Authorization: Bearer <토큰> 형식으로 담아 보내면, 그 토큰을 소지한 주체에게 허용된 범위의 API 접근을 인정하는 방식입니다. 탈취되면 누구나 쓸 수 있으므로 반드시 HTTPS로 전송하고, 서버 전용 비밀 키는 브라우저 코드에 넣지 않습니다.",
     "id": "serverapi",
     "aka": [
       "Bearer 인증",
@@ -12096,15 +12189,16 @@
     "sub": "인증과 권한",
     "star": 4,
     "era": "core",
-    "short": "Authorization 헤더에 실어 신원을 증명하는 소지자 토큰 방식",
-    "example": "OpenAI나 Supabase API를 호출할 때 요청 헤더에 Bearer Token으로 키를 넣습니다.",
+    "short": "Authorization 헤더에 실어 소지자에게 허용 권한을 주는 토큰 방식",
+    "example": "서버 백엔드에서 OpenAI 비밀 키를 Bearer Token으로 보내고, 브라우저는 Supabase 공개용 키와 별개로 로그인한 사용자의 접근 토큰을 Bearer 헤더에 실어 보냅니다.",
     "contrast": "Basic Auth는 아이디·비밀번호를 매번 보내고, Bearer Token은 발급받은 토큰 문자열을 보냅니다.",
-    "say": "요청 헤더에 Authorization Bearer Token이 서버 환경 변수에서 주입되게 해 주세요."
+    "say": "요청 헤더에 Authorization Bearer Token이 서버 환경 변수에서 주입되게 해 주세요.",
+    "seen": "요청 헤더의 Authorization: Bearer eyJ... 표기"
   },
   {
     "term": "Password Hashing",
     "ko": "비밀번호 해싱",
-    "meaning": "비밀번호를 그대로 저장하지 않고 전용 단방향 해시 함수로 바꿔 보관해, DB가 유출되어도 실제 비밀번호가 드러나지 않게 합니다.",
+    "meaning": "비밀번호를 평문으로 두지 않고 검증된 인증 서비스나 라이브러리의 전용 비밀번호 해시 함수와 고유한 솔트로 단방향 변환해 저장하는 방식입니다. 저장소가 유출되더라도 비밀번호가 안전하다고 보장할 수는 없으나 원문 즉시 노출과 일괄 대입 피해를 크게 줄입니다.",
     "id": "baas",
     "aka": [
       "비밀번호 해시",
@@ -12121,7 +12215,8 @@
     "short": "비밀번호를 원래대로 되돌릴 수 없는 문자열로 변환 저장",
     "example": "회원가입 시 학생 비밀번호를 평문이 아닌 Password Hashing 결과로 DB에 넣습니다.",
     "contrast": "암호화는 키가 있으면 원문 복구가 가능하지만, Password Hashing은 복구가 불가능합니다.",
-    "say": "회원가입 비밀번호가 평문으로 저장되지 않게 Password Hashing을 적용해 주세요."
+    "say": "회원가입 비밀번호가 평문으로 저장되지 않게 Password Hashing을 적용해 주세요.",
+    "seen": "인증 구현의 Argon2id·bcrypt 해시 저장 코드"
   },
   {
     "term": "RBAC",
@@ -12141,14 +12236,15 @@
     "star": 4,
     "era": "core",
     "short": "교사·학생 같은 역할별로 권한을 묶어 관리하는 방식",
-    "example": "학급 앱에서 교사 역할만 과제를 삭제할 수 있게 RBAC 규칙을 적용합니다.",
-    "contrast": "RBAC은 역할 단위로 권한을 주고, 행 수준 보안(RLS)은 행의 소유자 조건까지 검사합니다.",
-    "say": "admin·teacher·student 세 역할로 나눈 RBAC 권한 검사를 구현해 주세요."
+    "example": "학급 앱에서 교사 역할에만 과제 삭제 기능을 열어 두되, 담당 학급 과제만 지울 수 있도록 학급 소유 조건을 함께 검사합니다.",
+    "contrast": "RBAC은 역할별로 어떤 작업을 할 수 있는지 정하고, 행 수준 보안(RLS)은 그중 어떤 행에 접근할 수 있는지 조건을 겁니다. 교사 역할이라도 다른 반 학생 기록을 수정하지 못하게 두 규칙을 함께 씁니다.",
+    "say": "admin·teacher·student 세 역할로 나눈 RBAC 권한 검사를 구현해 주세요.",
+    "seen": "사용자 역할 분기 role === \"teacher\"와 권한 검사표"
   },
   {
     "term": "RLS",
     "ko": "행 수준 보안",
-    "meaning": "데이터베이스 표의 각 줄(행)을 누가 읽고 고칠 수 있는지 서버 안의 규칙으로 직접 제한하는 보안 장치입니다. 화면에서 숨기기만 하는 것과 달리, 브라우저에서 주소나 요청을 조작해도 남의 기록에 접근할 수 없게 막습니다.",
+    "meaning": "데이터베이스 표의 각 행을 누가 읽고 고칠 수 있는지 서버 안의 규칙으로 제한하는 보안 장치입니다. Supabase에서 SQL Editor로 표를 만들면 RLS가 기본 꺼져 있어 주의해야 하며, RLS를 켜기만 하고 정책(Policy)을 만들지 않으면 기본 모두 거부(default deny)가 적용돼 빈 결과가 돌아옵니다.",
     "id": "baas",
     "aka": [
       "Row Level Security",
@@ -12167,13 +12263,14 @@
     "era": "core",
     "short": "데이터베이스 행마다 읽기·수정 권한을 거는 보안 규칙",
     "example": "점수 표에 본인 user_id와 일치하는 행만 조회·수정하도록 RLS 정책을 켜면 다른 학생 계정으로 내 점수를 읽을 수 없습니다.",
-    "contrast": "화면에서 내 점수만 골라 보여 주는 것은 보안이 아닙니다. 접근 권한(GRANT)은 표에 손댈 수 있는지를, RLS는 그중 어느 행을 볼 수 있는지를 정합니다. 로그인하지 않은 상태, 본인, 다른 학생으로 각각 읽기와 저장을 시험합니다.",
-    "say": "학생이 본인 기록만 수정할 수 있게 테이블에 RLS 정책을 걸어 주세요."
+    "contrast": "공개 키만으로 모든 자료가 항상 노출되는 것은 아니며, API에 노출된 스키마, 표 권한(GRANT), RLS 정책을 함께 확인해야 합니다. 공개용 키(publishable/anon)는 RLS가 보호하므로 화면에 둘 수 있지만, RLS를 우회하는 서버 비밀 키(secret/service_role)는 절대 화면에 두지 않습니다.",
+    "say": "학생이 본인 기록만 수정할 수 있게 테이블에 RLS 정책을 걸어 주세요.",
+    "seen": "Supabase Table Editor의 RLS Disabled 경고와 Policies 탭"
   },
   {
     "term": "Session Cookie",
     "ko": "세션 쿠키(인증 쿠키)",
-    "meaning": "서버가 발급한 인증 식별자를 브라우저에 저장하고, HttpOnly·Secure 옵션을 붙여 자바스크립트 탈취를 막으며 요청마다 전송합니다.",
+    "meaning": "Set-Cookie 헤더에 Expires나 Max-Age를 지정하지 않아 현재 브라우저 세션이 끝날 때 삭제되도록 만드는 쿠키입니다. 다만 브라우저의 세션 복원 기능으로 창을 다시 열면 유지될 수 있고, 로그인 ID를 담는지 여부나 HttpOnly·Secure 속성은 별개 설정입니다.",
     "id": "baas",
     "aka": [
       "인증 쿠키",
@@ -12188,15 +12285,16 @@
     "sub": "인증과 권한",
     "star": 4,
     "era": "core",
-    "short": "로그인 세션 ID를 담아 브라우저가 자동 전송하는 쿠키",
-    "example": "로그인 성공 시 서버가 HttpOnly 속성의 Session Cookie를 브라우저에 내려줍니다.",
-    "contrast": "localStorage는 스크립트가 읽을 수 있지만, HttpOnly Session Cookie는 JS 접근을 차단합니다.",
-    "say": "인증 정보를 localStorage 대신 HttpOnly 속성의 Session Cookie에 저장해 주세요."
+    "short": "Expires·Max-Age 없이 브라우저 세션 동안 유지되는 쿠키",
+    "example": "공용 PC에서 오래 남지 않게 만료 날짜를 뺀 Session Cookie를 발급하고, 자바스크립트 탈취를 막기 위해 HttpOnly와 Secure 속성을 따로 덧붙입니다.",
+    "contrast": "영구 쿠키(Permanent Cookie)는 Expires·Max-Age까지 디스크에 남고, Session Cookie는 브라우저 세션 종료 시 지워집니다. 스크립트 접근 차단은 세션 쿠키 여부가 아니라 HttpOnly 속성으로 정합니다.",
+    "say": "공용 컴퓨터 로그인 쿠키를 Expires·Max-Age 없는 Session Cookie로 내려 주고, HttpOnly·Secure·SameSite 속성과 서버 만료 시간도 함께 설정해 주세요.",
+    "seen": "Chrome Application → Cookies의 Max-Age가 Session인 쿠키"
   },
   {
     "term": "Social Login",
     "ko": "소셜 로그인",
-    "meaning": "별도 비밀번호를 새로 만들지 않고 신뢰할 수 있는 외부 서비스의 OAuth 인증을 빌려 빠르게 로그인을 구현하는 방식입니다.",
+    "meaning": "직접 비밀번호를 저장하지 않고 구글·카카오 같은 외부 제공자의 인증 절차나 OIDC(OpenID Connect)로 사용자 신원을 확인해 로그인하는 방식입니다. OAuth만으로 학교 소속이나 교사 역할이 자동 보장되지는 않으므로 서버에서 허용 도메인이나 역할 목록을 따로 검증합니다.",
     "id": "baas",
     "aka": [
       "간편 로그인",
@@ -12213,13 +12311,14 @@
     "era": "core",
     "short": "구글·카카오 같은 기존 계정으로 간편하게 가입·로그인",
     "example": "학생들이 비밀번호를 잊지 않도록 학교 구글 계정 Social Login을 붙입니다.",
-    "contrast": "이메일·비밀번호 로그인은 직접 비밀번호를 관리하지만, Social Login은 외부 제공자에 맡깁니다.",
-    "say": "학교 구글 계정으로 바로 접속할 수 있게 Google Social Login을 붙여 주세요."
+    "contrast": "이메일·비밀번호 로그인은 앱이 자격 증명을 직접 다루고, Social Login은 외부 제공자의 인증·OIDC로 본인 확인을 위임합니다. 로그인 성공 뒤 교사 권한 부여는 우리 앱의 별도 허용 목록에서 판단합니다.",
+    "say": "학교 구글 계정으로 바로 접속할 수 있게 Google Social Login을 붙여 주세요.",
+    "seen": "Supabase Auth → Providers의 Google·Kakao 로그인 스위치"
   },
   {
     "term": "2FA / MFA",
     "ko": "2단계·다중 인증",
-    "meaning": "비밀번호가 유출되더라도 인증 앱 일회용 코드(OTP)나 생체 인증 같은 두 번째 요소를 거쳐야 로그인을 허용하는 보안 장치입니다.",
+    "meaning": "지식(비밀번호), 소유(인증 앱·보안 키), 생체(지문) 가운데 서로 독립된 두 가지 이상의 인증 요소를 결합해 로그인을 검증하는 방식입니다. 일회용 코드(OTP) 하나만으로 로그인하는 것은 단일 요소이므로, 비밀번호에 인증 앱 코드를 더하는 경우와 구분합니다.",
     "id": "baas",
     "aka": [
       "이중 인증",
@@ -12238,13 +12337,14 @@
     "era": "core",
     "short": "비밀번호 외에 앱 코드·문자 등 추가 수단을 요구",
     "example": "학교 관리자 페이지 로그인에 비밀번호와 인증 앱 코드를 묻는 2FA / MFA를 켭니다.",
-    "contrast": "단일 인증은 비밀번호 하나만 확인하고, 2FA / MFA는 서로 다른 두 가지 이상을 확인합니다.",
-    "say": "교사 관리자 계정에 2FA / MFA 일회용 코드 인증을 선택적으로 켤 수 있게 해 주세요."
+    "contrast": "비밀번호나 일회용 코드(OTP) 하나만 확인하는 것은 단일 요소 인증이고, 비밀번호+PIN처럼 같은 종류를 두 번 묻는 것도 MFA가 아닙니다. 2FA / MFA는 비밀번호(지식)에 인증 앱 TOTP(소유)처럼 독립된 요소를 결합합니다.",
+    "say": "교사 관리자 계정에 2FA / MFA 일회용 코드 인증을 선택적으로 켤 수 있게 해 주세요.",
+    "seen": "GitHub·Supabase 계정 보안 설정의 Two-factor / MFA"
   },
   {
     "term": "bcrypt",
     "ko": "비크립트(비밀번호 해시 함수)",
-    "meaning": "자동으로 솔트를 섞고 연산 강도를 조절할 수 있어, 공격자가 초당 수억 번 비밀번호를 대입해 보는 공격을 어렵게 만듭니다.",
+    "meaning": "솔트를 자동 포함하고 연산 강도(work factor)를 조절해 무차별 대입을 늦추는 비밀번호 해시 함수로, 기존 시스템 유지보수에서 자주 만납니다. 입력이 72바이트로 제한되며 새 프로젝트에서는 Supabase Auth 같은 관리형 인증이나 Argon2id를 먼저 검토합니다.",
     "id": "",
     "aka": [
       "비크립트",
@@ -12260,13 +12360,14 @@
     "era": "core",
     "short": "일부러 느리게 계산해 비밀번호 추측을 막는 해시 도구",
     "example": "백엔드 로그인 구현에서 사용자 비밀번호를 DB에 넣기 전 bcrypt로 해싱합니다.",
-    "contrast": "SHA-256은 속도가 빨라 비밀번호에 약하지만, bcrypt는 의도적으로 느리게 설계되었습니다.",
-    "say": "비밀번호 저장과 검증에 cost 10 이상으로 설정한 bcrypt를 사용해 주세요."
+    "contrast": "SHA-256은 고속 해시라 비밀번호 저장에 부적합하고, bcrypt는 기존 시스템에서 쓰이는 느린 비밀번호 해시입니다. 새로 구현할 때는 메모리 비용까지 조절할 수 있는 Argon2id나 관리형 인증 서비스를 우선 고려합니다.",
+    "say": "기존 로그인 서버의 bcrypt 검증 코드를 유지하되, 새 비밀번호 저장에는 Argon2id 지원 여부를 먼저 검토하고 서버 성능에 맞춰 연산 강도를 정해 주세요.",
+    "seen": "기존 로그인 코드의 bcrypt.hash()와 bcryptjs 패키지"
   },
   {
     "term": "JWT",
     "ko": "제이슨 웹 토큰",
-    "meaning": "사용자 번호, 역할, 만료 시각을 JSON으로 담고 서버 비밀 키로 서명해 위조할 수 없게 만든 문자열 인증 증표입니다. 로그인 뒤 브라우저가 매 API 요청에 JWT를 함께 보내면 서버가 매번 DB를 뒤지지 않고도 본인을 확인합니다.",
+    "meaning": "사용자 ID, 발급자(iss), 대상(aud), 만료 시각(exp) 같은 클레임을 JSON으로 담아 서명(JWS)하거나 암호화(JWE)해 전달하는 표준 형식입니다. 서명용 비밀키·개인키는 서버에만 두며, 요청을 받을 때는 단순 디코딩이 아니라 서명·iss·aud·exp 검증을 반드시 거쳐야 합니다.",
     "id": "baas",
     "aka": [
       "JSON Web Token",
@@ -12282,15 +12383,16 @@
     "sub": "인증과 권한",
     "star": 3,
     "era": "core",
-    "short": "사용자 정보에 비밀 키로 서명해 위조를 막는 인증 토큰",
+    "short": "JSON 클레임을 서명이나 암호화해 주고받는 표준 토큰 형식",
     "example": "Supabase 로그인 후 발급된 JWT에 담긴 사용자 ID를 데이터베이스 RLS 정책이 읽어 본인 학급 기록만 내려 줍니다.",
-    "contrast": "서명은 위조를 막아 주지만 본문(페이로드) 자체는 암호화가 아니라 누구나 디코딩해 읽을 수 있는 Base64 인코딩이므로, 비밀번호나 민감한 학생 개인정보를 절대 JWT 안에 넣지 않습니다.",
-    "say": "로그인 뒤 발급된 JWT 만료 시간이 지나면 재로그인을 안내해 주세요."
+    "contrast": "일반 서명 JWT(JWS)의 본문은 암호화가 아니라 Base64url 인코딩이라 누구나 디코딩해 읽을 수 있으므로 민감한 학생 개인정보를 넣지 않습니다. 암호화가 필요하면 JWE나 서버 세션 방식을 쓰고, 권한 판단은 반드시 서명 검증 뒤에만 수행합니다.",
+    "say": "서버에서 JWT를 단순히 디코딩만 하지 말고 서명과 iss·aud·exp 클레임을 모두 검증한 뒤 만료 시 재로그인을 안내해 주세요.",
+    "seen": "Supabase 세션의 eyJ... 토큰과 jwt.verify() 검증 코드"
   },
   {
     "term": "Magic Link",
     "ko": "매직 링크(이메일 로그인 링크)",
-    "meaning": "사용자가 이메일만 입력하면 짧은 유효 시간의 일회용 로그인 URL을 보내, 클릭 한 번으로 인증을 끝내는 비밀번호 없는 방식입니다.",
+    "meaning": "이메일 주소를 입력하면 짧은 유효 시간의 일회용 로그인 URL을 보내 클릭 한 번으로 접속하는 방식입니다. 링크를 가진 사람이 로그인할 수 있으므로 공용 기기의 브라우저 기록과 메일 전달에 주의해야 하며, 만료되거나 이미 쓴 링크는 새로 발급받게 합니다.",
     "id": "supabase",
     "aka": [
       "이메일 링크 로그인",
@@ -12307,12 +12409,13 @@
     "short": "비밀번호 대신 이메일의 일회용 링크를 눌러 로그인",
     "example": "학부모 설문 앱에서 가입 부담을 줄이려고 이메일 Magic Link 로그인을 씁니다.",
     "contrast": "일반 로그인은 비밀번호를 외워야 하지만, Magic Link는 메일함 확인만으로 로그인합니다.",
-    "say": "비밀번호 입력 없이 이메일 Magic Link를 눌러 로그인하는 흐름을 만들어 주세요."
+    "say": "이메일 Magic Link 로그인을 붙이고, 이미 사용했거나 만료된 링크를 누르면 새 링크를 다시 요청하는 안내 화면을 띄워 주세요.",
+    "seen": "Supabase Auth의 signInWithOtp() 이메일 로그인 링크"
   },
   {
     "term": "OAuth",
     "ko": "외부 계정 인증 위임",
-    "meaning": "교사가 직접 비밀번호 저장소와 가입 절차를 만들지 않고, 구글이나 학교 계정 같은 기존 인증 제공자에게 본인 확인을 맡겨 안전하게 로그인을 연결하는 표준 규약입니다. 비밀번호 유출 책임을 크게 덜어 줍니다.",
+    "meaning": "사용자가 비밀번호를 넘기지 않고도 앱에 구글 드라이브나 외부 API 접근 권한을 위임할 수 있게 하는 표준 인가(Authorization) 규약입니다. 외부 계정 로그인을 구현할 때는 OAuth 2.0 위에 신원 확인을 얹은 OIDC를 함께 쓰며, 학교 소속과 교사 역할은 우리 서버에서 따로 확인합니다.",
     "id": "baas",
     "aka": [
       "Open Authorization",
@@ -12328,15 +12431,16 @@
     "sub": "인증과 권한",
     "star": 3,
     "era": "core",
-    "short": "구글·학교 계정 등 외부 제공자에게 로그인을 맡기는 규약",
-    "example": "교사용 문제 관리 화면에 Google OAuth를 연결해 별도 회원가입 없이 기존 학교 구글 계정으로만 접속하도록 제한합니다.",
+    "short": "앱이 사용자의 API 접근 권한을 위임받는 표준 인가 규약",
+    "example": "교사용 관리 화면에 Google OAuth(OIDC 기반) 로그인을 붙이고, 로그인 뒤 허용된 학교 교사 이메일 목록과 대조해 접근을 제한합니다.",
     "contrast": "테스트 주소(localhost)와 실제 배포 주소의 리다이렉트 URI를 인증 콘솔에 정확히 등록하지 않으면 로그인 직후 redirect_uri_mismatch 오류로 돌아오지 못합니다.",
-    "say": "직접 비밀번호를 저장하지 말고 구글 OAuth 로그인만 붙여 주세요."
+    "say": "구글 OAuth(OIDC) 로그인을 붙이되, 인증 콘솔에 리다이렉트 URI를 등록하고 서버에서 허용된 교사 계정인지 별도로 검증해 주세요.",
+    "seen": "Google Cloud 콘솔의 OAuth 동의 화면과 리다이렉트 URI"
   },
   {
     "term": "Passkey",
     "ko": "패스키(생체·기기 인증)",
-    "meaning": "스마트폰이나 노트북의 생체 인증과 공개키 암호화를 결합해 피싱 사이트에서는 아예 작동하지 않는 차세대 표준 로그인 방식입니다.",
+    "meaning": "기기나 비밀번호 관리자에 보관한 개인키로 사이트가 보낸 확인 요청에 서명해 로그인하는 자격 증명입니다. 등록한 도메인에서만 쓸 수 있어 가짜 사이트에 속기 어렵습니다. 지문·얼굴 인식뿐 아니라 기기 PIN이나 패턴으로도 본인 확인을 거치며, 웹 브라우저에서는 WebAuthn API로 등록하고 검증합니다.",
     "id": "",
     "aka": [
       "패스키",
@@ -12350,20 +12454,23 @@
     "sub": "인증과 권한",
     "star": 3,
     "era": "trend",
-    "short": "비밀번호 대신 지문·얼굴 인식과 공개키로 로그인",
-    "example": "비밀번호를 외우지 않고 노트북 지문 인식으로 바로 로그인하는 기능이 Passkey입니다.",
+    "short": "비밀번호 대신 공개키와 기기 인증으로 로그인하는 자격 증명",
+    "example": "노트북 지문 인식이나 Windows Hello PIN으로 기기 본인 확인을 마치고 WebAuthn API를 통해 사이트에 바로 로그인합니다.",
     "contrast": "비밀번호는 피싱 페이지에 속아 입력할 수 있지만, Passkey는 도메인이 다르면 서명하지 않습니다.",
-    "say": "WebAuthn 표준을 이용해 지문으로 로그인하는 Passkey 등록 기능을 추가해 주세요."
+    "say": "WebAuthn API로 지문이나 기기 PIN 인증을 지원하는 Passkey 등록·로그인 기능을 추가해 주세요.",
+    "seen": "로그인 설정의 Passkey 등록과 navigator.credentials"
   },
   {
     "term": "SSO",
     "ko": "통합 로그인",
-    "meaning": "중앙 인증 시스템에 한 번만 로그인하면 같은 기관이나 회사의 여러 웹 서비스에 매번 아이디를 치지 않고 접속하게 해 줍니다.",
+    "meaning": "한 번의 인증으로 신뢰 관계가 맺어진 여러 웹 앱과 서비스에 다시 비밀번호를 입력하지 않고 접속하는 방식입니다. 조직 내부 앱에만 국한되지 않으며, 로그인은 공유하더라도 각 앱의 세부 접근 권한은 서비스마다 다르게 설정될 수 있습니다.",
     "id": "",
     "aka": [
       "Single Sign-On",
       "싱글 사인온",
-      "통합 인증"
+      "통합 인증",
+      "SAML",
+      "SAML 2.0"
     ],
     "ref": [
       "What is SSO? - Single Sign-On Explained - AWS (영어)",
@@ -12375,8 +12482,9 @@
     "era": "core",
     "short": "한 번 로그인으로 연결된 여러 앱을 함께 쓰는 방식",
     "example": "교육청 통합 계정에 한 번 로그인해 출석·과제·도서관 앱을 모두 쓰는 구조가 SSO입니다.",
-    "contrast": "소셜 로그인은 외부 대중 계정을 빌리고, SSO는 조직 내부의 여러 서비스를 하나로 묶습니다.",
-    "say": "우리 학교 여러 웹 도구가 하나의 계정으로 이어지도록 SSO 구조를 안내해 주세요."
+    "contrast": "소셜 로그인은 구글·카카오 같은 외부 계정 제공자로 개별 앱에 로그인하는 경험에 초점을 두고, SSO는 신뢰 관계로 묶인 여러 서비스 간 인증 상태를 공유합니다. 다만 한 번 로그인해도 앱별 역할과 권한은 별도로 관리합니다.",
+    "say": "우리 학교 여러 웹 도구가 하나의 계정으로 이어지도록 SSO 구조를 안내해 주세요.",
+    "seen": "학교·기관 포털과 GitHub Enterprise의 Single Sign-On 설정"
   },
   {
     "term": "OIDC",
@@ -12398,12 +12506,13 @@
     "short": "OAuth 2.0 위에 사용자 신원 확인을 얹은 현대 표준",
     "example": "구글이나 마이크로소프트 계정으로 로그인할 때 내부적으로 OIDC 표준이 동작합니다.",
     "contrast": "OAuth 2.0은 원래 접근 권한 위임 규격이고, OIDC는 그 위에 로그인 인증을 표준화했습니다.",
-    "say": "외부 학교 계정 연동을 OAuth 2.0 기반 OIDC 표준 흐름으로 구성해 주세요."
+    "say": "외부 학교 계정 연동을 OAuth 2.0 기반 OIDC 표준 흐름으로 구성해 주세요.",
+    "seen": "Google·Microsoft 로그인 설정 문서의 OpenID Connect(id_token)"
   },
   {
     "term": "PKCE",
     "ko": "코드 교환 증명(OAuth 보안 확장)",
-    "meaning": "클라이언트 비밀키를 숨기기 어려운 SPA나 모바일 앱에서 일회용 검증 코드를 만들어 인증 코드 탈취 공격을 차단합니다.",
+    "meaning": "인증 요청 때 보낸 코드 챌린지(code_challenge)와 토큰 교환 때 보내는 검증값(code_verifier)을 연결해 인증 코드 탈취와 주입 공격을 막는 OAuth 2.0 확장입니다. 공개 앱에는 비밀값을 넣지 않고 PKCE를 쓰며, 서버 앱도 Client Secret과 함께 PKCE를 적용할 수 있습니다.",
     "id": "",
     "aka": [
       "픽시",
@@ -12417,23 +12526,24 @@
     "sub": "인증과 권한",
     "star": 2,
     "era": "core",
-    "short": "브라우저·모바일 앱의 OAuth 로그인 가로채기를 막는 규격",
+    "short": "OAuth 인증 코드 가로채기를 막기 위해 챌린지와 검증값을 대조하는 확장 규격",
     "example": "정적 웹 앱에서 구글 로그인을 안전하게 처리하려고 OAuth에 PKCE를 켭니다.",
-    "contrast": "서버 앱은 Client Secret으로 검증하지만, 브라우저·모바일 앱은 PKCE로 안전하게 교환합니다.",
-    "say": "정적 프런트엔드 로그인 흐름에 OAuth PKCE 방식을 적용해 주세요."
+    "contrast": "PKCE는 Client Secret을 대체하는 클라이언트 인증이 아니라 인증 코드 가로채기를 막는 별도 보호 계층입니다. 브라우저·모바일 같은 공개 앱에는 비밀값을 넣지 말고 PKCE를 쓰며, 서버 앱은 Client Secret과 PKCE를 함께 씁니다.",
+    "say": "정적 프런트엔드 로그인 흐름에 OAuth PKCE 방식을 적용해 주세요.",
+    "seen": "Supabase Auth·OAuth 설정의 flowType: 'pkce' 옵션"
   },
   {
     "term": "Salt",
     "ko": "솔트(무작위 섞임값)",
-    "meaning": "해싱 전에 각 사용자 비밀번호에 고유한 난수를 덧붙여, 같은 비밀번호를 쓰는 두 사람도 전혀 다른 해시값이 나오게 합니다.",
+    "meaning": "비밀번호마다 고유하게 생성해 해싱 전에 덧붙이는 무작위 값으로, 같은 비밀번호를 쓰는 두 사용자도 서로 다른 해시값으로 저장되게 합니다. 직접 규칙을 짜기보다 Argon2id·bcrypt 같은 검증된 라이브러리가 자동 생성하는 솔트를 씁니다.",
     "id": "",
     "aka": [
       "솔트값",
       "암호 솔트"
     ],
     "ref": [
-      "Wikipedia · Salt (cryptography)",
-      "https://en.wikipedia.org/wiki/Salt_(cryptography)"
+      "Password Storage - OWASP Cheat Sheet Series (영어)",
+      "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
     ],
     "group": "백엔드·데이터",
     "sub": "인증과 권한",
@@ -12441,13 +12551,14 @@
     "era": "core",
     "short": "비밀번호마다 무작위 문자를 섞어 같은 해시를 막는 값",
     "example": "두 학생이 같은 비밀번호를 써도 Salt가 달라 DB에는 서로 다른 해시로 저장됩니다.",
-    "contrast": "Salt는 사용자마다 다르게 붙여 사전 공격을 막고, Pepper는 서버 전체에 숨겨 두는 비밀값입니다.",
-    "say": "비밀번호 해싱 시 사용자마다 고유한 Salt가 자동 생성되는지 확인해 주세요."
+    "contrast": "Salt는 미리 계산된 레인보우 테이블과 일괄 대조를 무력화하지만 비밀번호 추측 자체를 불가능하게 만들지는 않으므로 느린 비밀번호 해시와 함께 씁니다. Pepper는 사용자별 Salt와 달리 서버 비밀 저장소에 두는 추가 비밀값입니다.",
+    "say": "비밀번호 해싱 시 사용자마다 고유한 Salt가 자동 생성되는지 확인해 주세요.",
+    "seen": "비밀번호 해시 결과 문자열의 솔트 구간과 Argon2·bcrypt 문서"
   },
   {
     "term": "Basic Auth",
     "ko": "기본 인증(HTTP Basic)",
-    "meaning": "`아이디:비밀번호`를 Base64로만 바꿔 매 HTTP 요청 헤더에 실어 보내며, 로그아웃과 세밀한 권한 제어가 어려워 일반 웹엔 잘 안 씁니다.",
+    "meaning": "`아이디:비밀번호`를 Base64로 인코딩해 매 HTTP 요청의 Authorization 헤더에 실어 보내는 인증 방식입니다. Base64는 암호화가 아니므로 반드시 HTTPS 연결에서만 써야 하며, 브라우저가 인증 정보를 보관해 공용 기기에서 로그아웃을 강제하기 어렵습니다.",
     "id": "",
     "aka": [
       "HTTP Basic Authentication",
@@ -12459,39 +12570,18 @@
     ],
     "group": "백엔드·데이터",
     "sub": "인증과 권한",
-    "star": 1,
+    "star": 2,
     "era": "legacy",
     "short": "아이디와 비밀번호를 단순 인코딩해 헤더로 보내는 구식 인증",
     "example": "옛날 사내 테스트 서버에 접속할 때 브라우저 기본 로그인 팝업이 뜨는 방식이 Basic Auth입니다.",
     "contrast": "Basic Auth는 매 요청에 비밀번호를 싣고, 현대 인증은 만료되는 세션이나 토큰을 씁니다.",
-    "say": "테스트용으로 남아 있는 Basic Auth 코드를 세션 기반 로그인으로 교체해 주세요."
-  },
-  {
-    "term": "SAML",
-    "ko": "XML 기반 통합 인증 표준",
-    "meaning": "2000년대부터 기관 간 SSO에 널리 쓰인 XML 기반 표준으로, 모바일·SPA에서는 구현이 무거워 새 프로젝트는 OIDC를 선호합니다.",
-    "id": "",
-    "aka": [
-      "SAML 2.0",
-      "샘을"
-    ],
-    "ref": [
-      "Wikipedia · SAML 2.0",
-      "https://en.wikipedia.org/wiki/SAML_2.0"
-    ],
-    "group": "백엔드·데이터",
-    "sub": "인증과 권한",
-    "star": 1,
-    "era": "legacy",
-    "short": "기업·대학 기관 통합 로그인에 오래 쓰인 XML 인증 규격",
-    "example": "대학교 포털이나 오래된 기관 LMS와 연동할 때 SAML 메타데이터 설정을 만납니다.",
-    "contrast": "SAML은 XML 기반의 구형 엔터프라이즈 표준이고, OIDC는 JSON 기반의 현대 웹 표준입니다.",
-    "say": "기존 기관의 SAML 연동 문서를 보고 현재 앱의 로그인 구조와 비교해 주세요."
+    "say": "테스트용으로 남아 있는 Basic Auth 코드를 세션 기반 로그인으로 교체해 주세요.",
+    "seen": "테스트 서버 접속 시 뜨는 브라우저 기본 로그인 창과 Authorization: Basic"
   },
   {
     "term": "API Key Leak",
     "ko": "API 키 유출",
-    "meaning": "AI API나 클라우드 키를 프런트엔드에 직접 넣거나 공개 저장소에 커밋해, 타인이 내 계정으로 요금을 쓰거나 데이터를 탈취하는 사고입니다.",
+    "meaning": "서버용 비밀 키를 프런트엔드 코드에 넣거나 공개 저장소에 커밋해 타인이 요금을 소진하거나 데이터를 탈취할 수 있게 되는 사고입니다. 공개 저장소에서 키 줄을 지워 새로 커밋해도 Git 이전 이력에 그대로 남으므로 즉시 키를 폐기·교체하고 사용 내역을 확인해야 합니다.",
     "id": "api",
     "aka": [
       "키 유출",
@@ -12508,8 +12598,9 @@
     "era": "core",
     "short": "비밀 API 키가 깃허브나 브라우저 코드에 노출되는 사고",
     "example": "HTML 파일에 Gemini API 키를 적은 채 GitHub에 올려 API Key Leak 경고를 받습니다.",
-    "contrast": "공개 클라이언트 키는 도메인 제한이 가능하지만, 서버용 Secret의 API Key Leak은 즉시 폐기해야 합니다.",
-    "say": "프런트엔드 코드에 API Key Leak 위험이 있는 키가 남아 있는지 점검해 주세요."
+    "contrast": "화면용 공개 키의 제한 방식(RLS, 리퍼러 제한 등)은 제공자마다 다릅니다. 반면 권한을 가진 서버용 Secret이 유출되면 코드 삭제만으로 끝나지 않고 즉시 키 폐기·재발급과 과금·접근 기록 점검까지 마쳐야 합니다.",
+    "say": "프런트엔드 코드에 API Key Leak 위험이 있는 키가 남아 있는지 점검해 주세요.",
+    "seen": "GitHub 메일 경고와 배포 로그의 Secret 노출 알림"
   },
   {
     "term": "Secret",
@@ -12532,12 +12623,13 @@
     "short": "외부에 절대 노출되면 안 되는 API 키·DB 비밀번호",
     "example": "OpenAI API 키와 DB 접속 비밀번호를 코드 밖 배포 플랫폼의 Secret에 등록합니다.",
     "contrast": "일반 환경 변수는 공개 설정도 담지만, Secret은 유출 시 피해가 큰 민감 값입니다.",
-    "say": "외부 API 키를 코드에서 빼고 서버 전용 Secret으로 불러오게 고쳐 주세요."
+    "say": "외부 API 키를 코드에서 빼고 서버 전용 Secret으로 불러오게 고쳐 주세요.",
+    "seen": "GitHub Actions Secrets와 Cloudflare·Vercel 환경 변수 암호화 칸"
   },
   {
     "term": "CORS",
     "ko": "교차 출처 자원 공유",
-    "meaning": "한 웹 주소(예: 학교 게임 사이트)에서 다른 도메인의 서버 API로 데이터를 요청할 때, 서버가 허용한 출처만 응답을 읽도록 통제하는 브라우저 보안 규칙입니다. 로컬 시험에서는 잘 되던 API가 배포 직후 막히는 대표 원인입니다.",
+    "meaning": "프로토콜·호스트·포트 가운데 하나라도 다른 출처(Origin)에서 보낸 스크립트 요청의 응답을 브라우저가 읽어도 되는지 서버 헤더로 통제하는 브라우저 보안 규칙입니다. 브라우저의 응답 읽기 제한일 뿐 서버 접근 권한 검사를 대신하지 않으므로, 사전 요청(OPTIONS)·허용 출처·쿠키 포함(credentials) 설정과 서버 인증을 함께 확인합니다.",
     "id": "serverapi",
     "aka": [
       "Cross-Origin Resource Sharing",
@@ -12554,8 +12646,9 @@
     "era": "core",
     "short": "다른 도메인에서의 API 응답 접근을 제어하는 보안 규칙",
     "example": "게임이 올라간 Cloudflare Pages 도메인을 백엔드 서버의 허용 목록(CORS 헤더)에 등록하자 차단되던 점수 제출 요청이 정상 통과합니다.",
-    "contrast": "브라우저 코드에서 헤더를 붙여 해결하는 문제가 아니라 요청을 받는 서버 쪽에서 허용 출처를 응답해야 풀리며, 인증 쿠키를 쓰면서 허용 출처를 전체(*)로 열어 두면 보안 오류가 납니다.",
-    "say": "우리 학교 도메인만 요청을 허용하도록 서버의 CORS 설정을 맞춰 주세요."
+    "contrast": "CORS는 브라우저에서 다른 출처 응답을 읽지 못하게 막는 규칙이고, 서버 API의 인증·권한 검사를 대신하지 않습니다. 쿠키나 인증 헤더를 함께 보내는 요청에서는 허용 출처를 전체(*)로 둘 수 없고 정확한 출처를 지정해야 합니다.",
+    "say": "우리 학교 도메인만 요청을 허용하도록 서버의 CORS 설정을 맞춰 주세요.",
+    "seen": "브라우저 Console의 \"blocked by CORS policy\" 오류 문구"
   },
   {
     "term": "Encryption",
@@ -12578,12 +12671,13 @@
     "short": "키가 있어야만 읽을 수 있게 데이터를 변환하는 기술",
     "example": "학부모 연락처를 DB에 보관할 때 유출 대비로 Encryption을 적용합니다.",
     "contrast": "Encryption은 키로 원문을 되돌릴 수 있지만, Hash는 원래 값으로 되돌릴 수 없습니다.",
-    "say": "민감한 개인 메모 열을 저장하기 전에 서버 키로 Encryption 처리해 주세요."
+    "say": "민감한 개인 메모 열을 저장하기 전에 서버 키로 Encryption 처리해 주세요.",
+    "seen": "DB·저장소 설정의 Encryption at rest와 AES 암호화 안내"
   },
   {
     "term": "Hash",
     "ko": "해시(단방향 요약값)",
-    "meaning": "같은 입력이면 항상 같은 결과가 나오지만 결과만으로 원본을 알아낼 수 없어, 비밀번호 검증과 파일 변조 확인에 쓰입니다.",
+    "meaning": "임의 길이의 입력을 고정 길이 요약값으로 바꾸는 함수입니다. 자료 검색용 일반 해시와 위변조 확인·서명에 쓰는 암호학적 해시(SHA-256 등)로 나뉘며, 비밀번호 저장에는 빠른 범용 해시 대신 Argon2id·bcrypt 같은 비밀번호 전용 라이브러리를 씁니다.",
     "id": "",
     "aka": [
       "해시값",
@@ -12601,19 +12695,23 @@
     "short": "원래 값을 고정 길이의 되돌릴 수 없는 문자열로 변환",
     "example": "업로드한 파일이 손상되지 않았는지 SHA-256 Hash 값을 비교해 확인합니다.",
     "contrast": "Hash는 단방향 요약이라 복원이 안 되고, Encryption은 키로 원본을 다시 복원합니다.",
-    "say": "업로드된 파일의 중복을 막기 위해 SHA-256 Hash를 계산해 비교해 주세요."
+    "say": "업로드된 파일의 중복을 막기 위해 SHA-256 Hash를 계산해 비교해 주세요.",
+    "seen": "파일 무결성 확인의 SHA-256 해시값과 crypto.subtle.digest()"
   },
   {
     "term": "HTTPS / TLS",
     "ko": "암호화 웹 통신",
-    "meaning": "브라우저와 서버 사이에 오가는 데이터를 TLS 암호화로 감싸 중간에서 훔쳐보거나 내용을 바꾸지 못하게 지키는 웹 보안 규약입니다. 마이크, 카메라, PWA 설치, 서비스 워커 같은 현대 웹 기능은 HTTPS 주소에서만 작동합니다.",
+    "meaning": "브라우저와 서버 사이에 오가는 데이터를 TLS 암호화로 보호해 중간 감청과 변조를 막는 웹 규약입니다. 카메라·마이크·서비스 워커 같은 민감한 기능은 보안 컨텍스트가 필요해 배포 환경에서는 HTTPS를 써야 하며, 개발 중인 localhost 등 로컬 루프백 주소는 예외로 허용됩니다.",
     "id": "deploy",
     "aka": [
       "Hypertext Transfer Protocol Secure",
       "Transport Layer Security",
       "에이치티티피에스",
       "SSL 인증서",
-      "자물쇠 보안 주소"
+      "자물쇠 보안 주소",
+      "SSL",
+      "Secure Sockets Layer",
+      "에스에스엘"
     ],
     "ref": [
       "MDN · HTTPS 용어 정의",
@@ -12626,7 +12724,8 @@
     "short": "브라우저와 서버 간 통신을 암호화해 보호하는 웹 규약",
     "example": "게임을 https:// 주소로 배포하자 '주의 요함' 경고가 사라지고 학생 태블릿에서 홈 화면 설치와 음성 녹음 권한이 정상 열립니다.",
     "contrast": "http:// 주소로 열면 카메라나 마이크 같은 기능을 쓸 수 없습니다. HTTPS 페이지 안의 http:// 이미지는 브라우저가 HTTPS로 바꿔 요청하기도 하고, http:// 스크립트는 막습니다. 주소를 모두 https로 고치면 이런 차이가 없어집니다.",
-    "say": "카메라와 마이크가 열리도록 외부 요청을 HTTPS / TLS 주소로 맞춰 주세요."
+    "say": "카메라와 마이크가 열리도록 외부 요청을 HTTPS / TLS 주소로 맞춰 주세요.",
+    "seen": "브라우저 주소창의 https:// 자물쇠 표시와 보안 컨텍스트 안내"
   },
   {
     "term": "Principle of Least Privilege",
@@ -12648,12 +12747,13 @@
     "short": "꼭 필요한 최소한의 권한만 부여하는 핵심 보안 원칙",
     "example": "읽기만 하는 대시보드용 DB 계정에 삭제 권한을 빼는 것이 Principle of Least Privilege입니다.",
     "contrast": "관리자 키 하나로 모든 일을 처리하면 편하지만, 최소 권한 원칙은 역할마다 키를 나눕니다.",
-    "say": "읽기 전용 API에는 Principle of Least Privilege에 맞게 SELECT 권한만 부여해 주세요."
+    "say": "읽기 전용 API에는 Principle of Least Privilege에 맞게 SELECT 권한만 부여해 주세요.",
+    "seen": "Supabase·IAM 정책 점검의 최소 권한(SELECT 전용 등) 원칙"
   },
   {
     "term": "Sanitization",
     "ko": "입력값 정제(새니타이징)",
-    "meaning": "HTML 게시글이나 댓글에 들어온 `<script>` 같은 위험 요소를 안전한 문자열로 바꾸거나 지워 실행되지 않게 정리하는 작업입니다.",
+    "meaning": "서식이 포함된 HTML 입력을 화면에 표시해야 할 때 DOMPurify처럼 유지보수되는 HTML 정화 도구로 허용된 태그와 속성만 남기고 위험한 스크립트 요소를 제거하는 작업입니다. 서식이 필요 없는 일반 텍스트는 HTML로 조립하지 않고 텍스트 노드 그대로 출력합니다.",
     "id": "serverapi",
     "aka": [
       "새니타이징",
@@ -12671,12 +12771,13 @@
     "short": "사용자 입력에서 위험한 태그나 문자를 제거·치환",
     "example": "학생이 서식 있는 글을 올릴 때 위험한 HTML 속성을 지우는 Sanitization을 거칩니다.",
     "contrast": "Input Validation은 잘못된 입력을 거부하고, Sanitization은 위험한 부분만 안전하게 다듬습니다.",
-    "say": "게시글 HTML을 화면에 띄우기 전에 DOMPurify로 Sanitization 처리해 주세요."
+    "say": "게시글 HTML을 화면에 띄우기 전에 DOMPurify로 Sanitization 처리해 주세요.",
+    "seen": "서식 글 표시 전 DOMPurify.sanitize(html) 호출 코드"
   },
   {
     "term": "Server-side Validation",
     "ko": "서버 측 입력값 검증",
-    "meaning": "이메일 형식, 글자 수, 숫자 범위 같은 규칙을 서버에서 다시 확인해 비정상 데이터 저장과 보안 공격을 막는 기본 방어선입니다.",
+    "meaning": "서버가 받은 요청의 형식·범위·필수 항목을 다시 검사해 비정상 데이터 저장을 막는 방어선입니다. 입력 형식이 맞다고 해서 채점이나 행위가 정당함을 보장하지는 않으므로, 형식 검증과 제출 자격(권한) 확인, 서버 측 점수 계산을 구분해 처리합니다.",
     "id": "serverapi",
     "aka": [
       "서버 검증",
@@ -12691,9 +12792,10 @@
     "star": 4,
     "era": "core",
     "short": "서버가 받은 값의 형식과 범위를 다시 검사하는 방어선",
-    "example": "퀴즈 점수가 0에서 100 사이 숫자인지 서버에서 Input Validation으로 확인합니다.",
+    "example": "퀴즈 제출 API가 답안 형식은 Server-side Validation으로 검사하고, 실제 점수는 클라이언트가 보낸 숫자 대신 서버가 정답표로 직접 계산합니다.",
     "contrast": "브라우저의 폼 검사는 사용자가 우회할 수 있지만, 서버 측 검증은 요청이 어떻게 들어와도 반드시 거칩니다.",
-    "say": "회원가입과 과제 제출 API에 Zod로 Server-side Validation을 넣어 주세요."
+    "say": "회원가입과 과제 제출 API에 Zod로 Server-side Validation을 넣어 주세요.",
+    "seen": "API 라우트 입구의 schema.safeParse(body) 검증 코드"
   },
   {
     "term": "SQL Injection",
@@ -12716,12 +12818,13 @@
     "short": "입력창에 SQL 문법을 끼워 넣어 DB를 조작하는 공격",
     "example": "검색창에 따옴표와 SQL 조건을 넣어 숨겨진 학생 목록이 나오면 SQL Injection 취약점입니다.",
     "contrast": "SQL Injection은 DB 쿼리를 변조하고, XSS는 브라우저의 HTML·자바스크립트를 변조합니다.",
-    "say": "문자열로 합친 쿼리를 파라미터 바인딩으로 바꿔 SQL Injection을 막아 주세요."
+    "say": "문자열로 합친 쿼리를 파라미터 바인딩으로 바꿔 SQL Injection을 막아 주세요.",
+    "seen": "SQL 문자열 결합 경고와 파라미터 바인딩($1) 수정 안내"
   },
   {
     "term": "XSS",
     "ko": "크로스 사이트 스크립팅",
-    "meaning": "입력값을 그대로 HTML에 끼워 넣었을 때 공격자의 자바스크립트가 다른 사용자 브라우저에서 실행되어 세션을 훔치는 취약점입니다.",
+    "meaning": "신뢰할 수 없는 입력이 HTML·속성·URL 등에 그대로 들어가 다른 사용자의 브라우저에서 악성 스크립트가 실행되는 취약점입니다. 일반 글은 텍스트로 출력하고, 서식이 필요할 때만 허용된 태그만 남기는 HTML 정화를 적용합니다.",
     "id": "webui",
     "aka": [
       "Cross-Site Scripting",
@@ -12738,12 +12841,13 @@
     "short": "게시글 등에 악성 스크립트를 심어 브라우저에서 실행",
     "example": "댓글에 script 태그를 넣어 다른 학생 화면에서 팝업이 뜨면 XSS 취약점이 있는 것입니다.",
     "contrast": "XSS는 내 사이트 안에서 악성 스크립트가 실행되고, CSRF는 다른 사이트가 내 요청을 위조합니다.",
-    "say": "댓글 렌더링에서 innerHTML을 없애고 XSS 공격이 불가능하게 고쳐 주세요."
+    "say": "댓글과 링크 출력 경로(innerHTML·속성·href)를 모두 점검해 일반 글은 텍스트로 출력하고, 서식이 필요한 곳만 정화해 XSS 위험을 줄여 주세요.",
+    "seen": "코드 점검의 dangerouslySetInnerHTML·innerHTML 스크립트 주입 경고"
   },
   {
     "term": "Brute Force",
     "ko": "무차별 대입 공격",
-    "meaning": "자동화 프로그램으로 짧은 시간에 수천~수백만 번 로그인이나 인증 번호를 반복 입력해 맞는 조합을 찾아내는 공격 기법입니다.",
+    "meaning": "자동화 도구로 짧은 시간에 흔한 비밀번호 사전이나 수많은 조합을 반복 입력해 로그인이나 입장 코드를 알아내는 공격입니다. 단순 고정 잠금은 정상 사용자 계정을 일부러 잠그는 악용으로 이어질 수 있어 점진적 지연, 추가 확인, 복구 절차를 함께 설계합니다.",
     "id": "",
     "aka": [
       "무차별 대입",
@@ -12760,13 +12864,14 @@
     "era": "core",
     "short": "가능한 비밀번호나 코드를 끝없이 시도해 뚫는 공격",
     "example": "4자리 학급 입장 코드에 횟수 제한이 없으면 Brute Force로 금방 뚫립니다.",
-    "contrast": "Brute Force는 무작위로 계속 시도하고, 피싱은 사용자를 속여 비밀번호를 직접 입력받습니다.",
-    "say": "로그인 실패가 5번 넘으면 잠시 잠기도록 Brute Force 방어를 넣어 주세요."
+    "contrast": "Brute Force는 흔한 비밀번호 목록이나 수많은 조합을 자동 반복해 대입하고, 피싱은 가짜 화면으로 사용자가 비밀번호를 직접 입력하게 속입니다.",
+    "say": "로그인 연속 실패 시 계정을 바로 영구 잠금하지 말고, 점진적 대기 지연과 추가 확인·비밀번호 재설정 복구 절차를 함께 넣어 Brute Force를 방어해 주세요.",
+    "seen": "로그인 실패 횟수 제한(rate limit)과 지연 설정 안내"
   },
   {
     "term": "CSP",
     "ko": "콘텐츠 보안 정책",
-    "meaning": "허용된 도메인의 스크립트와 리소스만 불러오도록 HTTP 응답 헤더로 지정해, XSS나 악성 코드 삽입 피해를 크게 줄입니다.",
+    "meaning": "스크립트·이미지·스타일 등 자원 종류별로 허용할 출처와 실행 규칙을 지시어(default-src, script-src 등)로 지정하는 HTTP 응답 헤더입니다. 차단 오류가 나면 위반한 지시어를 확인해 꼭 필요한 출처만 추가하며, 입력 정화와 안전한 출력의 보조 방어선으로 함께 씁니다.",
     "id": "webui",
     "aka": [
       "Content Security Policy",
@@ -12783,12 +12888,13 @@
     "short": "브라우저가 실행할 스크립트·이미지 출처를 제한하는 헤더",
     "example": "신뢰한 도메인의 JS만 실행되도록 서버 응답에 CSP 헤더를 추가합니다.",
     "contrast": "Sanitization은 입력값을 정제하고, CSP는 브라우저가 미승인 스크립트 실행 자체를 막습니다.",
-    "say": "외부 악성 스크립트가 실행되지 않게 기본 CSP 응답 헤더를 설정해 주세요."
+    "say": "필요한 출처만 자원별 지시어로 허용하는 CSP 응답 헤더를 설정하고, 차단 로그에서 위반 지시어를 확인할 수 있게 정리해 주세요.",
+    "seen": "Console 오류 \"Refused to load ... Content Security Policy\""
   },
   {
     "term": "CSRF",
     "ko": "크로스 사이트 요청 위조",
-    "meaning": "사용자가 로그인 쿠키를 가진 상태에서 악성 페이지 링크를 누르면, 본인 의사와 무관하게 글 삭제나 설정 변경 요청이 날아가는 공격입니다.",
+    "meaning": "로그인 쿠키가 브라우저에 남아 있는 상태에서 다른 악성 페이지에 접속하는 것만으로 자동 전송 폼이나 숨겨진 요청이 실행돼 의도치 않은 삭제·설정 변경이 일어나는 공격입니다. 상태를 바꾸는 작업은 GET으로 처리하지 않고, 쿠키 인증 요청에는 프레임워크의 CSRF 보호와 서버 검증을 적용합니다.",
     "id": "serverapi",
     "aka": [
       "Cross-Site Request Forgery",
@@ -12805,7 +12911,8 @@
     "short": "로그인된 사용자의 브라우저로 의도치 않은 요청을 전송",
     "example": "교사가 외부 링크를 눌렀다가 학급 설정이 바뀌지 않도록 CSRF 토큰과 SameSite를 둡니다.",
     "contrast": "CSRF는 로그인된 쿠키를 악용해 요청을 위조하고, XSS는 사이트에 스크립트를 심습니다.",
-    "say": "쿠키 인증 폼 전송에 SameSite 설정과 CSRF 토큰 검증을 추가해 주세요."
+    "say": "상태를 바꾸는 요청을 GET에서 제외하고, 쿠키 인증을 쓰는 폼과 API에 SameSite 설정과 프레임워크 CSRF 토큰 검증을 적용해 주세요.",
+    "seen": "쿠키 인증 폼의 CSRF 토큰 검증과 SameSite=Lax 설정"
   },
   {
     "term": "Dependency Audit",
@@ -12827,12 +12934,13 @@
     "short": "설치한 외부 패키지에 알려진 취약점이 없는지 검사",
     "example": "배포 전에 `npm audit`으로 Dependency Audit을 돌려 고위험 패키지를 업데이트합니다.",
     "contrast": "코드 정적 분석은 내가 짠 코드를 보고, Dependency Audit은 설치한 외부 패키지를 검사합니다.",
-    "say": "배포 전 CI 단계에 `npm audit` 기반 Dependency Audit 검사를 추가해 주세요."
+    "say": "배포 전 CI 단계에 `npm audit` 기반 Dependency Audit 검사를 추가해 주세요.",
+    "seen": "터미널의 npm audit 실행 결과와 Dependabot 취약점 알림"
   },
   {
     "term": "OWASP Top 10",
     "ko": "웹 보안 10대 위험 목록",
-    "meaning": "접근 제어 실패, 암호화 결함, 인젝션처럼 웹 서비스에서 먼저 점검할 보안 위험 열 가지를 정리한 목록입니다. OWASP라는 비영리 단체가 몇 년마다 고쳐 냅니다.",
+    "meaning": "접근 제어 실패, 암호화 결함, 인젝션, 공급망 실패, 예외 처리 미흡처럼 웹 애플리케이션의 대표 보안 위험 범주 10가지를 정리한 인식 기준 문서입니다. 체크리스트 점검만으로 서비스의 안전이 입증되지는 않으므로 지속적인 코드·권한 검증과 함께 씁니다.",
     "id": "",
     "aka": [
       "오와스프 톱 10",
@@ -12847,9 +12955,10 @@
     "star": 3,
     "era": "core",
     "short": "국제 보안 비영리단체가 뽑은 대표 웹 취약점 10가지",
-    "example": "학교용 웹 앱을 공개하기 전에 OWASP Top 10 기준으로 체크리스트를 점검합니다.",
+    "example": "학교 웹 앱을 공개하기 전 OWASP Top 10(2025) 범주에 맞춰 접근 제어, 의존성 공급망, 예외 처리 누락이 없는지 1차 점검합니다.",
     "contrast": "OWASP Top 10은 웹 앱 전반의 취약점 분류이고, CVE는 특정 소프트웨어의 개별 취약점 번호입니다.",
-    "say": "현재 백엔드 코드를 OWASP Top 10 기준으로 점검하고 위험한 곳을 짚어 주세요."
+    "say": "현재 백엔드 코드를 OWASP Top 10 기준으로 점검하고 위험한 곳을 짚어 주세요.",
+    "seen": "웹 앱 출시 전 보안 점검표의 OWASP Top 10 분류 항목"
   },
   {
     "term": "Rate Limit",
@@ -12873,14 +12982,15 @@
     "star": 3,
     "era": "core",
     "short": "일정 시간당 요청 가능 횟수를 제한하는 서버 보호 장치",
-    "example": "학생당 AI 힌트 요청을 1분에 5회로 제한해 두면 버튼을 연타해도 6번째 요청은 429 안내를 돌려주어 전체 API 예산을 지킵니다.",
+    "example": "학생당 AI 힌트 요청을 1분에 5회로 제한해 반복 연타를 막고, 이와 별도로 학급 전체 일일 한도와 AI 제공자 콘솔의 월간 과금 상한을 따로 걸어 예산을 관리합니다.",
     "contrast": "학교 교실은 30대 태블릿이 같은 외부 공인 IP를 공유하는 경우가 많아, IP 기준 제한을 너무 빡빡하게 걸면 한 반 전체가 동시에 접속할 때 정상 학생까지 차단됩니다.",
-    "say": "AI API 요금 폭탄을 막도록 사용자당 분당 5회 Rate Limit을 걸어 주세요."
+    "say": "교실 공용 IP가 한꺼번에 막히지 않게 사용자 기준으로 분당 5회 Rate Limit을 걸고, 학급 전체 일일 호출 상한도 따로 추가해 주세요.",
+    "seen": "API 게이트웨이·미들웨어의 분당 요청 횟수 제한과 429 응답"
   },
   {
     "term": "Secret Scanning",
     "ko": "비밀 키 유출 자동 탐지",
-    "meaning": "Git 저장소나 CI 단계에서 주요 서비스의 키 패턴을 자동 스캔해, 비밀 키가 푸시되기 전에 차단하거나 즉시 경고하는 기능입니다.",
+    "meaning": "Git 저장소에서 주요 서비스의 API 키나 토큰 패턴을 스캔해 유출 경고를 띄우는 기능입니다. 푸시 단계에서 올리기 자체를 막으려면 Push Protection을 따로 켜야 하며, 로컬 커밋 전에 잡으려면 별도의 사전 훅(pre-commit) 도구를 설치해야 합니다.",
     "id": "git",
     "aka": [
       "시크릿 스캐닝",
@@ -12895,10 +13005,11 @@
     "sub": "보안",
     "star": 3,
     "era": "trend",
-    "short": "코드 커밋에 API 키나 토큰이 섞이면 자동으로 막고 알림",
-    "example": "실수로 키를 커밋했을 때 GitHub Secret Scanning이 푸시를 막아 사고를 예방합니다.",
+    "short": "저장소 코드에서 노출된 API 키나 토큰 패턴을 자동으로 찾아 알리는 보안 기능",
+    "example": "GitHub 저장소에서 Secret Scanning으로 유출 알림을 켜고, Push Protection까지 활성화해 키가 담긴 커밋이 원격에 올라가기 전에 차단합니다.",
     "contrast": "Dependency Audit은 외부 패키지 취약점을 찾고, Secret Scanning은 내 코드 속 비밀 키를 찾습니다.",
-    "say": "커밋 전에 비밀 키가 섞이면 막도록 Secret Scanning 사전 훅을 설정해 주세요."
+    "say": "로컬 커밋 전 비밀 키를 검사하는 pre-commit 도구를 설정하고, GitHub 저장소에서 Secret Scanning과 Push Protection을 켜는 절차를 안내해 주세요.",
+    "seen": "GitHub Security → Secret scanning과 Push protection 차단 문구"
   },
   {
     "term": "TLS Certificate Error",
@@ -12921,7 +13032,8 @@
     "short": "인증서 만료나 도메인 불일치로 브라우저가 접속을 막는 경고",
     "example": "커스텀 도메인 연결 직후 인증서 발급이 끝나기 전에 TLS Certificate Error가 뜹니다.",
     "contrast": "DNS 오류는 서버 주소를 못 찾는 것이고, TLS Certificate Error는 서버의 신원 검증 실패입니다.",
-    "say": "커스텀 도메인에서 TLS Certificate Error가 나는 원인과 갱신 방법을 확인해 주세요."
+    "say": "커스텀 도메인에서 TLS Certificate Error가 나는 원인과 갱신 방법을 확인해 주세요.",
+    "seen": "브라우저의 ERR_CERT_DATE_INVALID · NET::ERR_CERT_COMMON_NAME_INVALID"
   },
   {
     "term": "Vulnerability",
@@ -12944,7 +13056,8 @@
     "short": "공격자가 시스템을 뚫거나 악용할 수 있는 코드·설정 결함",
     "example": "권한 확인 없이 학생 ID만 바꿔 남의 답안을 볼 수 있는 것은 심각한 Vulnerability입니다.",
     "contrast": "일반 버그는 기능이 오작동하고, Vulnerability는 보안 침해나 정보 유출로 이어집니다.",
-    "say": "파일 업로드 경로에 보안 Vulnerability가 없는지 코드 리뷰해 주세요."
+    "say": "파일 업로드 경로에 보안 Vulnerability가 없는지 코드 리뷰해 주세요.",
+    "seen": "GitHub Security 탭의 Dependabot · Code scanning 취약점 목록"
   },
   {
     "term": "CVE",
@@ -12956,8 +13069,8 @@
       "취약점 번호"
     ],
     "ref": [
-      "CVE 공식 사이트",
-      "https://www.cve.org/"
+      "common vulnerabilities and exposures (CVE) - Glossary | NIST CSRC (영어)",
+      "https://csrc.nist.gov/glossary/term/common_vulnerabilities_and_exposures"
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
@@ -12966,7 +13079,8 @@
     "short": "전 세계에 공개된 보안 취약점에 붙이는 표준 고유 번호",
     "example": "보안 점검 도구에서 특정 라이브러리의 높은 위험도 CVE 경고를 보고 버전을 올립니다.",
     "contrast": "Vulnerability는 취약점 일반을 뜻하고, CVE는 공개 등록된 개별 취약점의 공식 번호입니다.",
-    "say": "경고에 뜬 CVE 번호에 영향을 받지 않는 안전한 패키지 버전으로 올려 주세요."
+    "say": "경고에 뜬 CVE 번호에 영향을 받지 않는 안전한 패키지 버전으로 올려 주세요.",
+    "seen": "npm audit과 Dependabot 경고에 찍히는 CVE-2025-xxxx 번호"
   },
   {
     "term": "DDoS",
@@ -12979,8 +13093,8 @@
       "Distributed Denial of Service"
     ],
     "ref": [
-      "Wikipedia · Denial-of-service attack",
-      "https://en.wikipedia.org/wiki/Denial-of-service_attack"
+      "What is a DDoS attack? | Cloudflare (영어)",
+      "https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/"
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
@@ -12989,12 +13103,13 @@
     "short": "수많은 기기에서 가짜 요청을 쏟아부어 서버를 마비",
     "example": "갑작스러운 대량 요청으로 서버가 뻗는 DDoS를 막으려 Cloudflare 보호를 켭니다.",
     "contrast": "Brute Force는 비밀번호를 맞히려 시도하고, DDoS는 서버 자원 자체를 고갈시켜 마비시킵니다.",
-    "say": "공개 투표 API가 DDoS 트래픽에 버틸 수 있게 앞단 보호 설정을 안내해 주세요."
+    "say": "공개 투표 API가 DDoS 트래픽에 버틸 수 있게 앞단 보호 설정을 안내해 주세요.",
+    "seen": "Cloudflare 보안 메뉴의 DDoS 보호와 Under Attack Mode"
   },
   {
     "term": "Digital Signature",
     "ko": "전자 서명",
-    "meaning": "보내는 쪽이 개인키로 데이터에 서명하고 받는 쪽이 공개키로 검증해, 전송 중 내용이 바뀌지 않았고 출처가 맞음을 보장합니다.",
+    "meaning": "보내는 쪽이 비대칭키(공개키 암호)의 개인키로 데이터 해시에 서명하고, 받는 쪽이 공개키로 검증해 작성자 진위와 위변조 여부를 확인하는 암호 기술입니다. 공유 비밀키 하나를 양쪽이 나눠 쓰는 HMAC 서명과는 방식이 다릅니다.",
     "id": "",
     "aka": [
       "디지털 서명",
@@ -13002,40 +13117,18 @@
       "HMAC 서명"
     ],
     "ref": [
-      "Wikipedia · Digital signature",
-      "https://en.wikipedia.org/wiki/Digital_signature"
+      "Signature (security) - Glossary | MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Signature/Security"
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
     "star": 2,
     "era": "core",
     "short": "메시지가 위조되지 않았고 작성자가 맞음을 암호로 증명",
-    "example": "결제 웹훅 요청이 진짜 결제 서버에서 왔는지 Digital Signature 헤더로 검증합니다.",
-    "contrast": "Encryption은 내용을 숨기고, Digital Signature는 내용이 진짜인지와 위변조 여부를 증명합니다.",
-    "say": "웹훅 엔드포인트에서 요청 헤더의 Digital Signature를 검증하게 구현해 주세요."
-  },
-  {
-    "term": "Penetration Test",
-    "ko": "모의 해킹(침투 테스트)",
-    "meaning": "서비스를 정식 운영하기 전이나 정기 점검 때 실제 공격 기법으로 시스템에 침투를 시도해 숨어 있는 보안 약점을 찾아 고칩니다.",
-    "id": "",
-    "aka": [
-      "펜테스트",
-      "모의 침투 테스트",
-      "모의 해킹"
-    ],
-    "ref": [
-      "Wikipedia · Penetration test",
-      "https://en.wikipedia.org/wiki/Penetration_test"
-    ],
-    "group": "백엔드·데이터",
-    "sub": "보안",
-    "star": 2,
-    "era": "core",
-    "short": "허가된 전문가가 공격자 시선으로 취약점을 미리 시험",
-    "example": "학교 전체가 쓸 웹 서비스 출시 전 인증 우회 여부를 Penetration Test로 점검합니다.",
-    "contrast": "자동 취약점 스캔은 알려진 패턴만 찾고, Penetration Test는 복합적인 공격 경로까지 검증합니다.",
-    "say": "출시 전 직접 점검할 수 있는 기본 Penetration Test 체크리스트를 만들어 주세요."
+    "example": "JWT(RS256·ES256) 토큰 검증이나 앱 배포 파일의 코드 서명에서 공개키로 Digital Signature를 확인해 위변조 여부를 판별합니다.",
+    "contrast": "Encryption은 내용을 숨기고, Digital Signature는 비대칭 공개키로 출처와 무결성을 검증합니다. 웹훅 검증은 제공자에 따라 공유 비밀을 쓰는 HMAC이나 공개키 전자서명 중 정해진 방식을 따릅니다.",
+    "say": "외부 웹훅이나 토큰의 공식 문서를 확인해 공개키 Digital Signature인지 공유 비밀 HMAC인지에 맞춰 검증 코드를 구현해 주세요.",
+    "seen": "macOS codesign · Windows 서명 검증과 JWT RS256 공개키 검증"
   },
   {
     "term": "Supply Chain Attack",
@@ -13047,8 +13140,8 @@
       "패키지 오염 공격"
     ],
     "ref": [
-      "Wikipedia · Supply chain attack",
-      "https://en.wikipedia.org/wiki/Supply_chain_attack"
+      "Supply chain security - GitHub Docs (영어)",
+      "https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-supply-chain-security"
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
@@ -13057,7 +13150,8 @@
     "short": "개발자가 설치하는 패키지·빌드 도구에 악성 코드를 심는 공격",
     "example": "이름이 비슷한 가짜 npm 패키지를 잘못 설치해 Supply Chain Attack에 노출됩니다.",
     "contrast": "일반 취약점은 코드 실수에서 생기지만, Supply Chain Attack은 외부 도구·패키지를 의도적으로 오염시킵니다.",
-    "say": "락파일 고정과 출처 검증으로 Supply Chain Attack 위험을 줄이는 설정을 해 주세요."
+    "say": "락파일 고정과 출처 검증으로 Supply Chain Attack 위험을 줄이는 설정을 해 주세요.",
+    "seen": "npm 패키지 오타 설치 경고와 lockfile 무결성 해시 점검"
   },
   {
     "term": "Zero Trust",
@@ -13069,22 +13163,23 @@
       "무신뢰 아키텍처"
     ],
     "ref": [
-      "Wikipedia · Zero trust security model",
-      "https://en.wikipedia.org/wiki/Zero_trust_security_model"
+      "SP 800-207, Zero Trust Architecture | NIST CSRC (영어)",
+      "https://csrc.nist.gov/pubs/sp/800/207/final"
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
     "star": 2,
     "era": "trend",
-    "short": "내부망이라도 무조건 믿지 않고 매 접근마다 인증하는 모델",
+    "short": "내부망이라도 기본 신뢰하지 않고 매 접근마다 검증하는 보안 모델",
     "example": "교내 와이파이에 붙어 있어도 관리자 API 호출마다 토큰을 검증하는 것이 Zero Trust입니다.",
     "contrast": "전통적 경계 보안은 내부망을 신뢰하지만, Zero Trust는 안팎 구분 없이 매 요청을 검증합니다.",
-    "say": "내부 관리자 API라도 IP만 믿지 말고 Zero Trust 원칙으로 매번 토큰을 검증해 주세요."
+    "say": "내부 관리자 API라도 IP만 믿지 말고 Zero Trust 원칙으로 매번 토큰을 검증해 주세요.",
+    "seen": "Cloudflare 대시보드 왼쪽 메뉴의 Zero Trust(Access·Tunnels)"
   },
   {
     "term": "COOP / COEP",
     "ko": "교차 출처 격리 헤더",
-    "meaning": "웹 브라우저가 멀티스레드 공유 메모리(SharedArrayBuffer)를 안전하게 켜도록 서버가 응답에 붙여 주는 두 보안 헤더입니다. Godot·Unity 웹 빌드의 스레드 기능을 쓸 때 호스팅 설정에 빠지면 게임이 아예 시작되지 않습니다.",
+    "meaning": "브라우저가 교차 출처 격리(crossOriginIsolated) 상태가 되어 멀티스레드 공유 메모리(SharedArrayBuffer)를 쓸 수 있게 서버 응답에 붙이는 두 보안 헤더입니다. 먼저 웹 빌드가 스레드 기능을 실제로 필요로 하는지 확인하고, 보안 컨텍스트(HTTPS·localhost)에서 window.crossOriginIsolated가 true인지 점검합니다.",
     "id": "deploy",
     "aka": [
       "Cross-Origin Isolation",
@@ -13100,12 +13195,13 @@
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
-    "star": 1,
+    "star": 2,
     "era": "core",
     "short": "브라우저 멀티스레드를 켜기 위한 교차 출처 격리 헤더",
     "example": "Cloudflare Pages의 _headers 파일에 COOP와 COEP 두 줄을 추가하자 오류가 나던 Godot 웹 게임이 정상 실행됩니다.",
     "contrast": "일반 정적 웹페이지는 이 헤더가 필요 없으며, COEP를 켜면 교차 출처 허가가 없는 외부 이미지나 유튜브 임베드까지 함께 차단될 수 있어 주의해야 합니다.",
-    "say": "Godot 웹 빌드가 실행되도록 서버에 COOP / COEP 헤더를 추가해 주세요."
+    "say": "스레드 기능이 필요한 Godot 웹 빌드인지 먼저 확인하고, 필요할 때만 COOP / COEP 헤더를 붙여 crossOriginIsolated가 true가 되도록 설정해 주세요.",
+    "seen": "Godot·Unity 웹 빌드의 SharedArrayBuffer 오류와 _headers 설정"
   },
   {
     "term": "Mixed Content",
@@ -13122,39 +13218,18 @@
     ],
     "group": "백엔드·데이터",
     "sub": "보안",
-    "star": 1,
+    "star": 2,
     "era": "legacy",
     "short": "HTTPS 페이지 안에 암호화되지 않은 HTTP 자원이 섞인 상태",
     "example": "옛날 서버 이미지 주소를 그대로 넣었다가 Mixed Content 차단으로 그림이 안 보입니다.",
     "contrast": "TLS Certificate Error는 사이트 인증서 자체의 문제이고, Mixed Content는 내부 하위 자원 주소 문제입니다.",
-    "say": "페이지 안의 http:// 링크를 모두 찾아 HTTPS로 바꿔 Mixed Content를 없애 주세요."
-  },
-  {
-    "term": "SSL",
-    "ko": "구식 전송 암호화 규약",
-    "meaning": "1990년대 웹 통신을 암호화하던 프로토콜로 현재는 보안 취약점 때문에 사용이 금지되었지만, 관습적으로 TLS를 SSL이라 부르곤 합니다.",
-    "id": "",
-    "aka": [
-      "Secure Sockets Layer",
-      "에스에스엘"
-    ],
-    "ref": [
-      "Wikipedia · Transport Layer Security",
-      "https://en.wikipedia.org/wiki/Transport_Layer_Security"
-    ],
-    "group": "백엔드·데이터",
-    "sub": "보안",
-    "star": 1,
-    "era": "legacy",
-    "short": "TLS 이전에 쓰였으나 취약점으로 퇴출된 초기 암호화 규약",
-    "example": "오래된 호스팅 설정 화면에서 SSL 인증서라고 적혀 있어도 실제로는 TLS를 씁니다.",
-    "contrast": "SSL은 폐기된 구식 규약이고, 현재 HTTPS의 실제 암호화는 후속 규격인 TLS가 맡습니다.",
-    "say": "구식 SSL 설정이 남아 있지 않고 최신 TLS 버전만 허용되는지 확인해 주세요."
+    "say": "개발자 도구 Network와 Console에서 실제 HTTP 하위 자원 요청을 찾아 대상 서버가 HTTPS를 지원하는지 확인한 뒤 안전한 주소로 교체해 주세요.",
+    "seen": "Chrome Console의 \"Mixed Content: The page at 'https://...'\" 경고"
   },
   {
     "term": "Server-Sent Events",
     "ko": "서버 전송 이벤트(SSE)",
-    "meaning": "일반 HTTP 연결을 유지한 채 서버에서 클라이언트로 텍스트 이벤트 스트림을 실시간 전송하는 웹 표준입니다. AI 답변 스트리밍에 널리 쓰입니다.",
+    "meaning": "서버가 Content-Type: text/event-stream 형식으로 이벤트를 계속 보내고 브라우저의 EventSource가 이를 단방향으로 수신하는 웹 표준입니다. 연결이 끊기면 EventSource가 기본적으로 다시 접속하며 이벤트 id로 이어받기를 구현할 수 있고, 학생 답안 전송은 별도 HTTP 요청으로 보냅니다.",
     "id": "sync",
     "aka": [
       "SSE",
@@ -13169,14 +13244,15 @@
     "star": 4,
     "era": "core",
     "short": "서버가 브라우저로 실시간 알림을 한 방향으로 계속 밀어 주는 규격",
-    "example": "AI 챗봇 답변이 한 글자씩 타자 치듯 화면에 나타날 때 Server-Sent Events를 씁니다.",
+    "example": "AI 챗봇에서 질문은 POST 요청으로 보내고, 답변 조각을 text/event-stream으로 받아 화면에 차례로 표시합니다. 다만 타자 효과 애니메이션만으로 SSE 사용 여부를 단정하지 않고 Network 탭 응답 형식을 확인합니다.",
     "contrast": "WebSocket은 양방향 통신이고, Server-Sent Events는 서버에서 클라이언트로의 단방향 푸시 전용입니다.",
-    "say": "AI 답변을 실시간으로 받도록 Server-Sent Events 응답으로 바꿔 주세요."
+    "say": "AI 답변을 실시간으로 받도록 Server-Sent Events 응답으로 바꿔 주세요.",
+    "seen": "AI 스트리밍 응답 헤더 text/event-stream과 EventSource 코드"
   },
   {
     "term": "Streaming",
     "ko": "응답 스트리밍",
-    "meaning": "서버가 큰 파일이나 AI 생성 문장을 모두 완성할 때까지 모으지 않고, 만들어지는 족족 작은 덩어리로 흘려보내 첫 응답 속도를 높이는 기법입니다.",
+    "meaning": "서버가 큰 파일이나 AI 생성 문장을 모두 완성할 때까지 모으지 않고, 만들어지는 조각(청크) 단위로 차례로 보내는 방식입니다. 화면에 첫 조각이 나타나는 시점은 서버의 첫 조각 생성 속도와 중간 프록시의 버퍼링 설정에 따라 달라집니다.",
     "id": "api",
     "aka": [
       "HTTP 스트리밍",
@@ -13192,14 +13268,15 @@
     "star": 4,
     "era": "core",
     "short": "전체 응답이 끝나길 기다리지 않고 조각 단위로 즉시 보내는 방식",
-    "example": "긴 수업 지도안을 생성할 때 Streaming을 켜면 첫 문장이 1초 만에 화면에 뜹니다.",
+    "example": "긴 수업 지도안을 생성할 때 Streaming을 켜고 프록시 버퍼링을 끄면 전체 완료를 기다리지 않고 먼저 생성된 문장부터 화면에 표시됩니다.",
     "contrast": "일반 응답은 전체 완료 후 한 번에 도착하고, Streaming은 생성과 동시에 차례로 도착합니다.",
-    "say": "LLM 응답이 답답하지 않게 Streaming으로 글자가 바로 뜨게 해 주세요."
+    "say": "LLM 응답이 답답하지 않게 Streaming으로 글자가 바로 뜨게 해 주세요.",
+    "seen": "fetch 응답의 response.body.getReader() 청크 처리 코드"
   },
   {
     "term": "WebSocket",
     "ko": "웹소켓",
-    "meaning": "브라우저와 서버 사이에 양방향 통신 통로를 계속 열어 두고, 어느 쪽에서든 변화가 생기면 즉시 메시지를 주고받는 규약입니다. 모둠 투표나 실시간 보드게임처럼 상대 화면을 바로 갱신할 때 필요합니다.",
+    "meaning": "브라우저와 서버 사이에 양방향 통신 통로를 열어 두고 어느 쪽에서든 메시지를 주고받는 규약입니다. 연결을 만든 뒤 open 이벤트를 기다려 전송하고 message로 수신하며, error와 close를 구분해 끊어지면 앱이 재연결과 현재 상태 재조회를 처리합니다.",
     "id": "sync",
     "aka": [
       "웹소켓",
@@ -13217,14 +13294,15 @@
     "star": 4,
     "era": "core",
     "short": "브라우저와 서버가 실시간 양방향 통신을 유지하는 규약",
-    "example": "교사가 화면에서 다음 문제 버튼을 누르자마자 웹소켓으로 연결된 학생 30명의 태블릿이 새로고침 없이 동시에 다음 문제로 바뀝니다.",
+    "example": "교사가 다음 문제 버튼을 누르면 WebSocket으로 연결된 학생 태블릿들이 새로고침 없이 새 문제를 받아 화면을 갱신합니다. 네트워크 상태에 따라 기기마다 도착 시점에 약간의 차이가 생길 수 있습니다.",
     "contrast": "요청할 때만 답을 받는 일반 HTTP와 달리 연결을 유지하므로, 교실 와이파이가 잠깐 끊겼을 때 자동 재접속과 현재 상태 복구 코드를 꼭 넣어야 합니다.",
-    "say": "실시간 퀴즈 버저 입력이 바로 동기화되게 WebSocket으로 연결해 주세요."
+    "say": "실시간 퀴즈 버저 입력이 바로 동기화되게 WebSocket으로 연결해 주세요.",
+    "seen": "Chrome Network 탭 WS 필터의 wss:// 연결과 onmessage 코드"
   },
   {
     "term": "Message Queue",
     "ko": "메시지 큐",
-    "meaning": "생산자 서버가 보낸 메시지를 중간 브로커에 쌓아 두고 소비자 서버가 처리할 수 있을 때 꺼내 쓰게 해 서비스 간 결합을 줄이는 구조입니다.",
+    "meaning": "생산자 서버가 보낸 메시지를 큐(대기열)에 보관했다가 소비자 서버가 처리할 수 있을 때 꺼내 쓰게 해 서비스 간 결합을 줄이는 구조입니다. 보관 기간, 처리 확인(ack), 재전송 설정에 따라 같은 메시지가 중복 도착하거나 순서가 바뀔 수 있습니다.",
     "id": "",
     "aka": [
       "MQ",
@@ -13241,13 +13319,14 @@
     "era": "core",
     "short": "서버 간 메시지를 안전하게 보관했다가 차례로 전달하는 대기열",
     "example": "과제 제출 알림 서버가 잠시 점검 중이어도 Message Queue에 쌓였다가 복구 후 전달됩니다.",
-    "contrast": "직접 API 호출은 상대 서버가 꺼지면 실패하지만, Message Queue는 메시지를 보관했다 전달합니다.",
-    "say": "알림 발송 서버 장애에 대비해 Message Queue를 거치는 구조를 제안해 주세요."
+    "contrast": "Message Queue는 메시지를 담아 두는 대기열 구조이고, RabbitMQ·SQS 같은 메시지 브로커는 그 큐를 관리하고 전달을 중개하는 구성 요소입니다. 직접 API 호출과 달리 상대 서버가 꺼져 있어도 메시지를 보관했다가 이어서 전달합니다.",
+    "say": "알림 발송 서버 장애에 대비해 Message Queue를 거치는 구조를 제안해 주세요.",
+    "seen": "AWS SQS·RabbitMQ 구성 안내와 비동기 메시지 대기열 로그"
   },
   {
     "term": "Polling",
     "ko": "폴링(주기적 확인)",
-    "meaning": "클라이언트가 3초나 10초마다 서버에 일반 HTTP 요청을 보내 변경된 데이터가 있는지 직접 확인하는 가장 단순한 갱신 기법입니다.",
+    "meaning": "클라이언트가 정해진 간격마다 서버에 일반 HTTP 요청을 반복해 새 변경이 있는지 직접 확인하는 단순한 갱신 방식입니다. 학생 수가 늘면 초당 요청량이 배로 커지므로 이전 응답이 끝나기 전에 중복 요청이 겹치지 않게 막고, 화면을 떠날 때 반복 타이머를 정리합니다.",
     "id": "sync",
     "aka": [
       "Short Polling",
@@ -13255,22 +13334,23 @@
       "정기 요청"
     ],
     "ref": [
-      "Long polling (영어)",
-      "https://javascript.info/long-polling"
+      "IETF RFC 6202 · Bidirectional HTTP (영어)",
+      "https://datatracker.ietf.org/doc/html/rfc6202"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
     "star": 3,
     "era": "core",
     "short": "일정 간격으로 서버에 새 소식이 있는지 반복 요청하는 방식",
-    "example": "퀴즈 대기방에서 참가자 목록을 3초마다 조회해 새 학생이 들어왔는지 갱신합니다.",
+    "example": "학생 30명이 3초마다 대기방을 Polling하면 초당 평균 10건의 요청이 서버로 가므로, 응답을 받은 뒤 다음 타이머를 예약해 요청 겹침을 막습니다.",
     "contrast": "Polling은 주기마다 새 요청을 보내고, WebSocket은 연결을 유지한 채 변경 즉시 받습니다.",
-    "say": "실시간 소켓 대신 5초 간격 Polling으로 공지 변경을 확인하게 해 주세요."
+    "say": "5초 간격 Polling으로 공지 변경을 확인하되, 이전 응답이 끝나기 전에는 중복 요청을 보내지 않고 페이지를 벗어나면 반복을 중단하게 해 주세요.",
+    "seen": "코드의 setInterval로 API를 반복 호출하는 주기적 갱신 로직"
   },
   {
     "term": "Presence",
     "ko": "프레즌스(접속 상태 공유)",
-    "meaning": "실시간 협업 앱이나 멀티플레이 방에서 현재 온라인인 사용자 목록, 커서 위치, 입력 중 표시 같은 실시간 참여 상태를 동기화하는 기능입니다.",
+    "meaning": "실시간 채널에 접속한 각 클라이언트가 자신의 현재 상태(접속 여부, 커서, 입력 중 등)를 공유해 동기화하는 기능입니다. 연결별 실시간 상태이므로 공식 출석 기록과는 분리해 관리하고, 한 학생이 탭을 여러 개 열었을 때의 키 구분과 비공개 채널의 realtime.messages RLS 정책도 함께 챙깁니다.",
     "id": "sync",
     "aka": [
       "온라인 상태",
@@ -13287,13 +13367,14 @@
     "era": "core",
     "short": "지금 누가 접속 중이고 무엇을 보고 있는지 실시간으로 알리는 기능",
     "example": "공동 화이트보드 상단에 현재 접속 중인 학생 12명의 아바타가 실시간으로 표시됩니다.",
-    "contrast": "일반 채팅 메시지는 영구 기록을 남기지만, Presence는 연결이 끊기면 사라지는 현재 상태입니다.",
-    "say": "실시간 퀴즈방에 현재 접속 중인 학생을 보여 주는 Presence를 추가해 주세요."
+    "contrast": "Broadcast가 일회성 사건 신호를 바로 쏘고 잊는 기능이라면, Presence는 현재 접속 중인 연결들의 상태 목록을 유지합니다. 연결이 끊겨도 타임아웃 전까지는 잠시 남을 수 있고, 영구 보관이 필요한 출석·채팅 기록은 일반 DB 테이블에 따로 저장합니다.",
+    "say": "실시간 퀴즈방에 현재 접속 중인 학생을 보여 주는 Presence를 추가해 주세요.",
+    "seen": "Supabase Realtime의 channel.track()과 presenceState() 코드"
   },
   {
     "term": "Pub/Sub",
     "ko": "발행-구독 패턴(Pub/Sub)",
-    "meaning": "메시지를 보내는 쪽(Publisher)이 받는 쪽을 직접 알지 않고 주제 채널에 발행하면, 그 채널을 구독(Subscriber)한 대상 모두에게 전달되는 방식입니다.",
+    "meaning": "발행자(Publisher)가 수신자를 직접 알지 못한 채 주제(Topic)에 메시지를 보내면, 그 주제에 연결된 구독(Subscription) 단위로 메시지가 전달되는 메시징 구조입니다. 연결이 끊긴 동안의 메시지 보관과 재전송은 서비스 설정에 따르며, 한 구독에 여러 처리자가 붙어 작업을 나눠 맡을 수도 있습니다.",
     "id": "sync",
     "aka": [
       "Publish-Subscribe",
@@ -13310,35 +13391,37 @@
     "era": "core",
     "short": "발행자가 채널에 소식을 띄우면 구독자 모두가 받는 메시징 구조",
     "example": "교사가 class-5-1 채널에 퀴즈 시작 신호를 발행하면 구독 중인 학생 화면이 동시에 넘어갑니다.",
-    "contrast": "Message Queue는 작업 하나를 워커 하나가 가져가고, Pub/Sub는 구독자 모두에게 같은 소식을 뿌립니다.",
-    "say": "학급별 퀴즈 진행 신호를 Pub/Sub 채널로 브로드캐스트해 주세요."
+    "contrast": "Message Queue는 보통 한 작업을 처리자 하나가 가져가고, Pub/Sub는 주제에 연결된 구독마다 메시지를 전달합니다. 같은 구독 안에 여러 워커를 두면 분산 처리되므로 모든 수신자가 항상 같은 순간에 전부 받는 것은 아닙니다.",
+    "say": "학급별 퀴즈 진행 신호를 Pub/Sub 채널로 브로드캐스트해 주세요.",
+    "seen": "Supabase Broadcast · Google Cloud Pub/Sub의 topic·subscribe"
   },
   {
     "term": "CRDT",
     "ko": "충돌 없는 복제 데이터 타입(CRDT)",
-    "meaning": "중앙 잠금 없이 각 기기에서 먼저 수정한 뒤 변경분을 어떤 순서로 합쳐도 모든 사용자가 같은 최종 결과에 도달하도록 수학적으로 설계된 구조입니다.",
+    "meaning": "중앙 잠금 없이 각 기기에서 수정한 변경분이 모두 전달되고 자료형의 병합 규칙을 지킬 때, 도착 순서와 무관하게 모든 기기가 같은 최종 상태에 수렴하도록 설계된 자료구조입니다. 충돌로 파일이 깨지지는 않지만 같은 칸의 두 답을 언제나 둘 다 남기는 뜻은 아닙니다.",
     "id": "sync",
     "aka": [
       "Conflict-free Replicated Data Type",
       "실시간 동시 편집 구조"
     ],
     "ref": [
-      "CRDT.tech 공식 안내",
-      "https://crdt.tech/"
+      "Y.Doc | Yjs Docs (영어)",
+      "https://docs.yjs.dev/api/y.doc"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
     "star": 2,
     "era": "trend",
     "short": "여러 사람이 동시에 편집해도 자동으로 합쳐지는 자료구조",
-    "example": "모둠 학생들이 같은 문서와 보드를 동시에 고쳐도 글자가 덮어씌워지지 않고 자연스럽게 합쳐집니다.",
+    "example": "Yjs 기반 공동 편집 보드에서 모둠 학생들이 동시에 메모를 고치고 오프라인이 풀린 뒤 다시 합쳐져도 문서가 깨지지 않고 같은 상태로 수렴합니다.",
     "contrast": "일반 잠금 방식은 한 번에 한 명만 편집하지만, CRDT는 오프라인·동시 편집 뒤에도 충돌 없이 병합합니다.",
-    "say": "모둠 공동 메모장에 동시 편집이 깨지지 않도록 CRDT 기반 라이브러리를 붙여 주세요."
+    "say": "모둠 공동 메모장에 동시 편집이 깨지지 않도록 CRDT 기반 라이브러리를 붙여 주세요.",
+    "seen": "동시 편집 코드의 Yjs(Y.Doc · Y.Map) 라이브러리 문서"
   },
   {
     "term": "Event-driven Architecture",
     "ko": "이벤트 기반 아키텍처",
-    "meaning": "서비스가 다른 서비스를 직접 호출하는 대신 '과제 제출됨' 같은 이벤트를 발행하고, 관심 있는 모듈이 각자 반응해 처리하는 구조입니다.",
+    "meaning": "한 기능이 다른 기능을 직접 불러 결과를 기다리는 대신 '과제 제출됨' 같은 이벤트를 발행하고, 이를 구독하는 후속 작업들이 각자 비동기로 반응하는 설계입니다. 이벤트를 알리는 일과 결과를 기다리는 일을 분리해 한 후속 작업의 장애가 전체 흐름을 멈추지 않게 합니다.",
     "id": "",
     "aka": [
       "EDA",
@@ -13346,22 +13429,23 @@
       "사건 기반 구조"
     ],
     "ref": [
-      "위키백과 · Event-driven architecture",
-      "https://en.wikipedia.org/wiki/Event-driven_architecture"
+      "Event-Driven Architecture - AWS (영어)",
+      "https://aws.amazon.com/event-driven-architecture/"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
     "star": 2,
     "era": "core",
     "short": "사건 발생을 알리고 구독 서비스들이 반응해 이어지는 설계",
-    "example": "학생이 퀴즈를 마치면 이벤트가 발행되어 점수 집계, 배지 지급, 알림이 각각 독립 실행됩니다.",
+    "example": "학생의 과제 제출 저장이 끝난 뒤 이벤트를 발행해 알림 발송과 배지 지급을 따로 실행하면, 알림만 일시 실패해 재시도하더라도 점수 저장이 중복 처리되지 않습니다.",
     "contrast": "요청-응답 구조는 순서대로 직접 지시하지만, Event-driven Architecture는 사건에 반응해 느슨히 연결됩니다.",
-    "say": "퀴즈 완료 후 배지와 알림이 따로 돌게 Event-driven Architecture로 나눠 주세요."
+    "say": "퀴즈 완료 후 배지와 알림이 따로 돌게 Event-driven Architecture로 나눠 주세요.",
+    "seen": "Supabase Database Webhooks·EventBridge 기반 비동기 이벤트 흐름"
   },
   {
     "term": "Heartbeat",
     "ko": "하트비트(생존 확인 신호)",
-    "meaning": "실시간 서버와 클라이언트가 일정 간격마다 핑·퐁 신호를 주고받아, 응답이 끊긴 좀비 연결을 감지하고 정리하는 메커니즘입니다.",
+    "meaning": "실시간 연결이 살아 있는지 주기적으로 짧은 확인 신호를 주고받아 끊어진 연결을 감지하는 장치입니다. 브라우저 자바스크립트에서는 WebSocket 규약 자체의 Ping·Pong 프레임을 직접 제어할 수 없어 앱 수준의 확인 메시지나 Socket.IO의 pingInterval·pingTimeout 같은 라이브러리 설정을 씁니다.",
     "id": "sync",
     "aka": [
       "Ping/Pong",
@@ -13370,22 +13454,23 @@
       "WebSocket Heartbeat"
     ],
     "ref": [
-      "위키백과 · Heartbeat",
-      "https://en.wikipedia.org/wiki/Heartbeat_(computing)"
+      "Server options (pingInterval) | Socket.IO (영어)",
+      "https://socket.io/docs/v4/server-options/"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
     "star": 2,
     "era": "core",
     "short": "연결이 살아 있는지 주기적으로 주고받는 짧은 확인 신호",
-    "example": "학생 태블릿 배터리가 꺼져 연결이 갑자기 끊겨도 30초 뒤 하트비트 타임아웃으로 퇴장 처리합니다.",
+    "example": "학생 태블릿 통신이 잠시 흔들릴 때 한 번의 미응답으로 바로 퇴장 확정하지 않고, Socket.IO의 pingTimeout이나 앱 하트비트 유예 시간 뒤에 연결 끊김으로 표시합니다.",
     "contrast": "Polling은 새 데이터를 가져오려고 요청하고, Heartbeat는 연결 생존 여부만 가볍게 확인합니다.",
-    "say": "WebSocket 연결이 끊긴 학생을 정리하도록 15초 Heartbeat를 넣어 주세요."
+    "say": "WebSocket 연결이 끊긴 학생을 정리하도록 15초 Heartbeat를 넣어 주세요.",
+    "seen": "Socket.IO 설정의 pingInterval·pingTimeout과 연결 생존 확인"
   },
   {
     "term": "WebTransport",
     "ko": "웹트랜스포트",
-    "meaning": "브라우저와 서버 사이에 여러 독립 스트림과 비신뢰성 데이터그램을 동시에 주고받아 실시간 게임·영상 지연을 줄이는 차세대 웹 통신 규격입니다.",
+    "meaning": "HTTP/3(QUIC) 위에서 순서를 보장하는 신뢰성 있는 다중 스트림과 일부 손실될 수 있는 비신뢰성 데이터그램을 함께 주고받는 웹 통신 API입니다. 학교 브라우저와 서버·방화벽(UDP) 지원 여부를 먼저 확인하고 연결 실패 시 대체 통신 경로를 준비합니다.",
     "id": "sync",
     "aka": [
       "웹트랜스포트 API",
@@ -13399,15 +13484,16 @@
     "sub": "실시간과 메시징",
     "star": 2,
     "era": "trend",
-    "short": "HTTP/3로 지연이 적은 양방향 통신을 하는 최신 API",
+    "short": "HTTP/3 위에서 스트림과 데이터그램 양방향 통신을 제공하는 웹 API",
     "example": "실시간 액션 게임에서 캐릭터 좌표는 빠른 데이터그램으로, 채팅은 안정적 스트림으로 보냅니다.",
-    "contrast": "WebSocket은 TCP 단일 흐름이라 패킷 하나가 밀리면 막히지만, WebTransport는 지연 없이 분산 전송합니다.",
-    "say": "멀티플레이 위치 동기화에 WebTransport를 도입할 때 호환성을 검토해 주세요."
+    "contrast": "WebSocket은 TCP 단일 흐름 위에서 모든 메시지를 순서대로 전달하고, WebTransport는 HTTP/3 위에서 독립 스트림과 손실을 허용하는 데이터그램을 선택해 쓸 수 있습니다. 지연이 완전히 사라지는 것은 아니며 UDP가 막힌 망에서는 대체 수단이 필요합니다.",
+    "say": "멀티플레이 위치 동기화에 WebTransport를 검토할 때 학교 브라우저와 서버의 HTTP/3 지원 여부를 확인하고, 연결 실패 시 WebSocket으로 전환하는 대체 경로까지 설계해 주세요.",
+    "seen": "실시간 통신 비교와 브라우저 new WebTransport(url) API 문서"
   },
   {
     "term": "Long Polling",
     "ko": "롱 폴링(대기형 폴링)",
-    "meaning": "클라이언트가 요청을 보내면 서버가 즉시 답하지 않고 이벤트가 생기거나 시간 제한이 될 때까지 연결을 보류했다 응답하는 실시간 흉내 방식입니다.",
+    "meaning": "클라이언트가 HTTP 요청을 보내면 서버가 새 변경이 생기거나 시간 제한에 닿을 때까지 응답을 보류했다가 돌려주고, 클라이언트는 응답을 받은 직후 다음 요청을 다시 여는 방식입니다. 지금도 실시간 라이브러리의 초기 연결이나 WebSocket 전환 전후 경로에 쓰입니다.",
     "id": "sync",
     "aka": [
       "Comet",
@@ -13416,17 +13502,18 @@
       "HTTP Long Polling"
     ],
     "ref": [
-      "위키백과 · Push technology",
-      "https://en.wikipedia.org/wiki/Push_technology"
+      "How it works | Socket.IO (영어)",
+      "https://socket.io/docs/v4/how-it-works/"
     ],
     "group": "백엔드·데이터",
     "sub": "실시간과 메시징",
-    "star": 1,
+    "star": 2,
     "era": "legacy",
-    "short": "서버가 새 소식이 생길 때까지 응답을 붙들고 기다리는 구식 푸시 기법",
-    "example": "WebSocket을 쓰기 어렵던 구형 웹 채팅이나 방화벽 우회 폴백 환경에서 쓰였습니다.",
+    "short": "변경이나 시간 제한까지 서버가 응답을 보류했다가 답하는 HTTP 대기 방식",
+    "example": "Socket.IO로 실시간 퀴즈방에 접속할 때 처음에는 HTTP Long Polling으로 세션을 열고 가능한 환경이면 WebSocket으로 업그레이드합니다.",
     "contrast": "일반 Polling은 빈 응답이라도 바로 돌아오지만, Long Polling은 새 데이터가 생길 때까지 응답을 보류합니다.",
-    "say": "예전 코드의 Long Polling 구현을 최신 Server-Sent Events로 교체해 주세요."
+    "say": "Socket.IO 연결이 Long Polling에 머물러 있는지 Network 탭에서 확인하고, 프록시가 WebSocket 업그레이드를 통과시키는지 점검해 주세요.",
+    "seen": "Chrome Network 탭 Socket.IO 요청의 ?transport=polling"
   },
   {
     "term": "JSON",
@@ -13450,12 +13537,13 @@
     "short": "키-값과 배열로 데이터를 주고받는 표준 텍스트 형식",
     "example": "단어 퀴즈 50문항을 questions.json 파일로 분리해 두면 다음 단원 수업 때 코드 수정 없이 JSON 문항만 교체해 재사용합니다.",
     "contrast": "일반 자바스크립트 객체와 비슷하지만 마지막 항목 뒤 쉼표(trailing comma), 주석, 작은따옴표를 허용하지 않아 한 글자만 틀려도 전체 파일 파싱이 실패합니다.",
-    "say": "퀴즈 문제은행을 수정하기 쉬운 JSON 파일로 분리해 불러와 주세요."
+    "say": "퀴즈 문제은행을 수정하기 쉬운 JSON 파일로 분리해 불러와 주세요.",
+    "seen": "프로젝트의 package.json · questions.json과 JSON.parse() 오류"
   },
   {
     "term": "CSV",
     "ko": "쉼표 구분 파일(CSV)",
-    "meaning": "엑셀이나 스프레드시트 같은 2차원 표 데이터를 한 줄에 한 행, 쉼표로 각 열을 구분해 저장하는 가장 보편적인 교환 파일 형식입니다.",
+    "meaning": "2차원 표 데이터를 한 줄에 한 행, 쉼표로 각 열을 구분해 저장하는 단순 텍스트 파일 형식입니다. 칸 안에 쉼표·따옴표·줄바꿈이 들어 있으면 큰따옴표로 감싸 처리해야 하며, =·+·-·@로 시작하는 입력이 엑셀에서 수식으로 해석될 수 있어 내보내기 시 안전하게 처리합니다.",
     "id": "",
     "aka": [
       "Comma-Separated Values",
@@ -13470,9 +13558,10 @@
     "star": 4,
     "era": "core",
     "short": "표 데이터를 쉼표와 줄바꿈으로 저장하는 단순 텍스트 형식",
-    "example": "나이스나 엑셀에서 내려받은 학급 명단을 CSV로 업로드해 학생 계정을 한꺼번에 등록합니다.",
+    "example": "실제 학생 명단 대신 가상 자료로 쉼표와 줄바꿈이 든 칸, =로 시작하는 문자가 엑셀에서 깨지거나 수식으로 실행되지 않는지 CSV 내보내기와 다시 열기를 점검합니다.",
     "contrast": "JSON은 중첩된 계층 구조를 담을 수 있지만, CSV는 행과 열로 된 평면 표 데이터에 특화되어 있습니다.",
-    "say": "퀴즈 점수 결과를 엑셀에서 바로 열 수 있게 CSV 파일로 내려받게 해 주세요."
+    "say": "퀴즈 점수 결과를 CSV로 내보낼 때 쉼표·따옴표·줄바꿈이 든 칸을 규격대로 감싸고, =·+·-·@로 시작하는 값이 엑셀 수식으로 실행되지 않게 처리해 주세요.",
+    "seen": "엑셀·나이스 내보내기 .csv 파일과 쉼표·따옴표 파싱 코드"
   },
   {
     "term": "Schema Validation",
@@ -13493,12 +13582,13 @@
     "short": "들어온 데이터가 약속된 형식과 규칙에 맞는지 검사하는 과정",
     "example": "점수가 0~100 사이 숫자인지 API 입구에서 검사해 엉뚱한 문자열 저장을 막습니다.",
     "contrast": "TypeScript 타입 검사는 실행 전 코드만 확인하지만, Schema Validation은 실행 중 실제 입력값을 검증합니다.",
-    "say": "회원 등록 API 입구에 입력값 Schema Validation을 추가해 주세요."
+    "say": "회원 등록 API 입구에 입력값 Schema Validation을 추가해 주세요.",
+    "seen": "Zod·JSON Schema로 요청 본문을 검증하는 parse() 호출"
   },
   {
     "term": "Timezone",
     "ko": "시간대(타임존)",
-    "meaning": "세계 협정시(UTC)를 기준으로 서울(Asia/Seoul, +09:00)처럼 특정 지역의 현지 시각을 계산하는 기준 규칙입니다.",
+    "meaning": "협정 세계시(UTC)를 기준으로 서울(Asia/Seoul, +09:00)처럼 특정 지역의 현지 시각을 계산하는 기준 규칙입니다. 제출 시각은 UTC 기준 시점으로 저장해 두고 화면 표시와 마감일 계산에 시간대를 적용합니다.",
     "id": "",
     "aka": [
       "타임존",
@@ -13514,9 +13604,10 @@
     "star": 4,
     "era": "core",
     "short": "지역별 표준시 차이를 나타내는 시간 기준 정보",
-    "example": "서버가 UTC 기준이라 한국 시간으로 자정 전인데도 과제 마감일이 하루 밀리는 버그를 잡습니다.",
+    "example": "학생 과제 제출 시각은 UTC 기준 시점으로 DB에 저장하고, 마감일과 하루의 날짜 경계(자정)는 Asia/Seoul 시간대에서 계산해 하루 밀리는 오류를 막습니다.",
     "contrast": "UTC는 전 세계 공통 기준 시각이고, Timezone은 그 시각을 사용자 지역 시각으로 바꾸는 규칙입니다.",
-    "say": "과제 마감 시각 계산을 한국 Timezone 기준으로 통일해 주세요."
+    "say": "과제 마감 시각 계산을 한국 Timezone 기준으로 통일해 주세요.",
+    "seen": "Intl.DateTimeFormat의 timeZone: \"Asia/Seoul\"과 UTC 시각"
   },
   {
     "term": "UTF-8",
@@ -13537,7 +13628,8 @@
     "short": "한글과 이모지를 포함한 전 세계 문자를 표현하는 표준 인코딩",
     "example": "CSV나 HTML 파일을 UTF-8로 저장해야 다른 기기에서도 한글과 이모지가 깨지지 않습니다.",
     "contrast": "EUC-KR은 한글과 일부 문자만 표현하지만, UTF-8은 다국어와 이모지까지 하나의 표준으로 담습니다.",
-    "say": "CSV 내보내기 시 엑셀에서 한글이 안 깨지게 UTF-8 BOM을 포함해 주세요."
+    "say": "CSV 내보내기 시 엑셀에서 한글이 안 깨지게 UTF-8 BOM을 포함해 주세요.",
+    "seen": "HTML의 <meta charset=\"UTF-8\">과 VS Code 하단 UTF-8 표시"
   },
   {
     "term": "YAML",
@@ -13549,8 +13641,8 @@
       "YAML Ain't Markup Language"
     ],
     "ref": [
-      "YAML 공식 사이트",
-      "https://yaml.org/"
+      "YAML Ain't Markup Language (YAML) revision 1.2.2 (영어)",
+      "https://yaml.org/spec/1.2.2/"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터 형식",
@@ -13559,7 +13651,8 @@
     "short": "들여쓰기로 계층을 표현하는 읽기 쉬운 설정 파일 형식",
     "example": "GitHub Actions 자동 배포 파일(.yml)이나 Docker Compose 설정을 YAML로 작성합니다.",
     "contrast": "JSON은 주석이 안 되고 괄호가 많지만, YAML은 주석을 지원하고 사람이 읽기 편합니다.",
-    "say": "배포 워크플로 설정을 들여쓰기 오류가 없는 YAML 파일로 만들어 주세요."
+    "say": "배포 워크플로 설정을 들여쓰기 오류가 없는 YAML 파일로 만들어 주세요.",
+    "seen": "GitHub Actions의 .github/workflows/deploy.yml 파일"
   },
   {
     "term": "Base64",
@@ -13581,7 +13674,8 @@
     "short": "이미지 같은 이진 데이터를 안전한 영문·숫자 문자열로 바꾸는 방식",
     "example": "학생이 그린 캔버스 그림을 Base64 문자열로 바꿔 API 요청 본문에 담아 보냅니다.",
     "contrast": "Base64는 텍스트 전송용 변환일 뿐 암호화가 아니므로 누구나 원래 내용으로 되돌릴 수 있습니다.",
-    "say": "캔버스 이미지를 Base64로 변환해 미리보기와 저장 API에 넘겨 주세요."
+    "say": "캔버스 이미지를 Base64로 변환해 미리보기와 저장 API에 넘겨 주세요.",
+    "seen": "이미지 Data URL의 data:image/png;base64,... 문자열"
   },
   {
     "term": "ISO 8601",
@@ -13601,22 +13695,23 @@
     "star": 3,
     "era": "core",
     "short": "날짜와 시각을 전 세계 공통 문자열 형식으로 적는 국제 표준",
-    "example": "API 응답의 제출 시각을 ISO 8601로 보내야 날짜 정렬과 시간대 변환이 꼬이지 않습니다.",
-    "contrast": "유닉스 타임스탬프는 초 단위 숫자이고, ISO 8601은 사람도 읽고 문자열 정렬도 되는 표준 형식입니다.",
-    "say": "모든 API의 날짜 필드를 시간대가 포함된 ISO 8601 문자열로 통일해 주세요."
+    "example": "API 응답의 제출 시각을 모두 UTC 기준(Z)과 같은 소수 자릿수의 ISO 8601 형식으로 통일하거나 Date 시점으로 변환해 비교해야 시간순 정렬이 어긋나지 않습니다.",
+    "contrast": "유닉스 타임스탬프는 숫자 시점이고, ISO 8601은 사람도 읽을 수 있는 표준 문자열입니다. 다만 오프셋(+09:00·Z)이나 소수 자릿수가 섞이면 문자열 정렬이 시간순과 달라지므로 같은 기준 시각·표기로 통일하거나 시점으로 변환해 비교합니다.",
+    "say": "API 날짜 저장은 UTC 기준(Z)의 동일한 자릿수 ISO 8601 문자열로 통일하고, 시간 비교와 정렬은 시점으로 변환해 처리해 주세요.",
+    "seen": "API 응답과 new Date().toISOString()의 2026-12-22T09:00:00Z"
   },
   {
     "term": "JSON Schema",
     "ko": "JSON 스키마",
-    "meaning": "특정 JSON 객체에 어떤 키가 필수이고 각 값이 문자열인지 숫자인지 언어에 상관없이 명세해 검증과 문서화에 쓰는 표준 형식입니다.",
+    "meaning": "특정 JSON 객체에 어떤 키가 필수이고 각 값이 문자열인지 숫자인지 언어에 상관없이 명세해 구조와 자료형을 검증하는 표준 형식입니다. 다만 형식과 자료형만 검사하므로 사실 여부나 퀴즈 정답의 정확성까지 확인해 주지는 않습니다.",
     "id": "api",
     "aka": [
       "JSON 규격서",
       "구조화 출력 스키마"
     ],
     "ref": [
-      "JSON Schema 공식 사이트",
-      "https://json-schema.org/"
+      "What is JSON Schema? (영어)",
+      "https://json-schema.org/overview/what-is-jsonschema"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터 형식",
@@ -13624,13 +13719,14 @@
     "era": "core",
     "short": "JSON 데이터의 허용 구조와 규칙을 JSON 자체로 기술하는 표준",
     "example": "퀴즈의 문항, 보기 네 개, 정답 번호를 JSON Schema로 적어 구조화 출력을 지원하는 API에 넘깁니다. AI가 답을 거절하면 채점으로 넘기지 않고 다시 요청합니다.",
-    "contrast": "JSON이 실제 데이터 값이라면, JSON Schema는 그 데이터가 지켜야 할 설계도입니다.",
-    "say": "LLM 응답이 깨지지 않도록 퀴즈 결과의 JSON Schema를 정의해 주세요."
+    "contrast": "JSON이 실제 데이터 값이라면, JSON Schema는 그 데이터가 지켜야 할 구조 설계도입니다. AI 모델 응답의 구조 검사는 JSON Schema에 맡기고, 문항 내용과 정답이 맞는지 검토하는 절차는 교사나 별도 검증 단계로 분리합니다.",
+    "say": "LLM 응답이 깨지지 않도록 퀴즈 결과의 JSON Schema를 정의해 주세요.",
+    "seen": "AI 구조화 출력의 response_format json_schema 설정"
   },
   {
     "term": "Multipart Form Data",
     "ko": "멀티파트 폼 데이터",
-    "meaning": "요청 본문을 구분선(boundary)으로 여러 조각으로 나누어 일반 입력값과 이미지·PDF 같은 이진 파일을 동시에 업로드하는 표준 형식입니다.",
+    "meaning": "요청 본문을 경계 문자열(boundary)로 여러 조각으로 나누어 일반 텍스트와 이미지·PDF 같은 이진 파일을 한 번에 업로드하는 HTTP 전송 형식(multipart/form-data)입니다. 브라우저의 FormData 객체를 fetch 본문에 넘길 때는 브라우저가 boundary를 자동으로 넣도록 Content-Type 헤더를 직접 지정하지 않습니다.",
     "id": "serverapi",
     "aka": [
       "FormData 업로드",
@@ -13647,8 +13743,9 @@
     "era": "core",
     "short": "텍스트 항목과 첨부 파일을 한 번의 HTTP 요청에 함께 보내는 형식",
     "example": "과제 제출 폼에서 학생 소감 텍스트와 사진 파일을 한 번에 서버로 업로드할 때 씁니다.",
-    "contrast": "JSON 본문은 텍스트 위주라 파일 전송이 비효율적이고, Multipart Form Data는 원본 파일을 효율적으로 보냅니다.",
-    "say": "이미지 파일 업로드 API가 Multipart Form Data를 받도록 구현해 주세요."
+    "contrast": "JSON 본문은 텍스트 중심이라 파일을 넣으려면 Base64 변환으로 용량이 늘어나지만, multipart/form-data는 파일 바이트를 그대로 전송합니다. 전송 규격 이름인 multipart/form-data와 이를 조립하는 브라우저 FormData 객체는 구분해서 부릅니다.",
+    "say": "파일 업로드 API가 multipart/form-data를 받게 만들고, 프런트엔드는 FormData를 fetch로 보낼 때 Content-Type 헤더를 수동 지정하지 않게 구현해 주세요.",
+    "seen": "파일 업로드 요청 헤더의 multipart/form-data; boundary=..."
   },
   {
     "term": "Serialization",
@@ -13670,14 +13767,15 @@
     "star": 3,
     "era": "core",
     "short": "메모리 속 객체를 전송·저장 가능한 문자열이나 바이트로 바꾸는 작업",
-    "example": "게임 진행 상태 객체를 JSON.stringify로 직렬화해 서버에 저장합니다.",
-    "contrast": "Serialization은 객체를 전송용 데이터로 바꾸는 과정이고, 역직렬화는 이를 다시 객체로 복원하는 과정입니다.",
-    "say": "날짜 객체가 깨지지 않도록 커스텀 Serialization 처리를 추가해 주세요."
+    "example": "게임 진행 상태 객체와 날짜(Date)를 JSON.stringify로 직렬화해 문자열로 저장하고, 다시 불러와 역직렬화할 때 문자열 날짜를 Date 객체로 복원합니다.",
+    "contrast": "Serialization(직렬화)은 메모리 객체를 전송·저장용 문자열이나 바이트로 바꾸는 방향이고, Deserialization(역직렬화)은 반대로 저장된 데이터를 메모리 객체로 되돌리는 과정이라 서로 반대 개념입니다.",
+    "say": "날짜 객체가 깨지지 않도록 커스텀 Serialization 처리를 추가해 주세요.",
+    "seen": "JSON.stringify()로 저장하고 날짜를 다시 복원하는 직렬화 코드"
   },
   {
     "term": "UUID",
     "ko": "범용 고유 식별자(UUID)",
-    "meaning": "여러 기기가 따로 만들어도 겹칠 가능성이 거의 없는 128비트 식별자입니다. 하이픈을 넣어 36자로 적고, PostgreSQL에서는 uuid 자료형으로 저장합니다.",
+    "meaning": "여러 기기가 따로 만들어도 겹칠 가능성이 매우 낮은 128비트 식별자입니다. 일반적으로 하이픈을 포함해 36자로 표기하며, 무작위 비트를 쓰는 v4와 생성 시각을 앞부분에 넣어 시간순 정렬을 돕는 v7처럼 버전에 따라 생성 방식이 다릅니다.",
     "id": "",
     "aka": [
       "GUID",
@@ -13695,7 +13793,8 @@
     "short": "중앙 번호표 없이도 겹치지 않게 만드는 128비트 고유 ID",
     "example": "학생 번호 대신 UUID를 주소에 써서 /report/1, /report/2처럼 번호를 추측해 열어 보지 못하게 합니다.",
     "contrast": "1, 2, 3처럼 늘어나는 번호는 다음 주소를 짐작할 수 있지만 UUID는 짐작하기 어렵습니다. 그렇다고 잠금장치는 아닙니다. 주소를 아는 사람이 열어도 되는지는 서버가 따로 검사합니다.",
-    "say": "공유 링크 ID를 순번 대신 추측이 어려운 UUID v4로 생성해 주세요."
+    "say": "공유 링크 ID를 순번 대신 추측이 어려운 UUID v4로 생성해 주세요.",
+    "seen": "Supabase 기본 키 기본값 gen_random_uuid()와 36자 ID 문자열"
   },
   {
     "term": "XML",
@@ -13717,7 +13816,8 @@
     "short": "사용자 정의 태그로 구조화된 데이터를 표현하는 텍스트 형식",
     "example": "기상청이나 교육청 공공 데이터 API에서 XML 형식으로 내려온 급식 정보를 파싱합니다.",
     "contrast": "JSON은 가볍고 자바스크립트와 바로 맞지만, XML은 태그가 길어 무거운 대신 문서 구조와 속성에 강합니다.",
-    "say": "공공 급식 API의 XML 응답을 자바스크립트 객체로 변환해 주세요."
+    "say": "공공 급식 API의 XML 응답을 자바스크립트 객체로 변환해 주세요.",
+    "seen": "공공데이터포털 급식 API 응답의 <row> 태그와 AndroidManifest.xml"
   },
   {
     "term": "Zod",
@@ -13729,8 +13829,8 @@
       "TS 검증 라이브러리"
     ],
     "ref": [
-      "Zod 공식 문서",
-      "https://zod.dev/"
+      "Basic usage | Zod (영어)",
+      "https://zod.dev/basics"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터 형식",
@@ -13739,51 +13839,54 @@
     "short": "TypeScript 타입과 입력 검증을 한 번에 정의하는 라이브러리",
     "example": "퀴즈 등록 요청의 제목 길이와 문항 배열 구조를 Zod 스키마로 검사하고 오류 메시지를 돌려줍니다.",
     "contrast": "JSON Schema는 언어 중립 규격이고, Zod는 TypeScript 코드 안에서 타입과 함께 쓰기 편합니다.",
-    "say": "API 요청 본문 검증 로직을 Zod 스키마로 작성해 주세요."
+    "say": "API 요청 본문 검증 로직을 Zod 스키마로 작성해 주세요.",
+    "seen": "API 입력 검증의 z.object({ title: z.string() }).safeParse()"
   },
   {
     "term": "MessagePack",
     "ko": "메시지팩",
-    "meaning": "JSON처럼 별도 스키마 정의 없이 객체·배열·숫자를 표현하면서도 텍스트 대신 이진 형태로 압축해 전송량과 파싱 시간을 줄이는 직렬화 형식입니다.",
+    "meaning": "JSON처럼 별도 스키마 컴파일 없이 객체·배열·숫자·바이트를 이진 형태로 직렬화하는 형식입니다. gzip 같은 데이터 압축과는 다른 개념이며, 실제 전송 크기와 처리 속도는 다루는 데이터 구조에 따라 달라지므로 JSON과 직접 측정해 비교합니다.",
     "id": "",
     "aka": [
       "MsgPack",
       "이진 JSON"
     ],
     "ref": [
-      "MessagePack 공식 사이트",
-      "https://msgpack.org/"
+      "MessagePack specification (영어)",
+      "https://raw.githubusercontent.com/msgpack/msgpack/master/spec.md"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터 형식",
     "star": 2,
     "era": "core",
-    "short": "JSON과 비슷한 구조를 더 작고 빠른 이진 데이터로 줄이는 형식",
+    "short": "JSON과 비슷한 자료 구조를 별도 스키마 없이 이진 형식으로 직렬화하는 규격",
     "example": "실시간 멀티플레이 게임 서버에서 매 프레임 보내는 상태 패킷 크기를 줄일 때 사용합니다.",
     "contrast": "Protocol Buffers는 미리 스키마를 컴파일해야 하지만, MessagePack은 JSON처럼 바로 직렬화합니다.",
-    "say": "실시간 게임 상태 전송 용량을 줄이도록 JSON 대신 MessagePack을 적용해 주세요."
+    "say": "실시간 게임 상태 데이터로 JSON과 MessagePack의 실제 전송 크기와 직렬화 처리 시간을 비교한 뒤 적용 여부를 검토해 주세요.",
+    "seen": "실시간 통신 패키지의 @msgpack/msgpack · msgpack-parser"
   },
   {
     "term": "Protocol Buffers",
     "ko": "프로토콜 버퍼(Protobuf)",
-    "meaning": ".proto 파일에 데이터 구조를 먼저 정의해 두면 여러 언어의 코드를 자동 생성해 매우 작고 빠른 이진 패킷으로 데이터를 주고받는 형식입니다.",
+    "meaning": ".proto 스키마 파일에 각 필드의 고유 번호와 자료형을 먼저 정의해 두고 여러 언어의 코드를 생성해 이진 형식으로 데이터를 주고받는 규격입니다. 사용 중인 필드 번호를 바꾸거나 삭제한 번호를 재사용하지 않는 규칙을 지키면 이전·이후 버전 간 호환성을 유지할 수 있습니다.",
     "id": "",
     "aka": [
       "Protobuf",
       "프로토버프"
     ],
     "ref": [
-      "Protocol Buffers 공식 문서",
-      "https://protobuf.dev/"
+      "Language Guide (proto 3) | Protocol Buffers Documentation (영어)",
+      "https://protobuf.dev/programming-guides/proto3/"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터 형식",
     "star": 2,
     "era": "core",
-    "short": "구글이 만든 스키마 기반 초경량 이진 데이터 직렬화 규격",
+    "short": "필드 번호와 자료형 스키마로 이진 데이터를 주고받는 직렬화 규격",
     "example": "gRPC 서버나 대규모 게임 서버에서 네트워크 대역폭을 아끼기 위해 Protocol Buffers를 씁니다.",
-    "contrast": "JSON은 사람이 바로 읽을 수 있지만, Protocol Buffers는 읽기 어려운 대신 훨씬 작고 빠릅니다.",
-    "say": "점수 전송 패킷 구조를 Protocol Buffers .proto 파일로 정의해 주세요."
+    "contrast": "JSON은 필드 이름을 매번 함께 보내 사람이 바로 읽을 수 있고, Protocol Buffers는 미리 정한 필드 번호와 자료형 스키마를 기준으로 이진 부호화해 버전 호환성과 엄격한 계약을 관리합니다.",
+    "say": "점수 전송 패킷 구조를 Protocol Buffers .proto 파일로 정의해 주세요.",
+    "seen": "Firebase·gRPC 의존성의 protobufjs와 .proto 메시지 정의 파일"
   },
   {
     "term": "TOML",
@@ -13795,8 +13898,8 @@
       ".toml 파일"
     ],
     "ref": [
-      "TOML 공식 명세",
-      "https://toml.io/"
+      "TOML: Tom's Obvious Minimal Language (영어)",
+      "https://toml.io/en/"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터 형식",
@@ -13805,12 +13908,13 @@
     "short": "대괄호 섹션과 키=값으로 명확하게 적는 설정 파일 형식",
     "example": "Cloudflare Workers 배포 설정을 wrangler.toml 파일에 적어 환경과 경로를 관리합니다.",
     "contrast": "YAML은 들여쓰기 칸 수가 어긋나면 오류가 나지만, TOML은 섹션 헤더와 키=값으로 구조가 명확합니다.",
-    "say": "Cloudflare 배포용 wrangler.toml에 맞는 TOML 설정을 작성해 주세요."
+    "say": "Cloudflare 배포용 wrangler.toml에 맞는 TOML 설정을 작성해 주세요.",
+    "seen": "Cloudflare의 wrangler.toml과 Python의 pyproject.toml"
   },
   {
     "term": "EUC-KR",
     "ko": "EUC-KR 문자 인코딩",
-    "meaning": "완성형 한글을 2바이트로 표현하던 한국어 전용 문자 인코딩으로, 지금도 오래된 기관 자료나 윈도우 엑셀 CSV 파일에서 자주 마주칩니다.",
+    "meaning": "완성형 한글을 2바이트로 표현하던 한국어 문자 인코딩으로, 오래된 기관 자료나 한국어 윈도우 CSV에서 자주 마주칩니다. 윈도우의 CP949(windows-949)는 전통적인 EUC-KR보다 더 많은 한글 글자를 다루며, 웹 브라우저의 TextDecoder는 euc-kr과 windows-949 이름을 같은 디코더로 처리합니다.",
     "id": "",
     "aka": [
       "CP949",
@@ -13818,17 +13922,18 @@
       "MS949"
     ],
     "ref": [
-      "위키백과 · EUC-KR",
-      "https://en.wikipedia.org/wiki/EUC-KR"
+      "Encoding API Encodings - Web APIs | MDN (영어)",
+      "https://developer.mozilla.org/en-US/docs/Web/API/Encoding_API/Encodings"
     ],
     "group": "백엔드·데이터",
     "sub": "데이터 형식",
-    "star": 1,
+    "star": 2,
     "era": "legacy",
     "short": "UTF-8 보급 전 한국 윈도우와 웹에서 쓰던 구세대 한글 인코딩",
-    "example": "옛 기관 사이트에서 받은 CSV 파일을 UTF-8로 열었을 때 한글이 깨지면 EUC-KR 파일일 때가 많습니다.",
+    "example": "기관에서 내려받은 CSV가 UTF-8로 열었을 때 깨지면 원본 파일을 그대로 보존한 채 EUC-KR(CP949)로 디코딩한 미리보기를 확인한 뒤 변환합니다.",
     "contrast": "UTF-8은 전 세계 문자와 이모지를 지원하지만, EUC-KR은 제한된 한글·한자만 담아 인코딩 충돌이 잦습니다.",
-    "say": "업로드한 CSV가 EUC-KR 인코딩이면 자동으로 UTF-8로 변환해 주세요."
+    "say": "업로드한 CSV에서 한글이 깨질 때 원본 파일을 덮어쓰지 말고 UTF-8과 EUC-KR(CP949) 해석 결과를 미리보기로 비교해 선택한 뒤 변환하게 해 주세요.",
+    "seen": "나이스·엑셀 CSV를 UTF-8로 열 때 한글이 깨지는 문자 인코딩 오류"
   },
   {
     "term": "Browser",
@@ -13851,7 +13956,8 @@
     "short": "웹 문서를 불러와 화면에 그리고 실행하는 프로그램",
     "example": "크롬북에서는 잘 열리던 수학 퀴즈가 학교 아이패드 Safari에서는 소리가 나지 않았습니다.",
     "contrast": "검색 엔진은 웹 페이지를 찾는 서비스이고, Browser는 찾은 페이지를 직접 열어 실행하는 프로그램입니다.",
-    "say": "Safari와 Chrome Browser 양쪽에서 레이아웃이 깨지지 않게 확인해 주세요."
+    "say": "Safari와 Chrome Browser 양쪽에서 레이아웃이 깨지지 않게 확인해 주세요.",
+    "seen": "Chrome·Safari·Edge 테스트 안내와 User-Agent 호환성 표"
   },
   {
     "term": "Fetch API",
@@ -13873,7 +13979,8 @@
     "short": "네트워크 요청을 보내고 응답을 받는 웹 표준 비동기 API",
     "example": "await fetch(\"/api/quiz\")로 서버에서 오늘의 퀴즈 문제 목록을 불러옵니다.",
     "contrast": "XMLHttpRequest는 콜백 기반의 옛 방식이고, Fetch API는 Promise와 async/await를 기본 지원합니다.",
-    "say": "Fetch API로 점수를 POST 전송하고 response.ok가 아니면 오류를 표시해 주세요."
+    "say": "Fetch API로 점수를 POST 전송하고 response.ok가 아니면 오류를 표시해 주세요.",
+    "seen": "비동기 요청 코드의 const res = await fetch(\"/api/quiz\")"
   },
   {
     "term": "localStorage",
@@ -13897,7 +14004,8 @@
     "short": "브라우저 안에 소량 문자열을 영구 저장하는 키-값 공간",
     "example": "학생이 태블릿에서 푼 단어장 진행도와 음소거 설정을 localStorage에 저장해 다음 날 같은 브라우저를 열면 이어서 풉니다.",
     "contrast": "같은 기기의 같은 브라우저에만 남습니다. 옆 학생 태블릿에서는 보이지 않고, 시크릿 창에서는 마지막 창을 닫을 때 지워집니다. 공용 PC라면 학교가 방문 기록을 자동으로 지우는지도 확인합니다.",
-    "say": "최고 점수와 음량 설정이 남도록 localStorage에 저장해 주세요."
+    "say": "최고 점수와 음량 설정이 남도록 localStorage에 저장해 주세요.",
+    "seen": "Chrome Application → Local Storage와 localStorage.setItem()"
   },
   {
     "term": "Web API",
@@ -13919,7 +14027,8 @@
     "short": "브라우저가 웹 코드에 열어 주는 내장 기능 묶음",
     "example": "별도 라이브러리를 깔지 않고 브라우저 내장 Web API만으로 타이머 알림음을 재생했습니다.",
     "contrast": "서버 API는 원격 서버에 데이터를 요청하는 통로이고, Web API는 사용자 기기의 브라우저가 직접 제공하는 기능입니다.",
-    "say": "외부 패키지 대신 브라우저 기본 Web API로 클립보드 복사 기능을 구현해 주세요."
+    "say": "외부 패키지 대신 브라우저 기본 Web API로 클립보드 복사 기능을 구현해 주세요.",
+    "seen": "MDN Web APIs 목록과 브라우저 내장 navigator · window 기능"
   },
   {
     "term": "Web App",
@@ -13941,7 +14050,8 @@
     "short": "설치 없이 브라우저 주소로 바로 실행하는 응용 프로그램",
     "example": "학생들이 QR 코드를 찍어 브라우저에서 학급 자리 뽑기 Web App을 바로 열었습니다.",
     "contrast": "정적 웹사이트는 정보 읽기가 중심이고, Web App은 상태 저장과 실시간 조작 등 작업 수행이 중심입니다.",
-    "say": "설치 없이 주소만 열면 바로 쓸 수 있는 급식표 Web App으로 만들어 주세요."
+    "say": "설치 없이 주소만 열면 바로 쓸 수 있는 급식표 Web App으로 만들어 주세요.",
+    "seen": "링크·QR로 바로 여는 반응형 학급 앱과 PWA 설치 안내"
   },
   {
     "term": "Canvas 2D",
@@ -13966,7 +14076,8 @@
     "short": "HTML 캔버스에 JS로 도형·이미지를 직접 그리는 API",
     "example": "HTML 파일 하나에 canvas 요소를 두고 매 프레임 배경을 지운 뒤 공과 막대를 다시 그려 60 FPS 벽돌 깨기를 실행합니다.",
     "contrast": "그린 도형은 화면 요소로 남지 않아, 무엇을 눌렀는지 좌표로 직접 계산합니다. CSS로 정한 크기와 canvas의 width·height가 다르면 그림이 늘어나거나 흐려집니다.",
-    "say": "외부 엔진 없이 가벼운 Canvas 2D로 벽돌깨기 게임을 만들어 주세요."
+    "say": "외부 엔진 없이 가벼운 Canvas 2D로 벽돌깨기 게임을 만들어 주세요.",
+    "seen": "HTML <canvas> 요소와 canvas.getContext(\"2d\") 그리기 코드"
   },
   {
     "term": "Clipboard API",
@@ -13988,7 +14099,8 @@
     "short": "웹에서 텍스트나 이미지를 복사·붙여넣기하는 기능",
     "example": "복사 버튼 한 번으로 생성된 학급 공지문을 클립보드에 담아 알림장 앱에 붙여 넣었습니다.",
     "contrast": "옛 execCommand 복사 방식은 동기식이고 비권장이며, Clipboard API는 Promise 기반의 표준 비동기 방식입니다.",
-    "say": "복사 버튼을 누르면 퀴즈 초대 링크가 복사되게 Clipboard API를 써 주세요."
+    "say": "복사 버튼을 누르면 퀴즈 초대 링크가 복사되게 Clipboard API를 써 주세요.",
+    "seen": "복사 버튼 코드의 navigator.clipboard.writeText(url)"
   },
   {
     "term": "Web App Manifest",
@@ -14010,7 +14122,8 @@
     "short": "웹 앱의 이름·아이콘·실행 화면을 적은 JSON 설정 파일",
     "example": "manifest.json에 학급 로고 아이콘을 넣어 태블릿 홈 화면에 앱처럼 고정했습니다.",
     "contrast": "Service Worker는 오프라인 캐시와 네트워크를 제어하고, Web App Manifest는 설치 시 외형과 실행 방식을 지정합니다.",
-    "say": "홈 화면에 추가하면 주소창 없이 열리게 Web App Manifest를 작성해 주세요."
+    "say": "홈 화면에 추가하면 주소창 없이 열리게 Web App Manifest를 작성해 주세요.",
+    "seen": "프로젝트의 manifest.json과 <link rel=\"manifest\"> 태그"
   },
   {
     "term": "Web Audio API",
@@ -14032,7 +14145,8 @@
     "short": "브라우저 안에서 소리를 합성·편집·재생하는 오디오 시스템",
     "example": "리듬 게임에서 박자에 맞춰 효과음이 밀리지 않게 Web Audio API로 음원을 미리 디코딩했습니다.",
     "contrast": "HTML audio 태그는 단순 재생기이고, Web Audio API는 오디오 그래프를 구성해 정밀 타이밍과 음향 효과를 다룹니다.",
-    "say": "버튼 클릭음과 정답 효과음을 Web Audio API로 지연 없이 재생해 주세요."
+    "say": "버튼 클릭음과 정답 효과음을 Web Audio API로 지연 없이 재생해 주세요.",
+    "seen": "효과음 재생 코드의 createGain()·decodeAudioData() 호출"
   },
   {
     "term": "AudioContext",
@@ -14055,7 +14169,8 @@
     "short": "브라우저에서 소리를 합성·재생·조절하는 웹 오디오 장치",
     "example": "학생이 '게임 시작' 버튼을 누르는 클릭 이벤트 안에서 audioCtx.resume()을 호출하자 아이패드에서도 점프 효과음이 정상 출력됩니다.",
     "contrast": "페이지가 열리자마자 배경음을 자동 재생하려 하면 브라우저가 AudioContext를 suspended 상태로 막아 버리므로, 시작 버튼과 음소거 토글을 함께 설계해야 합니다.",
-    "say": "첫 클릭 이벤트 안에서 AudioContext를 깨워 효과음이 안 끊기게 해 주세요."
+    "say": "첫 클릭 이벤트 안에서 AudioContext를 깨워 효과음이 안 끊기게 해 주세요.",
+    "seen": "모바일 무음 해결 코드의 new AudioContext()와 audioCtx.resume()"
   },
   {
     "term": "Blob",
@@ -14077,7 +14192,8 @@
     "short": "이미지·오디오·파일 같은 원시 이진 데이터를 담는 웹 객체",
     "example": "Canvas 그림판의 결과를 Blob으로 변환해 PNG 파일 다운로드 링크를 만듭니다.",
     "contrast": "Base64 문자열은 크기가 약 33% 늘어나지만, Blob은 이진 데이터 그대로 다뤄 메모리 효율이 높습니다.",
-    "say": "사용자가 만든 퀴즈 JSON을 Blob으로 묶어 파일로 내려받게 해 주세요."
+    "say": "사용자가 만든 퀴즈 JSON을 Blob으로 묶어 파일로 내려받게 해 주세요.",
+    "seen": "파일 다운로드 생성 코드의 new Blob([text])와 URL.createObjectURL()"
   },
   {
     "term": "File System Access API",
@@ -14099,7 +14215,8 @@
     "short": "웹 앱이 내 컴퓨터의 파일과 폴더를 직접 읽고 저장하는 기능",
     "example": "웹 픽셀 아트 편집기에서 매번 다운로드하지 않고 내 컴퓨터 프로젝트 파일에 바로 저장했습니다.",
     "contrast": "일반 input file 요소는 파일 복사본만 읽을 수 있고, File System Access API는 같은 파일에 직접 덮어쓰기까지 지원합니다.",
-    "say": "File System Access API를 지원하면 원본 JSON 파일에 바로 저장되게 해 주세요."
+    "say": "File System Access API를 지원하면 원본 JSON 파일에 바로 저장되게 해 주세요.",
+    "seen": "로컬 파일 직접 저장 코드의 window.showSaveFilePicker()"
   },
   {
     "term": "Fullscreen API",
@@ -14121,7 +14238,8 @@
     "short": "특정 화면 요소를 모니터 전체로 넓혀 보여 주는 기능",
     "example": "교실 대형 TV에 학급 타이머를 띄울 때 전체 화면 버튼을 눌러 주소창을 감췄습니다.",
     "contrast": "CSS로 화면 높이를 100%로 채워도 브라우저 창 안에 머물고, Fullscreen API는 운영체제 전체 화면 모드로 진입합니다.",
-    "say": "게임 캔버스 우측 상단에 Fullscreen API로 전체 화면을 켜고 끄는 버튼을 넣어 주세요."
+    "say": "게임 캔버스 우측 상단에 Fullscreen API로 전체 화면을 켜고 끄는 버튼을 넣어 주세요.",
+    "seen": "전체 화면 버튼의 element.requestFullscreen() 호출 코드"
   },
   {
     "term": "Gamepad API",
@@ -14143,7 +14261,8 @@
     "short": "브라우저에서 USB·블루투스 조이패드 입력을 읽는 기능",
     "example": "학생이 USB 게임패드를 노트북에 꽂아 자신이 만든 웹 플랫포머 캐릭터를 조종했습니다.",
     "contrast": "KeyboardEvent는 키보드 입력을 이벤트로 받고, Gamepad API는 게임 루프마다 컨트롤러 버튼과 스틱 값을 조회합니다.",
-    "say": "키보드뿐 아니라 컨트롤러로도 이동할 수 있게 Gamepad API 입력을 추가해 주세요."
+    "say": "키보드뿐 아니라 컨트롤러로도 이동할 수 있게 Gamepad API 입력을 추가해 주세요.",
+    "seen": "컨트롤러 입력 코드의 navigator.getGamepads() 프레임 조회"
   },
   {
     "term": "Geolocation API",
@@ -14165,7 +14284,8 @@
     "short": "사용자의 현재 위도와 경도를 읽어 오는 브라우저 기능",
     "example": "현장체험학습 보물찾기 웹 앱이 학생 기기의 위치를 확인해 체크포인트 도착을 판정했습니다.",
     "contrast": "IP 기반 위치 추정은 도시 단위 대략 위치만 알 수 있고, Geolocation API는 사용자 동의를 얻어 정밀 좌표를 받습니다.",
-    "say": "Geolocation API로 현재 좌표를 받아 학교 주변 지도 중심으로 이동해 주세요."
+    "say": "Geolocation API로 현재 좌표를 받아 학교 주변 지도 중심으로 이동해 주세요.",
+    "seen": "위치 권한 요청 코드의 navigator.geolocation.getCurrentPosition()"
   },
   {
     "term": "IndexedDB",
@@ -14189,7 +14309,8 @@
     "short": "대용량 데이터와 파일을 브라우저 안에 저장하는 내장 DB",
     "example": "생태 탐방 웹 앱이 오프라인에서 찍은 관찰 사진 20장과 설명을 IndexedDB에 임시 보관했다가 교실 와이파이에 연결되면 서버로 올립니다.",
     "contrast": "간단한 문자열만 동기적으로 넣는 localStorage와 달리 이미지·바이너리까지 담을 수 있지만 API가 복잡하고, 마찬가지로 다른 기기 간 동기화는 별도 서버가 필요합니다.",
-    "say": "학생 그림과 오디오 파일은 용량이 크니 IndexedDB에 저장해 주세요."
+    "say": "학생 그림과 오디오 파일은 용량이 크니 IndexedDB에 저장해 주세요.",
+    "seen": "Chrome Application → IndexedDB와 오프라인 파일 저장 코드"
   },
   {
     "term": "Notification API",
@@ -14211,7 +14332,8 @@
     "short": "브라우저가 운영체제 시스템 알림창을 띄우는 기능",
     "example": "모둠 활동 타이머가 끝나자 다른 창을 보고 있던 교사 화면 구석에 종료 알림이 떴습니다.",
     "contrast": "Push Notification은 서버가 닫힌 앱까지 깨워 보내는 구조이고, Notification API는 브라우저가 화면에 알림창을 그리는 인터페이스입니다.",
-    "say": "수업 타이머가 0초가 되면 Notification API로 데스크톱 알림을 띄워 주세요."
+    "say": "수업 타이머가 0초가 되면 Notification API로 데스크톱 알림을 띄워 주세요.",
+    "seen": "브라우저 알림 권한 요청 Notification.requestPermission() 코드"
   },
   {
     "term": "Web Speech API",
@@ -14234,7 +14356,8 @@
     "short": "브라우저에서 음성 읽기(TTS)와 음성 인식을 다루는 표준 API",
     "example": "영어 단어 카드 앱에서 발음 듣기 버튼을 누르면 Web Speech API로 단어를 읽어 줍니다.",
     "contrast": "클라우드 TTS API는 고품질이지만 키와 비용이 들고, Web Speech API는 브라우저에서 무료로 동작합니다.",
-    "say": "영어 문장 옆에 Web Speech API로 원어민 발음을 읽어 주는 스피커 버튼을 넣어 주세요."
+    "say": "영어 문장 옆에 Web Speech API로 원어민 발음을 읽어 주는 스피커 버튼을 넣어 주세요.",
+    "seen": "영어 발음 재생의 window.speechSynthesis.speak() 호출"
   },
   {
     "term": "WebGL",
@@ -14259,12 +14382,13 @@
     "short": "브라우저가 GPU로 2D·3D 그래픽을 그리는 웹 표준",
     "example": "학생이 링크만 클릭해도 크롬 브라우저 안에서 3D 열차 모델을 마우스로 360도 돌려 보고 그림자를 확인합니다.",
     "contrast": "CPU로 그리는 Canvas 2D보다 훨씬 많은 그래픽을 처리하지만, 오래된 학교 PC에서 하드웨어 가속이 꺼져 있거나 컨텍스트가 유실되면 화면이 검게 멈춥니다.",
-    "say": "구형 학교 크롬북에서도 열리게 WebGL 폴백 렌더링을 지원해 주세요."
+    "say": "구형 학교 크롬북에서도 열리게 WebGL 폴백 렌더링을 지원해 주세요.",
+    "seen": "Three.js·PixiJS의 canvas.getContext(\"webgl2\")와 컨텍스트 유실 경고"
   },
   {
     "term": "WebRTC",
     "ko": "웹 실시간 통신",
-    "meaning": "브라우저끼리 직접 연결해 화상 통화, 화면 공유, 빠른 데이터 교환을 하는 웹 표준입니다. 학교 망처럼 직접 연결이 막힌 곳에서는 중계 서버(TURN)가 통신이 끝날 때까지 데이터를 전달해야 합니다.",
+    "meaning": "브라우저끼리 영상·음성·데이터를 실시간으로 주고받는 웹 표준입니다. 초기 연결 정보 교환은 시그널링 서버가 맡고, 학교 방화벽이나 NAT 때문에 직접 연결이 안 돼 TURN 경로가 선택되면 연결 뒤 실제 미디어와 데이터도 TURN 서버가 중계합니다.",
     "id": "sync",
     "aka": [
       "Web Real-Time Communication",
@@ -14281,7 +14405,8 @@
     "short": "브라우저끼리 영상·음성·데이터를 직접 주고받는 표준",
     "example": "같은 교실 학생 두 명이 WebRTC 데이터 채널로 1대1 실시간 가위바위보 게임을 연결했습니다.",
     "contrast": "WebSocket은 언제나 서버를 거칩니다. WebRTC는 기기끼리 직접 보내는 것이 기본이지만, 처음에 서로를 찾아 주는 신호 서버가 필요하고 직접 연결이 안 되면 중계 서버도 필요합니다.",
-    "say": "화면 공유 발표 도구에 WebRTC를 적용해 지연 없이 영상을 전송해 주세요."
+    "say": "화면 공유 발표 도구에 WebRTC 시그널링 연결을 구성하고, 교내망에서 직접 연결이 막힐 때를 대비해 TURN 중계 경로까지 동작하는지 확인해 주세요.",
+    "seen": "실시간 화상·공유 코드의 RTCPeerConnection과 TURN 서버 설정"
   },
   {
     "term": "Screen Wake Lock API",
@@ -14303,7 +14428,8 @@
     "short": "웹 앱 실행 중 기기 화면이 자동으로 꺼지지 않게 막는 기능",
     "example": "모둠 발표용 5분 카운트다운 웹 앱을 켜 두어도 태블릿 화면이 어두워지지 않았습니다.",
     "contrast": "Fullscreen API는 창 테두리를 숨겨 몰입감을 높이고, Screen Wake Lock API는 조작이 없어도 화면 전원을 유지합니다.",
-    "say": "타이머가 작동하는 동안 화면이 꺼지지 않게 Screen Wake Lock API를 적용해 주세요."
+    "say": "타이머가 작동하는 동안 화면이 꺼지지 않게 Screen Wake Lock API를 적용해 주세요.",
+    "seen": "타이머 절전 방지 코드의 navigator.wakeLock.request(\"screen\")"
   },
   {
     "term": "Service Worker",
@@ -14327,7 +14453,8 @@
     "short": "백그라운드에서 요청을 가로채 오프라인 캐시를 쓰는 스크립트",
     "example": "현장 체험 학습 중 데이터가 끊긴 야외에서도 서비스 워커가 미리 저장해 둔 생태 도감 HTML과 그림을 즉시 화면에 띄워 줍니다.",
     "contrast": "캐시 버전 갱신 전략을 잘못 잡으면 교사가 버그를 고쳐 새 판을 배포해도 학생 기기에는 며칠째 예전 게임이 그대로 남는 문제가 생깁니다.",
-    "say": "와이파이가 끊겨도 문제가 열리도록 Service Worker 캐싱을 붙여 주세요."
+    "say": "와이파이가 끊겨도 문제가 열리도록 Service Worker 캐싱을 붙여 주세요.",
+    "seen": "Chrome Application → Service Workers와 sw.js 캐시 갱신"
   },
   {
     "term": "Vibration API",
@@ -14349,7 +14476,8 @@
     "short": "모바일 기기의 진동 모터를 짧은 패턴으로 울리는 기능",
     "example": "장애물에 부딪힐 때 50밀리초 진동이 울려 모바일 웹 게임의 타격감이 살아났습니다.",
     "contrast": "네이티브 햅틱 엔진은 미세한 세기와 질감을 구분하고, Vibration API는 진동 시간과 쉬는 시간 패턴만 간단히 지정합니다.",
-    "say": "정답을 맞히면 지원 기기에서만 짧게 울리도록 Vibration API를 넣어 주세요."
+    "say": "정답을 맞히면 지원 기기에서만 짧게 울리도록 Vibration API를 넣어 주세요.",
+    "seen": "모바일 타격감 코드의 navigator.vibrate(50) 호출"
   },
   {
     "term": "WebAssembly",
@@ -14374,7 +14502,8 @@
     "short": "C++·Rust 코드를 브라우저에서 빠르게 돌리는 이진 형식",
     "example": "Rust로 만든 Rapier 물리 엔진을 .wasm 파일로 불러와 브라우저 안에서 수백 개 블록 충돌을 빠르게 계산합니다.",
     "contrast": "일반 자바스크립트 파일과 달리 서버가 application/wasm MIME 형식으로 내려 주어야 하며, 컴퓨터 폴더에서 HTML을 더블클릭(file://)해 열면 보안 정책으로 로딩이 막힙니다.",
-    "say": "무거운 물리 계산은 WebAssembly 모듈로 분리해 버벅임을 줄여 주세요."
+    "say": "무거운 물리 계산은 WebAssembly 모듈로 분리해 버벅임을 줄여 주세요.",
+    "seen": "Godot·물리 엔진 웹 빌드의 .wasm 파일과 WebAssembly.instantiateStreaming"
   },
   {
     "term": "WebGPU",
@@ -14399,7 +14528,8 @@
     "short": "최신 GPU 연산과 렌더링을 제어하는 차세대 웹 표준",
     "example": "지원 브라우저에서 수만 개 입자 시뮬레이션을 WebGPU 연산 셰이더로 실행해 끊김 없이 움직임을 관찰합니다.",
     "contrast": "WebGL 2보다 성능 잠재력이 크지만 학교의 구형 태블릿이나 미지원 브라우저에서는 아예 열리지 않으므로 WebGL 2 대체 경로(폴백)를 함께 준비해야 합니다.",
-    "say": "지원 브라우저에서는 WebGPU를 쓰고 미지원 기기는 WebGL로 전환해 주세요."
+    "say": "지원 브라우저에서는 WebGPU를 쓰고 미지원 기기는 WebGL로 전환해 주세요.",
+    "seen": "최신 3D·로컬 AI 데모의 navigator.gpu.requestAdapter() 호출"
   },
   {
     "term": "WebXR",
@@ -14422,7 +14552,8 @@
     "short": "브라우저에서 VR·AR 기기와 공간 화면을 다루는 표준",
     "example": "과학 수업에서 태블릿 브라우저로 태양계 행성 모형을 교실 책상 위에 AR로 띄웠습니다.",
     "contrast": "WebGL은 화면에 3D 그래픽을 그리는 기술이고, WebXR은 XR 기기의 머리 추적과 공간 세션을 연결하는 플랫폼 규격입니다.",
-    "say": "Three.js 장면에 WebXR 세션을 연결해 VR 헤드셋 진입 버튼을 만들어 주세요."
+    "say": "Three.js 장면에 WebXR 세션을 연결해 VR 헤드셋 진입 버튼을 만들어 주세요.",
+    "seen": "Three.js VR·AR 예제의 renderer.xr.enabled와 navigator.xr"
   },
   {
     "term": "App Permission",
@@ -14445,7 +14576,8 @@
     "short": "앱이 카메라·마이크·위치 등에 접근할 때 받는 사용자 허가",
     "example": "영어 발음 연습 앱을 처음 열었을 때 마이크 App Permission을 거부하자 녹음 버튼이 안내 문구를 띄웠습니다.",
     "contrast": "로그인 인증은 사용자가 누구인지 확인하는 절차이고, App Permission은 로그인 여부와 별개로 기기 기능 접근을 허가하는 절차입니다.",
-    "say": "마이크 App Permission이 거부되었을 때 설정 안내 화면을 보여 주도록 처리해 주세요."
+    "say": "마이크 App Permission이 거부되었을 때 설정 안내 화면을 보여 주도록 처리해 주세요.",
+    "seen": "브라우저·모바일의 \"카메라·마이크 사용을 허용하시겠습니까?\" 창"
   },
   {
     "term": "Cross-platform",
@@ -14467,7 +14599,8 @@
     "short": "하나의 코드로 여러 운영체제용 앱을 함께 만드는 방식",
     "example": "혼자 개발하는 교사가 학생용 앱을 Android와 iOS에 동시에 내기 위해 Cross-platform 방식을 택했습니다.",
     "contrast": "네이티브 개발은 운영체제마다 코드를 따로 작성하고, Cross-platform은 공통 코드로 여러 플랫폼을 한 번에 대응합니다.",
-    "say": "Android와 iOS를 한 코드로 배포할 수 있게 Cross-platform 프레임워크로 설계해 주세요."
+    "say": "Android와 iOS를 한 코드로 배포할 수 있게 Cross-platform 프레임워크로 설계해 주세요.",
+    "seen": "AI 도구 비교의 Android·iOS 동시 지원(Flutter·React Native·Capacitor)"
   },
   {
     "term": "Capacitor",
@@ -14489,7 +14622,8 @@
     "short": "웹 앱을 iOS·Android 네이티브 앱으로 감싸 주는 런타임",
     "example": "Vite로 완성한 교실 보드게임 웹 앱을 Capacitor로 감싸 안드로이드 태블릿 앱으로 뽑았습니다.",
     "contrast": "Cordova는 오래된 플러그인 구조로 네이티브 프로젝트를 숨기고, Capacitor는 표준 Xcode·Android 프로젝트를 직접 관리하게 합니다.",
-    "say": "현재 Vite 웹 앱에 Capacitor를 붙여 Android 프로젝트로 빌드하는 설정을 해 주세요."
+    "say": "현재 Vite 웹 앱에 Capacitor를 붙여 Android 프로젝트로 빌드하는 설정을 해 주세요.",
+    "seen": "웹 앱 패키징 명령의 npx cap sync android와 capacitor.config.ts"
   },
   {
     "term": "Expo",
@@ -14501,8 +14635,8 @@
       "Expo Go"
     ],
     "ref": [
-      "Expo 공식 문서",
-      "https://docs.expo.dev/"
+      "Create a project - Expo documentation (영어)",
+      "https://docs.expo.dev/get-started/introduction/"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "모바일 앱",
@@ -14511,7 +14645,8 @@
     "short": "React Native 앱 개발·테스트·빌드를 쉽게 묶은 플랫폼",
     "example": "맥북 없이 윈도우 노트북에서 Expo 클라우드 빌드로 학생 아이폰에 테스트 앱을 올렸습니다.",
     "contrast": "React Native는 핵심 앱 프레임워크이고, Expo는 그 위에서 빌드·라우팅·기기 API를 간편하게 관리해 주는 도구 모음입니다.",
-    "say": "Expo 프로젝트에 카메라 QR 스캔 화면을 추가하고 실행 명령을 알려 주세요."
+    "say": "Expo 프로젝트에 카메라 QR 스캔 화면을 추가하고 실행 명령을 알려 주세요.",
+    "seen": "React Native 실행 명령의 npx create-expo-app과 Expo Go QR"
   },
   {
     "term": "Flutter",
@@ -14522,8 +14657,8 @@
       "플러터 프레임워크"
     ],
     "ref": [
-      "Flutter 공식 문서",
-      "https://docs.flutter.dev/"
+      "Flutter architectural overview (영어)",
+      "https://docs.flutter.dev/resources/architectural-overview"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "모바일 앱",
@@ -14532,7 +14667,8 @@
     "short": "Dart 언어로 모든 화면을 직접 그리는 크로스 플랫폼 도구",
     "example": "iOS와 Android에서 버튼 모양과 애니메이션이 똑같이 보이도록 Flutter로 단어장 앱을 만들었습니다.",
     "contrast": "React Native는 운영체제 기본 UI 컴포넌트를 호출하고, Flutter는 자체 그래픽 엔진으로 모든 위젯을 직접 렌더링합니다.",
-    "say": "Flutter 위젯 트리로 카드 뒤집기 영단어 암기 화면을 구성해 주세요."
+    "say": "Flutter 위젯 트리로 카드 뒤집기 영단어 암기 화면을 구성해 주세요.",
+    "seen": "프로젝트의 pubspec.yaml · lib/main.dart와 flutter run 명령"
   },
   {
     "term": "Native App",
@@ -14554,7 +14690,8 @@
     "short": "특정 운영체제 공식 언어와 도구로 직접 만든 앱",
     "example": "카메라 실시간 인식 속도가 필요해 웹 대신 Swift 기반 iOS Native App으로 개발했습니다.",
     "contrast": "Web App은 브라우저 안에서 실행되고, Native App은 해당 운영체제에 직접 컴파일되어 설치·실행됩니다.",
-    "say": "iOS와 Android 각각 Native App으로 만들 때와 웹 앱으로 만들 때 차이를 비교해 주세요."
+    "say": "iOS와 Android 각각 Native App으로 만들 때와 웹 앱으로 만들 때 차이를 비교해 주세요.",
+    "seen": "Xcode(Swift)·Android Studio(Kotlin) 전용 모바일 앱 프로젝트"
   },
   {
     "term": "Push Notification",
@@ -14577,7 +14714,8 @@
     "short": "앱이 꺼져 있어도 서버에서 사용자 기기로 보내는 알림",
     "example": "가정통신문이 새로 올라오자 앱을 닫아 둔 학부모 스마트폰 상단에 푸시 알림이 도착했습니다.",
     "contrast": "로컬 알림은 기기 내부 타이머가 예약해 띄우고, Push Notification은 외부 서버가 원격으로 메시지를 밀어 보냅니다.",
-    "say": "새 공지가 등록될 때 FCM으로 Push Notification을 보내는 흐름을 설계해 주세요."
+    "say": "새 공지가 등록될 때 FCM으로 Push Notification을 보내는 흐름을 설계해 주세요.",
+    "seen": "Firebase 콘솔의 Cloud Messaging(FCM)과 Apple APNs 인증서"
   },
   {
     "term": "React Native",
@@ -14599,7 +14737,8 @@
     "short": "React 문법으로 iOS·Android 앱을 만드는 프레임워크",
     "example": "React로 웹을 만들던 경험을 살려 학급 출석 체크 앱을 React Native로 옮겼습니다.",
     "contrast": "React는 브라우저 DOM을 다루는 웹 라이브러리이고, React Native는 모바일 운영체제의 네이티브 UI 컴포넌트를 그립니다.",
-    "say": "React Native로 하단 탭이 있는 학급 시간표 앱 기본 구조를 만들어 주세요."
+    "say": "React Native로 하단 탭이 있는 학급 시간표 앱 기본 구조를 만들어 주세요.",
+    "seen": "모바일 앱 코드의 import { View, Text } from \"react-native\""
   },
   {
     "term": "Deep Link",
@@ -14622,7 +14761,8 @@
     "short": "링크를 누르면 앱의 첫 화면이 아닌 특정 페이지로 바로 여는 주소",
     "example": "학급 단체방에 올라온 숙제 링크를 누르자 앱 첫 화면을 건너뛰고 해당 과제 제출 창이 바로 열렸습니다.",
     "contrast": "일반 앱 실행은 항상 홈 화면부터 시작하고, Deep Link는 주소에 담긴 경로와 매개변수를 해석해 목표 화면으로 직행합니다.",
-    "say": "퀴즈 초대 주소를 누르면 해당 방으로 바로 입장하게 Deep Link 라우팅을 설정해 주세요."
+    "say": "퀴즈 초대 주소를 누르면 해당 방으로 바로 입장하게 Deep Link 라우팅을 설정해 주세요.",
+    "seen": "앱 설정의 Universal Links(iOS) · App Links(Android)와 URL 스킴"
   },
   {
     "term": "Hybrid App",
@@ -14644,7 +14784,8 @@
     "short": "웹 화면을 네이티브 앱 껍데기에 담아 배포하는 앱",
     "example": "이미 만든 웹 알림장 사이트를 Capacitor로 감싸 스토어에 올리는 Hybrid App으로 전환했습니다.",
     "contrast": "Native App은 화면까지 운영체제 UI로 그리고, Hybrid App은 화면은 웹으로 그리되 껍데기와 기기 연동만 네이티브로 감쌉니다.",
-    "say": "기존 웹 프로젝트를 Hybrid App 구조로 감싸 카메라 플러그인을 연결해 주세요."
+    "say": "기존 웹 프로젝트를 Hybrid App 구조로 감싸 카메라 플러그인을 연결해 주세요.",
+    "seen": "Capacitor·웹뷰로 감싼 모바일 프로젝트 구조와 플러그인 설정"
   },
   {
     "term": "Jetpack Compose",
@@ -14666,7 +14807,8 @@
     "short": "Kotlin 함수로 Android 화면을 만드는 최신 UI 툴킷",
     "example": "학교 안드로이드 태블릿용 급식 만족도 설문 화면을 XML 없이 Jetpack Compose로 만들었습니다.",
     "contrast": "기존 Android View 시스템은 XML과 코드를 분리해 다루고, Jetpack Compose는 Kotlin 코드 안에서 UI와 상태를 함께 선언합니다.",
-    "say": "Jetpack Compose로 체크리스트 항목을 추가하고 완료 표시하는 화면을 만들어 주세요."
+    "say": "Jetpack Compose로 체크리스트 항목을 추가하고 완료 표시하는 화면을 만들어 주세요.",
+    "seen": "Android Kotlin 코드의 @Composable 함수와 Column·Text 선언"
   },
   {
     "term": "Kotlin",
@@ -14687,7 +14829,8 @@
     "short": "Android 공식 주력 언어이자 간결한 현대 프로그래밍 언어",
     "example": "Android Studio에서 새 앱 프로젝트를 만들자 기본 소스 파일이 Kotlin으로 생성되었습니다.",
     "contrast": "Java는 오래된 범용 언어이고, Kotlin은 Java 가상 머신과 호환되면서 널 오류를 줄이고 문법을 간결하게 다듬은 언어입니다.",
-    "say": "Android 앱의 타이머 상태 관리 로직을 Kotlin 코루틴으로 작성해 주세요."
+    "say": "Android 앱의 타이머 상태 관리 로직을 Kotlin 코루틴으로 작성해 주세요.",
+    "seen": "Android Studio 새 프로젝트의 MainActivity.kt와 build.gradle.kts"
   },
   {
     "term": "Offline-first",
@@ -14709,7 +14852,8 @@
     "short": "인터넷이 끊겨도 기본 기능이 동작하고 나중에 동기화하는 설계",
     "example": "와이파이가 약한 운동장에서도 기록 측정 앱이 먼저 기기에 저장하고 교실에 돌아와 자동 업로드했습니다.",
     "contrast": "온라인 전용 앱은 통신이 끊기면 화면이 멈추고, Offline-first 앱은 로컬 저장소를 기준으로 항상 작업을 이어 갑니다.",
-    "say": "네트워크가 끊겨도 학생 출석 체크를 로컬에 저장하는 Offline-first 구조로 바꿔 주세요."
+    "say": "네트워크가 끊겨도 학생 출석 체크를 로컬에 저장하는 Offline-first 구조로 바꿔 주세요.",
+    "seen": "오프라인 저장 설계안의 IndexedDB 우선 기록과 온라인 재동기화"
   },
   {
     "term": "Swift",
@@ -14730,7 +14874,8 @@
     "short": "iPhone·iPad·Mac 앱 개발에 쓰는 Apple 공식 언어",
     "example": "아이패드에서 오프라인으로 돌아가는 음악 리듬 연습 앱을 Xcode와 Swift로 작성했습니다.",
     "contrast": "Objective-C는 C 기반의 오래된 Apple 개발 언어이고, Swift는 읽기 쉬운 현대 문법과 메모리 안전성을 갖춘 공식 후속 언어입니다.",
-    "say": "Swift로 아이패드 로컬 저장소에 학생 점수 기록을 저장하는 코드를 짜 주세요."
+    "say": "Swift로 아이패드 로컬 저장소에 학생 점수 기록을 저장하는 코드를 짜 주세요.",
+    "seen": "Xcode iOS 프로젝트의 ContentView.swift와 Swift Package"
   },
   {
     "term": "SwiftUI",
@@ -14751,7 +14896,8 @@
     "short": "Swift로 Apple 기기 화면을 선언형으로 짜는 UI 프레임워크",
     "example": "아이패드 전용 수학 도형 탐색 앱의 분할 화면을 SwiftUI 코드 몇 줄로 배치했습니다.",
     "contrast": "UIKit은 화면 요소를 명령형으로 직접 조작하는 기존 도구이고, SwiftUI는 상태에 따라 화면 모양을 선언하는 최신 도구입니다.",
-    "say": "SwiftUI로 iPad 분할 보기에 맞는 학급 독서 기록장 화면을 작성해 주세요."
+    "say": "SwiftUI로 iPad 분할 보기에 맞는 학급 독서 기록장 화면을 작성해 주세요.",
+    "seen": "iOS 코드의 import SwiftUI와 struct ContentView: View"
   },
   {
     "term": "WebView",
@@ -14774,7 +14920,8 @@
     "short": "앱 창 안에서 웹 화면을 띄우는 OS 내장 브라우저",
     "example": "HTML로 만든 교실 타이머를 Tauri로 묶으면 Windows의 WebView2를 빌려 10MB 남짓한 가벼운 설치 파일로 실행됩니다.",
     "contrast": "브라우저를 통째로 넣는 Electron과 달리 가볍지만, 구형 Windows에 WebView2가 없거나 macOS WebKit과 CSS·WebGL 동작이 미묘하게 다를 수 있습니다.",
-    "say": "모바일 앱 WebView에서도 파일 다운로드가 동작하도록 처리해 주세요."
+    "say": "모바일 앱 WebView에서도 파일 다운로드가 동작하도록 처리해 주세요.",
+    "seen": "모바일·Tauri 앱 안의 내장 웹 화면과 WebView 버전 안내"
   },
   {
     "term": "Kotlin Multiplatform",
@@ -14817,7 +14964,8 @@
     "short": "웹 기술과 Chromium·Node.js로 데스크톱 앱을 만드는 도구",
     "example": "교사용 수업 도구 웹 앱을 파일 시스템 연동이 가능한 Windows 설치 앱으로 묶기 위해 Electron을 썼습니다.",
     "contrast": "Tauri는 운영체제 내장 WebView를 써서 용량이 작고, Electron은 Chromium을 내장해 환경 차이가 적지만 용량이 큽니다.",
-    "say": "Electron 메인 프로세스에서 로컬 JSON 파일을 읽고 저장하는 구조를 만들어 주세요."
+    "say": "Electron 메인 프로세스에서 로컬 JSON 파일을 읽고 저장하는 구조를 만들어 주세요.",
+    "seen": "데스크톱 프로젝트의 main.js · preload.js와 BrowserWindow 코드"
   },
   {
     "term": "Installer",
@@ -14841,7 +14989,8 @@
     "short": "앱 파일 복사·바로가기·제거 등록을 자동 처리하는 설치 파일",
     "example": "동료 교사들이 압축을 풀지 않고 더블 클릭만으로 깔 수 있게 NSIS Installer 파일로 배포했습니다.",
     "contrast": "무설치 실행 파일은 폴더째 옮겨 바로 켜고, Installer는 시스템 경로 배치와 바로가기·레지스트리 등록까지 마칩니다.",
-    "say": "Tauri 빌드 결과물로 Windows용 NSIS Installer가 함께 나오도록 설정해 주세요."
+    "say": "Tauri 빌드 결과물로 Windows용 NSIS Installer가 함께 나오도록 설정해 주세요.",
+    "seen": "배포 파일 목록의 .exe(NSIS) · .msi · .msix · .dmg 설치 파일"
   },
   {
     "term": "Tauri",
@@ -14853,8 +15002,8 @@
       "Tauri v2"
     ],
     "ref": [
-      "Tauri 공식 문서",
-      "https://v2.tauri.app/"
+      "What is Tauri? | Tauri (영어)",
+      "https://v2.tauri.app/start/"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "데스크톱 앱",
@@ -14863,7 +15012,8 @@
     "short": "웹 화면과 Rust 백엔드로 가벼운 데스크톱·모바일 앱을 만드는 도구",
     "example": "학교 저사양 PC에서도 빠르게 켜지고 파일 크기가 작은 학급 자리 배치 앱을 Tauri로 빌드했습니다.",
     "contrast": "Electron은 Chromium 전체를 앱에 포함해 무겁고, Tauri는 OS 내장 WebView와 Rust를 써서 훨씬 가볍습니다.",
-    "say": "현재 웹 프로젝트에 Tauri를 붙이고 파일 저장 커맨드를 Rust로 연결해 주세요."
+    "say": "현재 웹 프로젝트에 Tauri를 붙이고 파일 저장 커맨드를 Rust로 연결해 주세요.",
+    "seen": "프로젝트의 src-tauri/tauri.conf.json과 npx tauri build"
   },
   {
     "term": "Auto Update",
@@ -14875,8 +15025,8 @@
       "앱 업데이터"
     ],
     "ref": [
-      "Electron · Updating Applications",
-      "https://www.electronjs.org/docs/latest"
+      "Updating Applications | Electron (영어)",
+      "https://www.electronjs.org/docs/latest/tutorial/updates"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "데스크톱 앱",
@@ -14885,7 +15035,8 @@
     "short": "앱이 새 버전을 스스로 확인해 내려받고 교체하는 기능",
     "example": "새 판을 배포 서버에 올리고, 앱에는 켜질 때 새 판을 확인하는 코드를 넣습니다. 그러면 교실 PC마다 설치 파일을 다시 돌리지 않아도 됩니다. 먼저 한 대에 설치한 판으로 갱신되는지 확인합니다.",
     "contrast": "수동 업데이트는 사용자가 새 설치 파일을 직접 받아 덮어쓰고, Auto Update는 앱 내부 업데이터가 버전 확인과 교체를 자동 처리합니다.",
-    "say": "앱 시작 시 GitHub Releases를 확인해 새 버전이 있으면 Auto Update 안내를 띄워 주세요."
+    "say": "앱 시작 시 GitHub Releases를 확인해 새 버전이 있으면 Auto Update 안내를 띄워 주세요.",
+    "seen": "Electron autoUpdater · Tauri updater 플러그인의 latest.json"
   },
   {
     "term": "Native API",
@@ -14897,8 +15048,8 @@
       "시스템 API"
     ],
     "ref": [
-      "Tauri 공식 문서",
-      "https://v2.tauri.app/"
+      "Inter-Process Communication | Tauri (영어)",
+      "https://v2.tauri.app/concept/inter-process-communication/"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "데스크톱 앱",
@@ -14907,7 +15058,8 @@
     "short": "운영체제가 설치된 앱에만 열어 주는 시스템·하드웨어 기능",
     "example": "전역 단축키로 수업 타이머를 즉시 띄우기 위해 브라우저 대신 데스크톱 Native API를 호출했습니다.",
     "contrast": "Web API는 브라우저 권한 안에서만 제한적으로 동작하고, Native API는 운영체제 수준의 창·파일·단축키 제어를 허용합니다.",
-    "say": "브라우저에서는 막히는 전역 단축키 등록을 Tauri의 Native API 플러그인으로 구현해 주세요."
+    "say": "브라우저에서는 막히는 전역 단축키 등록을 Tauri의 Native API 플러그인으로 구현해 주세요.",
+    "seen": "Tauri 플러그인·Electron IPC로 부르는 파일 대화상자·전역 단축키"
   },
   {
     "term": "Portable App",
@@ -14929,7 +15081,8 @@
     "short": "관리자 설치 과정 없이 폴더나 USB에서 바로 실행하는 앱",
     "example": "관리자 권한이 잠긴 학교 컴퓨터실에서 USB에 담은 Portable App을 복사해 설치 없이 실행했습니다.",
     "contrast": "Installer 버전은 시스템에 정식 등록되어 자동 연결과 제거가 쉽고, Portable App은 설치 권한이 없는 PC에서 즉시 쓰기 좋습니다.",
-    "say": "학교 컴퓨터에서 관리자 권한 없이 켤 수 있게 Portable App 실행 파일도 함께 빌드해 주세요."
+    "say": "학교 컴퓨터에서 관리자 권한 없이 켤 수 있게 Portable App 실행 파일도 함께 빌드해 주세요.",
+    "seen": "압축만 풀어 바로 실행하는 무설치 .exe 폴더와 USB 배포본"
   },
   {
     "term": "System Tray",
@@ -14942,8 +15095,8 @@
       "Tray Icon"
     ],
     "ref": [
-      "Electron · Tray",
-      "https://www.electronjs.org/docs/latest"
+      "Tray | Electron (영어)",
+      "https://www.electronjs.org/docs/latest/api/tray"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "데스크톱 앱",
@@ -14952,7 +15105,8 @@
     "short": "작업 표시줄이나 메뉴 막대 구석에 상주하는 작은 앱 아이콘",
     "example": "학급 소음 측정기 창을 닫아도 System Tray에 아이콘이 남아 쉬는 시간마다 바로 다시 열 수 있었습니다.",
     "contrast": "작업 표시줄 고정은 닫힌 앱을 실행하는 바로가기이고, System Tray는 실행 중인 앱이 상주하며 상태와 단축 메뉴를 제공합니다.",
-    "say": "창 닫기 버튼을 누르면 종료하지 않고 System Tray로 숨겨지게 설정해 주세요."
+    "say": "창 닫기 버튼을 누르면 종료하지 않고 System Tray로 숨겨지게 설정해 주세요.",
+    "seen": "Windows 알림 영역·macOS 상단 메뉴 막대의 상주 앱 아이콘"
   },
   {
     "term": "App Sandbox",
@@ -14974,7 +15128,8 @@
     "short": "앱이 허락된 폴더와 시스템 자원만 쓰도록 가두는 보안 격리",
     "example": "macOS App Sandbox가 켜져 있어 사용자가 파일 대화상자로 고른 폴더 외에는 저장이 차단되었습니다.",
     "contrast": "일반 권한 실행은 로그인한 사용자 권한 전체를 쓰고, App Sandbox는 선언된 최소 권한과 사용자가 고른 경로만 허용합니다.",
-    "say": "App Sandbox 환경에서도 사용자가 선택한 폴더에만 안전하게 저장되게 권한을 설정해 주세요."
+    "say": "App Sandbox 환경에서도 사용자가 선택한 폴더에만 안전하게 저장되게 권한을 설정해 주세요.",
+    "seen": "macOS Xcode의 Signing & Capabilities → App Sandbox 항목"
   },
   {
     "term": "WebView2",
@@ -14996,7 +15151,8 @@
     "short": "Windows 앱 안에 Edge 엔진 웹 화면을 넣는 런타임",
     "example": "구형 Windows 10 교실 PC에서 Tauri 앱이 켜지지 않아 WebView2 런타임을 설치하자 정상 실행되었습니다.",
     "contrast": "예전 IE 기반 WebBrowser 컨트롤은 최신 웹 표준을 못 읽고, WebView2는 최신 Chromium 표준을 시스템 공용 런타임으로 제공합니다.",
-    "say": "Windows 설치 파일이 대상 PC에 WebView2가 없으면 자동 설치를 안내하게 해 주세요."
+    "say": "Windows 설치 파일이 대상 PC에 WebView2가 없으면 자동 설치를 안내하게 해 주세요.",
+    "seen": "Windows Tauri 실행 안내의 Microsoft Edge WebView2 Runtime"
   },
   {
     "term": "Responsive Breakpoint",
@@ -15018,7 +15174,8 @@
     "short": "화면 너비에 따라 레이아웃을 바꾸는 기준 폭",
     "example": "768px Breakpoint를 기준으로 아래에서는 하단 탭, 위에서는 왼쪽 목차 사이드바로 바뀌게 했습니다.",
     "contrast": "반응형 디자인은 전체 화면 대응 전략이고, Breakpoint는 그 안에서 레이아웃이 전환되는 구체적인 너비 숫자입니다.",
-    "say": "768px과 1024px을 Responsive Breakpoint로 잡아 카드가 1열, 2열, 3열로 바뀌게 해 주세요."
+    "say": "768px과 1024px을 Responsive Breakpoint로 잡아 카드가 1열, 2열, 3열로 바뀌게 해 주세요.",
+    "seen": "Tailwind의 sm:·md:·lg: 접두사와 768px·1024px 분기점"
   },
   {
     "term": "Responsive Design",
@@ -15041,7 +15198,8 @@
     "short": "화면 폭과 기기에 맞춰 레이아웃을 유연하게 바꾸는 설계",
     "example": "넓은 모니터에서는 게임 화면과 문제 목록을 좌우 두 단으로 두고, 640px 이하 스마트폰에서는 위아래 한 단으로 자동 쌓아 보여 줍니다.",
     "contrast": "PC 해상도(예: 1280px)를 고정 숫자로 박아 두면 태블릿이나 세로 화면에서 버튼이 오른쪽 바깥으로 밀려나 누를 수 없게 됩니다.",
-    "say": "모바일과 태블릿에서 글자가 잘리지 않게 Responsive Design을 적용해 주세요."
+    "say": "모바일과 태블릿에서 글자가 잘리지 않게 Responsive Design을 적용해 주세요.",
+    "seen": "Chrome DevTools 기기 툴바에서 360px·768px·1280px 폭 점검"
   },
   {
     "term": "Viewport Meta Tag",
@@ -15063,7 +15221,8 @@
     "short": "모바일 브라우저에 화면 너비와 확대 배율을 알려 주는 HTML 태그",
     "example": "Viewport Meta Tag를 빼먹었더니 스마트폰에서 글자가 깨알같이 축소되어 보였습니다.",
     "contrast": "Breakpoint는 화면 폭에 맞춰 배치를 바꾸는 CSS 규칙이고, Viewport Meta Tag는 모바일이 올바른 폭으로 화면을 해석하게 하는 전제 조건입니다.",
-    "say": "모바일에서 화면이 축소되지 않게 HTML head에 기본 Viewport Meta Tag를 넣어 주세요."
+    "say": "모바일에서 화면이 축소되지 않게 HTML head에 기본 Viewport Meta Tag를 넣어 주세요.",
+    "seen": "index.html의 <meta name=\"viewport\" content=\"width=device-width\">"
   },
   {
     "term": "Mobile-first",
@@ -15084,7 +15243,8 @@
     "short": "좁은 스마트폰 화면을 기본으로 짜고 큰 화면을 덧붙이는 방식",
     "example": "모바일에서 먼저 한 열로 깔끔하게 배치한 뒤 태블릿과 PC에서만 사이드바가 나타나게 만들었습니다.",
     "contrast": "데스크톱 우선 설계는 큰 화면을 줄이며 요소를 숨기고, Mobile-first는 작은 화면의 필수 기능부터 쌓아 올립니다.",
-    "say": "Tailwind CSS 클래스를 Mobile-first 기준으로 작성하고 넓은 화면에만 2열을 적용해 주세요."
+    "say": "Tailwind CSS 클래스를 Mobile-first 기준으로 작성하고 넓은 화면에만 2열을 적용해 주세요.",
+    "seen": "Tailwind 기본(모바일) 클래스 위에 md:·lg:를 쌓는 CSS 구조"
   },
   {
     "term": "Pointer Event",
@@ -15106,7 +15266,8 @@
     "short": "마우스·터치·스타일러스 펜 입력을 하나로 통합해 받는 이벤트",
     "example": "Pointer Event로 바꾸자 PC 마우스, 아이패드 손가락, 애플 펜슬 그림 그리기가 한 코드로 모두 작동했습니다.",
     "contrast": "Touch Event와 Mouse Event는 기기마다 따로 작성해야 하고, Pointer Event는 세 가지 입력 장치를 단일 코드로 통합합니다.",
-    "say": "마우스와 태블릿 터치를 따로 짜지 말고 Pointer Event 하나로 드래그를 통합해 주세요."
+    "say": "마우스와 태블릿 터치를 따로 짜지 말고 Pointer Event 하나로 드래그를 통합해 주세요.",
+    "seen": "캔버스·드래그 코드의 onPointerDown · onPointerMove 핸들러"
   },
   {
     "term": "Safe Area",
@@ -15128,7 +15289,8 @@
     "short": "노치·카메라 홀·하단 홈 바에 가리지 않는 화면 영역",
     "example": "아이폰 하단 홈 바에 제출 버튼이 겹쳐 CSS env()로 Safe Area 하단 여백을 더했습니다.",
     "contrast": "일반 여백은 모든 기기에서 같습니다. 안전 영역 값은 기기마다 다르고, 뷰포트 메타 태그에 viewport-fit=cover가 없으면 env()로 읽어도 0이 나올 수 있습니다.",
-    "say": "하단 고정 버튼이 아이폰 홈 바에 가리지 않게 Safe Area 여백을 적용해 주세요."
+    "say": "하단 고정 버튼이 아이폰 홈 바에 가리지 않게 Safe Area 여백을 적용해 주세요.",
+    "seen": "CSS의 env(safe-area-inset-bottom)과 viewport-fit=cover 설정"
   },
   {
     "term": "Touch Event",
@@ -15150,7 +15312,8 @@
     "short": "손가락 터치 시작·이동·뗌과 멀티터치를 감지하는 이벤트",
     "example": "태블릿 그림판에서 두 손가락으로 캔버스를 확대·축소하기 위해 Touch Event 목록을 계산했습니다.",
     "contrast": "Mouse Event는 마우스 커서 하나만 다루고, Touch Event는 터치스크린 전용으로 여러 손가락 접점을 함께 추적합니다.",
-    "say": "모바일 캔버스에서 드래그할 때 화면이 스크롤되지 않게 Touch Event를 처리해 주세요."
+    "say": "모바일 캔버스에서 드래그할 때 화면이 스크롤되지 않게 Touch Event를 처리해 주세요.",
+    "seen": "모바일 제스처 코드의 touchstart · touchmove와 e.touches 목록"
   },
   {
     "term": "Touch Target",
@@ -15173,7 +15336,8 @@
     "short": "손가락으로 오타 없이 누를 수 있게 확보하는 버튼 반응 크기",
     "example": "초등학생이 태블릿에서 작은 닫기 아이콘을 자주 놓쳐 Touch Target을 48px 정사각형으로 넓혔습니다.",
     "contrast": "아이콘 그림 크기는 눈에 보이는 그래픽 치수이고, Touch Target은 패딩을 포함해 실제 터치 입력을 받는 영역 크기입니다.",
-    "say": "모바일에서 누르기 편하게 모든 상단 아이콘 버튼의 Touch Target을 최소 44px로 키워 주세요."
+    "say": "모바일에서 누르기 편하게 모든 상단 아이콘 버튼의 Touch Target을 최소 44px로 키워 주세요.",
+    "seen": "버튼 접근성 검사 기준의 최소 44px×44px 터치 영역 경고"
   },
   {
     "term": "DPR",
@@ -15197,30 +15361,8 @@
     "short": "CSS 1px을 표현하는 실제 물리 픽셀 수의 배율",
     "example": "DPR이 2인 아이패드에서 캔버스 내부 해상도에 2를 곱하고 컨텍스트를 2배 확대해 그리면 점수 글자와 격자선이 또렷해집니다.",
     "contrast": "DPR이 3인 스마트폰에서 3D 캔버스 픽셀 수를 그대로 9배(3×3) 늘리면 GPU가 과부하되므로 보통 Math.min(devicePixelRatio, 2)로 상한을 둡니다.",
-    "say": "고해상도 화면에서도 캔버스가 흐리지 않게 DPR을 반영해 그려 주세요."
-  },
-  {
-    "term": "Dynamic Viewport",
-    "ko": "동적 뷰포트",
-    "meaning": "모바일 브라우저에서 스크롤에 따라 주소창과 하단 바가 나타나거나 사라질 때 실제 보이는 높이를 정확히 반영하는 CSS 단위(dvh, svh, lvh)입니다.",
-    "id": "responsive",
-    "aka": [
-      "dvh",
-      "svh",
-      "동적 뷰포트 단위"
-    ],
-    "ref": [
-      "MDN · CSS length",
-      "https://developer.mozilla.org/en-US/docs/Web/CSS/length"
-    ],
-    "group": "웹·앱 플랫폼",
-    "sub": "반응형과 기기 대응",
-    "star": 3,
-    "era": "trend",
-    "short": "모바일 주소창이 접히고 펼쳐질 때 함께 변하는 화면 높이 단위",
-    "example": "100vh 대신 100dvh를 쓰자 스마트폰에서 하단 버튼이 주소창 아래로 잘려 내려가는 현상이 사라졌습니다.",
-    "contrast": "기존 100vh는 주소창 크기를 반영하지 못해 화면이 넘치고, Dynamic Viewport의 100dvh는 현재 보이는 높이에 딱 맞춥니다.",
-    "say": "모바일 주소창 때문에 화면이 잘리지 않게 전체 높이를 Dynamic Viewport 단위 100dvh로 바꿔 주세요."
+    "say": "고해상도 화면에서도 캔버스가 흐리지 않게 DPR을 반영해 그려 주세요.",
+    "seen": "캔버스 선명도 보정 코드의 window.devicePixelRatio 배율 계산"
   },
   {
     "term": "Orientation",
@@ -15243,7 +15385,8 @@
     "short": "기기를 세로 또는 가로로 돌린 현재 화면 방향 상태",
     "example": "횡스크롤 게임을 세로로 켠 학생에게 기기를 가로로 돌려 달라는 Orientation 안내를 띄웠습니다.",
     "contrast": "화면 크기는 가로세로 픽셀 길이를 뜻하고, Orientation은 가로와 세로 중 어느 쪽이 더 긴지 방향 상태를 뜻합니다.",
-    "say": "태블릿을 가로로 돌릴 때 Orientation 변화에 맞춰 게임 캔버스 비율을 다시 계산해 주세요."
+    "say": "태블릿을 가로로 돌릴 때 Orientation 변화에 맞춰 게임 캔버스 비율을 다시 계산해 주세요.",
+    "seen": "CSS @media (orientation: landscape)와 screen.orientation 상태"
   },
   {
     "term": "CSS Pixel",
@@ -15266,7 +15409,8 @@
     "short": "화면 해상도가 달라도 비슷한 크기로 보이게 맞추는 기준 단위",
     "example": "같은 390 CSS Pixel 너비지만 고해상도 스마트폰은 실제 물리 화소 1170개로 선명하게 그립니다.",
     "contrast": "DPR은 물리 화소와 논리 화소의 배율이고, CSS Pixel은 개발자가 레이아웃 크기를 지정할 때 쓰는 논리 단위 자체입니다.",
-    "say": "고해상도 캔버스가 흐리지 않게 CSS Pixel 크기와 실제 캔버스 내부 해상도를 맞춰 주세요."
+    "say": "고해상도 캔버스가 흐리지 않게 CSS Pixel 크기와 실제 캔버스 내부 해상도를 맞춰 주세요.",
+    "seen": "DevTools 기기 크기의 390×844 논리 px와 실제 물리 화소 비교"
   },
   {
     "term": "App Bundle ID",
@@ -15289,7 +15433,8 @@
     "short": "전 세계 스토어와 기기에서 앱을 유일하게 구분하는 고유 이름",
     "example": "테스트용 App Bundle ID를 그대로 올려 새 버전을 올릴 때 기존 앱과 별개 앱으로 인식되었습니다.",
     "contrast": "앱 표시 이름은 스토어와 홈 화면에 보이는 제목이라 언제든 바꿀 수 있고, App Bundle ID는 시스템 내부 고유 키라 출시 후 고정됩니다.",
-    "say": "Capacitor와 Tauri 설정 파일의 App Bundle ID를 역도메인 규칙에 맞게 통일해 주세요."
+    "say": "Capacitor와 Tauri 설정 파일의 App Bundle ID를 역도메인 규칙에 맞게 통일해 주세요.",
+    "seen": "capacitor.config.ts의 appId와 tauri.conf.json의 identifier"
   },
   {
     "term": "APK / AAB",
@@ -15312,7 +15457,8 @@
     "short": "Android 기기 직접 설치용 APK와 스토어 제출용 AAB 파일",
     "example": "교실 태블릿 테스트는 APK로 바로 깔고, Google Play 정식 출시에는 AAB 파일을 올렸습니다.",
     "contrast": "APK는 한 파일에 모든 리소스가 담긴 직접 설치본이고, AAB는 스토어가 사용자 기기에 맞는 부분만 추려 배포하는 번들입니다.",
-    "say": "테스트용 APK / AAB 두 가지 빌드 명령을 프로젝트 문서에 정리해 주세요."
+    "say": "테스트용 APK / AAB 두 가지 빌드 명령을 프로젝트 문서에 정리해 주세요.",
+    "seen": "Android 빌드 산출물의 app-release.apk와 Play 제출용 .aab"
   },
   {
     "term": "App Store Review",
@@ -15335,7 +15481,8 @@
     "short": "앱 출시 전 스토어 정책·안전·개인정보 준수를 검수하는 절차",
     "example": "어린이 대상 앱에 개인정보 처리방침 링크가 빠져 App Store Review에서 반려되어 보완 후 통과했습니다.",
     "contrast": "자체 QA 테스트는 개발자가 기능 오류를 찾는 작업이고, App Store Review는 스토어 플랫폼이 공개 적합성을 최종 승인하는 관문입니다.",
-    "say": "App Store Review에서 자주 반려되는 개인정보·계정 삭제 체크리스트를 점검해 주세요."
+    "say": "App Store Review에서 자주 반려되는 개인정보·계정 삭제 체크리스트를 점검해 주세요.",
+    "seen": "App Store Connect의 심사 제출 상태와 반려 사유(Guideline)"
   },
   {
     "term": "Google Play Console",
@@ -15357,7 +15504,8 @@
     "short": "Android 앱을 등록·테스트·출시·관리하는 공식 관리 화면",
     "example": "Google Play Console의 비공개 테스트 트랙에 동료 교사 12명을 초대해 2주간 먼저 검증했습니다.",
     "contrast": "Google Play 스토어는 사용자가 앱을 내려받는 장터이고, Google Play Console은 개발자가 앱을 올리고 통계를 보는 관리자 도구입니다.",
-    "say": "Google Play Console에 올릴 앱 짧은 설명 80자와 데이터 안전 항목 초안을 써 주세요."
+    "say": "Google Play Console에 올릴 앱 짧은 설명 80자와 데이터 안전 항목 초안을 써 주세요.",
+    "seen": "Play Console의 내부·비공개 테스트 트랙과 데이터 안전 양식"
   },
   {
     "term": "PWA",
@@ -15381,7 +15529,8 @@
     "short": "홈 화면에 설치하고 오프라인에서도 여는 웹 앱 기술",
     "example": "학생 태블릿 브라우저에서 '홈 화면에 추가'를 누르면 주소창 없는 전체 화면 앱으로 열리고 오프라인에서도 단어 카드가 작동합니다.",
     "contrast": "네이티브 설치 파일(Tauri·Flutter)과 달리 운영체제 파일 시스템 자유 접근이나 iOS의 푸시·저장 용량 정책에서 브라우저 제약을 받으며 HTTPS 주소가 필수입니다.",
-    "say": "태블릿 홈 화면에 아이콘으로 설치할 수 있게 PWA 매니페스트를 추가해 주세요."
+    "say": "태블릿 홈 화면에 아이콘으로 설치할 수 있게 PWA 매니페스트를 추가해 주세요.",
+    "seen": "Chrome 주소창의 앱 설치 아이콘과 Application → Manifest 점검"
   },
   {
     "term": "Code Signing",
@@ -15403,9 +15552,10 @@
     "star": 3,
     "era": "core",
     "short": "실행 파일에 개발자 인증서로 서명해 변조를 막는 절차",
-    "example": "Tauri로 만든 교실용 설치 파일에 코드 서명 인증서를 적용해 배포하면 학생 Windows PC에서 파란색 경고창 차단 없이 설치됩니다.",
+    "example": "Tauri로 만든 Windows 설치 파일에 코드 서명을 적용해 배포자 신원을 증명합니다. 다만 2024년 이후에는 EV·OV 인증서 모두 새로 서명한 앱의 SmartScreen 평판이 쌓이기 전까지 경고가 뜰 수 있어 Microsoft Store 배포나 Azure Artifact Signing을 함께 검토합니다.",
     "contrast": "앱 빌드가 성공해 내 컴퓨터에서 실행되는 것과 다른 학교 PC에서 경고 없이 열리는 것은 별개이며, 유료 인증서 비용과 매년 갱신 절차가 부담이면 웹 링크나 PWA가 현실적입니다.",
-    "say": "Windows 경고창이 뜨지 않게 배포용 앱의 Code Signing 절차를 정리해 주세요."
+    "say": "Windows와 macOS 배포용 앱의 Code Signing 절차를 정리하고, SmartScreen 평판 경고까지 줄이려면 어떤 서명·스토어 방식을 써야 하는지 비교해 주세요.",
+    "seen": "Windows SmartScreen · macOS Gatekeeper 경고와 서명 인증서 설정"
   },
   {
     "term": "In-app Purchase",
@@ -15428,7 +15578,8 @@
     "short": "모바일 앱 안에서 추가 기능이나 구독을 결제하는 스토어 체계",
     "example": "무료 버전에서는 1개 학급만 지원하고 추가 학급은 스토어 In-app Purchase로 열리도록 구성했습니다.",
     "contrast": "외부 PG 결제는 실물 상품이나 웹 결제에 쓰고, In-app Purchase는 모바일 앱 내 디지털 기능·콘텐츠 판매 시 스토어 정책상 사용합니다.",
-    "say": "구독 복원 버튼이 포함된 In-app Purchase 구매 흐름 화면을 설계해 주세요."
+    "say": "구독 복원 버튼이 포함된 In-app Purchase 구매 흐름 화면을 설계해 주세요.",
+    "seen": "App Store Connect · Play Console의 인앱 상품·구독 등록 화면"
   },
   {
     "term": "IPA",
@@ -15450,7 +15601,8 @@
     "short": "iPhone·iPad 앱을 패키징해 배포하는 압축 설치 파일",
     "example": "Xcode에서 아카이브를 마친 뒤 생성된 IPA 파일을 App Store Connect로 업로드했습니다.",
     "contrast": "APK는 Android 기기용 앱 패키지이고, IPA는 Apple 서명이 필요한 iOS·iPadOS 기기용 앱 패키지입니다.",
-    "say": "Expo EAS Build로 App Store 제출용 IPA 파일을 생성하는 설정을 확인해 주세요."
+    "say": "Expo EAS Build로 App Store 제출용 IPA 파일을 생성하는 설정을 확인해 주세요.",
+    "seen": "Xcode Archive·EAS Build에서 출력된 iOS 제출용 .ipa 파일"
   },
   {
     "term": "OTA Update",
@@ -15463,17 +15615,18 @@
       "코드푸시"
     ],
     "ref": [
-      "Expo 공식 문서",
-      "https://docs.expo.dev/"
+      "Expo Update - Expo documentation (영어)",
+      "https://docs.expo.dev/eas-update/introduction/"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "앱 배포와 스토어",
     "star": 3,
     "era": "core",
     "short": "스토어 재심사 없이 앱 내부 화면·스크립트만 바로 내려받는 갱신",
-    "example": "오타와 퀴즈 문항 오류를 고친 뒤 스토어 심사를 기다리지 않고 Expo OTA Update로 5분 만에 반영했습니다.",
+    "example": "오타와 퀴즈 문항 오류를 고친 뒤 스토어 심사를 기다리지 않고 Expo EAS Update로 새 JS 번들을 올려 다음 실행 때 반영되도록 배포했습니다.",
     "contrast": "스토어 업데이트는 네이티브 변경까지 포함해 심사를 거쳐야 하고, OTA Update는 허용된 웹·JS 번들만 빠르게 갱신합니다.",
-    "say": "긴급 오타 수정이 바로 반영되도록 Expo 프로젝트에 OTA Update 설정을 추가해 주세요."
+    "say": "긴급 오타 수정이 바로 반영되도록 Expo 프로젝트에 OTA Update 설정을 추가해 주세요.",
+    "seen": "Expo 터미널 명령 eas update와 expo-updates 런타임 갱신"
   },
   {
     "term": "TestFlight",
@@ -15495,7 +15648,8 @@
     "short": "iOS 앱을 정식 출시 전 초대 테스터에게 미리 배포하는 공식 서비스",
     "example": "학급 앱을 App Store에 공개하기 전 TestFlight 링크로 학생회 임원 5명의 아이폰에서 먼저 써 보았습니다.",
     "contrast": "App Store 정식 출시는 모든 사용자에게 공개되고, TestFlight는 정식 출시 전 제한된 인원에게 베타 버전을 시험 배포합니다.",
-    "say": "TestFlight 베타 테스터에게 보낼 테스트 안내 문구와 확인 항목을 정리해 주세요."
+    "say": "TestFlight 베타 테스터에게 보낼 테스트 안내 문구와 확인 항목을 정리해 주세요.",
+    "seen": "App Store Connect의 TestFlight 탭과 외부 테스터 초대 링크"
   },
   {
     "term": "Notarization",
@@ -15518,7 +15672,8 @@
     "short": "macOS 앱에 악성코드가 없는지 Apple이 검사하는 절차",
     "example": "코드 서명만 하고 Notarization을 빠뜨렸더니 맥북에서 악성 소프트웨어를 확인할 수 없다는 차단이 떴습니다.",
     "contrast": "Code Signing은 개발자 신원을 증명하는 서명이고, Notarization은 서명된 앱을 Apple이 악성코드 검사 후 공증 도장을 찍는 추가 단계입니다.",
-    "say": "Tauri macOS 빌드 파이프라인에 서명과 Notarization 단계를 함께 구성해 주세요."
+    "say": "Tauri macOS 빌드 파이프라인에 서명과 Notarization 단계를 함께 구성해 주세요.",
+    "seen": "macOS 배포 명령 xcrun notarytool submit과 공증 통과 로그"
   },
   {
     "term": "Sideloading",
@@ -15530,8 +15685,8 @@
       "스토어 외 설치"
     ],
     "ref": [
-      "Wikipedia · Sideloading",
-      "https://en.wikipedia.org/wiki/Sideloading"
+      "Alternative distribution options | Android Developers (영어)",
+      "https://developer.android.com/distribute/marketing-tools/alternative-distribution"
     ],
     "group": "웹·앱 플랫폼",
     "sub": "앱 배포와 스토어",
@@ -15540,7 +15695,8 @@
     "short": "공식 앱 스토어를 거치지 않고 설치 파일을 기기에 직접 까는 방식",
     "example": "스토어에 공개하지 않을 우리 반 전용 시간표 APK를 학교 태블릿에 Sideloading으로 직접 깔았습니다.",
     "contrast": "스토어 배포는 자동 업데이트와 심사를 거치고, Sideloading은 심사 없이 빠르게 배포되지만 보안 경고를 사용자가 직접 허용해야 합니다.",
-    "say": "Android 태블릿에서 Sideloading으로 내부 테스트 APK를 설치할 때 주의할 점을 정리해 주세요."
+    "say": "Android 태블릿에서 Sideloading으로 내부 테스트 APK를 설치할 때 주의할 점을 정리해 주세요.",
+    "seen": "Android 설정의 '출처를 알 수 없는 앱 설치' 허용과 직접 APK 설치"
   },
   {
     "term": "Cloudflare Pages",
