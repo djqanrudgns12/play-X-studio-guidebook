@@ -23,7 +23,7 @@
  "phaser": {
   "title": "내 컴퓨터에서는 보이고 배포하면 빠지는 그림",
   "problem": "index.html을 더블클릭해 열면 그림이 하나도 나오지 않고, 배포한 주소에서는 일부 그림만 빠집니다.",
-  "decision": "Phaser 로더는 네트워크 요청으로 파일을 받으며, 브라우저는 로컬 파일 시스템을 직접 읽는 것을 막습니다. 모든 그림이 실패하면 로컬 웹 서버로 다시 엽니다. 서버에서 일부만 실패하면 FILE_LOAD_ERROR에서 실패한 파일의 키와 주소를 기록합니다. macOS 기본 디스크는 대소문자를 구분하지 않지만 리눅스 기반 서버는 구분하는 경우가 많습니다.",
+  "decision": "Phaser 로더는 네트워크 요청으로 파일을 받으며, 브라우저는 로컬 파일 시스템을 직접 읽는 것을 막습니다. 모든 그림이 실패하면 로컬 웹 서버로 다시 엽니다. 서버에서 일부만 실패하면 FILE_LOAD_ERROR 이벤트를 받는 코드를 직접 넣어 실패한 파일의 키와 주소를 콘솔에 남깁니다. macOS 기본 디스크는 대소문자를 구분하지 않지만 리눅스 기반 서버는 구분하는 경우가 많습니다.",
   "test": "네트워크 탭에서 실패한 요청이 404이고 코드의 Hero.png와 실제 hero.png처럼 대소문자만 다르면 경로 표기 문제로 결론을 내립니다.",
   "refs": [["Phaser 로더 개념", "https://phaser.io/oss/docs/phaser/concepts/loader"], ["Loader 이벤트", "https://phaser.io/oss/docs/api-documentation/event/loader-events"]]
  },

@@ -26,6 +26,7 @@
 - [ADR-0006-hybrid-presentation-and-style-system.md](decisions/ADR-0006-hybrid-presentation-and-style-system.md) — 토스페이먼츠 Clarity × Stripe 스펙 × 클리닉 하이브리드 소개 체계
 - [ADR-0007-global-hybrid-rollout.md](decisions/ADR-0007-global-hybrid-rollout.md) — 하이브리드 체계 전역 확장: 분야 파일·`kind`×`depth`·P0 10건·3축 반응형·Phase 0~5
 - [ADR-0008-what-to-include.md](decisions/ADR-0008-what-to-include.md) — 글과 용어를 넣고 버리는 기준, 뺀 글의 주소 연결
+- [ADR-0009-floating-cat-and-chat.md](decisions/ADR-0009-floating-cat-and-chat.md) — 떠 있는 고양이와 채팅창, 가이드북 검색 답변
 
 ## 운영·스키마
 - [SCHEMA.md](SCHEMA.md) · [log.md](log.md)

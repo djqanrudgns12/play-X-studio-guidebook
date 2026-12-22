@@ -23,7 +23,7 @@ code_refs:
 ## 2. Quiet Chrome 사이드바 & 상단 바
 - 사이드바: 평면 `#F7F7F8` + `1px` 우측 헤어라인 + **모노크롬 Lucide 16/20px 아이콘**(레인보우 색상 제거). 브랜드 하단에 `수준: 전문가 ▾` 칩 배치.
 - 사이드바 구성은 **묶음 5개 · 바로 보이는 항목 16개 이하**입니다(`만드는 순서` · `게임 만들기` · `도구 고르기` · `저장과 공개` · `자료실`). `상황별 추천`과 `도구 비교`처럼 고르는 화면은 따로 모으지 않고 그 일이 필요한 묶음 안에 둡니다. 소분류는 현재 분야만 펼치고, 순서가 있는 분야(`steps`)는 단계 번호를 붙입니다. 분류 기준은 [ADR-0005](../decisions/ADR-0005-sidebar-by-task.md)를 따릅니다.
-- 상단 바: `backdrop-filter: blur(12px)` 반투명 1겹 + `1px` 하단 헤어라인 + 브레드크럼 + `⌘K` 검색 + `질문` + 글자 크기.
+- 상단 바: `backdrop-filter: blur(12px)` 반투명 1겹 + `1px` 하단 헤어라인 + 브레드크럼 + `⌘K` 검색 + 글자 크기. 질문은 떠 있는 고양이와 채팅창(`#chat`)이 맡습니다.
   - `⌘K` 키캡은 `(hover: hover) and (pointer: fine)`일 때만 보입니다. 플랫폼 문자열로 판단하지 않습니다(iPadOS가 `MacIntel`로 보고되기 때문).
   - `320–479px`에서도 축약 브랜드 `Play-X`를 보이고(`#bar .smallbrand`의 `visibility: hidden` 제거), 아이콘만 있는 검색 버튼에는 `aria-label="가이드북 검색"`을 줍니다(예정 Phase 1a).
 
@@ -60,7 +60,7 @@ code_refs:
 ## 7. 모바일 4탭 하단 내비 & 바텀 시트
 - 하단 탭: `홈` · `목차` · `용어` · `보관함` (가로 높이 ≤ 480px에서 숨기고, 같은 4개 목적지를 목차 드로어에서 열 수 있게 보장).
 - 목차 드로어가 열린 동안 하단 탭(`#tabbar`)은 `inert`로 두고, 드로어는 `align-self: stretch`로 화면 끝까지 늘려 마지막 항목(보관함)이 잘리지 않게 합니다(예정 Phase 1a, 320 · 844 폭 실측 결함).
-- 질문·빠른 이동(`#utility`): 모바일 `dvh` + `safe-area-inset-bottom` 반영 상향 바텀 시트, 드래그 핸들 + 닫기 버튼 명시.
+- 빠른 이동(`#utility`): 모바일 `dvh` + `safe-area-inset-bottom` 반영 상향 바텀 시트, 드래그 핸들 + 닫기 버튼 명시.
 
 ## 8. Obsidian Atelier v2 풀블리드 풀인터랙티브 푸터 (`#siteFooter`)
 - **사이드바-푸터 분리 (`#shell` Grid)**: `≥1024px`에서 `#nav`를 `position: sticky; height: 100dvh`로 전환해 본문 끝에서 자연 정지시키고, `#siteFooter`를 `#shell` 바깥 100% 풀블리드로 배치합니다(`body.gate-open`에서는 숨김, 모바일 드로어 개방 시 `#siteFooter.inert` 동기화).

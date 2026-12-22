@@ -3,6 +3,7 @@
   "private": true,
   "description": "Play-X Studio 로컬 가이드와 미디어 조립",
   "dependencies": {
+    "@anthropic-ai/sdk": "1.24.0",
     "@babylonjs/core": "9.40.0",
     "@dimforge/rapier3d-compat": "0.21.0",
     "excalibur": "1.0.1",

@@ -36,6 +36,16 @@
   --px-raw-red-50: #ffeeee;
   --px-raw-red-700: #c9372c;
 
+  /* 바이브냥 효과 전용. 글자와 화면 부품에는 쓰지 않습니다. */
+  --px-raw-pet-dust: #c3cbd6;
+  --px-raw-pet-star: #ffc83d;
+  --px-raw-pet-spark: #7cc0ff;
+  --px-raw-pet-heart: #ff6f91;
+  --px-raw-pet-note: #6f7bf7;
+  --px-raw-pet-sweat: #58b4f5;
+  --px-raw-pet-anger: #f0514e;
+  --px-raw-pet-ink: #2b3a5c;
+
   --px-raw-radius-6: 6px;
   --px-raw-radius-10: 10px;
   --px-raw-radius-14: 14px;
@@ -86,6 +96,18 @@
   --px-accent-bright: var(--px-raw-blue-500);    /* 비텍스트(포커스 링·진행선) 전용 */
   --px-accent-soft: var(--px-raw-blue-50);
   --px-accent-border: rgba(27, 100, 218, 0.28);
+
+  /* 바이브냥 효과 (캔버스에서 읽음) */
+  --px-pet-dust: var(--px-raw-pet-dust);
+  --px-pet-star: var(--px-raw-pet-star);
+  --px-pet-spark: var(--px-raw-pet-spark);
+  --px-pet-heart: var(--px-raw-pet-heart);
+  --px-pet-note: var(--px-raw-pet-note);
+  --px-pet-sweat: var(--px-raw-pet-sweat);
+  --px-pet-anger: var(--px-raw-pet-anger);
+  --px-pet-ink: var(--px-raw-pet-ink);
+  --px-pet-shine: var(--px-raw-white);
+  --px-pet-shade: var(--px-raw-pet-ink);
 
   /* 상태색 */
   --px-success: var(--px-raw-green-700);

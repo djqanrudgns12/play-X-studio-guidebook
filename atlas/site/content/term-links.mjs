@@ -1,9 +1,12 @@
+import {termPicks} from './term-picks.mjs'
 // 글마다 화면에 보일 용어를 빌드 때 고릅니다. 화면은 전체 용어 목록을 받지 않고도 핵심 용어를 그립니다.
 const plain=x=>String(x??'').replace(/\*\*([^*\n]+)\*\*/g,'$1').replace(/`([^`\n]+)`/g,'$1')
 const area={basics:'바이브코딩·AI',design:'게임 개발','design/view':'그래픽·렌더링','design/depth':'그래픽·렌더링',mechanics:'게임 개발','mechanics/speed':'그래픽·렌더링',art:'그래픽·렌더링','art/motion':'애니메이션·리깅',engine:'게임 개발',frontend:'프런트엔드',platform:'웹·앱 플랫폼',backend:'백엔드·데이터',deploy:'배포·인프라'}
 const star=t=>t.star||3
-// 글에 직접 연결한 용어를 앞에 두고, 본문에 나온 용어를 분야와 중요도 순으로 다섯 개까지 고릅니다.
+// 직접 고른 목록이 있으면 그대로 씁니다. 없으면 글에 연결한 용어를 앞에 두고, 본문에 나온 용어를 분야와 중요도 순으로 다섯 개까지 고릅니다.
 export function keyTerms(entry,terms){
+ const picks=termPicks[entry.id]
+ if(picks)return picks.map(name=>terms.find(t=>t.term===name)||(()=>{throw Error('핵심 용어 이름 오류 '+entry.id+' '+name)})())
  const matches=terms.filter(t=>t.id===entry.id)
  const context=plain([entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' '))
  // pass·static·let처럼 소문자 한 낱말인 문법 용어는 보통 낱말과 겹치므로, 글에서 코드로 적었을 때만 잇습니다.

@@ -1,4 +1,26 @@
-# School-X · Play-X Studio 분과 가이드북의 정적 파일만 게시합니다.
+# School-X · Play-X Studio 가이드북과 질문 API
 name = "play-x-studio"
 pages_build_output_dir = "./pages-v2"
 compatibility_date = "2026-12-01"
+
+# 뜻 검색(/api/find)은 Workers AI로 답하며 비밀값이 필요 없습니다.
+# AI 답변(/api/ask)은 서버 비밀 ANTHROPIC_API_KEY와 CHAT_SALT를 등록한 뒤 CHAT_ENABLED를 "1"로 바꿔 켭니다.
+[vars]
+CHAT_ENABLED = "0"
+CHAT_DAILY_USD = "1"
+CHAT_MONTHLY_USD = "10"
+CHAT_DEVICE_DAILY = "50"
+CHAT_IP_DAILY = "300"
+CHAT_DEVICE_CONCURRENT = "1"
+# 하루 검색 횟수와 그중 재정렬 모델까지 쓰는 횟수. 넘으면 브라우저 검색으로 답합니다.
+FIND_DAILY = "3000"
+RANK_DAILY = "300"
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "CHAT_DB"
+database_name = "play-x-chat"
+database_id = "71389436-02a4-4819-974b-ccec13a20577"
+migrations_dir = "migrations"

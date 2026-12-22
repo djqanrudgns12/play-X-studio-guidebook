@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, lstatSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { runInNewContext } from 'node:vm'
 
 const root = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL('../../../pages-v2/', import.meta.url))
 const read = file => readFileSync(join(root, file), 'utf8')
@@ -23,9 +24,8 @@ walk()
 const raw = read('scripts/catalog.js')
 const start = 'Object.assign(window,'
 assert(raw.startsWith(start) && raw.endsWith(')'), '목차 파일의 형식을 확인합니다.')
-const {DATA, ART, SOURCES, BRAND_ICONS, PX_VERSION, PX_RELEASE, PX_ASK_ENDPOINT} = JSON.parse(raw.slice(start.length, -1))
+const {DATA, ART, SOURCES, BRAND_ICONS, PX_VERSION, PX_RELEASE} = JSON.parse(raw.slice(start.length, -1))
 assert.equal(PX_RELEASE, true, '내부 검토본입니다.')
-assert.equal(PX_ASK_ENDPOINT, false, '공개 가이드북의 질문은 기기 안에서 처리합니다.')
 assert.match(PX_VERSION, /^[a-f0-9]{12}$/)
 const html = read('index.html')
 for (const path of ['scripts/catalog.js', 'scripts/reader.js', 'styles/guide.css']) {
@@ -71,8 +71,8 @@ for (const ch of DATA.items) {
 const expected = new Set(['index.html', '404.html', 'robots.txt', '_headers', 'styles/guide.css',
   'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png', 'site.webmanifest',
   'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/errors.js',
-  'models/station.glb', 'models/coast.glb'])
-for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','phaser','pixi','planck','rapier','space'])
+  'scripts/chat-index.js', 'models/station.glb', 'models/coast.glb', 'models/cat.glb'])
+for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','pet','phaser','pixi','planck','rapier','space'])
   expected.add('engines/' + engine + '.js')
 expected.add('fonts/ui.woff2')
 for (const name of ['Pretendard-OFL','Godot-docs-CC-BY-3.0','simple-icons-CC0','babylon','excalibur','konva','lucide','matter-js','phaser','pixi','planck','rapier','three'])
@@ -164,5 +164,28 @@ for (const {id} of DATA.items) {
   assert(body.id === id && body.lead && body.refs?.length, '본문 또는 근거 누락 ' + id)
   assert(Array.isArray(body.keyTerms) && Array.isArray(body.leadTerms), '사전 계산 핵심 용어 누락 ' + id)
 }
+// 챗봇 지식: 색인의 모든 조각이 정해진 파일에 있고 링크가 실제 글이나 용어로 이어져야 합니다.
+const PX_CHAT_INDEX = runInNewContext(read('scripts/chat-index.js') + ';PX_CHAT_INDEX', {TextEncoder})
+const chunks = new Map()
+for (let i = 0; i < 64; i++) {
+  const name = String(i).padStart(2, '0'), path = 'chat/' + name + '.json'
+  expected.add(path)
+  for (const [id, chunk] of Object.entries(JSON.parse(read(path)))) {
+    assert.equal(PX_CHAT_INDEX.shardOf(id), name, '챗봇 자료 위치 오류 ' + id)
+    assert(chunk.id === id && chunk.title && chunk.body && /^#[a-z]/.test(chunk.link) && (!chunk.url || chunk.url.startsWith('https://')), '챗봇 자료 형식 오류 ' + id)
+    chunks.set(id, chunk)
+  }
+}
+for (const name of ['cards.txt', 'vectors.bin', 'basis.bin']) expected.add('chat/' + name)
+const cards = read('chat/cards.txt').split('\n')
+assert.equal(cards[0], PX_CHAT_INDEX.rev, '뜻 검색 표와 색인의 판이 다릅니다.')
+assert.deepEqual(cards.slice(1).map(c => c.split('\t')[0]), Array.from(PX_CHAT_INDEX.meta, m => m[0]), '뜻 검색 표의 순서가 색인과 다릅니다.')
+assert.equal(lstatSync(join(root, 'chat/vectors.bin')).size, PX_CHAT_INDEX.meta.length * 256, '뜻 검색 벡터 크기가 다릅니다.')
+assert.equal(lstatSync(join(root, 'chat/basis.bin')).size, 262144, '뜻 검색 축 크기가 다릅니다.')
+assert.deepEqual([...chunks.keys()].sort(), Array.from(PX_CHAT_INDEX.meta, m => m[0]).sort(), '챗봇 색인과 자료가 다릅니다.')
+for (const {id} of DATA.items) assert(chunks.has('a:' + id), '챗봇 자료에 빠진 글 ' + id)
+assert.equal([...chunks.keys()].filter(id => id.startsWith('t:')).length, TERMS.length, '챗봇 자료의 용어 수가 다릅니다.')
+assert(lstatSync(join(root, 'models/cat.glb')).size <= 1.5e6, '고양이 모형 용량 초과')
+for (const k of ['petIdle', 'petFace', 'petHome', 'petHomeLit', 'petHomeFront']) assert(lstatSync(join(root, ART[k])).size <= 30720, '고양이 준비 그림 용량 초과 ' + k)
 assert.deepEqual([...files].sort(), [...expected].sort(), '누락된 파일이나 공개 목록 밖의 파일이 있습니다.')
 console.log('공개 빌드 검사 통과', PX_VERSION, '· 원고', DATA.items.length, '· 파일', files.size)
