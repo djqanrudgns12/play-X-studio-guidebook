@@ -1,15 +1,24 @@
 'use strict'
 const fieldList=()=>groups.slice(0,-1).map(([t,a])=>link('topic/'+cats[a].id,groupIcon(cats[a])+t)).join('')
+const TERM_LEVELS=['','교양','심화','실무','핵심','필수']
+const ERA_NAMES={legacy:'레거시',core:'기본',trend:'최신'}
+const termStars=n=>n?`<span class="vstars" role="img" aria-label="중요도 5점 중 ${n}점, ${TERM_LEVELS[n]}"><span aria-hidden="true">${'★'.repeat(n)}<span>${'☆'.repeat(5-n)}</span></span></span>`:''
+const eraTag=e=>e&&e!=='core'&&ERA_NAMES[e]?`<i class="era ${e}">${ERA_NAMES[e]}</i>`:''
+const termFull=t=>{const d=window.PX_LEXICON?.[t.term];return d?{...t,meaning:d[0],example:d[1],contrast:d[2],say:d[3],ref:d[4]?[d[4],d[5]]:t.ref}:t}
+const lexiconReady=()=>window.PX_LEXICON?Promise.resolve():PX_LOAD.script('scripts/lexicon.js')
+let termIconCache=null
+const termGroupIcon=name=>(termIconCache||(termIconCache={'바이브코딩·AI':icon('sparkles',20),'프로그래밍 기초':icon('braces',20),'개발 도구·협업':icon('git-branch',20),'프런트엔드':icon('panels-top-left',20),'백엔드·데이터':icon('database',20),'웹·앱 플랫폼':icon('monitor-smartphone',20),'배포·인프라':icon('cloud-upload',20),'그래픽·렌더링':icon('layers',20),'애니메이션·리깅':icon('clapperboard',20),'게임 개발':icon('gamepad-2',20),'기획·디자인':icon('pencil-ruler',20)}))[name]||icon('library-big',20)
+const lexiconGroups=()=>DATA.termGroups||[...new Set(DATA.terms.map(t=>t.group))].map(name=>({name,subs:[...new Set(DATA.terms.filter(t=>t.group===name).map(t=>t.sub))]}))
 const topicsFor=(entry)=>{
  const matches=DATA.terms.filter(t=>t.id===entry.id)
  const context=[entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.caseStudy?.decision].join(' ')
  for(const t of DATA.terms){
-  if(matches.includes(t)||t.term.length<2)continue
+  if(matches.includes(t)||t.term.length<2||(t.star||3)<3)continue
   if(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
     ||(t.ko.length>1&&context.includes(t.ko)))matches.push(t)
  }
- const area={basics:'기획·AI',genre:'게임 규칙',view:'그래픽·3D',engine:'게임 규칙',framework:'게임 규칙',physics:'게임 규칙',mechanics:'게임 규칙',render:'그래픽·3D',assets:'그래픽·3D',motion:'애니메이션',frontend:'웹·앱',platform:'웹·앱',backend:'서버·데이터',deploy:'배포·운영',cloud:'서버·데이터'}
- const weight=t=>(t.id===entry.id?8:0)+(area[entry.cat]===t.group?2:0)+(entry.lead.includes(t.term)?1:0)
+ const area={basics:'바이브코딩·AI',genre:'게임 개발',view:'그래픽·렌더링',engine:'게임 개발',framework:'게임 개발',physics:'게임 개발',mechanics:'게임 개발',render:'그래픽·렌더링',assets:'그래픽·렌더링',motion:'애니메이션·리깅',frontend:'프런트엔드',platform:'웹·앱 플랫폼',backend:'백엔드·데이터',deploy:'배포·인프라',cloud:'배포·인프라'}
+ const weight=t=>(t.id===entry.id?8:0)+(area[entry.cat]===t.group?2:0)+(entry.lead.includes(t.term)?1:0)+(t.star||3)*.3
  return matches.sort((a,b)=>weight(b)-weight(a)).slice(0,5)
 }
 function inlineTerms(o){
@@ -17,28 +26,87 @@ function inlineTerms(o){
  if(!selected.length)return ''
  return `<div class="definitions" data-rail="핵심 용어"><h2>핵심 용어</h2>${selected.map(t=>termLine(t,o.id)).join('')}</div>`
 }
-function termLine(t,id){
- return `<details class="term"><summary><b>${esc(t.term)}</b> <span>${esc(t.ko)}</span>${icon('chevron-down',16)}</summary><p>${esc(t.meaning)}</p>${t.example?`<p><strong>예시</strong>　${esc(t.example)}</p><p><strong>차이</strong>　${esc(t.contrast)}</p>`:''}<div>${id===t.id?'':textAction('read/'+t.id,item(t.id).name)}<a target="_blank" rel="noopener noreferrer" href="${esc(t.ref[1])}">원문 ${icon('arrow-up-right',14)}</a>${askChip(item(t.id),t.term+'의 뜻을 다른 예로 설명해 주십시오.')}</div></details>`
+function termLine(t,id=''){
+ return `<details class="term" data-term="${esc(t.term)}" data-from="${esc(id)}"><summary><b>${esc(t.term)}</b><span>${esc(t.ko)}</span><span class="tmeta">${termStars(t.star)}${eraTag(t.era)}</span><em>${esc(t.short||'')}</em>${icon('chevron-down',16)}</summary>${window.PX_LEXICON?termBody(t,id):'<div class="termBody" data-pending><p class="fine">설명을 불러오는 중입니다.</p></div>'}</details>`
 }
-function lexicon(){
- const facets=[...new Set(DATA.terms.map(t=>t.group))]
- return pageIntro('용어 백과','낯선 용어를 펼치면 실제 예와 헷갈리기 쉬운 차이를 확인할 수 있습니다.')+`<div class="dictRow"><label class="dict">${icon('search')}<input type="search" aria-label="용어 검색" placeholder="예: 충돌, 저장, API"></label><select id="wordFilter" aria-label="용어 분야"><option value="">모든 분야</option>${facets.map(g=>'<option>'+esc(g)+'</option>').join('')}</select></div><div id="dictBody"></div>`
+function termBody(raw,id=''){
+ const t=termFull(raw),o=t.id?item(t.id):null
+ return `<div class="termBody"><p>${esc(t.meaning||t.short||'')}</p>${t.example?`<p><strong>예시</strong>　${esc(t.example)}</p>`:''}${t.contrast?`<p><strong>차이</strong>　${esc(t.contrast)}</p>`:''}${t.say?`<small class="sayLabel">AI에게 이렇게 요청</small><div class="say"><p>“${esc(t.say)}”</p><button aria-label="요청 문장 복사" data-action="copy">${icon('copy',17)}</button></div>`:''}${t.aka?.length?`<p class="aka"><strong>다른 이름</strong>　${t.aka.map(esc).join(' · ')}</p>`:''}<div class="termLinks">${o&&id!==t.id?textAction('read/'+t.id,o.name):''}${t.ref?`<a target="_blank" rel="noopener noreferrer" href="${esc(t.ref[1])}">원문 ${icon('arrow-up-right',14)}</a>`:''}${o?askChip(o,t.term+'의 뜻을 다른 예로 설명해 주십시오.'):''}</div></div>`
+}
+document.addEventListener('toggle',e=>{
+ const d=e.target
+ if(!d.matches?.('details.term')||!d.open)return
+ const pending=d.querySelector('.termBody[data-pending]')
+ if(!pending)return
+ lexiconReady().then(()=>{
+  const t=DATA.terms.find(x=>x.term===d.dataset.term)
+  if(t&&pending.isConnected)pending.outerHTML=termBody(t,d.dataset.from)
+ }).catch(()=>{if(pending.isConnected)pending.innerHTML='<p class="fine">설명을 불러오지 못했습니다. 연결을 확인한 뒤 다시 펼칩니다.</p>'})
+},true)
+function lexicon(query=''){
+ const groups=lexiconGroups(),subs=groups.reduce((n,g)=>n+g.subs.length,0)
+ const select=(id,label,options)=>`<select id="${id}" aria-label="${label}">${options.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join('')}</select>`
+ const star=n=>`<span><b aria-hidden="true">★${n}</b> ${TERM_LEVELS[n]}</span>`
+ return pageIntro('용어 백과',`AI에게 정확히 요청하고 결과를 알아보는 데 필요한 용어 ${DATA.terms.length.toLocaleString('ko-KR')}개를 ${groups.length}개 분야, ${subs}개 소분류로 정리했습니다. 영어 원어 옆에 한국어 용어를 적고, 바이브 코딩에서의 중요도를 별 다섯 개로 표시했습니다.`)
+ +`<div class="dictRow lexTools"><label class="dict">${icon('search')}<input type="search" aria-label="용어 검색" placeholder="예: 리깅, 컴포넌트, API, 충돌" value="${esc(query)}"></label>${select('wordFilter','용어 분야',[['','모든 분야'],...groups.map(g=>[g.name,g.name])])}${select('starFilter','중요도',[['0','모든 중요도'],['5','★5 필수만'],['4','★4 핵심 이상'],['3','★3 실무 이상']])}${select('eraFilter','시대',[['','모든 시대'],['legacy','레거시'],['core','기본'],['trend','최신']])}</div>`
+ +`<p class="termLegend">${[5,4,3,2,1].map(star).join('')}<span>${eraTag('legacy')} 예전 방식이지만 오래된 코드에서 만남</span><span>${eraTag('trend')} 최근 몇 년 사이 퍼진 흐름</span></p><div id="dictBody"></div>`
+}
+function termMap(groups){
+ return `<nav class="termMap" aria-label="용어 분야 지도">${groups.map((g,gi)=>{
+  const arr=DATA.terms.filter(t=>t.group===g.name)
+  return `<div class="termArea"><button type="button" data-jump-term="lx-${gi}">${termGroupIcon(g.name)}<b>${esc(g.name)}</b><small>${arr.length}개</small></button><div>${g.subs.map((s,si)=>`<button type="button" data-jump-term="lx-${gi}-${si}">${esc(s)}<small>${arr.filter(t=>t.sub===s).length}</small></button>`).join('')}</div></div>`
+ }).join('')}</nav>`
 }
 function loadLexicon(){
- const box=$('.dict input'),body=$('#dictBody'),filter=$('#wordFilter')
- box.oninput=()=>{
-  const q=normalize(box.value)
-  const terms=DATA.terms.filter(t=>(!filter.value||filter.value===t.group)&&normalize([t.term,t.ko,...t.aka,t.meaning,t.example,t.contrast].join(' ')).includes(q))
-  const facets=[...new Set(terms.map(t=>t.group))]
-  body.innerHTML=`<p class="fine" role="status">${terms.length?terms.length+'개 용어':'일치하는 용어가 없습니다. 다른 단어로 검색하거나 분야를 바꿀 수 있습니다.'}</p>`+facets.map(title=>{
-   const arr=terms.filter(t=>t.group===title).sort((x,y)=>x.term.localeCompare(y.term,'ko'))
-   const top=arr.slice(0,q||filter.value?arr.length:4)
-   return `<section class="section">${subTitle(esc(title),'<small>'+arr.length+'개</small>')}${top.map(t=>termLine(t)).join('')}${arr.length>top.length?`<details class="moreTerms"><summary>${arr.length-top.length}개 더 보기 ${icon('chevron-down',16)}</summary>${arr.slice(top.length).map(t=>termLine(t)).join('')}</details>`:''}</section>`
-  }).join('')
-  if(q&&terms.length===1)body.querySelector('details.term').open=true
+ const box=$('.dict input'),body=$('#dictBody'),filter=$('#wordFilter'),stars=$('#starFilter'),era=$('#eraFilter')
+ const groups=lexiconGroups(),hay=new Map()
+ const norm=s=>normalize(s).replace(/-/g,'') // "auto rigging"으로도 "Auto-rigging"을 찾습니다.
+ const text=t=>{
+  if(!hay.has(t)){const f=termFull(t);hay.set(t,norm([f.term,f.ko,...(f.aka||[]),f.short,f.meaning,f.example,f.contrast,f.say].filter(Boolean).join(' ')))}
+  return hay.get(t)
  }
- filter.onchange=box.oninput
- box.oninput()
+ const order=(a,b)=>(b.star||0)-(a.star||0)||a.term.localeCompare(b.term,'ko')
+ // 이름은 괄호 풀이와 "A / B" 묶음을 나눠 봅니다. "훅(기능 연결 함수)"도 "훅"으로 바로 찾습니다.
+ const names=t=>[t.term,t.ko,...(t.aka||[])].flatMap(w=>[w,...w.split(/ \/ |[()]/)]).map(norm).filter(Boolean)
+ const rows=list=>list.map(t=>termLine(t)).join('')
+ const draw=()=>{
+  const q=norm(box.value),min=Number(stars.value)||0,narrowed=!!(q||filter.value||min||era.value)
+  const terms=DATA.terms.filter(t=>(!filter.value||filter.value===t.group)&&(!min||t.star>=min)&&(!era.value||t.era===era.value)&&(!q||text(t).includes(q)))
+  const exact=q?terms.filter(t=>names(t).includes(q)).sort(order):[]
+  // 영어는 단어 첫머리만 맞춥니다. "ik"가 "API Key"에 걸리지 않습니다. 용어 이름이 별칭보다 앞에 옵니다.
+  const word=box.value.trim().toLowerCase().replace(/-/g,' '),hit=w=>/[가-힣]/.test(q)?norm(w).includes(q):(' '+w.toLowerCase()).split(/[^a-z0-9+#@.]+(?=\S)/).some((_,i,a)=>a.slice(i).join(' ').startsWith(word))
+  const near=q?terms.filter(t=>!exact.includes(t)&&[t.term,t.ko,...(t.aka||[])].some(hit)).sort((a,b)=>(hit(b.term)||hit(b.ko))-(hit(a.term)||hit(a.ko))||order(a,b)):[]
+  const lead=[...exact,...near].slice(0,Math.max(8,exact.length))
+  let html=`<p class="fine" role="status">${terms.length?(narrowed?terms.length.toLocaleString('ko-KR')+'개 용어를 찾았습니다.':'전체 '+terms.length.toLocaleString('ko-KR')+'개 용어'):'일치하는 용어가 없습니다. 다른 단어로 검색하거나 조건을 바꿀 수 있습니다.'}</p>`
+  if(!narrowed)html+=termMap(groups)
+  if(lead.length)html+=`<section class="section termExact">${subTitle('바로 찾은 용어')}${rows(lead)}</section>`
+  html+=groups.map((g,gi)=>{
+   const inGroup=terms.filter(t=>t.group===g.name&&!lead.includes(t))
+   if(!inGroup.length)return ''
+   const must=inGroup.filter(t=>t.star===5).length,core=inGroup.filter(t=>t.star===4).length
+   return `<section class="section termGroup" id="lx-${gi}">${subTitle(termGroupIcon(g.name)+esc(g.name),`<small>${inGroup.length}개 · 필수 ${must} · 핵심 ${core}</small>`)}${g.subs.map((s,si)=>{
+    const arr=inGroup.filter(t=>t.sub===s).sort(order)
+    if(!arr.length)return ''
+    const top=narrowed?arr:arr.slice(0,Math.max(4,arr.filter(t=>t.star>=4).length))
+    return `<div class="termSub" id="lx-${gi}-${si}"><h3>${esc(s)} <small>${arr.length}개</small></h3>${rows(top)}${arr.length>top.length?`<details class="moreTerms"><summary>${arr.length-top.length}개 더 보기 ${icon('chevron-down',16)}</summary>${rows(arr.slice(top.length))}</details>`:''}</div>`
+   }).join('')}</section>`
+  }).join('')
+  body.innerHTML=html
+  const first=exact.length===1||lead.length===1?body.querySelector('.termExact details.term'):q&&terms.length===1?body.querySelector('details.term'):null
+  if(first)first.open=true
+ }
+ let timer=0
+ box.oninput=()=>{clearTimeout(timer);timer=setTimeout(draw,110)}
+ filter.onchange=stars.onchange=era.onchange=draw
+ body.onclick=e=>{
+  const b=e.target.closest('[data-jump-term]')
+  if(!b)return
+  const target=document.getElementById(b.dataset.jumpTerm)
+  if(!target)return
+  target.scrollIntoView({block:'start'})
+  const h=target.querySelector('h2,h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+ }
+ draw()
 }
 function studyBlock(o){
  const study=o.caseStudy

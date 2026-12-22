@@ -46,7 +46,7 @@ function compare(n=0,a,b){
  </div>`
 }
 function references(){
- const glossaryRefs=[...new Map(DATA.terms.map(t=>[t.ref[1],[t.term+' · '+t.ko,t.ref[1]]])).values()]
+ const glossaryRefs=[...new Map(DATA.terms.map(termFull).filter(t=>t.ref).map(t=>[t.ref[1],[t.term+' · '+t.ko,t.ref[1]]])).values()]
  const masterRefs=[...new Set([...Object.values(PX_REFS).flat(),...glossaryRefs].map(r=>r[1].split('#')[0]))]
  return pageIntro('자료와 출처','원문과 예제를 분야별로 모았습니다. 각 글에서 실제로 참고한 자료를 따로 확인할 수 있습니다.')+referenceSearch()+`<div id="refCategories"><div class="info"><h2>자료를 읽는 기준</h2><p>기능과 제약은 공식 문서에서, 코드 구조는 GitHub 예제에서 확인합니다. Reddit 토론은 점검할 문제를 찾는 데 사용했습니다. 추천 순위는 특정 조건을 둔 편집 판단입니다.</p><p>2026년 12월 21일 편집 · 중복을 제외한 링크 ${masterRefs.length}개</p></div>${cats.slice(0,-1).map(d=>{
  const r=[...new Map(members(d.id).flatMap(o=>PX_REFS[o.id]).map(v=>[v[1],v])).values()]
@@ -107,13 +107,14 @@ async function render(){
    await Promise.all([idsA,idsB].map(PX_LOAD.article))
    if(cycle===revision&&(x&&!PAIRS[Number(x)]||y&&!ids.includes(y)||z&&(!ids.includes(z)||z===y)))saveVisit(history.state,'#compare/'+PAIRS.indexOf(family)+'/'+idsA+'/'+idsB)
   }
-  if(key==='sources')await PX_LOAD.script('scripts/refs.js')
+  if(key==='sources')await Promise.all([PX_LOAD.script('scripts/refs.js'),lexiconReady().catch(()=>null)])
+  if(key==='lexicon')await lexiconReady().catch(()=>null)
  }catch(err){fault=true}
  if(cycle!==revision)return
  main.removeAttribute('aria-busy')
  side(key,c,o,subgroup(c,y))
  document.title=(o?.name||c?.name||shell[key])+' · Play-X Studio'
- const views={home,scenes:showcase,contents,lexicon,recommend:()=>decisionPage(x),paths:()=>pageIntro('목적별 찾기','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
+ const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},recommend:()=>decisionPage(x),paths:()=>pageIntro('목적별 찾기','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
  main.innerHTML=(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())+`<footer><span>School-X　/　Play-X Studio</span>${PX_RELEASE?'':'<a class="textlink" href="review/index.html">PRD와 조사 보고서</a>'}${textAction('sources','자료와 출처')}</footer>`
  main.className=fault||missing?'lost':o?'reading':key
  if(fault||missing){
@@ -180,10 +181,12 @@ function openFinder(){
   }).filter(([,s])=>s>0).sort((a,b)=>b[1]-a[1]).map(([o])=>o):['vibe','station','unity','godot','matter','react','baas','iaas'].map(item)
   const page=q&&!results.length?['introgenre','vibe'].map(item):results.filter(o=>o.id!=='legacy')
   function hit(o){return link('read/'+o.id,groupIcon(cat(o.cat))+`<span><strong>${esc(o.name)}</strong><small>${cat(o.cat).name} · ${o.sub}</small></span>`+icon('arrow-up-right',16))}
-  const cue=term?`<div class="gloss"><strong>${esc(term.term)} · ${esc(term.ko)}</strong><p>${esc(term.meaning)}</p></div>`:''
+  const cue=term?`<div class="gloss"><strong>${esc(term.term)} · ${esc(term.ko)}</strong><p>${esc(termFull(term).meaning||term.short||'')}</p>${textAction('lexicon/'+encodeURIComponent(term.term),'용어 백과에서 보기')}</div>`:''
+  const termHits=q.length>1?indexTerms.filter(t=>t!==term&&t.exact.some(w=>w.startsWith(q))).sort((a,b)=>(b.star||0)-(a.star||0)).slice(0,4):[]
+  const termList=termHits.length?'<p>용어 백과</p>'+termHits.map(t=>link('lexicon/'+encodeURIComponent(t.term),icon('library-big',19)+`<span><strong>${esc(t.term)} · ${esc(t.ko)}</strong><small>${esc(t.group)} · ${esc(t.short||'')}</small></span>`+icon('arrow-up-right',16))).join(''):''
   const task=findTasks(q)
   const empty=q&&!results.length&&!task?'<div class="topics">'+fieldList()+'</div>':''
-  $('#results').innerHTML=`${cue}${task}<p aria-live="polite">${['메시','메쉬'].includes(q)?'표면 구조와 생성 서비스 두 가지 뜻이 있습니다. ':''}${q?(results.length?'검색 결과 '+results.length+'건':task?'처음 시작하기':'일치하는 글이 없습니다. 가까운 주제를 선택할 수 있습니다.'):'주요 항목'}</p>${page.map(hit).join('')}${empty}${results.some(o=>o.id==='legacy')?'<p>보관된 자료 · 신규 사용 비추천</p>'+hit(item('legacy')):''}${textAction('contents','전체 목차')}</div>`
+  $('#results').innerHTML=`${cue}${task}<p aria-live="polite">${['메시','메쉬'].includes(q)?'표면 구조와 생성 서비스 두 가지 뜻이 있습니다. ':''}${q?(results.length?'검색 결과 '+results.length+'건':task?'처음 시작하기':'일치하는 글이 없습니다. 가까운 주제를 선택할 수 있습니다.'):'주요 항목'}</p>${page.map(hit).join('')}${termList}${empty}${results.some(o=>o.id==='legacy')?'<p>보관된 자료 · 신규 사용 비추천</p>'+hit(item('legacy')):''}${textAction('contents','전체 목차')}</div>`
  }
  input.oninput=update;update()
  modal.showModal();input.focus();input.select()
