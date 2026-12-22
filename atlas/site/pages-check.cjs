@@ -224,6 +224,8 @@ const runFreshGate = async () => {
     const side = await p3.evaluate(()=>({links:document.querySelectorAll('#nav .px-nav-items>a,#nav .primary>a').length,groups:document.querySelectorAll('#nav .px-nav-group').length,steps:document.querySelectorAll('#nav .subnav.is-steps a').length}))
     assert(side.links<=16&&side.groups<=5,'사이드바 항목이 늘었습니다. '+JSON.stringify(side))
     assert.equal(side.steps,6,'바이브 코딩 단계 수')
+    // 다른 글의 시연을 빌려 쓰는 글에서도 시연 설명이 비지 않아야 합니다.
+    assert.deepEqual(await p3.evaluate(()=>items.filter(o=>o.demo&&/undefined/.test(stageHTML(o))).map(o=>o.id)),[])
     const old = await p3.evaluate(()=>Object.entries(DATA.moved).flatMap(([id,[,...subs]])=>[id,...subs.map(([slug])=>id+'/'+slug),...subs.map((_,i)=>id+'/'+(i+1))]))
     const lost = await p3.evaluate(list=>list.filter(k=>{const t=movedTopic('topic/'+k)||'topic/'+k,[,c,y]=t.split('/');return !cat(c)||(y&&!subgroup(cat(c),y))}),old)
     assert.deepEqual(lost,[],'열리지 않는 옛 분류 주소')

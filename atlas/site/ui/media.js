@@ -3,6 +3,13 @@ const captions={
  matter:['Matter.js 0.20.0','공에 가장 먼저 닿는 상자와 그 위 상자가 서로 다른 방향으로 기울어집니다. 시간 막대를 옮겨 첫 충돌을 확인합니다.'],
  planck:['Planck.js 1.5.1','같은 각도에서 놓은 두 진자입니다. 축과 추 사이의 거리가 짧은 쪽을 기준으로 왕복 횟수를 비교합니다.'],
  platformer:['Canvas 2D · 플랫포머','절벽을 떠난 직후에도 점프를 잠시 허용합니다. 이 기법을 코요테 타임이라고 합니다.'],
+ racing:['Canvas 2D · 레이싱','도로 가장자리의 간격과 곡률을 바꾸면 평면에서도 전진하는 느낌이 생깁니다.'],
+ rhythm:['Canvas 2D · 리듬','선이 빛나는 순간이 입력의 기준입니다. 이 시연에는 소리가 없습니다.'],
+ shooter:['Canvas 2D · 슈터','발사 전의 빛과 탄환 사이의 빈틈이 피할 시점을 알려 줍니다.'],
+ roguelike:['Canvas 2D · 로그라이크','기둥에 가려진 공간이 드러나는 시점과 적이 한 칸 움직이는 시점을 비교합니다.'],
+ defense:['Canvas 2D · 타워 디펜스','길이 꺾이는 곳에서는 한 포탑이 같은 적을 오랫동안 공격할 수 있습니다.'],
+ strategy:['Canvas 2D · 전략','선택한 유닛이 갈 수 있는 칸과 이동을 확정한 경로를 다른 표시로 구분합니다.'],
+ puzzle:['Canvas 2D · 퍼즐','조각이 사라진 자리에 다른 조각이 떨어지면서 다음 조합이 생깁니다.'],
  easing:['Canvas 2D · 속도 곡선','같은 시간에 출발해 같은 거리를 갑니다. 중간에 멈추면 속도를 다르게 설계한 결과가 보입니다.'],
  parallax:['Canvas 2D · 배경 레이어','앞쪽 숲이 가장 빠르고 먼 산은 가장 느립니다. 세 겹의 이동 속도만 달리한 2D 그림입니다.']
 }
@@ -16,7 +23,7 @@ function stageHTML(o){
  <div class="orbitcontrols tabs" hidden>${btn('ortho','직교',true)}${btn('pers','원근',false)}${btn('wire','면 구조',false)}${btn('reset',icon('rotate-ccw',16)+'초기화')}</div>
  <p class="modelnote" aria-live="polite">비스듬히 내려다본 직교 투영입니다. 실시간 3D를 열면 카메라 위치를 고정하고 직교와 원근을 비교할 수 있습니다.</p>
  <figcaption><span>사전 렌더 · Blender 5.2.3　/　실시간 · Three.js r187<br>Play-X Studio · 2026.12.21</span>${btn('download',icon('download',16)+'GLB 받기')}</figcaption></figure>`
- const [engine,desc]=captions[id]||['Canvas 2D · '+item(id).name,item(id).note]
+ const [engine,desc]=captions[id]||['Canvas 2D · '+item(id).name,item(id).lead]
  const actual=['matter','planck','arcade'].includes(id)
  return `<figure class="demo" data-kind="${id}"><div class="player">${image(id,desc,'poster')}<button class="start" data-do="start" aria-label="시연 재생">${icon('play',25)}</button></div>
  <div class="playtools">${btn('play',icon('play',16)+'재생')}${id==='arcade'?'<span class="grow"></span>':'<input type="range" aria-label="장면 이동" min="0" max="479" value="0"><output>0.0 s</output>'}<button data-do="reset" aria-label="처음으로">${icon('rotate-ccw',17)}</button></div>
