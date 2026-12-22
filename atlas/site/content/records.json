@@ -3039,34 +3039,8 @@
     "id": "render",
     "name": "Render",
     "alias": "렌더 Render 웹서비스 PaaS Git배포 Postgres KeyValue",
-    "lead": "Git 저장소를 연결해 웹 서비스와 백그라운드 작업을 배포합니다.",
-    "fit": "저장소에 올린 API와 백그라운드 작업을 배포 화면 한곳에서 관리할 때 적합합니다.",
-    "risk": "서비스를 다시 배포해도 유지할 기록은 임시 파일 시스템 밖에 저장합니다.",
-    "refs": [
-      [
-        "Render: 무료 인스턴스 (영어)",
-        "https://render.com/docs/free"
-      ],
-      [
-        "Render: WebSocket (영어)",
-        "https://render.com/docs/websocket"
-      ],
-      [
-        "Render: 리전 (영어)",
-        "https://render.com/docs/regions"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "무료 인스턴스로 수업할 때는 시작 전에 주소를 한 번 열어 서버를 깨운 뒤 응답 지연을 측정합니다. 배포나 재시작으로 WebSocket이 종료된 뒤 클라이언트가 지수 백오프로 재접속하는지 확인합니다."
-      ]
-    ],
-    "next": [
-      "paas",
-      "cloudrun",
-      "flyio"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "flyio",
