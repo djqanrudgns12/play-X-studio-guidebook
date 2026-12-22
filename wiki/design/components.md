@@ -1,0 +1,54 @@
+---
+id: design-components
+category: design
+status: active
+updated: 2026-12-22
+code_refs:
+  - atlas/site/ui/app.js
+  - atlas/site/ui/tokens.css
+---
+
+# 핵심 컴포넌트 규격
+
+## 1. 3단계 수준 선택 랜딩 게이트
+- `#home` 초기 상태로 `<main>` 안에 렌더링합니다(모달 아님, 사이드바 숨김).
+- `전문가`: 활성 순백 카드 + `#1B64DA` 주 CTA 1개(`전문가 가이드 시작하기 →`).
+- `초보자` · `중급자`: 쿨 미스트 표면 + `준비 중` 배지 + WAI Disclosure(`aria-expanded`) 미리보기 버튼으로 공개 예정 목차와 입문 글 3편(`vibe`, `introgenre`, `station`) 다리를 제공합니다.
+
+## 2. Quiet Chrome 사이드바 & 상단 바
+- 사이드바: 평면 `#F7F7F8` + `1px` 우측 헤어라인 + **모노크롬 Lucide 16/20px 아이콘**(레인보우 색상 제거). 브랜드 하단에 `수준: 전문가 ▾` 칩 배치.
+- 상단 바: `backdrop-filter: blur(12px)` 반투명 1겹 + `1px` 하단 헤어라인 + 브레드크럼 + `⌘K` 검색 + `질문` + 글자 크기.
+
+## 3. 히어로 쇼케이스 & 4열 카드
+- 탁한 회청색 그라디언트 제거 → 밝은 미스트 표면(`--px-bg-grouped`/`--px-bg-canvas`) + `20px` 곡률 + `1px` 헤어라인 + 단일 `#1B64DA` CTA.
+- 4열 썸네일 카드(`14px` 곡률)의 **이미지 위에 북마크 원형 버튼을 띄우지 않고**, 이미지 아래 제목 행 우측에 조용히 배치합니다.
+
+## 4. 3계층 아이콘 · 스팟 에셋 규격 (`atlas/site/media/tier/`)
+- 원본은 `assets/`(1300px 자동 변환 대상)가 아닌 `atlas/site/media/tier/`에 두고, 출력 파일명에 내용 해시를 포함한 `^images\/[a-z0-9-]+\.webp$` 규칙을 지킵니다.
+- **Tier-1 (3D 스쿼클 7종)**: 알파 WebP q82, `144×144` 단일 2x(개당 ≤10 KB, 합계 ≤60 KB). 수준 선택 3개·홈 커리큘럼 4개(한 화면 1세트), `alt=""` + 가시 라벨 필수.
+- **Tier-2 (3D 스팟 4종)**: 알파 WebP `480w` 단일 2x(개당 ≤40 KB, 합계 ≤160 KB), `loading="lazy" decoding="async"` + `width`/`height` 명시. 빈 보관함·검색 결과 없음·퀴즈 완주·팔로우 대화상자(한 화면 1개), `alt=""`.
+- **Tier-3 (UI + SNS)**: 인라인 SVG(신규 파일 0). Lucide는 `stroke` **16/20/24px**만(`stroke-width: var(--px-icon-stroke)`, 기본 `1.6`). SNS 3종(Simple Icons CC0)은 별도 `fill` SVG로 `site/media/brand-icons.mjs` + `licenses/simple-icons-CC0.txt`로 관리(출처·단색·최소 크기 확인 전에는 채널명+외부링크 아이콘으로 제공).
+- 금지 구역: 사이드바·상단 바·브레드크럼·버튼·목록 행·읽기 본문·카드 썸네일 위 Tier-1/2 배치 금지, 브랜드 다색·이모지 대체 금지.
+
+## 5. 캐러셀 · 가로 스냅 레일 · 브레드크럼 (실제 라우트 15종)
+- **자동 회전 캐러셀은 전 화면 금지**합니다.
+- **가로 스냅 레일**: `767px` 이하 전문가 홈 커리큘럼 카드와 `introgenre` `.genrestrip`(8항목, `#topic/genre` 연결)에만 허용합니다. 3조건(항목 ≤12개 · 전체 보기 경로 존재 · 다음 항목 12~16% 노출), `IntersectionObserver` 끝 판정(scroll 이벤트 금지), 44px prev/next 버튼(키보드 포커스 접근 허용), ≤5개 mandatory 덱만 6px `aria-hidden` 도트 표시.
+- **브레드크럼**: `<main>` 맨 위 H1 앞 `<nav aria-label="현재 위치"><ol>` + `aria-current="page"`. 상단 바 `.crumb`는 브랜드로 축소하고 본문 `.subline`은 제거합니다.
+  - `#read/{id}`: PC 4단(`홈 › 분야 › 묶음 › 글`) / 태블릿 3단 / 모바일 2단. `#read/legacy`: `홈 › 전체 목차 › 지원 종료 기록`. `#lexicon/{term}`: `홈 › 용어 백과`.
+  - CSS `data-depth`로 리사이즈 재렌더 없이 절삭하며, 현재 항목 한 줄 ellipsis 예외는 본문 H1에 동일 전체 제목이 보일 때만 허용합니다.
+  - `수준: 전문가 ▾` 스위처는 `<ol>` 밖 우측 묶음에 분리 배치합니다.
+
+## 6. 초보자 커리큘럼 · 러닝 패스 · 퀴즈 · 팔로우 UX
+- 상단 **4카드 커리큘럼 탭**(`기초이론`, `배포 원리`, `2D 기초`, `3D 기초`) — 자동 회전 캐러셀/화살표 없이 단일 히어로 패널과 5단 목차를 전환.
+- **러닝 패스**: Blender 사전 렌더 정적 WebP 배경 + 인라인 SVG 경로(`stroke-dashoffset`) + 실제 `<ol><li><a aria-current="step">` 코드 버튼 노드. 강제 잠금 대신 권장 순서 표시.
+- **3문항 · 별 3개 퀴즈**: `{q, choices, answer, why, ref:{id, anchor}}`. 기기 내 저장(`px-guide-learn`), 독립 앵커로 근거 원고 점프.
+- **팔로우 유도 (`박준효` · `찰떡쌤`, 교사·일반 공개용)**:
+  - 데이터 정본은 `site/content/v2/creators.json`(2명, 5채널: `박준효` Instagram `@odnaw.t`·Threads `@odnaw.t`, `찰떡쌤` Instagram `@chaltteokteacher`·Threads `@chaltteokteach`·YouTube `찰떡쌤`).
+  - 진입 지점은 본문 푸터 1줄·사이드바 하단 `users` + 「만든 사람」(브랜드 아이콘 없음)·자료와 출처 1줄·(Phase 3) 퀴즈 별 3개 완주 본문 카드. **자동 모달·자동 시트 금지**.
+  - 대화상자: ≥768px 440px 중앙 모달, <768px `85dvh` 바텀 시트. Esc·닫기·라우트 이동 시 포커스 복귀(모바일 드로어가 닫힌 상태면 상단 메뉴 버튼으로 복귀). `target="_blank" rel="noopener noreferrer"` + 숨김 `(새 창)`, 추적 파라미터·임베드 0(CSP 무변경).
+  - Phase 3 완주 카드는 **실제 퀴즈 완료 이벤트** 기반, `px-guide-follow`로 30일/180일 쿨다운 및 `optOut`을 관리합니다.
+- **프롬프트 빌더**: 1단계 로컬 칩 조립·복사(비용 0, CSP 무변경) → 2단계 브라우저 내장 모델 감지 → 3단계 `--with-ask` + Turnstile(승인 및 CSP 변경 필요).
+
+## 7. 모바일 4탭 하단 내비 & 바텀 시트
+- 하단 탭: `홈` · `목차` · `용어` · `보관함` (가로 높이 ≤ 480px에서 숨기고 상단 메뉴 접근 보장).
+- 질문·빠른 이동(`#utility`): 모바일 `dvh` + `safe-area-inset-bottom` 반영 상향 바텀 시트, 드래그 핸들 + 닫기 버튼 명시.

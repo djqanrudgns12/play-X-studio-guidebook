@@ -1,0 +1,25 @@
+# Play-X Studio Wiki 변경 기록 (append-only)
+
+## [2026-12-22] update | Phase 1~3 UI/UX 전면 리뉴얼 구현 완료 (래칫 0 달성)
+- **Phase 1**: `PretendardVariable.woff2`(SHA-256 검증) + `Pretendard-OFL.txt` 교체, `fonts.py` `stdin` 코퍼스·`subset→instancer`·`fvar 400/400/700`·`PX Guide` 전면 개명(`ui.woff2` 151,752 B), `PX_VERSION` 전체 CSS·서체 해시, `preload` 완전 일치, `1023/1024px` 경계, `#main` 조기 반환 순서 수정, `pages.yml`·`pages-check.cjs` 확장
+- **Phase 2**: Tier-1 7종(144×144, 12,458 B)·Tier-2 4종(480×270, 40,250 B)·Simple Icons CC0(`brand-icons.mjs`)·`creators.json`(`박준효`·`찰떡쌤` 5채널), 수준 게이트·WAI Disclosure·Quiet Chrome 셸·15종 브레드크럼(PC 4/태블릿 3/모바일 2단)·수준 스위처·팔로우 모달/시트·WAAPI 스택 전환·모바일 4탭
+- **Phase 3**: 레거시 CSS 6종 완전 토큰 이관(`hex=0`, `rgb/rgba=0`, `badWeight=0`, 5단 `@media` 통일), `@layer reset, tokens, base, shell, components, views, demos;` 승격, `introgenre`·모바일 `.picks` 가로 스냅 레일(`IntersectionObserver`+도트), 검색 빈 상태 `t2-empty-search`, `PX_FOLLOW` 퀴즈 완료 훅, `verify-design-tokens.mjs` 래칫 0 엄격 모드 전환
+
+## [2026-12-22] update | 2차 PRD 보강안(v2.0) Claude·Codex 3턴 합의 반영
+- Claude(`opus[1m] xhigh`) ↔ Codex(`gpt-6.2-sol xhigh`) 3턴 합동 합의(스레드 `20261222T031206-93ccbe`) 결과를 `tokens.css`, `design.md`, `typography.md`, `components.md`, `routes-and-state.md`, `build-and-csp.md`, `ADR-0002`에 동기화
+- `Pretendard v1.3.9` 예약 이름 준수 단일 가변 파생 서브셋(`fonts/ui.woff2`, 패밀리명 `PX Guide`) 및 시스템 서체 우선 `--px-font-input` 확정
+- Tier-1/2/3 에셋(`atlas/site/media/tier/`), 가로 레일·자동 캐러셀 금지, 전 라우트 15종 브레드크럼, `박준효`·`찰떡쌤` 5채널 팔로우(`creators.json`·`px-guide-follow`), CSS 8계층 `@layer`, Phase 1a/1b 분리 반영
+- 병행 작업 보호 파일 11개·`.gitignore`·`pages.yml` 무수정 유지
+
+## [2026-12-22] update | 사용자 4대 확정 결정 반영 (PRD v2.0 준비)
+- 전역 서체 **`Pretendard`** 통일 확정 (`tokens.css`, `AGENTS.md`, `design.md`, `typography.md`, `ADR-0002`, `design-lab.html`)
+- 공개 크레딧 **`박준효` · `찰떡쌤`** 확정 및 공식 채널 5종(YouTube `UCjv6N0MMoHqUd_5Ze8AE_9w` = `찰떡쌤` 실측 확인) 반영
+- 팔로우 유도 교사·일반 공개용 포함 및 준비 중 카드 미리보기(커리큘럼 + 입문 글 3편) 확정
+
+## [2026-12-22] update | Phase 0 UI/UX 공통 규약·위키·토큰·교정 페이지 신설
+- `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` / `design.md` 및 `wiki/` 초기 구조 구축
+- `atlas/site/ui/tokens.css` 3계층 토큰(`--px-*`, AA 대비 검증값) 추가
+- `atlas/site/build/verify-design-tokens.mjs` · `atlas/site/build/lint-wiki.mjs` 자동 검증 신설
+- `atlas/site/ui/design-lab.html` 내부 전용 라이브 폰트·토큰 교정 데모 페이지 추가
+- `.gitignore` 허용 목록에 공개 규약·위키·검증 스크립트 등록 (`wiki/_private/` 비추적 유지)
+- 기존 병행 작업 파일(원고·빌드·기존 UI 11개)은 무수정 보존

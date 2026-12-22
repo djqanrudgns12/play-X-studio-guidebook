@@ -5,9 +5,9 @@
  margin: 24px 0 0;
  padding: 0;
  border-radius: 18px;
- border: 1px solid #dce5f0;
- background: linear-gradient(180deg, #f9fbfe 0%, #f2f6fc 100%);
- color: #172132;
+ border: 1px solid var(--px-raw-blue-100);
+ background: linear-gradient(180deg, var(--px-surface-tint) 0%, var(--px-surface-tint) 100%);
+ color: var(--px-surface-stage);
  box-sizing: border-box;
  max-width: 100%;
  overflow-wrap: anywhere;
@@ -45,13 +45,13 @@
  font-weight: 700;
  line-height: 1.3;
  letter-spacing: -0.02em;
- color: #172132;
+ color: var(--px-surface-stage);
 }
 
 .optics .optics-title span {
  font-size: 13.5px;
  font-weight: 500;
- color: #56687f;
+ color: var(--px-text-muted);
 }
 
 .optics .optics-tabs {
@@ -69,10 +69,10 @@
  gap: 6px;
  min-height: 40px;
  padding: 8px 14px;
- border: 1px solid #d5dfec;
+ border: 1px solid var(--px-raw-blue-100);
  border-radius: 10px;
- background: #ffffff;
- color: #2f3f56;
+ background: var(--px-bg-canvas);
+ color: var(--px-line-dark);
  font: inherit;
  font-size: 15px;
  font-weight: 600;
@@ -83,21 +83,21 @@
 }
 
 .optics .optics-tabs button:hover {
- border-color: #93b8ee;
- background: #f4f8ff;
- color: #1258b8;
+ border-color: var(--px-accent-bright);
+ background: var(--px-surface-tint);
+ color: var(--px-accent);
 }
 
 .optics .optics-tabs button:focus-visible {
- outline: 3px solid #2d84f5;
+ outline: 3px solid var(--px-accent-bright);
  outline-offset: 2px;
 }
 
 .optics .optics-tabs button[aria-pressed="true"] {
- border-color: #1667db;
- background: #196ee8;
- color: #ffffff;
- box-shadow: 0 2px 6px rgba(18, 102, 218, 0.22);
+ border-color: var(--px-accent);
+ background: var(--px-accent);
+ color: var(--px-bg-canvas);
+ box-shadow: 0 2px 6px var(--px-accent-border);
 }
 
 .optics .optics-stage {
@@ -115,11 +115,11 @@
  min-width: 0;
  display: flex;
  flex-direction: column;
- background: #ffffff;
- border: 1px solid #dfe7f2;
+ background: var(--px-bg-canvas);
+ border: 1px solid var(--px-raw-blue-100);
  border-radius: 14px;
  padding: 12px 12px 10px;
- box-shadow: 0 1px 3px rgba(18, 36, 66, 0.04);
+ box-shadow: 0 1px 3px var(--px-accent-soft);
 }
 
 .optics .optics-panel-head {
@@ -135,15 +135,15 @@
 .optics .optics-panel-label {
  font-size: 13.5px;
  font-weight: 700;
- color: #22324a;
+ color: var(--px-surface-stage-deep);
  letter-spacing: -0.01em;
 }
 
 .optics .optics-panel-tag {
  font-size: 12.5px;
  font-weight: 600;
- color: #365c8d;
- background: #edf4ff;
+ color: var(--px-accent);
+ background: var(--px-surface-tint);
  padding: 2px 8px;
  border-radius: 999px;
  white-space: nowrap;
@@ -156,11 +156,11 @@
  max-width: 100%;
  border-radius: 10px;
  overflow: hidden;
- background: #f6f9fd;
+ background: var(--px-surface-tint);
 }
 
 .optics .optics-svg text {
- font-family: Freesentation, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+ font-family: var(--px-font-ui);
  font-variant-numeric: tabular-nums;
  user-select: none;
 }
@@ -180,22 +180,22 @@
 
 .optics[data-optics="shader"] .sh-meter-fill {
  width: 12%;
- transition: width 0.24s ease, background-color 0.24s ease;
+ transition: background-color 0.24s ease;
 }
 
 .optics[data-optics="shader"][data-state="glossy"] .sh-meter-fill {
  width: 12%;
- background: #196ee8;
+ background: var(--px-accent);
 }
 
 .optics[data-optics="shader"][data-state="satin"] .sh-meter-fill {
  width: 45%;
- background: #0d8a7e;
+ background: var(--px-tone-teal);
 }
 
 .optics[data-optics="shader"][data-state="matte"] .sh-meter-fill {
  width: 88%;
- background: #c96227;
+ background: var(--px-tone-orange);
 }
 
 /* ── 2. Draw Call 도해 상태 전환 ── */
@@ -215,11 +215,11 @@
  margin: 10px 0 0;
  padding: 9px 12px;
  border-radius: 10px;
- background: #eef4fb;
- border: 1px solid #dce6f3;
+ background: var(--px-surface-tint);
+ border: 1px solid var(--px-raw-blue-100);
  font-size: 13.5px;
  line-height: 1.5;
- color: #43566f;
+ color: var(--px-text-secondary);
 }
 
 /* ── 3. UV 도해 면 선택 동시 강조 ── */
@@ -229,7 +229,7 @@
 }
 
 .optics[data-optics="uv"] .uv-face-btn:focus-visible .uv-focus-ring {
- stroke: #1266da;
+ stroke: var(--px-accent);
  stroke-width: 3.5;
  stroke-opacity: 1;
 }
@@ -264,7 +264,7 @@
 .optics[data-optics="uv"] .uv-hint {
  margin: 8px 0 0;
  font-size: 13px;
- color: #53657d;
+ color: var(--px-tone-slate);
  line-height: 1.45;
 }
 
@@ -278,8 +278,8 @@
 
 .optics .optics-card {
  min-width: 0;
- background: #ffffff;
- border: 1px solid #e0e8f2;
+ background: var(--px-bg-canvas);
+ border: 1px solid var(--px-raw-blue-100);
  border-radius: 12px;
  padding: 10px 12px;
  display: flex;
@@ -290,7 +290,7 @@
 .optics .optics-card dt {
  font-size: 12.5px;
  font-weight: 600;
- color: #5b6d85;
+ color: var(--px-text-muted);
  line-height: 1.35;
 }
 
@@ -298,7 +298,7 @@
  margin: 0;
  font-size: 15.5px;
  font-weight: 700;
- color: #172132;
+ color: var(--px-surface-stage);
  line-height: 1.35;
  font-variant-numeric: tabular-nums;
  word-break: keep-all;
@@ -307,7 +307,7 @@
 .optics .optics-card .optics-sub {
  font-size: 12.5px;
  font-weight: 500;
- color: #52647c;
+ color: var(--px-tone-slate);
  line-height: 1.35;
 }
 
@@ -316,7 +316,7 @@
  width: 100%;
  height: 6px;
  border-radius: 999px;
- background: #e6eef8;
+ background: var(--px-accent-soft);
  overflow: hidden;
 }
 
@@ -327,15 +327,15 @@
 }
 
 .optics .optics-card[data-tone="accent"] dd {
- color: #1266da;
+ color: var(--px-accent);
 }
 
 .optics .optics-card[data-tone="teal"] dd {
- color: #0c7a70;
+ color: var(--px-success);
 }
 
 .optics .optics-card[data-tone="warm"] dd {
- color: #bf541b;
+ color: var(--px-tone-orange);
 }
 
 /* ── 설명 문단 및 캡션 ── */
@@ -343,7 +343,7 @@
  margin: 14px 0 0;
  font-size: var(--prose, 17px);
  line-height: 1.66;
- color: #2f4056;
+ color: var(--px-line-dark);
  word-break: keep-all;
 }
 
@@ -352,7 +352,7 @@
  margin: 10px 0 0;
  font-size: 13.5px;
  line-height: 1.5;
- color: #637185;
+ color: var(--px-text-muted);
 }
 
 /* ── 컨테이너 너비 기반 반응형 (870px ~ 248px 폭 대응) ── */
@@ -434,13 +434,13 @@
 }
 
 /* 뷰포트 폴백 (작은 화면 모서리 조정) */
-@media (max-width: 600px) {
+@media (max-width:767px) {
  .optics {
   border-radius: 15px;
  }
 }
 
-@media (max-width: 360px) {
+@media (max-width:479px) {
  .optics {
   border-radius: 13px;
  }
