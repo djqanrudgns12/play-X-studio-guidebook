@@ -4,9 +4,9 @@ pages_build_output_dir = "./pages-v2"
 compatibility_date = "2026-12-01"
 
 # 뜻 검색(/api/find)은 Workers AI로 답하며 비밀값이 필요 없습니다.
-# AI 답변(/api/ask)은 서버 비밀 ANTHROPIC_API_KEY와 CHAT_SALT를 등록한 뒤 CHAT_ENABLED를 "1"로 바꿔 켭니다.
+# AI 답변(/api/ask)은 서버 비밀 ANTHROPIC_API_KEY와 CHAT_SALT로 켜져 있습니다. CHAT_ENABLED를 "0"으로 바꾸면 꺼집니다.
 [vars]
-CHAT_ENABLED = "0"
+CHAT_ENABLED = "1"
 CHAT_DAILY_USD = "1"
 CHAT_MONTHLY_USD = "10"
 CHAT_DEVICE_DAILY = "50"

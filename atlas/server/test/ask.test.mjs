@@ -162,8 +162,8 @@ test('공개 원고만 사용하고 텍스트만 전송하며 누적 사용량�
 test('종류별 자동 강도와 명시 강도에 따라 원문·출력 수를 제한', async t => {
   const f = fixture(t)
   for (const [kind, effort, n, max] of [
-    ['define', 'low', 5, 1536], ['howto', 'high', 12, 6144], ['general', 'high', 12, 6144], ['recommend', 'high', 12, 6144],
-    ['compare', 'high', 12, 6144], ['debug', 'high', 12, 6144], ['complex', 'high', 12, 6144]
+    ['define', 'low', 5, 3072], ['howto', 'high', 12, 16000], ['general', 'high', 12, 16000], ['recommend', 'high', 12, 16000],
+    ['compare', 'high', 12, 16000], ['debug', 'high', 12, 16000], ['complex', 'high', 12, 16000]
   ]) {
     const res = await f.read({ kind, ids: f.docs.slice(0, 12).map(d => d.id) })
     assert.equal(res.meta.sources.length, n)
@@ -171,17 +171,17 @@ test('종류별 자동 강도와 명시 강도에 따라 원문·출력 수를 �
     assert.equal(f.calls.at(-1).output_config.effort, effort)
   }
   await f.read({ kind: 'define', effort: 'high' })
-  assert.equal(f.calls.at(-1).max_tokens, 6144)
+  assert.equal(f.calls.at(-1).max_tokens, 16000)
   await f.read({ kind: 'debug', effort: 'medium' })
-  assert.equal(f.calls.at(-1).max_tokens, 3072)
+  assert.equal(f.calls.at(-1).max_tokens, 8192)
 })
 
 test('토큰 초과 시 자료를 줄여 다시 계수하고 그래도 초과하면 생성하지 않음', async t => {
   const f = fixture(t)
-  f.mock.count = [5100, 1800, 9000, 9000]
-  f.docs[0].body = '글'.repeat(1300)
+  f.mock.count = [12100, 1800, 21000, 21000]
+  f.docs[0].body = '글'.repeat(2600)
   await f.read({ history: [{ q: '앞 질문', a: '앞 답' }] })
-  assert.equal(f.calls[0].messages[0].content.match(/글+/)[0].length, 1000)
+  assert.equal(f.calls[0].messages[0].content.match(/글+/)[0].length, 2400)
   assert.equal((await f.run()).status, 413)
   assert.equal(f.calls.length, 1)
   assert.equal(f.db.spent(), 107000)
@@ -253,7 +253,7 @@ test('응답 읽기 취소와 연결 해제가 SDK까지 전달되고 선점액�
     assert.equal(f.mock.signal.aborted, true)
     assert.equal(f.db.rows('chat_active').length, 0)
   }
-  assert.equal(f.db.spent(), 2 * 1393000)
+  assert.equal(f.db.spent(), 2 * 3036000)
   assert.equal(f.db.rows('chat_answers').length, 0)
 })
 
@@ -267,19 +267,19 @@ test('스트림 조기 종료·시작 전 실패는 내부 오류를 숨기며 �
   assert.doesNotMatch(await failure.text(), /비공개/)
   await Promise.all(f.tasks)
   assert.equal(f.calls.length, 2)
-  assert.equal(f.db.spent(), 2 * 1393000)
+  assert.equal(f.db.spent(), 2 * 3036000)
   assert.equal(f.db.rows('chat_active').length, 0)
 })
 
 test('같은 기기 동시 선점은 하나만 성공하고 다른 기기도 일·월 한도를 넘지 못함', async t => {
-  for (const settings of [{}, { CHAT_DAILY_USD: '0.002' }, { CHAT_MONTHLY_USD: '0.002' }]) {
+  for (const settings of [{}, { CHAT_DAILY_USD: '0.004' }, { CHAT_MONTHLY_USD: '0.004' }]) {
     const f = fixture(t, settings)
     f.mock.hold = true
     const other = Object.keys(settings).length ? { 'X-PX-Device': device + 'b' } : {}
     const results = await Promise.all([f.run(), f.run({}, other)])
     assert.deepEqual(results.map(r => r.status).sort(), [200, 429])
     assert.equal(f.calls.length, 1)
-    assert.equal(f.db.spent(), 1393000)
+    assert.equal(f.db.spent(), 3036000)
     await results.find(r => r.ok).body.cancel()
     await Promise.all(f.tasks)
   }

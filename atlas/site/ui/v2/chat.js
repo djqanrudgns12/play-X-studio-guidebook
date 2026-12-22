@@ -25,7 +25,7 @@ const guideChat=(()=>{
   }).join('')
  }
  const card=s=>`<a class="sourceCard" data-source-n="${s.n}" href="${esc(s.link)}"><i>${s.n}</i><span>${esc(s.title)}</span></a>`
- const note={direct:'가이드북에서 바로 찾은 답',found:'가이드북에서 찾은 자료',general:'일반 지식 답변 · 가이드북에 없는 내용입니다',stopped:'여기까지 답하고 멈췄습니다',error:''}
+ const note={ai:'번호가 붙은 문장은 가이드북, 나머지는 AI의 일반 지식입니다',direct:'가이드북에서 바로 찾은 답',found:'가이드북에서 찾은 자료',general:'일반 지식 답변 · 가이드북에 없는 내용입니다',stopped:'여기까지 답하고 멈췄습니다',error:''}
  function bubble(m,i,last){
   if(m.role==='user')return `<div class="mine"><p>${esc(m.text)}</p></div>`
   const busy=last&&run

@@ -39,7 +39,7 @@ async function run([list, want], attempt = 1) {
     return run([list, want], attempt + 1)
   }
 }
-await pool(batches, 6, job => run(job))
+await pool(batches, 12, job => run(job))
 const known = new Set(docs.map(d => d.id))
 writeFileSync(file, '{\n' + Object.keys(saved).filter(id => known.has(id)).sort().map(id => JSON.stringify(id) + ':' + JSON.stringify(saved[id])).join(',\n') + '\n}\n')
 const left = docs.filter(d => saved[d.id]?.hash !== d.hash).length
