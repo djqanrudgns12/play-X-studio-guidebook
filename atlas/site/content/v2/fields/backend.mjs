@@ -120,6 +120,219 @@ export const body = {
    ['Supabase: 개인정보처리방침 (영어)','https://supabase.com/privacy']
   ],
   next:['baas','firebase','serverapi']
+ },
+ hono:{
+  lead:'브라우저가 보낸 요청을 주소별로 나눠 처리하는 서버 도구입니다. 같은 점수 조회 코드를 Cloudflare Workers와 Node.js에서 모두 돌릴 수 있습니다.',
+  fit:'게임은 이미 웹에 올라가 있고, 답안을 채점하는 주소 몇 개만 서버에 더할 때 맞습니다. 내 컴퓨터의 Node.js에서 시험한 경로를 Workers로 옮길 때도 주소를 나누는 코드는 그대로 씁니다.',
+  risk:'문제를 등록하고 고치는 교사용 관리 화면부터 필요하면 화면까지 직접 만들어야 합니다. 그때는 데이터 모델에서 관리자 화면을 만들어 주는 Django를 먼저 봅니다.',
+  essay:[
+   ['요청을 나누는 도구와 방을 지키는 곳은 다릅니다','Hono는 들어온 요청이 어느 주소로 왔는지 보고 알맞은 함수에 넘깁니다. 같은 방 학생들의 차례와 점수를 기억하는 일은 맡지 않습니다. Workers에서 모둠별 퀴즈를 만든다면 방마다 **Durable Object**를 하나 두고, Hono는 방 코드를 읽어 그쪽으로 전달하게 합니다. 다른 반이 같은 방 번호를 다시 쓸 수 있으면 반과 회차도 방 이름에 넣습니다.'],
+   ['AI가 옛 판의 설치 방법을 쓰는지 봅니다','Hono 5는 Node.js 22.12 이상에서 돌아갑니다. 터미널에서 node -v를 쳐서 18이나 20이 나오면 먼저 Node.js부터 올립니다. 5판부터는 실행 환경에 맞춰 연결하는 코드가 **별도 패키지**로 나뉘었습니다. Node.js에서는 @hono/node-server를 따로 설치합니다. 예전 예제를 그대로 옮긴 코드는 이 패키지를 찾지 못해 시작 단계에서 멈출 수 있습니다.'],
+   ['공개 폴더에는 학생이 봐도 되는 파일만 둡니다','serveStatic은 지정한 폴더의 파일을 주소로 열어 줍니다. 정답 파일을 그 안에 두고 일부 주소에만 로그인을 걸면 다른 경로로 열릴 수 있습니다. 정답과 교사용 자료는 **공개 폴더 밖**에 두고, 권한을 확인한 함수에서만 읽게 합니다.']
+  ],
+  prompt:'Hono 5로 시험용 퀴즈 서버를 만들어 주십시오. 게임 화면의 주소만 /api/*에 접근하도록 허용하고, 답안은 서버에서 채점합니다. 실시간 연결 /ws는 연결을 받기 전에 접속한 주소와 로그인, 방 권한을 확인합니다. 접속 직후 브라우저가 join을 보내면 현재 점수를 돌려주십시오. 두 창에서 점수가 같은지, 새로 고침해도 참가자 수가 늘지 않는지, 허용하지 않은 주소의 연결이 거절되는지 시험해 주십시오.',
+  refs:[
+   ['Hono: 5판에서 바뀐 점과 Node.js 조건 (영어)','https://github.com/honojs/hono/releases/tag/v5.0.0'],
+   ['Hono: 5.0.5 릴리스 (영어)','https://github.com/honojs/hono/releases/tag/v5.0.5'],
+   ['Hono: WebSocket 도우미와 Workers의 제약 (영어)','https://hono.dev/docs/helpers/websocket'],
+   ['Hono: 다른 주소의 화면에 응답 허용하기 (영어)','https://hono.dev/docs/middleware/builtin/cors'],
+   ['Hono: Node.js에서 파일 보내기 (영어)','https://hono.dev/docs/getting-started/nodejs'],
+   ['Cloudflare: Workers 무료 요청 수 (영어)','https://developers.cloudflare.com/workers/platform/pricing/'],
+   ['Cloudflare: 방마다 Durable Object를 두는 방법 (영어)','https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/'],
+   ['OWASP: WebSocket 연결을 받기 전에 확인할 것 (영어)','https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html']
+  ],
+  next:['cloudflareworkers','durableobjects','express']
+ },
+ fastapi:{
+  lead:'Python 함수를 웹 주소에 연결해 주는 서버 도구입니다. 서버를 켜면 브라우저에서 예시 답안을 보내 볼 수 있는 시험 화면이 /docs에 함께 열립니다.',
+  fit:'정보나 수학 시간에 만든 Python 채점 함수를 웹 게임에서 부르고 싶을 때 맞습니다. 채점 규칙을 고친 뒤 게임 화면이 없어도 /docs에서 결과를 바로 확인합니다.',
+  risk:'게임이 전부 JavaScript이고 점수 조회 주소만 필요하면 언어를 하나 더 배우게 됩니다. 그때는 Hono나 Express를 봅니다. 문제를 편집하는 관리 화면이 필요하면 Django가 맞습니다.',
+  essay:[
+   ['시험 화면에서 되는 것과 게임에서 되는 것은 다릅니다','/docs는 FastAPI와 같은 주소에서 열립니다. 게임이 다른 주소에 있으면 브라우저는 답안을 보내기 전에 **받아 줄지 먼저 묻습니다**. 이 요청을 허용하지 않으면 /docs에서는 채점되고 게임에서만 막힙니다. 두 곳 모두에서 답안을 보내 본 뒤 완성으로 봅니다.'],
+   ['숫자처럼 생긴 글자를 숫자로 받을지 정합니다','FastAPI는 보낸 값을 정해 둔 모양과 맞춰 봅니다. 기본 정수 검사는 글자 "3"을 숫자 3으로 바꿔 받을 수 있습니다. 자료형을 가르치는 수업이거나 입력 실수를 잡아야 한다면 **StrictInt**를 씁니다. 그러면 "3"과 true는 거절되고 3만 통과합니다.'],
+   ['점수를 서버 폴더에만 두면 다음 시간에 없을 수 있습니다','Render 무료 서버에서는 파일로 저장한 SQLite 기록이 다시 배포하거나 서버가 잠들 때 사라집니다. 한 시간짜리 연습이면 괜찮지만, 다음 시간에 이어서 볼 점수는 **외부 데이터베이스**에 둡니다. 잠든 서버가 깨어나는 데는 약 1분이 걸리므로 수업 전에 교사가 먼저 열어 둡니다.']
+  ],
+  prompt:'FastAPI로 POST /grade를 만들어 주십시오. 답안 answer는 Pydantic의 StrictInt로 받고, 글자·참거짓·빠진 값은 422로 거절합니다. 파일을 읽는 채점 함수는 일반 def로 작성합니다. 게임 화면의 주소에서 오는 POST만 허용하고, 정답 원문은 응답에 넣지 마십시오. 숫자 3은 채점되고 "3"은 거절되는지, 허용하지 않은 주소에서는 응답을 읽지 못하는지 확인해 주십시오.',
+  refs:[
+   ['FastAPI: 첫 주소 만들기와 시험 화면 (영어)','https://fastapi.tiangolo.com/tutorial/first-steps/'],
+   ['FastAPI: 다른 주소의 화면에 응답 허용하기 (영어)','https://fastapi.tiangolo.com/tutorial/cors/'],
+   ['FastAPI: def와 async def를 고르는 기준 (영어)','https://fastapi.tiangolo.com/async/'],
+   ['FastAPI: WebSocket 연결 목록과 종료 처리 (영어)','https://fastapi.tiangolo.com/advanced/websockets/'],
+   ['Pydantic: 자료형을 바꾸지 않고 검사하기 (영어)','https://docs.pydantic.dev/latest/concepts/strict_mode/'],
+   ['FastAPI: 0.168.4에 필요한 Python 판 (영어)','https://github.com/fastapi/fastapi/blob/0.168.4/pyproject.toml'],
+   ['Render: 무료 서버의 휴면과 파일 보관 (영어)','https://render.com/docs/free']
+  ],
+  next:['django','hono','render']
+ },
+ express:{
+  lead:'Node.js에서 주소마다 실행할 함수를 등록하는 서버 도구입니다. 지금 설치되는 5판은 예전 예제와 주소 적는 법이 달라 시작부터 오류가 날 수 있습니다.',
+  fit:'이미 Node.js로 도는 수업용 앱에 점수 제출과 순위 조회를 파일 하나로 더할 때 맞습니다. 게임 화면과 점수 주소를 한 서버에서 함께 내보내는 구성도 만들 수 있습니다.',
+  risk:'Cloudflare Workers에 올릴 계획이면 Workers 예제가 있는 Hono를 봅니다. 새로 고침한 학생이 같은 방의 자기 자리로 돌아와야 하는 게임이면 Colyseus가 그 절차를 갖추고 있습니다.',
+  essay:[
+   ['예전 예제가 멈추는 곳은 정해져 있습니다','5판에서는 모든 주소를 받는 별표에 이름을 붙여야 합니다. /*라고 적은 옛 코드는 서버를 켜는 순간 오류가 납니다. 본문을 읽는 설정이 없으면 req.body는 빈 객체가 아니라 undefined입니다. AI에게 고쳐 달라고 할 때 **Express 5 기준**이라고 적으면 두 곳을 먼저 확인하게 할 수 있습니다.'],
+   ['순서대로 지나가므로 어디에 두는지가 규칙입니다','Express는 등록한 순서대로 요청을 넘깁니다. 본문을 읽는 설정, 점수 주소, 없는 주소의 404, 게임 화면, 오류 처리기 순서로 둡니다. 게임 화면을 앞에 두면 **없는 점수 주소도 게임 화면으로 응답**해 원인을 찾기 어려워집니다. 오류 처리기는 맨 뒤에 두고 매개변수 네 개를 모두 적어야 오류 처리기로 인식됩니다.'],
+   ['서버가 받은 점수는 학생이 적어 보낸 값입니다','게임이 80점을 보냈다고 해서 80점을 얻은 것은 아닙니다. 주소를 아는 학생은 원하는 숫자를 직접 보낼 수 있습니다. 숫자의 종류와 범위를 확인하고, 순위에 쓰는 점수는 **서버가 답안을 받아 다시 채점**합니다.']
+  ],
+  prompt:'Express 5로 내 컴퓨터에서 시험할 서버를 만들어 주십시오. express.json()을 먼저 등록하고 POST /api/scores는 0부터 1000까지의 정수만 받습니다. 빠진 값, 글자, 범위를 벗어난 값은 400으로 돌려줍니다. 없는 /api 주소는 404로 끝내고, 그 밖의 주소에만 게임 화면을 보냅니다. 마지막에 오류 처리기를 두고 학생에게 내부 오류 내용이 보이지 않게 해 주십시오. 음수와 1001, 깨진 JSON을 보낸 결과도 알려 주십시오.',
+  refs:[
+   ['Express: 5판으로 옮길 때 바뀌는 점 (영어)','https://expressjs.com/en/guide/migrating-5.html'],
+   ['Express: 오류 처리기 작성법 (영어)','https://expressjs.com/en/guide/error-handling.html'],
+   ['Express: 요청 본문 읽기 (영어)','https://expressjs.com/en/5x/api/request'],
+   ['Express: 첫 서버 예제 (영어)','https://expressjs.com/en/starter/hello-world.html'],
+   ['Express: 5.3.0 릴리스 (영어)','https://github.com/expressjs/express/releases/tag/v5.3.0'],
+   ['Render: 무료 서버의 실행 시간 (영어)','https://render.com/docs/free']
+  ],
+  next:['hono','fastify','nestjs']
+ },
+ fastify:{
+  lead:'주소마다 받을 값의 모양을 적어 두면 틀린 요청을 먼저 걸러 주는 Node.js 서버 도구입니다. 여러 미니 게임의 점수를 한 서버에서 받을 때 규칙을 한곳에 모을 수 있습니다.',
+  fit:'게임마다 점수와 판 번호를 다르게 보내 오류가 잦다면 맞습니다. 필요한 값과 범위를 적어 두면 빠지거나 벗어난 요청에 400을 돌려줍니다.',
+  risk:'점수 주소가 한두 개면 Express로 충분합니다. Cloudflare Workers에 올릴 계획이면 Hono의 시작 예제를 봅니다.',
+  essay:[
+   ['걸러 주는 것은 모양이지 정당한 점수가 아닙니다','점수를 0부터 1000 사이의 정수로 정하면 -1과 글자는 막힙니다. 하지만 실제로는 100점을 얻은 학생이 1000을 보내도 모양은 맞습니다. 순위에 쓰는 점수는 **판 기록을 받아 서버에서 다시 계산**합니다. 나가는 응답은 적어 둔 모양에 맞춰 글자로 바꿀 뿐 검사하지 않으므로, 정답 칸이 섞이지 않았는지는 직접 확인합니다.'],
+   ['글자로 온 숫자를 받을지 정합니다','처음 설정에서는 글자 "100"을 숫자 100으로 바꿔 통과시킵니다. 둘을 구분해야 하면 검사 설정에서 **coerceTypes를 false**로 둡니다. 바꾼 뒤에는 100, "100", 값이 빠진 요청을 하나씩 보내 결과가 갈리는지 봅니다.']
+  ],
+  prompt:'Fastify 5로 POST /scores를 만들어 주십시오. JSON만 받고 다른 형식은 415로 거절합니다. score는 0부터 1000까지의 정수, roundId는 빈칸이 아닌 글자로 정하고 둘 다 꼭 있어야 합니다. coerceTypes를 false로 두어 글자로 온 숫자는 400으로 돌려주십시오. 응답에는 공개해도 되는 값만 넣고, 100과 "100", -1, 빠진 값을 보낸 결과를 각각 알려 주십시오.',
+  refs:[
+   ['Fastify: 요청 검사와 응답 변환 (영어)','https://fastify.dev/docs/latest/Reference/Validation-and-Serialization/'],
+   ['Fastify: 판별 지원 기간 (영어)','https://fastify.dev/docs/latest/Reference/LTS/'],
+   ['Fastify: 5.12.10 릴리스 (영어)','https://github.com/fastify/fastify/releases/tag/v5.12.10'],
+   ['fastify-websocket: 메시지 받기를 먼저 등록하기 (영어)','https://github.com/fastify/fastify-websocket/blob/master/README.md'],
+   ['Fastify: 첫 서버와 접속 주소 (영어)','https://fastify.dev/docs/latest/Guides/Getting-Started/']
+  ],
+  next:['express','hono','fastapi']
+ },
+ nestjs:{
+  lead:'TypeScript 서버를 기능별 묶음으로 나눠 짜게 해 주는 도구입니다. 처음부터 파일이 여러 개로 나뉘므로 주소 한두 개짜리 서버에는 준비가 더 깁니다.',
+  fit:'출제와 학급 관리처럼 서로 다른 기능을 두 명 이상이 나눠 고칠 때 맞습니다. 기능마다 주소를 받는 파일과 실제 일을 하는 파일이 따로 있어 고칠 곳을 찾기 쉽습니다.',
+  risk:'교사 한 명이 점수 주소 하나를 더하는 일이라면 Express가 짧습니다. Workers에 올릴 계획이면 Hono를 봅니다.',
+  essay:[
+   ['규칙을 적은 것과 검사하는 것은 다른 단계입니다','점수는 0부터 100까지라고 적어도 검사하는 단계를 켜지 않으면 음수가 그대로 들어옵니다. Nest 12에서는 값의 모양을 적은 뒤 **StandardSchemaValidationPipe**를 등록해야 실제로 막습니다. AI가 만든 코드에서 이 이름을 찾아보고, 음수를 보내 400이 돌아오는지 확인합니다.'],
+   ['읽을 수 있는 사람과 쓸 수 있는 사람을 따로 시험합니다','학생은 자기 반 점수를 볼 수 있지만 고칠 수는 없어야 합니다. 로그인하지 않은 요청은 401, 로그인했지만 권한이 없으면 403으로 나눠 돌려주게 합니다. **거절된 뒤에도 저장된 점수가 그대로인지** 함께 봅니다.']
+  ],
+  prompt:'Nest 12 프로젝트를 --no-observe로 만들고 점수 모듈에 조회와 저장을 나눠 주십시오. 로그인한 사용자가 자기 반에만 접근하고, 저장은 담당 교사만 할 수 있습니다. 점수는 0부터 100까지의 정수로 정하고 StandardSchemaValidationPipe를 등록해 실제로 검사하게 합니다. 학생의 저장, 다른 반 교사의 저장, 로그인하지 않은 요청, 음수 점수를 각각 보내 403, 403, 401, 400이 나오는지 알려 주십시오.',
+  refs:[
+   ['NestJS: 12.7.4 릴리스 (영어)','https://github.com/nestjs/nest/releases/tag/v12.7.4'],
+   ['NestJS: 12판의 입력 검사 방식 (영어)','https://github.com/nestjs/nest/releases/tag/v12.0.0'],
+   ['NestJS: 설치 조건과 첫 프로젝트 (영어)','https://docs.nestjs.com/first-steps'],
+   ['NestJS: 기능별 모듈 (영어)','https://docs.nestjs.com/modules'],
+   ['NestJS: 실시간 연결을 받는 게이트웨이 (영어)','https://docs.nestjs.com/websockets/gateways']
+  ],
+  next:['express','fastify','hono']
+ },
+ django:{
+  lead:'Python으로 데이터의 모양을 정하면 등록하고 고치는 관리자 화면까지 만들어 주는 웹 도구입니다. 교사가 문제를 직접 넣고 공개 여부를 정하는 문제은행에 맞습니다.',
+  fit:'교사 여럿이 문제를 등록하고, 검토가 끝난 것만 학생에게 보이게 하고 싶을 때 고릅니다. 편집 화면을 따로 만들지 않고 권한부터 나눌 수 있습니다.',
+  risk:'이미 만든 Python 함수의 채점 결과 하나만 웹에서 부르면 된다면 준비할 파일이 많습니다. 그때는 FastAPI를 봅니다. 새로 고침한 학생이 게임 방의 자기 자리로 돌아와야 하면 Colyseus를 비교합니다.',
+  howto:{
+   steps:[
+    ['가상 환경에 5.2판을 설치합니다','Python 3.10 이상인지 확인한 뒤 python -m pip install "Django>=5.2,<5.3"을 실행합니다. 5.2는 **2028년 4월까지** 보안 수정을 받는 장기 지원판입니다.'],
+    ['문제은행 프로젝트와 앱을 만듭니다','django-admin startproject quizbank로 만들고 그 폴더에서 python manage.py startapp questions를 실행합니다. INSTALLED_APPS에 questions를 더합니다.'],
+    ['문제에 공개 여부를 넣습니다','Question에 본문과 정답, is_published를 둡니다. is_published는 처음에 **꺼진 상태**로 정해 검토 전 문제가 새어 나가지 않게 합니다.'],
+    ['관리자 화면과 학생 화면을 나눕니다','makemigrations와 migrate를 차례로 실행하고 Question을 관리자에 등록합니다. 학생 화면은 목록과 상세 주소 모두에서 공개된 문제만 찾게 합니다.']
+   ],
+   done:'관리자에서 등록한 비공개 문제가 학생 목록에 없고, 그 문제의 주소를 직접 열어도 404가 나옵니다.',
+   traps:[
+    ['DEBUG를 끄고 배포했더니 모든 주소가 400으로 뜹니다','허용할 주소 목록에 실제 배포 주소가 없습니다.'],
+    ['무료 서버를 다시 켜니 새로 등록한 문제만 사라졌습니다','문제를 서버 안의 SQLite 파일에 저장했습니다.'],
+    ['같은 방인데 어떤 학생에게만 새 문제가 오지 않습니다','서버 프로세스마다 따로 가진 메모리로 소식을 전하고 있습니다.']
+   ]
+  },
+  essay:[
+   ['관리자 화면은 교사용이고 학생용이 아닙니다','Django 문서는 관리자 화면을 조직 안에서 믿는 사람이 쓰는 도구로 설명합니다. 학생에게는 문제를 푸는 화면을 따로 만듭니다. 관리자에 들어가려면 is_active와 is_staff가 모두 켜져 있어야 하므로 학생 계정에는 **is_staff를 주지 않습니다**. 교사에게도 문제를 추가하는 권한과 지우는 권한을 따로 정할 수 있습니다.'],
+   ['목록에서 숨기는 것만으로는 막히지 않습니다','문제 주소가 /questions/12라면 학생은 숫자를 13으로 바꿔 볼 수 있습니다. 목록에서 뺐더라도 상세 화면이 공개 여부를 확인하지 않으면 그대로 열립니다. 목록과 상세에 **같은 조건**을 걸고, 응답에는 정답 칸을 아예 넣지 않습니다. 맞았는지는 서버가 비교해 결과만 알려 줍니다.'],
+   ['무료로 올릴 때는 만료일부터 달력에 적습니다','PythonAnywhere 무료 계정은 웹앱 하나를 한 달 동안 열어 줍니다. 학기 중에 쓰려면 다음 수업 전에 만료일을 확인합니다. Render 무료 Postgres는 만든 날부터 **30일 뒤에 만료**됩니다. 4주 수업이면 28일이라 남는 날이 이틀뿐이므로, 끝나기 전에 문제를 내보내 둡니다.'],
+   ['새 판이 나와도 5.2에 머물 수 있습니다','지금 새 판은 6.1.4입니다. 오래 운영할 문제은행이라면 장기 지원판인 5.2를 쓰고 같은 계열의 수정판만 올립니다. 학교 PC에 Python 3.14가 깔려 있으면 **5.2.8 이상**이어야 하므로 예전 실습 파일의 판 번호를 봅니다.']
+  ],
+  prompt:'Django 5.2로 교사용 문제은행과 학생 풀이 화면을 나눠 만들어 주십시오. 교사에게는 문제를 보고 추가하고 고치는 권한만 주고 삭제는 막습니다. 문제는 처음에 비공개이며, 학생은 목록과 상세 주소 모두에서 공개된 문제만 볼 수 있습니다. 정답은 서버에서만 비교하고 응답에 넣지 마십시오. 비공개 문제의 주소를 학생 계정으로 열면 404인지, 페이지 소스에 정답이 없는지 확인해 주십시오.',
+  refs:[
+   ['Django: 지원 기간과 최신 판 (영어)','https://www.djangoproject.com/download/'],
+   ['Django: 관리자 화면의 용도와 접근 조건 (영어)','https://docs.djangoproject.com/en/5.2/ref/contrib/admin/'],
+   ['Django: 사용자와 권한 (영어)','https://docs.djangoproject.com/en/5.2/topics/auth/default/'],
+   ['Django: 배포 전 점검표 (영어)','https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/'],
+   ['Django: 첫 앱에서 상세 화면과 404 만들기 (영어)','https://docs.djangoproject.com/en/5.2/intro/tutorial03/'],
+   ['Channels: 여러 프로세스에 소식 전하기 (영어)','https://channels.readthedocs.io/en/latest/topics/channel_layers.html'],
+   ['PythonAnywhere: 무료 계정에 들어 있는 것 (영어)','https://help.pythonanywhere.com/pages/FreeAccountsFeatures/'],
+   ['Render: 무료 서버와 무료 Postgres의 만료 (영어)','https://render.com/docs/free']
+  ],
+  next:['fastapi','htmx','supabase']
+ },
+ colyseus:{
+  lead:'게임 방을 만들고 서버의 점수와 차례가 바뀔 때마다 참가자 화면에 알려 주는 서버 도구입니다. 연결이 끊긴 학생의 자리를 정한 시간만큼 남겨 둘 수 있습니다.',
+  fit:'차례를 주고받는 퀴즈나 보드게임에서 새로 고침한 학생이 같은 점수로 돌아와야 할 때 맞습니다. 방 입장, 상태 전달, 자리 예약이 한 도구에 들어 있습니다.',
+  risk:'서버를 계속 켜 두어야 합니다. 조용한 시간에 실행 요금을 줄이려면 Durable Objects를 보고, 순위표와 대회 일정까지 한곳에서 관리하려면 Nakama를 비교합니다.',
+  essay:[
+   ['잠깐 끊긴 것과 새로 고침은 다르게 처리합니다','와이파이가 잠깐 끊기면 같은 화면이 자동으로 다시 연결을 시도합니다. 새로 고침은 화면에 있던 정보가 모두 사라지므로 **토큰을 저장해 두었다가** 직접 돌아와야 합니다. 두 경우 모두 서버가 자리를 남겨 두지 않으면 새 참가자로 들어갑니다. 공용 기기에서는 수업이 끝나면 저장한 토큰을 지웁니다.'],
+   ['화면에 보낼 값만 상태에 적습니다','서버의 모든 값이 학생에게 가지는 않습니다. 자료형을 붙여 선언한 값만 전달되고, 보통 변수로 둔 정답은 서버에 남습니다. 다만 직접 보내는 메시지에 정답을 넣으면 개발자 도구에서 보입니다. 학생마다 칸을 따로 선언하기보다 **학생 목록 하나**에 모읍니다. 한 묶음에 선언할 수 있는 칸은 63개라, 점수와 순번을 30명분 따로 만들면 60개를 씁니다.'],
+   ['어디에서 켤지 먼저 정합니다','직접 서버를 두면 Colyseus 자체의 사용료는 없습니다. 관리형인 Colyseus Cloud는 한 지역에 **월 15달러**부터이고 미리 냅니다. Render 무료 서버에 올릴 수도 있지만 15분 동안 들어오는 메시지가 없으면 잠듭니다. 방의 점수는 서버 메모리에 있으므로 다음 시간에 쓸 기록은 방이 끝나기 전에 데이터베이스로 옮깁니다.']
+  ],
+  prompt:'Colyseus 0.18로 최대 30명이 들어오는 퀴즈 방을 만들어 주십시오. 참가자는 client.sessionId로 구분하고, 끊긴 자리는 60초 동안 남겨 둡니다. 입장할 때마다 새 토큰을 저장하고 새로 고침하면 그 토큰으로 먼저 돌아오게 합니다. 정답은 서버에만 두고 상태와 메시지에 넣지 마십시오. 60초 안에 두 번 새로 고침해도 인원과 점수가 그대로인지, 다음 점수 변경이 한 번만 보이는지 확인해 주십시오.',
+  refs:[
+   ['Colyseus: 0.18에서 바뀐 점 (영어)','https://github.com/colyseus/colyseus/releases/tag/0.18'],
+   ['Colyseus: 끊긴 자리 남기기와 돌아오기 (영어)','https://docs.colyseus.io/room/reconnection'],
+   ['Colyseus: 학생에게 전달할 상태 선언하기 (영어)','https://docs.colyseus.io/state/schema'],
+   ['Colyseus: 방의 시작과 끝, 연결 종료 코드 (영어)','https://docs.colyseus.io/room/lifecycle'],
+   ['Colyseus: 첫 서버 만들기 (영어)','https://docs.colyseus.io/getting-started/server'],
+   ['Colyseus: Cloud 요금 (영어)','https://colyseus.io/pricing/'],
+   ['Render: 무료 서버가 잠드는 조건 (영어)','https://render.com/docs/free']
+  ],
+  next:['durableobjects','nakama','sync']
+ },
+ nakama:{
+  lead:'게임 계정, 순위표, 대회 일정, 상대 찾기를 한 서버에 모아 둔 게임용 백엔드입니다. 직접 켜려면 데이터베이스까지 함께 관리해야 합니다.',
+  fit:'여러 게임이 순위표와 대회 기능을 함께 쓰고, 서버를 맡을 사람이 있을 때 고릅니다. 승패는 학생 화면이 아니라 서버에서 정하게 만들 수 있습니다.',
+  risk:'한 시간짜리 퀴즈 방 하나가 목적이면 준비가 더 오래 걸립니다. 데이터베이스 없이 시작하려면 Colyseus를, 무료 제공량 안에서 시험하려면 Durable Objects를 봅니다.',
+  essay:[
+   ['학생이 모두 나가도 방과 요금은 남을 수 있습니다','서버가 판정하는 방은 처음 설정에서 비어 있는 시간에 **제한이 없습니다**. match.max_empty_sec를 정하거나 방 코드에 끝나는 조건을 넣어야 빈 방이 사라집니다. 관리형인 Heroic Cloud도 접속자가 없는 날까지 하루 단위로 비용을 셉니다. 방학에 쓰지 않을 배포는 미리 내립니다.'],
+   ['학교 컴퓨터에서 켤 때는 관리 화면부터 막습니다','Docker 예제를 그대로 실행하면 개발자 콘솔과 데이터베이스 포트까지 열릴 수 있습니다. 연습할 때는 게임 주소와 콘솔을 **내 컴퓨터에서만** 열리게 합니다. 밖에 공개하기 전에는 관리자 비밀번호와 서버 키의 처음 값을 모두 바꿉니다.']
+  ],
+  prompt:'Nakama의 TypeScript 서버 방으로 차례를 주고받는 카드 게임을 설계해 주십시오. 손에 든 카드는 사용자별로, 접속 목록은 연결별로 따로 보관합니다. 나갔다 돌아온 학생에게만 자기 카드를 다시 보내고, 상대의 카드는 어떤 메시지에도 넣지 마십시오. 방이 120초 동안 계속 비어 있으면 끝내고, 그 전에 누가 들어오면 시간을 처음부터 다시 셉니다. 70초 뒤 재입장하고 다시 60초를 비워도 방이 남는지 확인해 주십시오.',
+  refs:[
+   ['Heroic Labs: Nakama에 들어 있는 기능 (영어)','https://heroiclabs.com/docs/nakama/getting-started/architecture/'],
+   ['Heroic Labs: 서버가 판정하는 방 만들기 (영어)','https://heroiclabs.com/docs/nakama/concepts/multiplayer/authoritative/'],
+   ['Heroic Labs: 서버 설정과 바꿔야 할 처음 값 (영어)','https://heroiclabs.com/docs/nakama/getting-started/configuration/'],
+   ['Heroic Labs: Docker로 설치하기 (영어)','https://heroiclabs.com/docs/nakama/getting-started/install/docker/'],
+   ['Heroic Labs: Heroic Cloud의 비용 계산 (영어)','https://heroiclabs.com/docs/heroic-cloud/concepts/organizations/billing-support/']
+  ],
+  next:['colyseus','durableobjects','baas']
+ },
+ durableobjects:{
+  lead:'게임 방마다 작은 서버와 저장 공간을 하나씩 만들어 같은 방의 요청을 한곳에서 처리하는 Cloudflare 기능입니다. 조용한 방은 연결을 끊지 않고 쉬게 할 수 있습니다.',
+  fit:'모둠별로 차례와 점수를 따로 관리하고 다른 모둠과 섞이지 않아야 할 때 맞습니다. 입력이 드문 퀴즈라면 학생을 연결해 둔 채 실행 시간을 아낄 수 있습니다.',
+  risk:'여러 방의 기록을 한꺼번에 조회하는 일이 중심이면 Supabase 같은 공용 데이터베이스가 낫습니다. 새로 고침한 학생의 자리 예약까지 갖춘 도구를 찾으면 Colyseus를 봅니다.',
+  howto:{
+   steps:[
+    ['저장 공간이 있는 방을 만듭니다','npm create cloudflare@latest에서 Worker와 Durable Objects가 함께 있는 예제를 고르고 배포는 No로 둡니다. 무료 요금제에서는 저장 방식이 **SQLite**인 방만 쓸 수 있습니다.'],
+    ['같은 방의 학생을 한곳으로 보냅니다','학생이 처음 닿는 곳은 Worker입니다. Worker가 로그인과 방 권한을 확인한 뒤 반, 회차, 방 번호를 합친 이름으로 방을 찾아 요청을 넘깁니다.'],
+    ['쉬어도 되는 방식으로 연결을 받습니다','방에서는 ctx.acceptWebSocket으로 연결을 받습니다. 표준 방식으로 받으면 학생이 가만히 있어도 방이 **쉬지 못합니다**.'],
+    ['점수는 정해지는 순간 저장합니다','점수와 문제 번호를 SQLite에 적고, 학생이 누구인지는 연결마다 붙이는 작은 메모에 둡니다. 방이 깨어나면 두 곳에서 읽어 되살립니다.']
+   ],
+   done:'한동안 아무것도 누르지 않다가 답을 보내도 점수와 차례가 이어지고, 다른 방의 창에는 메시지가 오지 않습니다.',
+   traps:[
+    ['잠시 조용하던 방에서 답을 보내니 점수가 0부터 다시 시작합니다','방이 쉬는 동안 메모리에 있던 값이 사라졌습니다.'],
+    ['아무도 답하지 않는데 실행 시간 사용량이 계속 늘어납니다','방이 쉬지 못하게 붙잡는 코드가 있습니다.'],
+    ['여러 반이 동시에 들어오면 overloaded 오류가 찍힙니다','서로 다른 방의 요청이 한곳에 몰렸습니다.']
+   ]
+  },
+  essay:[
+   ['방 하나가 한 가지를 정하게 나눕니다','같은 차례와 점수를 함께 보는 학생들을 한 방으로 묶습니다. 학교 전체를 방 하나에 넣으면 모든 입력이 한 줄로 몰립니다. 방 하나가 받는 양은 **초당 1,000건** 안팎을 기준으로 봅니다. 30명이 초당 60번씩 위치를 보내면 1,800건이라 넘습니다. 움직임은 100밀리초 단위로 묶고, 꼭 모든 위치를 보내야 하는지도 따져 봅니다.'],
+   ['확인하고 기록하는 사이에 끼어들 수 있습니다','방은 한 번에 한 가지 일을 하지만, 외부 서버의 답을 기다리는 동안에는 다른 요청을 받습니다. 한 자리 남은 방에 두 명이 동시에 들어오려 할 때 자리를 확인하고 외부를 다녀온 뒤 기록하면 둘 다 통과합니다. 외부 확인을 먼저 끝내고 **빈자리를 다시 센 뒤 바로 기록**합니다.'],
+   ['시간 제한은 반복 타이머 대신 알람으로 겁니다','1초마다 남은 시간을 줄이는 타이머를 두면 방이 쉬지 못합니다. 끝나는 시각을 저장하고 **알람**을 하나 걸면 그 시각에 방이 깨어나 마감을 처리합니다. 알람은 같은 마감을 두 번 실행할 수 있으므로, 이미 끝난 문제인지 확인하고 점수를 반영합니다.'],
+   ['저장 위치와 지출 한도를 믿기 전에 확인합니다','방을 만들 지역을 부탁할 수는 있지만 **보장은 아닙니다**. 자료를 국내에만 두어야 하는 조건이 있으면 이 설정만으로 충족했다고 보지 않습니다. 유료 요금제에서 지출 제한을 걸어도 이미 열린 연결의 메시지는 막히지 않습니다.']
+  ],
+  prompt:'Workers Free에서 30명이 참여하는 퀴즈 방을 만들어 주십시오. 새 방은 SQLite 저장소로 선언합니다. Worker가 로그인과 방 권한을 확인한 뒤 반, 회차, 방 번호로 만든 이름의 방에 요청을 넘깁니다. 연결은 this.ctx.acceptWebSocket으로 받고 점수와 문제 번호, 마감 시각은 저장소에 적습니다. 마감에는 setAlarm을 쓰고 두 번 실행돼도 점수가 한 번만 바뀌게 합니다. 방이 쉬었다 깨어난 뒤와 연결이 끊긴 뒤에도 두 창의 점수가 같은지 시험해 주십시오.',
+  refs:[
+   ['Cloudflare: Durable Objects 요금과 무료 한도 (영어)','https://developers.cloudflare.com/durable-objects/platform/pricing/'],
+   ['Cloudflare: 방 하나의 처리량과 저장 한도 (영어)','https://developers.cloudflare.com/durable-objects/platform/limits/'],
+   ['Cloudflare: 연결을 유지한 채 쉬는 방법 (영어)','https://developers.cloudflare.com/durable-objects/best-practices/websockets/'],
+   ['Cloudflare: 방을 나누는 기준과 동시 요청 (영어)','https://developers.cloudflare.com/durable-objects/best-practices/rules-of-durable-objects/'],
+   ['Cloudflare: 방이 쉬고 깨어나는 조건 (영어)','https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/'],
+   ['Cloudflare: 첫 예제 만들기 (영어)','https://developers.cloudflare.com/durable-objects/get-started/'],
+   ['Cloudflare: 정한 시각에 방 깨우기 (영어)','https://developers.cloudflare.com/durable-objects/api/alarms/'],
+   ['Cloudflare: overloaded와 다시 시도 (영어)','https://developers.cloudflare.com/durable-objects/best-practices/error-handling/'],
+   ['Cloudflare: 지출 제한이 막지 못하는 것 (영어)','https://developers.cloudflare.com/durable-objects/platform/spend-management/']
+  ],
+  next:['cloudflareworkers','colyseus','sync']
  }
 }
 
@@ -301,7 +514,7 @@ export const extras = {
   panel:{
    title:'무료 한도를 한 반 30명으로 환산하면',
    rail:'무료 한도',
-   intro:'30명씩 여섯 반이 한 달에 20일 쓰는 경우로 계산했습니다.',
+   intro:'한 반은 30명이고 하루 여섯 반, 한 달 20일을 수업하는 학교로 계산했습니다.',
    cols:['항목','무료 한도','30명 수업에서는'],
    rows:[
     ['데이터베이스','프로젝트당 500 MB','한 명이 수업마다 2 KB 기록을 20번 남기면 한 달에 **144 MB**입니다.'],
@@ -367,6 +580,340 @@ export const extras = {
     verify:'수업 전날 앱을 열어 점수 하나를 저장하고 다시 불러옵니다.'
    }
   ]
+ },
+ hono:{
+  kind:'tool',
+  depth:'B',
+  quick:{pick:'Workers에 채점 주소 몇 개 더하기',avoid:'교사용 관리 화면이 먼저 필요할 때',device:'서버용 컴퓨터에 Node.js 22.12 이상'},
+  meta:{
+   checked:'2026-12-22',
+   version:{value:'5.0.5',released:'2026-12-22',src:'https://github.com/honojs/hono/releases/tag/v5.0.5'}
+  },
+  clinic:{
+   title:'요청에 빠지기 쉬운 조건',
+   mode:'request',
+   cases:[
+    {
+     label:'채점과 실시간 방',
+     bad:'Hono로 점수 API와 WebSocket을 같이 만들어서 Cloudflare Workers에 올려 주십시오.',
+     bugs:['모든 주소에 허용 규칙을 걸면 **실시간 연결**이 열리지 않을 수 있습니다.','입장 처리를 연결된 순간에만 두면 Workers에서는 실행되지 않습니다.'],
+     good:'허용 규칙은 /api/*에만 걸고 /ws는 연결 전에 따로 검사해 주십시오. 입장은 브라우저가 보낸 join 메시지에서 처리하고, 같은 학생의 중복 입장과 중복 제출은 한 번만 반영합니다.',
+     verify:['두 창의 점수가 같고, 다시 들어와도 인원이 그대로인지 봅니다.','다른 방에 점수가 섞이지 않는지 봅니다.'],
+     whyTitle:'Workers에는 연결된 순간을 알리는 신호가 없습니다',
+     whyBody:'Hono의 WebSocket 도우미는 Workers에서 **onOpen을 지원하지 않습니다**. 내 컴퓨터에서는 보이던 첫 점수가 배포한 뒤에만 사라지면 이 차이부터 확인합니다.'
+    },
+    {
+     label:'하루 요청 수',
+     bad:'점수판이 바로바로 바뀌게 계속 새로 불러와 주십시오.',
+     bugs:['가만히 있는 학생의 화면도 요청을 보내 **하루 무료 한도**를 씁니다.'],
+     good:'점수를 제출한 직후와 학생이 순위 버튼을 눌렀을 때만 순위를 불러와 주십시오. 한 학생이 한 시간에 보내는 요청 수도 세어 주십시오.',
+     verify:['개발자 도구의 Network에서 5분 동안 늘어난 요청 수를 셉니다.'],
+     whyTitle:'학생 한 명의 행동으로 계산해 봅니다',
+     whyBody:'한 학생이 20번 제출하고 5번 순위를 보는 경우입니다. 한 반 30명이면 750건, 여섯 반이면 4,500건으로 Workers 무료 한도 하루 100,000건의 **4.5%**입니다.'
+    }
+   ]
+  },
+  traps:[
+   {
+    symptom:'WebSocket이 열리지 않고 서버 기록에 헤더를 바꿀 수 없다는 오류가 남습니다',
+    cause:'다른 주소의 접근을 허용하는 cors 설정이 **WebSocket 응답의 헤더**까지 고치려고 했습니다.',
+    fix:'cors는 /api/*에만 적용하고 /ws에서는 연결을 받기 전에 접속한 주소와 방 권한을 직접 검사합니다.',
+    verify:'게임 화면에서는 메시지가 오가고, 로그인하지 않은 창에서는 연결이 거절되는지 봅니다.'
+   },
+   {
+    symptom:'방에 들어왔는데 첫 점수가 비어 있고 다음 메시지부터 보입니다',
+    cause:'첫 점수를 보내는 코드가 Workers에서 실행되지 않는 **onOpen**에만 있습니다.',
+    fix:'브라우저가 접속 직후 join을 보내고, 서버는 onMessage에서 권한을 확인한 뒤 현재 점수를 돌려줍니다.',
+    verify:'첫 입장과 새로 고침 뒤에 모두 점수가 보이고 참가자 수가 늘지 않는지 봅니다.'
+   },
+   {
+    symptom:'어제 되던 게임 화면이 서버를 다른 폴더에서 켜니 404로 뜹니다',
+    cause:'serveStatic에 적은 상대 경로는 코드 파일이 아니라 **서버를 켠 폴더**를 기준으로 합니다.',
+    fix:'실행 파일의 위치에서 공개 폴더까지의 절대 경로를 계산해 넣습니다.',
+    verify:'프로젝트 폴더와 그 위 폴더에서 각각 서버를 켜 같은 화면이 열리는지 봅니다.'
+   }
+  ]
+ },
+ fastapi:{
+  kind:'tool',
+  depth:'B',
+  quick:{pick:'수업에서 만든 Python 채점 함수 연결',avoid:'게임 전체가 JavaScript일 때',device:'서버용 컴퓨터에 Python 3.11 이상'},
+  meta:{
+   checked:'2026-12-22',
+   version:{
+    value:'0.168.4',
+    released:'2026-12-21',
+    src:'https://github.com/fastapi/fastapi/blob/0.168.4/pyproject.toml'
+   }
+  },
+  panel:{
+   title:'채점 함수가 하는 일에 맞춰 선언합니다',
+   intro:'같은 채점이라도 무엇을 기다리는지에 따라 함수 앞에 붙일 말이 달라집니다.',
+   cols:['하는 일','선언','이유'],
+   rows:[
+    ['바로 비교','def 또는 async def','답과 정답을 비교하고 끝나므로 차이가 거의 드러나지 않습니다.'],
+    ['파일 읽기','**def**','별도 스레드에서 실행돼 파일을 읽는 동안에도 다른 학생의 요청을 받습니다.'],
+    ['외부 AI 기다리기','**async def**와 await','비동기를 지원하는 도구를 쓸 때만 기다리는 동안 다른 요청을 처리합니다.'],
+    ['긴 통계 계산','별도 작업으로 분리','계산이 끝날 때까지 응답을 붙잡지 않게 하고 완료 여부를 따로 알립니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'/docs에서는 채점되는데 게임에서 보내면 Network에 OPTIONS 400이 뜹니다',
+    cause:'게임 주소나 **POST가 허용 목록에 없습니다**. 허용 요청 방식을 적지 않으면 GET만 받습니다.',
+    fix:'게임의 주소를 https부터 포트까지 정확히 적고 POST와 Content-Type을 허용합니다.',
+    verify:'게임에서 OPTIONS가 200으로 바뀌고 채점 결과를 읽는지, 다른 주소에서는 막히는지 봅니다.'
+   },
+   {
+    symptom:'한 학생이 채점을 요청하면 다른 학생의 간단한 조회까지 멈춥니다',
+    cause:'**async def** 안에서 파일을 읽는 일반 함수를 바로 불러 서버 전체가 기다립니다.',
+    fix:'파일만 읽는 경로는 일반 def로 바꿉니다. 계산이 오래 걸리는 경우라면 시간을 따로 잽니다.',
+    verify:'채점하는 동안 다른 탭에서 짧은 조회를 보내 고치기 전과 후의 대기 시간을 비교합니다.'
+   },
+   {
+    symptom:'학생이 탭을 닫을 때마다 서버 기록에 WebSocketDisconnect가 쌓입니다',
+    cause:'연결이 끊겼다는 알림을 받아 **목록에서 지우는 코드**가 없습니다.',
+    fix:'WebSocketDisconnect를 받으면 그 연결만 목록에서 빼고 나머지 학생에게는 계속 보냅니다.',
+    verify:'창 세 개 가운데 하나를 닫고 남은 두 창이 계속 메시지를 주고받는지 봅니다.'
+   }
+  ]
+ },
+ express:{
+  kind:'tool',
+  depth:'B',
+  quick:{pick:'Node.js 앱에 점수 주소 두세 개 추가',avoid:'Workers 배포나 방 재접속이 필요할 때',device:'서버용 컴퓨터에 Node.js 18 이상'},
+  meta:{
+   checked:'2026-12-22',
+   version:{value:'5.3.0',released:'2026-10-09',src:'https://github.com/expressjs/express/releases/tag/v5.3.0'}
+  },
+  panel:{
+   title:'옛 예제에서 바꿔 적을 곳',
+   intro:'AI나 블로그의 코드가 4판 방식인지 왼쪽 표시로 찾습니다.',
+   cols:['찾을 코드','5판에서 생기는 일','바꿔 적기'],
+   rows:[
+    ['/*','서버를 켤 때 경로 오류가 납니다.','루트까지 받으려면 `/{*splat}`으로 적습니다.'],
+    ['req.body','본문을 읽지 않았으면 undefined에서 값을 꺼내려다 멈춥니다.','**express.json()**을 먼저 등록하고 값이 있는지 확인합니다.'],
+    ['?filter[반]=3','대괄호가 들어간 주소를 묶음 값으로 풀지 않습니다.','?class=3처럼 이름 하나에 값 하나로 보냅니다.'],
+    ['app.listen','포트가 이미 쓰이고 있다는 오류도 시작 함수로 들어옵니다.','함수의 첫 값에 **오류가 있는지** 보고 성공 문구를 띄웁니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'서버를 켜자마자 경로를 읽지 못했다는 오류가 뜨고 꺼집니다',
+    cause:'주소에 **이름 없는 별표**가 남아 있습니다. 5판은 여러 주소를 받는 별표에 이름을 요구합니다.',
+    fix:'점수 주소를 먼저 등록하고, 게임 화면은 맨 뒤에서 /{*splat}으로 받습니다.',
+    verify:'첫 화면과 /room/123에서 게임이 열리고, 없는 /api 주소는 게임 화면이 아니라 404를 돌려주는지 봅니다.'
+   },
+   {
+    symptom:'점수를 보냈는데 Cannot destructure나 undefined 오류가 납니다',
+    cause:'본문을 읽는 설정이 점수 주소보다 뒤에 있거나, 보낸 쪽에 **application/json** 표시가 없습니다.',
+    fix:'express.json()을 맨 앞으로 옮기고 게임에서는 Content-Type을 함께 보냅니다.',
+    verify:'정상 점수는 통과하고, 본문 없이 보내면 서버가 멈추지 않고 400을 돌려주는지 봅니다.'
+   },
+   {
+    symptom:'서버를 켰다는 문구가 나왔는데 접속하면 예전 화면이 보입니다',
+    cause:'먼저 켜 둔 서버가 **같은 포트**를 쓰고 있고, 새 서버는 시작하지 못했습니다.',
+    fix:'app.listen의 함수에서 오류를 확인해 EADDRINUSE가 뜨게 하고, 먼저 켠 서버를 끕니다.',
+    verify:'같은 서버를 두 번 켜 봅니다. 두 번째 창에 성공 문구 대신 오류가 나와야 합니다.'
+   }
+  ]
+ },
+ fastify:{
+  kind:'tool',
+  depth:'C',
+  scope:'여러 게임이나 여러 사람이 만든 화면이 같은 점수 서버로 값을 보낼 때 고릅니다.',
+  quick:{pick:'여러 게임의 점수를 같은 규칙으로 검사',avoid:'주소 한두 개만 필요할 때',device:'서버용 컴퓨터에 Node.js 필요'},
+  meta:{
+   checked:'2026-12-22',
+   version:{value:'5.12.10',released:'2026-12-18',src:'https://github.com/fastify/fastify/releases/tag/v5.12.10'}
+  },
+  traps:[
+   {
+    symptom:'내 컴퓨터에서는 열리는데 배포한 주소로는 접속되지 않습니다',
+    cause:'시작 예제는 **서버를 켠 컴퓨터 안에서만** 접속을 받습니다.',
+    fix:'컨테이너로 배포할 때만 host를 0.0.0.0으로 두고, 서비스가 정해 준 포트를 씁니다. 연습할 때는 처음 설정을 그대로 둡니다.',
+    verify:'배포한 주소에서 상태 확인 요청이 성공하는지 봅니다. 계속 막히면 포트 연결과 학교망을 나눠 확인합니다.'
+   },
+   {
+    symptom:'방에 들어가자마자 보낸 첫 메시지만 서버에 도착하지 않습니다',
+    cause:'로그인 확인을 기다리는 동안 **메시지를 받을 준비**가 되어 있지 않았습니다.',
+    fix:'로그인은 연결을 받기 전에 확인하고, 연결되면 다른 일을 기다리기 전에 메시지 받기부터 등록합니다.',
+    verify:'연결 직후 보낸 입장 메시지에 한 번 응답하는지, 로그인하지 않은 연결은 거절되는지 봅니다.'
+   }
+  ]
+ },
+ nestjs:{
+  kind:'tool',
+  depth:'C',
+  scope:'서버 기능이 셋 이상으로 늘고 고치는 사람도 여럿일 때 고릅니다.',
+  quick:{pick:'기능별로 나눠 여럿이 고칠 때',avoid:'점수 주소 하나만 더할 때',device:'Node.js 22.22.3·24.15 이상으로 생성'},
+  meta:{
+   checked:'2026-12-22',
+   version:{value:'12.7.4',released:'2026-12-21',src:'https://github.com/nestjs/nest/releases/tag/v12.7.4'}
+  },
+  traps:[
+   {
+    symptom:'로그인을 확인하기도 전에 보낸 메시지가 처리됩니다',
+    cause:'Nest는 연결 함수가 끝나기를 **기다리지 않고** 메시지를 처리합니다.',
+    fix:'Socket.IO를 쓴다면 연결을 받기 전 단계에서 로그인을 확인하고, 메시지마다 방 권한을 다시 봅니다.',
+    verify:'잘못된 로그인으로 연결하자마자 메시지를 보내 처리 함수가 한 번도 실행되지 않는지 확인합니다.'
+   },
+   {
+    symptom:'AI가 만든 프로젝트에 쓰지 않는 @nestjs/observe가 들어 있습니다',
+    cause:'질문 없이 만드는 방식에서는 이 도구가 **기본으로 포함**됩니다.',
+    fix:'연결할 계획이 없으면 만들 때 --no-observe를 붙입니다.',
+    verify:'package.json과 시작 코드에 @nestjs/observe가 없는지 봅니다.'
+   }
+  ]
+ },
+ django:{
+  kind:'tool',
+  depth:'B',
+  quick:{pick:'교사가 직접 문제를 넣는 문제은행',avoid:'채점 함수 하나만 웹에 연결할 때',device:'서버용 컴퓨터에 Python 3.10 이상'},
+  meta:{
+   checked:'2026-12-22',
+   version:{value:'5.2 LTS',src:'https://www.djangoproject.com/download/'}
+  },
+  trapsDetail:[
+   {
+    cause:'DEBUG를 끄면 Django는 **ALLOWED_HOSTS**에 적힌 주소로 온 요청만 받습니다. 서버 기록에 DisallowedHost가 있는지 봅니다.',
+    fix:'DEBUG는 끈 채로 두고 실제 배포 주소만 목록에 넣습니다.',
+    verify:'배포 주소에서는 열리고, 일부러 틀린 주소를 열었을 때 내부 정보가 보이지 않는지 확인합니다.'
+   },
+   {
+    cause:'Render 무료 서버는 다시 켜거나 배포할 때 **서버 안의 파일**을 처음 상태로 되돌립니다.',
+    fix:'문제는 서버 밖의 데이터베이스에 저장하고, 옮기기 전에 지금 있는 문제를 내보냅니다.',
+    verify:'시험 문제를 하나 등록하고 서버를 다시 켠 뒤 그대로 남아 있는지 봅니다.'
+   },
+   {
+    cause:'실시간 기능을 더하는 Channels를 메모리 방식으로 두면 **같은 프로세스** 안에서만 소식이 전해집니다.',
+    fix:'모든 프로세스가 함께 쓰는 Redis 방식으로 바꿉니다.',
+    verify:'서버 프로세스를 두 개 띄우고 양쪽에 연결한 창이 같은 소식을 받는지 봅니다.'
+   }
+  ],
+  clinic:{
+   title:'학생에게 열어 줄 범위',
+   mode:'request',
+   cases:[
+    {
+     label:'관리자와 학생',
+     bad:'Django로 문제은행 만들어 주십시오. 학생도 관리자 화면에서 문제 풀 수 있게 해 주십시오.',
+     bugs:['학생 계정에 **관리자 접근 권한**을 주게 됩니다.','문제를 고치는 화면에는 정답이 함께 보입니다.'],
+     good:'관리자 화면은 교사만 쓰고 학생에게는 풀이 화면을 따로 만들어 주십시오. 학생 계정은 관리자에 들어갈 수 없어야 하고, 정답은 채점 결과로만 알려 줍니다.',
+     verify:['학생 계정으로 /admin을 열면 들어가지 못합니다.','비공개 문제의 번호를 주소에 직접 넣으면 404가 나옵니다.'],
+     whyTitle:'화면을 나누면 권한도 나뉩니다',
+     whyBody:'한 화면에서 버튼만 숨기면 주소를 아는 사람은 그대로 들어옵니다. 교사 화면과 학생 화면을 나누고 **서버가 매번 확인**하게 하면 숨긴 버튼에 기대지 않아도 됩니다.'
+    }
+   ]
+  }
+ },
+ colyseus:{
+  kind:'tool',
+  depth:'B',
+  quick:{pick:'새로 고침해도 자리가 남는 퀴즈 방',avoid:'조용한 시간의 서버비를 아낄 때',device:'서버만 설치하고 학생은 웹으로 접속'},
+  meta:{
+   checked:'2026-12-22',
+   version:{value:'0.18',src:'https://github.com/colyseus/colyseus/releases/tag/0.18'}
+  },
+  clinic:{
+   title:'재접속을 시킬 때 빠지는 조건',
+   mode:'request',
+   cases:[
+    {
+     label:'다시 들어오기',
+     bad:'Colyseus로 30명 퀴즈 방 만들어 주십시오. 끊겨도 다시 들어오게 해 주십시오.',
+     bugs:['자동 재연결만 만들면 **새로 고침한 학생**은 새 참가자로 들어옵니다.','돌아온 뒤 화면이 예전 방을 보고 있으면 다음 점수부터 바뀌지 않습니다.'],
+     good:'끊김과 새로 고침을 둘 다 처리해 주십시오. 새로 고침하면 저장한 토큰으로 먼저 돌아오고, 돌아온 방에 점수와 메시지 알림을 다시 한 번씩만 연결합니다.',
+     verify:['학생 두 명으로 들어가 한쪽을 두 번 새로 고침해도 참가자가 두 명입니다.','돌아온 뒤 다른 학생이 점수를 바꾸면 화면에 한 번만 반영됩니다.'],
+     whyTitle:'돌아오면 새 방 객체를 받습니다',
+     whyBody:'토큰으로 돌아오면 화면은 **새로 만들어진 연결**을 받습니다. 예전 연결에 붙여 둔 알림은 따라오지 않으므로 처음 입장과 같은 함수로 다시 붙입니다.'
+    },
+    {
+     label:'나간 뒤 기록',
+     bad:'점수는 방에 저장해 두고 다음 시간에 이어서 하게 해 주십시오.',
+     bugs:['참가자가 모두 나가면 기본 설정에서 **방이 사라집니다**.'],
+     good:'라운드가 끝날 때마다 점수를 데이터베이스에 저장하고, 다음 시간에는 저장한 점수로 새 방을 시작해 주십시오.',
+     verify:['모두 나갔다가 다시 들어와 지난 점수가 보이는지 확인합니다.'],
+     whyTitle:'방은 수업 시간 동안만 있습니다',
+     whyBody:'방이 없어지기 직전에 저장하는 자리(onDispose)가 있지만, 서버가 갑자기 꺼지면 거기까지 가지 못할 수 있습니다. **점수가 정해진 순간**에 저장합니다.'
+    }
+   ]
+  },
+  traps:[
+   {
+    symptom:'새로 고침한 학생이 방에 돌아왔는데 점수판이 그대로 멈춰 있습니다',
+    cause:'점수 알림이 **예전 연결**에만 붙어 있습니다.',
+    fix:'처음 입장과 다시 입장이 같은 초기화 함수를 거치게 하고, 돌아온 연결에 알림을 다시 붙입니다.',
+    verify:'연달아 두 번 새로 고침한 뒤 다른 학생이 점수를 바꾸면 한 번만 바뀌는지 봅니다.'
+   },
+   {
+    symptom:'AI가 쓴 client.id가 undefined라 점수가 한 사람에게 몰립니다',
+    cause:'0.18에서 client.id가 없어졌습니다. 참가자는 **client.sessionId**로 구분합니다.',
+    fix:'목록에 넣고, 찾고, 지우는 곳을 모두 client.sessionId로 바꿉니다.',
+    verify:'두 창에서 각각 점수를 얻어 따로 쌓이는지 봅니다.'
+   },
+   {
+    symptom:'배포한 뒤 특정 버튼만 누르면 4002 코드로 연결이 끊깁니다',
+    cause:'그 버튼이 보낸 메시지를 받을 함수가 서버에 없습니다. **운영 모드**에서는 모르는 메시지에 연결을 닫습니다.',
+    fix:'보내는 이름과 받는 이름을 맞추고, 그 메시지의 값을 검사하는 함수를 등록합니다.',
+    verify:'같은 버튼을 다시 눌러 동작이 한 번 반영되고 연결이 유지되는지 봅니다.'
+   }
+  ]
+ },
+ nakama:{
+  kind:'service',
+  depth:'C',
+  scope:'순위표와 대회, 상대 찾기를 여러 게임이 함께 쓰고 서버를 관리할 사람이 있을 때 고릅니다.',
+  traps:[
+   {
+    symptom:'학생이 모두 나간 뒤에도 진행 중인 방 목록에 빈 방이 남습니다',
+    cause:'빈 방을 끝내는 **시간 제한도 종료 조건도** 정하지 않았습니다.',
+    fix:'서버 전체에 match.max_empty_sec를 정하거나, 방 코드에서 비어 있던 시간을 세어 끝냅니다.',
+    verify:'정한 시간 안에 돌아오면 방이 남고, 다시 모두 나간 뒤 그 시간이 지나면 사라지는지 봅니다.'
+   },
+   {
+    symptom:'교사용 콘솔 로그인 화면이 학생 기기에서도 열립니다',
+    cause:'Docker 설정이 **7351번 포트**를 학교망 전체에 열었습니다.',
+    fix:'콘솔 포트를 127.0.0.1로 제한하고 방화벽에서도 막습니다. 처음 비밀번호도 바꿉니다.',
+    verify:'교사 컴퓨터에서만 콘솔이 열리고 학생 기기에서는 연결되지 않는지 확인합니다.'
+   }
+  ],
+  meta:{checked:'2026-12-22'}
+ },
+ durableobjects:{
+  kind:'service',
+  depth:'A',
+  quick:{free:'하루 요청 10만 건, 저장 공간 5 GB',over:'한도 하나라도 넘으면 오류로 실패',school:'오전 9시에 하루 한도가 다시 시작'},
+  trapsDetail:[
+   {
+    cause:'조건이 맞고 **10초** 동안 요청이 없으면 방이 쉬기 시작합니다. 이때 메모리의 값은 지워지고 연결만 남습니다.',
+    fix:'점수와 문제 번호는 바뀔 때마다 저장하고, 방이 다시 만들어질 때 저장소에서 읽습니다.',
+    verify:'한동안 두었다가 답을 보내 두 창의 점수와 참가자가 그대로인지 봅니다.'
+   },
+   {
+    cause:'표준 방식의 연결, **반복 타이머**, 끝나지 않은 외부 요청이 있으면 방이 쉬지 못합니다.',
+    fix:'ctx.acceptWebSocket으로 바꾸고, 마감 시각은 알람으로 처리합니다.',
+    verify:'같은 길이로 아무 입력 없이 두 번 재서 고친 뒤 사용량이 줄었는지 비교합니다.'
+   },
+   {
+    cause:'방 이름에 반이나 회차가 빠지면 다른 반의 **1번 방**까지 같은 방으로 들어옵니다.',
+    fix:'반, 회차, 방 번호를 모두 넣어 이름을 만들고, 과부하 오류에는 바로 다시 보내지 않습니다.',
+    verify:'다른 반의 같은 번호 방에 들어가 점수와 참가자가 섞이지 않는지 봅니다.'
+   }
+  ],
+  panel:{
+   title:'무료 한도를 방 수로 바꿔 봅니다',
+   intro:'한 반 30명을 5명씩 여섯 모둠으로 나누고, 하루 여섯 반이 40분씩 쓰는 경우입니다. 학생마다 20문항에 답하고 순위를 5번 봅니다.',
+   cols:['항목','하루 무료 한도','이 수업에서는'],
+   rows:[
+    ['요청','100,000건','제출과 조회를 합쳐 4,500건으로 **4.5%**입니다.'],
+    ['실행 시간','13,000 GB-초','여섯 방을 40분 내내 깨워 두면 하루 11,059.2 GB-초로 **한도에 거의 닿습니다**. 방이 쉬는 시간만큼 줄어듭니다.'],
+    ['저장 쓰기','100,000행','답마다 한 줄이면 3,600행입니다. 30명이 초당 10번씩 적는 그림판은 **약 5분 33초** 만에 다 씁니다.'],
+    ['저장 읽기','500만 행','문항마다 30줄짜리 순위표를 읽으면 108,000행으로 약 2%입니다.'],
+    ['저장 공간','계정 전체 5 GB','방마다 100 KB면 하루 3,600 KB입니다. 지난 방을 지우지 않으면 계속 쌓입니다.']
+   ]
+  },
+  meta:{checked:'2026-12-22'}
  }
 }
 
