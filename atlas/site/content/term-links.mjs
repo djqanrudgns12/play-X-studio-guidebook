@@ -6,13 +6,14 @@ const star=t=>t.star||3
 export function keyTerms(entry,terms){
  const matches=terms.filter(t=>t.id===entry.id)
  const context=plain([entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' '))
- for(const t of terms){
-  if(t.id===entry.id||t.term.length<2||star(t)<3)continue
-  if(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
-    ||(t.ko.length>1&&context.includes(t.ko)))matches.push(t)
- }
+ const named=t=>t.term.length>1&&(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
+  ||(t.ko.length>1&&context.includes(t.ko)))
+ const said=new Set(terms.filter(named))
+ for(const t of said)if(t.id!==entry.id&&star(t)>=3)matches.push(t)
  const field=area[entry.cat+'/'+entry.slug]||area[entry.cat]
- const weight=t=>(t.id===entry.id?8:0)+(field===t.group?2:0)+(entry.lead.includes(t.term)?1:0)+star(t)*.3
+ // 글에 연결한 용어가 다섯 개를 넘으면 본문에 나온 것, 별이 많은 것부터 고릅니다. 다섯 개 이하면 모두 보입니다.
+ const linked=matches.filter(t=>t.id===entry.id),crowded=linked.length>5
+ const weight=t=>(t.id===entry.id?(!crowded||said.has(t)?8:4):0)+(field===t.group?2:0)+(entry.lead.includes(t.term)?1:0)+star(t)*.3
  return matches.sort((a,b)=>weight(b)-weight(a)).slice(0,5)
 }
 const inLead=(sentence,word)=>{
