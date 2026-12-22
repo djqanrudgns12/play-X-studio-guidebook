@@ -275,6 +275,78 @@ export const body = {
   ],
   next:['django','webui','react']
  },
+ shadcn:{
+  lead:'shadcn/ui는 버튼이나 대화 상자의 코드를 프로젝트에 복사해 주는 도구입니다. 다시 받을 때는 직접 고친 줄이 바뀌는지 먼저 봅니다.',
+  fit:'퀴즈와 낱말 게임의 힌트 버튼을 같은 모양으로 맞출 때 고릅니다. 두 화면이 함께 쓰는 버튼 파일에서 모양을 정합니다.',
+  risk:'부품 소스 코드를 직접 관리하지 않고 패키지 갱신만으로 유지하려 할 때는 번거롭습니다. 코드를 손대지 않을 화면이라면 npm으로 설치해 불러 쓰는 일반 UI 라이브러리를 고릅니다.',
+  essay:[
+   ['내가 고친 줄도 함께 관리합니다','버튼을 받아 모서리를 둥글게 고치면 그 모양은 내 프로젝트 파일에 남습니다. 새 예제에서 눈에 띄는 변경을 발견해도 파일 전체를 교체할 필요는 없습니다. `--dry-run`은 바뀔 파일을 살필 때, `--diff`는 그 안에서 가져올 줄을 고를 때 씁니다.'],
+   ['같은 이름의 창도 바탕이 다릅니다','Dialog 문서에는 Base UI, React Aria, Radix UI 예제가 있습니다. 이미 쓰는 부품 파일에서 어떤 라이브러리를 불러오는지 먼저 찾습니다. 여기서는 **Radix UI**를 골랐을 때의 열기 버튼과 키보드 동작을 살펴봅니다.'],
+   ['힌트를 닫아야 시험이 끝납니다','초점은 다음 키 입력을 받을 자리입니다. 학생이 키보드로 문제를 풀다가 힌트를 열었다면, 창 안에서 마지막 버튼까지 가 봅니다. 이번에는 거꾸로 이동해 봅니다. 창을 닫은 뒤 손을 마우스로 옮기지 않고도 다음 동작을 할 수 있어야 합니다.']
+  ],
+  prompt:'프로젝트에서 쓰는 대화 상자의 바탕 라이브러리를 알려 주십시오. Radix라면 힌트 창을 열어 둔 채 Tab을 눌러도 배경으로 넘어가지 않게 해 주십시오. 고친 파일을 덮어쓰기 전에 차이를 보여 주고, Esc로 닫은 뒤 초점이 돌아가는 곳을 확인해 주십시오.',
+  refs:[
+   ['shadcn/ui: 부품 코드를 받는 방식 (영어)','https://ui.shadcn.com/docs'],
+   ['shadcn/ui: 부품 추가와 변경 내역 (영어)','https://ui.shadcn.com/docs/cli'],
+   ['shadcn/ui: Radix 대화 상자 예제 (영어)','https://ui.shadcn.com/docs/components/radix/dialog'],
+   ['Radix: 대화 상자의 키보드 동작 (영어)','https://www.radix-ui.com/primitives/docs/components/dialog'],
+   ['Radix: 대화 상자 구현 (영어)','https://raw.githubusercontent.com/radix-ui/primitives/main/packages/react/dialog/src/dialog.tsx']
+  ],
+  next:['react','tailwind','webui'],
+  howto:{
+   steps:[
+    ['바탕 확인','이미 쓰는 부품 파일에서 바탕이 Radix인지 확인하고 Dialog 문서에서 Radix UI를 고릅니다. 문서 아래 API Reference에 Radix UI 안내가 보입니다.'],
+    ['기존 파일 대조','터미널에서 pnpm dlx shadcn@latest add dialog --dry-run을 실행합니다. 파일을 쓰기 전에 어떤 부분이 바뀔지 보입니다.'],
+    ['열기 버튼 연결','새 부품이면 미리 보기 옵션을 빼고 실행합니다. 예제의 DialogTrigger에는 ‘힌트 보기’를, DialogTitle에는 ‘첫 단서’를 넣습니다. 버튼을 누르면 창에 제목이 뜹니다.']
+   ],
+   done:'키보드만으로 힌트 창을 열고 닫은 뒤 같은 버튼에서 다시 열 수 있으면 됩니다.',
+   traps:[
+    ['부품을 다시 받았더니 직접 바꾼 모서리 모양이 사라집니다','기존 파일을 덮어쓰는 옵션을 켰습니다.'],
+    ['Tab을 누르자 힌트 창 뒤에 있는 답안 칸으로 커서가 갑니다','배경까지 조작할 수 있게 창을 열었습니다.'],
+    ['Esc로 닫은 뒤 ‘힌트 보기’ 버튼에 초점이 돌아오지 않습니다','창을 연 버튼이 화면에서 사라졌습니다.']
+   ]
+  }
+ },
+ zustand:{
+  lead:'Zustand는 여러 화면이 점수처럼 함께 쓸 값을 한곳에 보관하는 도구입니다. 게임과 점수판이 같은 저장소를 읽도록 연결합니다.',
+  fit:'Phaser로 만든 게임 옆에 React로 점수판을 붙일 때 알맞습니다. 게임 화면을 가리지 않고도 밖에서 득점을 볼 수 있습니다.',
+  risk:'발판 위치를 한 장면에서만 쓴다면 다른 화면에 알릴 필요가 없습니다. 발판의 움직임은 그 장면 안에서 관리합니다.',
+  essay:[
+   ['점수를 더하는 곳은 하나로 정합니다','게임과 점수판 양쪽에서 정답 점수를 더하면 한 문제를 두 번 셀 수 있습니다. `createStore`로 만든 저장소 하나를 두 곳에 건넵니다. Phaser가 `setState`로 점수를 바꾸면 React는 `useStore`로 그중 점수만 골라 읽습니다.'],
+   ['소리를 낼 때는 전후 점수를 봅니다','값이 바뀔 때마다 할 일을 미리 등록하는 것을 구독이라고 합니다. 저장소 전체를 구독하면 남은 기회가 줄어도 알림이 옵니다. 득점 소리를 맡은 장면에서는 새 점수가 이전보다 클 때만 소리를 냅니다.']
+  ],
+  prompt:'Phaser와 React가 같은 Zustand 저장소를 쓰게 해 주십시오. 점수는 Phaser에서만 바꾸고 장면이 끝나면 소리 구독을 해제합니다. 다시 시작한 뒤 기회만 줄었을 때와 득점했을 때의 소리 횟수를 비교해 주십시오.',
+  refs:[
+   ['Zustand: 독립 저장소 만들기 (영어)','https://zustand.docs.pmnd.rs/reference/apis/create-store'],
+   ['Zustand: React에서 값 읽기 (영어)','https://zustand.docs.pmnd.rs/reference/hooks/use-store'],
+   ['Phaser: 장면 종료 신호 (영어)','https://docs.phaser.io/api-documentation/namespace/scenes-events'],
+   ['Zustand: 중첩된 값 바꾸기 (영어)','https://zustand.docs.pmnd.rs/learn/guides/immutable-state-and-merging'],
+   ['Zustand: 구독과 갱신 (영어)','https://raw.githubusercontent.com/pmndrs/zustand/main/README.md'],
+   ['Zustand: 구독 해제 구현 (영어)','https://raw.githubusercontent.com/pmndrs/zustand/main/src/vanilla.ts']
+  ],
+  next:['phaser','react','scoring']
+ },
+ motion:{
+  lead:'Motion과 GSAP은 웹 화면에 움직임을 붙이는 도구입니다. 카드가 사라지는 순간을 다룰지, 여러 동작의 순서를 짤지 먼저 정합니다.',
+  fit:'React에서 문제 카드를 한 장씩 넘길 때는 Motion을 고릅니다. 막이 열리고 제목과 단서가 차례로 나타나는 연출에는 GSAP이 어울립니다.',
+  risk:'버튼 색이나 투명도만 부드럽게 바꾸는 화면이라면 별도 라이브러리를 더할 필요가 없습니다. 퇴장 추적이나 순서 제어가 없다면 브라우저 기본 CSS transition으로 처리합니다.',
+  essay:[
+   ['사라질 카드에는 이름표가 필요합니다','Motion의 `AnimatePresence`는 자신이 감싼 카드 중 무엇이 빠졌는지 살핍니다. 문제마다 고유한 번호를 이름표로 쓰면 같은 자리에 다른 문제가 들어와도 둘을 구별합니다. 한 장씩 읽는 화면에서는 `mode="wait"`로 앞 카드가 나간 뒤 다음 카드를 보여 줍니다.'],
+   ['이동을 줄여도 색은 바뀝니다','MotionConfig의 `reducedMotion`은 기본값이 `never`이므로 `user`로 바꿔야 기기 설정을 따릅니다. 이때 이동·배치 동작은 꺼져도 **투명도와 배경색 변화**는 남습니다. 이동 연출이 꺼진 상태에서도 정답을 읽을 수 있는지 확인합니다. GSAP은 `gsap.matchMedia()`로 기기의 동작 줄이기 조건을 따로 나눕니다.'],
+   ['코드를 나눌 때는 허가문을 확인합니다','Motion의 공개 코드는 MIT 허가를 따릅니다. 코드 사본이나 상당 부분을 배포할 때는 저작권과 허가 고지를 함께 넣습니다. GSAP에는 별도의 무상 표준 허가가 있습니다. Webflow의 시각적 애니메이션 제작 기능과 경쟁하는 편집기를 만든다면 금지 용도 조항을 확인합니다. 그 조항에 해당하면 사전 서면 동의가 필요합니다.']
+  ],
+  prompt:'React 문제 카드에 Motion을 붙여 주십시오. AnimatePresence에 mode="wait"를 지정하고 문제 번호를 key로 써 카드 한 장씩 교체합니다. MotionConfig의 reducedMotion은 user로 두고, 카드가 겹치지 않는지와 동작 줄이기에서도 정답을 읽을 수 있는지 확인해 주십시오.',
+  refs:[
+   ['Motion: React에서 퇴장 동작 붙이기 (영어)','https://motion.dev/docs/react-animate-presence'],
+   ['Motion: 기기의 동작 줄이기 설정 (영어)','https://motion.dev/docs/react-motion-config'],
+   ['GSAP: Timeline으로 순서 조절하기 (영어)','https://gsap.com/docs/v3/GSAP/Timeline/'],
+   ['GSAP: 기기 설정에 맞춰 동작 분기하기 (영어)','https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/'],
+   ['MDN: CSS 전환 사용하기 (영어)','https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Transitions/Using'],
+   ['Motion: MIT 허가문 (영어)','https://raw.githubusercontent.com/motiondivision/motion/main/LICENSE.md'],
+   ['Webflow: GSAP 표준 사용 조건 (영어)','https://gsap.com/community/standard-license/']
+  ],
+  next:['motionpref','easing','react']
+ },
  astro:{
   lead:'Astro는 글과 그림을 미리 웹 문서로 만드는 도구입니다. 실험 모형을 움직이는 코드는 학생이 그 모형까지 내려왔을 때 불러올 수 있습니다.',
   fit:'단원 해설이 길고 맨 아래에만 학생이 조작할 실험이 있을 때 잘 맞습니다. 설명만 읽고 나간 학생은 실험 코드를 내려받지 않아도 됩니다.',
@@ -374,6 +446,100 @@ export const body = {
    ['SvelteKit: 페이지 옵션 (영어)','https://svelte.dev/docs/kit/page-options']
   ],
   next:['astro','nextjs','nuxt']
+ },
+ vitest:{
+  lead:'Vitest는 점수 계산처럼 코드에 담긴 규칙을 자동으로 시험하는 도구입니다. 가짜 시계를 쓰면 마감 직전에서 시간을 멈출 수 있습니다.',
+  fit:'정답 보너스를 바꿀 때마다 오답 점수와 제한 시간까지 다시 확인할 때 씁니다. Vite로 만든 게임은 기존 설정을 함께 쓸 수 있습니다.',
+  risk:'채점 규칙이 맞아도 학생별 화면이 어긋나거나 입력이 섞이는 문제는 남을 수 있습니다. 브라우저를 학생별로 나눠 보는 시험에는 Playwright를 씁니다.',
+  essay:[
+   ['정답표는 교사가 먼저 씁니다','기존 점수와 보너스를 적고 손으로 합계를 냅니다. 시험에서는 그 값을 게임의 채점 함수가 돌려준 값과 대조합니다. AI가 채점식을 시험 안에 그대로 베끼면 같은 계산 실수가 양쪽에 들어가도 알아채기 어렵습니다.'],
+   ['마감 전후를 한 쌍으로 묶습니다','제출 시간을 1초로 정해 봅니다. 1초 뒤에만 확인하면 시작하자마자 제출을 막은 게임도 통과합니다. 가짜 시계를 쓰면 시험 중에 원하는 만큼만 시간을 보낼 수 있습니다. **마지막 1밀리초**를 남겼다가 따로 보내면 너무 이른 마감도 가려낼 수 있습니다.'],
+   ['시험 설정을 어디에 둘지 정합니다','Vite는 게임을 실행하고 빌드하는 도구입니다. Vitest는 기본으로 그 설정을 읽으므로 같은 플러그인을 쓰는 게임이라면 시험 항목도 한 파일에 모을 수 있습니다. 별도 `vitest.config`를 두면 `vite.config`를 무시하므로 `mergeConfig`로 공통 설정을 합쳐 씁니다.']
+  ],
+  prompt:'실제 게임의 채점 함수를 불러와 정답과 오답을 따로 검사해 주십시오. 1초 뒤 제출을 막는 예제에서는 가짜 시계로 999밀리초를 보내고 다시 1밀리초를 보냅니다. 두 시점의 제출 가능 여부와 마감 횟수를 확인하고 매 시험 뒤 시계를 복원해 주십시오.',
+  refs:[
+   ['Vitest: 첫 함수 시험 (영어)','https://vitest.dev/guide/'],
+   ['Vitest: Vite 설정과 우선순위 (영어)','https://vitest.dev/config/'],
+   ['Vitest: 시간을 앞당겨 시험하기 (영어)','https://vitest.dev/guide/mocking/timers'],
+   ['Vitest: 가짜 시계 명령 (영어)','https://vitest.dev/api/vi'],
+   ['Vitest: 시험 뒤 시계 복원 (영어)','https://vitest.dev/guide/mocking/dates'],
+   ['Vitest: 소수 비교 (영어)','https://vitest.dev/api/expect'],
+   ['Playwright: 여러 사용자 시험 (영어)','https://playwright.dev/docs/browser-contexts']
+  ],
+  next:['vite','scoring','playcheck'],
+  howto:{
+   steps:[
+    ['채점 예시 정하기','실제 게임의 채점 함수를 score.test.js로 불러옵니다. 기존 1점에 정답 보너스 2점을 더하는 규칙이라면 기대값은 3점입니다. 오답일 때의 기대값도 따로 적습니다.'],
+    ['마감 직전에서 멈추기','vi.useFakeTimers()를 먼저 켜고 1초 뒤 마감하는 게임 함수를 실행합니다. vi.advanceTimersByTime(999) 뒤에는 아직 제출할 수 있어야 합니다.'],
+    ['남은 시간 보내기','vi.advanceTimersByTime(1)로 마지막 1밀리초를 보냅니다. 마감 함수가 한 번 실행되고 제출이 막히는지 확인합니다.'],
+    ['시계 돌려놓기','각 시험 뒤에 실행하는 afterEach에 vi.useRealTimers()를 넣습니다. 다음 시험에서는 실제 시각이 흐릅니다.'],
+    ['한 번만 실행하기','Vitest가 설치된 프로젝트에서 `npx vitest run`을 실행합니다. 결과 목록에서 시험 파일 이름과 통과한 개수를 확인합니다.']
+   ],
+   done:'정답과 오답의 점수가 예상과 같고 제출 가능 여부가 마감선에서 한 번만 바뀝니다.',
+   traps:[
+    ['시각을 마감 뒤로 바꿔도 제출 버튼이 열려 있습니다','현재 시각만 옮겨 예약한 타이머가 실행되지 않았습니다.'],
+    ['게임에서는 열리던 파일을 시험에서만 찾지 못합니다','시험 전용 설정에서 게임의 경로 설정을 빠뜨렸습니다.'],
+    ['0.1점과 0.2점을 더했는데 0.3점과 다르다고 나옵니다','소수의 끝자리까지 정확한 일치를 요구했습니다.']
+   ]
+  }
+ },
+ playwright:{
+  lead:'Playwright는 브라우저를 열어 학생이 누를 버튼과 바뀔 화면을 시험합니다. 두 학생을 구별하려면 쿠키와 저장 공간부터 나눕니다.',
+  fit:'같은 방에서 한 명이 답을 냈을 때 옆 학생에게까지 제출 표시가 뜨는지 살핍니다. 교사 컴퓨터에서 두 역할을 동시에 맡길 수 있습니다.',
+  risk:'시험용 브라우저를 설치할 공간과 권한이 필요합니다. 점수 계산만 확인할 때는 Vitest로 함수에 값을 넣어 봅니다.',
+  essay:[
+   ['탭 수보다 로그인 상태를 봅니다','학생 둘이 같은 방에 들어가도 누가 제출했는지는 따로 표시해야 합니다. 탭만 두 개 열면 같은 쿠키를 읽을 수 있습니다. Playwright에서 쿠키와 저장 공간을 따로 갖는 단위를 **브라우저 컨텍스트**라고 합니다. 컨텍스트를 나눴다면 한쪽이 입장할 때 다른 쪽이 그대로인지부터 봅니다.'],
+   ['설치는 시험을 돌리는 곳에서 합니다','이 예제에서는 교사의 컴퓨터가 두 학생을 대신합니다. 학생 기기에 설치할 일은 없습니다. 시험용 브라우저는 설치하면 수백 MB를 차지하므로 쓸 종류만 고릅니다. Playwright를 갱신한 뒤에는 그 판에 맞는 브라우저도 준비됐는지 살핍니다.'],
+   ['AI가 만든 계획에서 실패 조건부터 찾습니다','앱을 살펴 시험 계획을 문서로 만드는 Playwright의 planner가 짠 계획에서 두 학생의 기대 문구를 찾습니다. 첫째 학생이 답을 낸 뒤 둘째 학생에게도 ‘제출 완료’가 뜬다면 이 시험은 실패해야 합니다. 마지막에는 실패 건수 옆에 건너뛴 항목도 함께 읽습니다.']
+  ],
+  prompt:'한 시험 안에서 Playwright 브라우저 환경을 두 개 만들고 같은 방에 입장시켜 주십시오. 첫째 학생만 답을 내면 첫째 학생은 제출 완료, 둘째 학생은 미제출인지 toHaveText로 기다려 각각 확인합니다. 기대한 문구를 바꾸거나 실패한 시험을 건너뛰지 말고, 실행한 시험과 건너뛴 항목을 함께 보고해 주십시오.',
+  refs:[
+   ['Playwright: 브라우저 환경 분리 (영어)','https://playwright.dev/docs/browser-contexts'],
+   ['Playwright: 브라우저 설치와 용량 (영어)','https://playwright.dev/docs/browsers'],
+   ['Playwright: 실행 옵션 (영어)','https://playwright.dev/docs/test-cli'],
+   ['Playwright: 버튼 찾기 (영어)','https://playwright.dev/docs/locators'],
+   ['Playwright: 화면을 기다리는 검사 (영어)','https://playwright.dev/docs/test-assertions'],
+   ['Playwright: 시험 작성 원칙 (영어)','https://playwright.dev/docs/best-practices'],
+   ['Playwright: 시험 작성 에이전트 (영어)','https://playwright.dev/docs/test-agents'],
+   ['Vitest: 함수 시험 예제 (영어)','https://vitest.dev/guide/']
+  ],
+  next:['playcheck','debug'],
+  howto:{
+   steps:[
+    ['시험할 기기 준비','Playwright가 있는 교사용 프로젝트에서 npx playwright install chromium을 실행합니다. 터미널에서 브라우저 설치가 끝났는지 봅니다.'],
+    ['두 학생 분리','한 시험에서 browser.newContext()를 두 번 호출하고 각 환경에 페이지를 하나씩 엽니다. 첫째 학생만 입장시켜 둘째 학생은 아직 입장 전인지 확인합니다.'],
+    ['나란히 입장','둘째 학생도 같은 방에 들어가도록 시험을 작성합니다. chromium 구성이 있으면 `npx playwright test --project=chromium --headed`로 시험 화면을 띄웁니다. 두 화면에 각자의 이름이 남는지 봅니다.'],
+    ['제출 결과 대조','첫째 학생만 답을 내고 각 화면의 상태 글자를 toHaveText로 검사합니다. 첫째 학생은 ‘제출 완료’, 둘째 학생은 ‘미제출’이어야 합니다.']
+   ],
+   done:'두 학생이 같은 방에 있고 실제로 제출한 학생에게만 완료 표시가 나오면 통과입니다.',
+   traps:[
+    ['제출 버튼을 누르는 줄에서 strict mode violation이 뜹니다','누를 대상이 하나로 좁혀지지 않았습니다.'],
+    ['결과 글자가 잠시 뒤 뜨는데 시험은 먼저 실패합니다','시험이 응답을 기다리지 않고 판정을 내렸습니다.'],
+    ['AI가 고친 뒤 실패는 사라졌지만 결과에 skipped가 남습니다','문제의 시험을 실행 목록에서 제외했습니다.']
+   ]
+  }
+ },
+ sentry:{
+  lead:'Sentry는 앱에서 일어난 오류를 모아 같은 문제끼리 보여 주는 서비스입니다. 수업에 쓰기 전에는 외부로 보낼 기록의 범위부터 정합니다.',
+  fit:'교사 기기에서는 보이지 않던 오류가 공개한 게임에서 되풀이될 때 씁니다. 교사가 가상 자료로 오류를 내고 전송 내용을 살펴볼 수 있어야 합니다.',
+  risk:'학생 이름과 답안을 걸러 낼 수 없거나 외부 전송 허용 여부가 불분명하면 수집을 끕니다. 가상 답안으로 교사 기기에서 먼저 재현합니다.',
+  essay:[
+   ['오류 한 건에 따라붙는 기록을 봅니다','자바스크립트 SDK는 기본으로 IP 주소와 요청 쿼리 문자열을 보내므로 `dataCollection`에서 `userInfo`와 `urlQueryParams`를 `false`로 끕니다. 오류 문구에는 학생 답안 대신 ‘제출 실패’처럼 상황만 기록합니다. 이전 행동을 남기지 않으려면 `beforeBreadcrumb`에서 아무것도 반환하지 않습니다. 오류에 학생 정보가 의심되면 `beforeSend`에서 `null`을 반환해 전송을 막습니다.'],
+   ['걸러 낼 오류와 보낼 오류를 짝지어 봅니다','가상 이름을 넣은 오류와 이름이 없는 비교용 오류를 하나씩 만듭니다. 둘 다 안 보이면 필터가 제대로 작동했는지 알 수 없습니다. 비교용 오류만 들어오는지 살피고, 화면 재생과 파일 첨부는 시험에서 뺍니다.'],
+   ['계정을 만들 사람과 기록할 대상을 구분합니다','무료 관리 계정은 교사 한 명이 씁니다. 개인정보 처리방침은 만 16세 이상이라도 현지 성년에 이르지 않았으면 보호자 허락을 요구합니다. 학생이 Sentry에 로그인하지 않아도 게임에서 보낸 오류에는 학생 정보가 섞일 수 있습니다. 약관의 민감한 개인정보 제한과 학교의 외부 전송 기준을 따로 확인합니다.']
+  ],
+  prompt:'Sentry로 오류 수집을 시험할 때는 화면 재생과 첨부를 끄고 dataCollection에서 userInfo와 urlQueryParams를 false로 설정해 주십시오. 답안 원문을 오류 문구나 주소에 넣지 않고 행동 기록을 거르며, 학생 정보가 의심되면 beforeSend에서 오류 전체를 버립니다. 가상 이름이 든 오류와 비교용 오류의 전송 여부를 각각 보여 주십시오.',
+  refs:[
+   ['Sentry: Developer 무료 제공량 (영어)','https://sentry.io/pricing/'],
+   ['Sentry: 서비스 이용약관 (영어)','https://sentry.io/terms/'],
+   ['Sentry: 미성년자 이용 조건 (영어)','https://sentry.io/privacy/'],
+   ['Sentry: 자바스크립트 수집 항목 (영어)','https://docs.sentry.io/platforms/javascript/data-management/data-collected/'],
+   ['Sentry: 전송 전 오류 거르기 (영어)','https://docs.sentry.io/platforms/javascript/configuration/filtering/'],
+   ['Sentry: 브라우저 수집 설정 (영어)','https://docs.sentry.io/platforms/javascript/configuration/options/'],
+   ['Sentry: 사용량 집계 방식 (영어)','https://docs.sentry.io/pricing/quotas/'],
+   ['Sentry: 오류 한도와 누락 기록 (영어)','https://docs.sentry.io/pricing/quotas/manage-event-stream-guide/']
+  ],
+  next:['debug','safecheck']
  },
  vite:{
   lead:'웹 게임을 고치는 즉시 화면에 보여 주고, 다 만들면 인터넷에 올릴 파일 묶음(dist)으로 정리하는 도구입니다. AI가 만든 웹 프로젝트에서 npm run dev가 여는 것이 대개 이 도구입니다.',
@@ -805,6 +971,113 @@ export const extras = {
    }
   ]
  },
+ shadcn:{
+  kind:'tool',
+  depth:'A',
+  quick:{pick:'부품 파일을 직접 다듬을 때',avoid:'패키지 갱신만으로 관리할 때',device:'Tab으로 창 안팎의 이동 확인'},
+  meta:{checked:'2026-12-22'},
+  trapsDetail:[
+   {
+    cause:'기존 파일을 바꾸는 `--overwrite` 옵션은 기본으로 꺼져 있습니다. 부품을 추가할 때 이 옵션을 켰는지 살핍니다.',
+    fix:'이전 파일에서 바꾼 부분을 복구하고 다음부터는 --diff로 차이를 먼저 봅니다.',
+    verify:'다시 받은 파일과 비교해 모서리를 정한 줄이 남았는지 살핍니다.'
+   },
+   {
+    cause:'배경을 잠그는 모달 방식에서 벗어나면 키보드 초점도 창 밖으로 나갈 수 있습니다.',
+    fix:'Radix의 Dialog에서 modal을 끈 설정을 찾아 되돌립니다.',
+    verify:'Tab과 Shift + Tab으로 양방향을 돌며 창 안에서만 이동하는지 봅니다.'
+   },
+   {
+    cause:'창이 열린 동안 버튼을 없애면 닫을 때 초점을 받을 대상이 사라집니다.',
+    fix:'버튼을 DialogTrigger에 연결하고 창이 떠 있는 동안에도 화면에 남겨 둡니다.',
+    verify:'Esc를 누른 다음 마우스 없이 Enter로 같은 창을 다시 엽니다.'
+   }
+  ],
+  clinic:{
+   title:'힌트 창을 고쳐 달라고 할 때',
+   mode:'request',
+   cases:[
+    {
+     label:'파일 갱신',
+     bad:'버튼을 새것으로 바꿔 주십시오.',
+     bugs:['수업용으로 고친 부분도 사라질 수 있습니다.'],
+     good:'기존 파일을 덮어쓰지 말고 버튼 파일의 차이를 먼저 보여 준 뒤 모서리 모양은 남겨 주십시오.',
+     verify:['차이 화면에서 모서리 설정 줄이 유지됐는지 확인하고 실제 버튼 모양을 봅니다.'],
+     whyTitle:'수정한 줄을 먼저 찾습니다',
+     whyBody:'모든 버튼에 적용한 모양은 부품 파일에 들어 있습니다.'
+    },
+    {
+     label:'키보드 이동',
+     bad:'힌트 창을 띄워 주십시오.',
+     bugs:['창을 닫은 뒤 다음 키 입력을 받을 곳이 빠졌습니다.'],
+     good:'Radix 대화 상자를 쓰고 Esc로 닫으면 힌트 버튼에 초점을 돌려주십시오.',
+     verify:['Tab으로 버튼을 찾아 Enter로 열고 Esc로 닫은 뒤 다시 Enter를 누릅니다.'],
+     whyTitle:'닫은 다음까지 살핍니다',
+     whyBody:'학생이 다음에 누르는 키가 어느 버튼에 닿는지까지 정해야 합니다.'
+    }
+   ]
+  }
+ },
+ zustand:{
+  kind:'tool',
+  depth:'B',
+  quick:{pick:'게임 밖에도 점수판을 둘 때',avoid:'한 장면 안에서만 쓰는 값',device:'재시작 뒤 득점 소리 횟수 확인'},
+  meta:{checked:'2026-12-22'},
+  panel:{
+   title:'점수가 바뀔 때 각 역할이 할 일',
+   intro:'역할마다 읽고 쓸 값을 나누고 득점과 기회 감소를 따로 시험합니다.',
+   cols:['맡은 곳','읽거나 바꾸는 값','확인할 장면'],
+   rows:[
+    ['Phaser','현재 점수를 읽어 득점분을 더합니다.','정답 하나에 점수가 한 번만 오릅니다.'],
+    ['React','선택 함수로 점수 항목만 골라 읽습니다.','기회만 줄 때 점수판이 다시 그려지지 않습니다.'],
+    ['효과음','이전 점수와 새 점수를 비교합니다.','기회만 줄거나 감점할 때 득점 소리가 나지 않습니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'다시 시작할 때마다 득점 소리가 겹쳐 들립니다',
+    cause:'장면을 다시 시작해도 이전에 등록한 함수가 남을 수 있습니다. 새로 등록한 함수와 함께 같은 득점에 반응해 소리가 겹칩니다.',
+    fix:'구독을 시작할 때 `subscribe`가 돌려준 해제 함수를 보관합니다. 장면 종료 신호인 `shutdown`이 오면 그 함수를 한 번 호출합니다.',
+    verify:'장면을 거듭 열고 한 번 득점합니다. 소리를 내는 함수가 한 번만 실행되는지 셉니다.'
+   },
+   {
+    symptom:'점수를 고치자 같은 선수의 남은 기회가 사라집니다',
+    cause:'Zustand는 맨 바깥 항목만 합칩니다. 선수 안에 점수만 새로 넣으면 나머지 항목이 빠집니다.',
+    fix:'기존 선수 정보를 먼저 복사한 다음 그 안의 점수만 바꿉니다.',
+    verify:'득점 전후의 선수 정보를 펼쳐 남은 기회가 그대로인지 대조합니다.'
+   }
+  ]
+ },
+ motion:{
+  kind:'tool',
+  depth:'B',
+  quick:{pick:'카드 교체나 순서가 있는 연출',avoid:'색·투명도만 바꾸는 단순 전환',device:'동작 줄이기를 켜고 전환 확인'},
+  meta:{checked:'2026-12-22'},
+  panel:{
+   title:'수업 중 멈출 자리가 다릅니다',
+   intro:'문제 교체와 무대 연출에 각각 필요한 조작을 짚어 봅니다.',
+   cols:['조작','선택할 기능','교사가 누를 버튼'],
+   rows:[
+    ['한 장씩 넘기기','`AnimatePresence`에 `mode="wait"`를 주고 카드 한 장씩 넣습니다.','‘다음’을 누르면 앞 카드가 사라진 뒤 새 카드가 뜹니다.'],
+    ['해설하며 멈추기','GSAP의 Timeline에 커튼과 글자 동작을 묶습니다.','‘일시 정지’로 두 동작을 함께 멈춥니다.'],
+    ['도입부 다시 보기','같은 Timeline에서 restart를 부릅니다.','‘처음부터’로 막이 열리는 장면을 다시 봅니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'정답을 누르자 카드가 퇴장 동작 없이 사라집니다',
+    cause:'카드를 감싼 AnimatePresence까지 함께 없애면 남은 동작을 마칠 수 없습니다.',
+    fix:'감싸는 부품은 화면에 두고 그 안의 카드에만 표시 조건과 exit를 붙입니다.',
+    verify:'정답을 눌러 카드가 끝까지 흐려진 뒤 사라지는지 봅니다.'
+   },
+   {
+    symptom:'순서를 바꾸면 엉뚱한 카드가 사라집니다',
+    cause:'목록에서 몇 번째인지로 카드를 구별하면 순서를 바꿀 때 같은 번호가 다른 카드를 가리킵니다.',
+    fix:'AnimatePresence가 직접 감싸는 카드마다 `key`를 지정합니다. 순서를 섞어도 바뀌지 않는 문제 번호를 씁니다.',
+    verify:'순서를 섞은 뒤 문제 하나를 지워 선택한 제목과 사라지는 카드가 일치하는지 봅니다.'
+   }
+  ]
+ },
  astro:{
   kind:'tool',
   depth:'B',
@@ -962,6 +1235,119 @@ export const extras = {
     cause:'브라우저가 실행하는 코드에서 서버 전용 모듈을 불러왔습니다.',
     fix:'비밀키를 읽는 작업은 서버 파일에 두고 학생에게 보여 줄 결과만 돌려줍니다.',
     verify:'빌드가 끝나면 브라우저가 받은 자료에 편집용 값이 섞이지 않았는지 봅니다.'
+   }
+  ]
+ },
+ vitest:{
+  kind:'tool',
+  depth:'A',
+  quick:{pick:'점수와 마감 기준을 따로 시험할 때',avoid:'두 학생의 입장 화면을 대조할 때',device:'교사 컴퓨터에서 채점 함수 시험'},
+  meta:{checked:'2026-12-22'},
+  panel:{
+   title:'마감 직전과 정각의 제출 상태',
+   intro:'제한 시간이 1초일 때 두 시점의 기대값을 미리 정합니다.',
+   cols:['경과 시간','제출 가능 여부','마감 함수 호출 횟수'],
+   rows:[
+    ['999밀리초','열림','0회'],
+    ['1,000밀리초','닫힘','1회']
+   ]
+  },
+  trapsDetail:[
+   {
+    cause:'가짜 시계에서 `vi.setSystemTime`으로 바꾼 것은 현재 시각입니다. 예약한 마감 함수는 아직 실행되지 않았습니다.',
+    fix:'타이머로 마감한다면 advanceTimersByTime으로 남은 시간을 보냅니다.',
+    verify:'마감 함수의 호출 횟수가 직전에는 0회, 정각에는 1회인지 봅니다.'
+   },
+   {
+    cause:'별도로 만든 vitest.config가 우선하면 vite.config에 정한 경로 이름이 빠질 수 있습니다.',
+    fix:'두 파일에 경로 설정이 있는지 봅니다. 시험 설정을 Vite 파일에 모으거나 mergeConfig로 합칩니다.',
+    verify:'시험을 다시 실행해 같은 경로 별칭으로 채점 함수를 오류 없이 불러오는지 봅니다.'
+   },
+   {
+    cause:'컴퓨터가 소수를 근삿값으로 저장해 끝자리에서 차이가 납니다.',
+    fix:'근삿값을 허용하는 계산에만 toBeCloseTo를 씁니다. 정수 점수와 합격선 판정은 그대로 비교합니다.',
+    verify:'허용할 차이를 넘는 값은 여전히 실패하는지 시험합니다.'
+   }
+  ]
+ },
+ playwright:{
+  kind:'tool',
+  depth:'A',
+  quick:{pick:'여러 학생의 화면을 대조할 때',avoid:'점수 계산만 확인할 때',device:'시험용 컴퓨터에 수백 MB 확보'},
+  meta:{checked:'2026-12-22'},
+  trapsDetail:[
+   {
+    cause:'같은 조건에 맞는 버튼이 여럿이라 어느 것을 누를지 정할 수 없습니다.',
+    fix:'답안 영역으로 범위를 좁힌 다음 역할과 이름으로 제출 버튼을 찾습니다.',
+    verify:'같은 이름의 버튼을 다른 영역에 두어도 답안만 제출되는지 봅니다.'
+   },
+   {
+    cause:'isVisible로 그 순간만 읽으면 응답이 오기 전에 판정할 수 있습니다.',
+    fix:'`await expect(상태).toHaveText(기대 문구)`처럼 원하는 글자가 뜰 때까지 기다리도록 검사합니다.',
+    verify:'기본 제한 시간 5초 안에서 응답을 늦추면 글자가 뜰 때 통과하고 잘못된 글자를 주면 제한 시간 뒤 실패해야 합니다.'
+   },
+   {
+    cause:'실패한 시험을 고치는 AI인 healer가 앱의 기능에 문제가 있다고 판단하면 그 시험을 건너뛸 수 있습니다.',
+    fix:'건너뛴 시험의 원인과 변경 내역을 읽고 해당 기능이나 시험을 고쳐 다시 포함합니다.',
+    verify:'계획에 있던 두 학생의 제출 상태 검사가 실제로 실행되어 통과했는지 봅니다.'
+   }
+  ],
+  clinic:{
+   title:'두 창으로 무엇을 증명할지 정합니다',
+   mode:'request',
+   cases:[
+    {
+     label:'입장',
+     bad:'두 학생으로 접속해 주십시오.',
+     bugs:['한 환경에서 탭만 더 열면 로그인 정보가 섞일 수 있습니다.'],
+     good:'각자 새 브라우저 환경을 만들고 한쪽만 로그인해 주십시오.',
+     verify:['다른 쪽에 로그인 화면이 남아야 합니다.'],
+     whyTitle:'둘째 학생은 잠시 기다립니다',
+     whyBody:'두 사람이 모두 입장한 뒤에는 처음부터 정보가 섞였는지 가르기 어렵습니다.'
+    },
+    {
+     label:'실패 처리',
+     bad:'실패한 시험을 통과시켜 주십시오.',
+     bugs:['실패한 항목을 빼고도 성공으로 볼 수 있습니다.'],
+     good:'기대값을 바꾸거나 실패한 시험을 건너뛰지 말고, 실행한 시험과 건너뛴 시험을 구분해 보고해 주십시오.',
+     verify:['처음 계획한 제출 상태 비교가 통과 목록에 있는지 읽습니다.'],
+     whyTitle:'계획과 결과를 짝지어 봅니다',
+     whyBody:'실행하지 않은 항목에서는 두 학생의 답안이 뒤섞여도 실패가 나오지 않습니다.'
+    }
+   ]
+  }
+ },
+ sentry:{
+  kind:'service',
+  depth:'B',
+  quick:{free:'Developer 월 오류 5,000건',over:'해당 항목의 추가 수집 중단',school:'교사만 관리하고 가상 답안으로 시험'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{kind:'age',text:'Sentry 약관은 만 16세 미만의 이용을 막고 민감한 개인정보 전송을 금지합니다.',src:'https://sentry.io/terms/'}
+  },
+  panel:{
+   title:'같은 오류가 여러 번 들어오면',
+   intro:'교사 한 명이 관리하고 학생 30명이 한 달 동안 쓴다고 가정합니다. 재생과 첨부는 켰을 때의 계산입니다.',
+   cols:['항목','무료 한도','30명 수업에서는'],
+   rows:[
+    ['오류','월 5,000건','각자 10건씩이면 30 × 10 = 300건입니다.'],
+    ['화면 재생','월 50건','한 명당 2건이면 30 × 2 = 60건입니다. 한도를 10건 초과합니다.'],
+    ['첨부 파일','월 1 GB','각자 1 MB씩 한 번 보내면 30 × 1 MB = 30 MB입니다.'],
+    ['관리 계정','1명','교사 한 명이 관리하고 학생은 계정을 만들지 않습니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'이름을 지웠는데 오류 상세 주소에 학생 번호가 보입니다',
+    cause:'오류의 사용자 항목만 비워도 요청 주소의 경로는 남습니다.',
+    fix:'수집을 멈추고 주소 경로에서 학생 번호를 뺍니다. 개인정보가 남은 오류는 전송 전에 버립니다.',
+    verify:'가상 번호를 써서 다시 시험합니다. 전송할 주소와 본문 양쪽에서 그 번호가 빠졌는지 확인합니다.'
+   },
+   {
+    symptom:'문제 목록은 한 줄인데 오류 사용량이 계속 늘어납니다',
+    cause:'같은 문제로 묶여도 실행할 때마다 들어온 오류를 따로 셉니다.',
+    fix:'반복되는 오류를 고치고 같은 동작을 다시 해 봅니다.',
+    verify:'같은 동작을 반복해도 해당 오류의 접수 건수가 늘지 않는지 봅니다.'
    }
   ]
  },

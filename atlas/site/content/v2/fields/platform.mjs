@@ -1,5 +1,27 @@
 // 앱 제작 도구(platform) 원고·확장 데이터 단일 출처 (ADR-0007)
 export const body = {
+ appbuilder:{
+  lead:'웹 앱 제작 도구는 만들 화면과 동작을 글로 설명하면 코드를 짜 줍니다. 학생이 앱을 쓸 때도 AI를 부르는지 먼저 살핍니다.',
+  fit:'교사가 낱말 퀴즈를 만들어 문제 파일까지 보관할 때 고릅니다. 압축 파일로 받을지 GitHub 저장소로 옮길지 미리 정합니다.',
+  risk:'학생이 쓸 앱에 외부 AI 호출이 남으면 사용 조건과 비용을 따로 따져야 합니다. 고정 문항이라면 교사가 쓴 정답과 해설을 앱에 넣습니다.',
+  essay:[
+   ['코드를 어디서 꺼낼지 고릅니다','Google AI Studio의 Build와 Bolt는 프로젝트를 ZIP 파일로 내려받을 수 있습니다. Lovable과 v0에서는 GitHub라는 코드 보관소에 수정한 내용을 반영할 수 있습니다. Replit에서는 Git 도구로 코드를 GitHub에 보냅니다. 파일을 옮긴 뒤에는 문제 하나를 고쳐 새 화면에 반영되는지 봅니다.'],
+   ['직접 키를 넣지 않아도 AI가 연결될 수 있습니다','AI 서비스에 요청할 때 쓰는 인증 정보를 API 키라고 합니다. v0는 키를 자동으로 설정할 수 있습니다. Bolt에서는 서버 함수가 외부 AI를 부르기도 합니다. Replit의 AI Integrations는 호출량에 따라 크레딧을 씁니다. **힌트 버튼**을 눌렀을 때 서버에서 모델에 새 요청을 보내는지 봅니다.'],
+   ['학생이 직접 만들 때는 나이부터 확인합니다','v0를 운영하는 Vercel은 만 16세 이상을 요구합니다. Bolt는 만 18세와 현지 성년 기준 중 높은 쪽을 따릅니다. Replit은 만 13세부터 쓸 수 있고 만 18세 미만은 보호자 허락이 필요합니다. Lovable도 만 18세 미만에게 부모나 법정 보호자의 허락을 요구합니다.']
+  ],
+  prompt:'제가 준 낱말과 해설만으로 퀴즈를 만들어 주십시오. 실행 중 AI를 부르지 않도록 하고 서버 함수에도 호출이 남았는지 확인합니다. 코드를 꺼내는 메뉴와 문제 파일 위치를 알려 주십시오. 힌트를 반복해서 열어도 새 AI 요청이 생기지 않는지 보여 주십시오.',
+  refs:[
+   ['Google: Gemini API 추가 약관 (영어)','https://ai.google.dev/gemini-api/terms'],
+   ['Google: Starter Tier 게시 조건 (영어)','https://ai.google.dev/gemini-api/docs/aistudio-deploying'],
+   ['Lovable: 제작 크레딧 계산 (영어)','https://docs.lovable.dev/introduction/credits-and-usage'],
+   ['Lovable: 서비스 이용약관 (영어)','https://lovable.dev/terms'],
+   ['Vercel: v0 무료 요금제 (영어)','https://v0.app/pricing'],
+   ['StackBlitz: Bolt 이용약관 (영어)','https://stackblitz.com/terms-of-service'],
+   ['Replit: Starter 신규 가입 변경 (영어)','https://docs.replit.com/billing/plans/starter-plan'],
+   ['Replit: 이용 연령 (영어)','https://replit.com/terms-of-service']
+  ],
+  next:['prototype','git','safecheck']
+ },
  tauri:{
   lead:'Tauri는 웹 화면을 PC나 휴대전화에 설치할 앱으로 만듭니다. Windows에서는 웹 화면을 띄우는 WebView2가 필요합니다.',
   fit:'교사가 만든 웹 퀴즈를 인터넷이 끊긴 교실 PC에 설치할 때 고릅니다. 퀴즈와 함께 WebView2 설치 프로그램까지 건넬 수 있습니다.',
@@ -332,6 +354,51 @@ export const body = {
 }
 
 export const extras = {
+ appbuilder:{
+  kind:'service',
+  depth:'B',
+  quick:{free:'Lovable 월 30개·Bolt 월 100만 등',over:'생성 중단·꺼낸 코드나 Code view 수정',school:'교사 계정과 학생용 앱 조건 구분'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{
+    kind:'age',
+    text:'Google AI Studio와 Gemini API는 만 18세 이상만 이용합니다. 만 18세 미만을 대상으로 하거나 이들이 접속할 가능성이 있는 앱에는 이 서비스를 넣을 수 없습니다.',
+    src:'https://ai.google.dev/gemini-api/terms'
+   }
+  },
+  panel:{
+   title:'무료 한도는 무엇을 기준으로 셉니까',
+   intro:'30명이 풀 퀴즈 한 편을 교사 혼자 만든다고 가정합니다. 아래 한도는 학생의 풀이 횟수와 별개입니다.',
+   cols:['항목','무료 한도','30명 수업에서는'],
+   rows:[
+    ['AI Studio','Starter Tier 대상 계정은 앱 10개까지 게시','학교 Google Workspace 계정은 대상에서 제외됩니다. 대상 계정이면 앱 1개가 1자리를 씁니다.'],
+    ['Lovable','제작 크레딧 하루 5개, 월 30개','하루에 5개씩 쓰면 5 × 6일 = 30개입니다.'],
+    ['v0','하루 메시지 7개, 신규 $5 일회성 크레딧','반 전체 의견을 한 번에 보내면 7개 중 6개가 남습니다. 신규 $5 크레딧은 갱신되지 않습니다.'],
+    ['Bolt','하루 30만, 월 100만 토큰','글을 잘게 나눠 세는 단위가 토큰입니다. 30만씩 사흘 쓰면 그달에는 10만이 남습니다.'],
+    ['Replit','신규 가입자는 자격이 되면 Core 3일 체험','신규 Starter 가입은 끝났습니다. 교사가 이틀을 쓰면 하루 남습니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'태블릿에서 Bolt 프로젝트를 내려받을 수 없습니다',
+    cause:'모바일에서는 프로젝트 다운로드를 지원하지 않습니다.',
+    fix:'컴퓨터로 옮겨 프로젝트 제목을 누르고 Download를 고릅니다.',
+    verify:'ZIP을 풀어 직접 고친 문제 파일이 들어 있는지 봅니다.'
+   },
+   {
+    symptom:'Lovable에서 제작을 마쳤는데 힌트를 볼 때마다 사용량이 늘어납니다',
+    cause:'힌트를 누를 때마다 앱이 새 해설을 만들려고 AI를 호출합니다.',
+    fix:'교사가 쓴 해설을 문제와 함께 저장하고 버튼은 그 글만 보여 주게 바꿉니다.',
+    verify:'바꾼 내용을 다시 게시한 뒤 같은 문제에서 힌트를 여러 번 눌러 More → AI → Logs에 새 요청이 없는지 봅니다.'
+   },
+   {
+    symptom:'Lovable 무료 작업 공간에 다음 날에도 제작 크레딧이 들어오지 않습니다',
+    cause:'이번 달에 일일 제작 크레딧을 합쳐 30개 썼다면 그달에는 더 받지 못합니다.',
+    fix:'남은 양과 월 사용량을 확인하고 다음 달로 수정을 미루거나 꺼내 둔 코드에서 고칩니다.',
+    verify:'꺼내 둔 코드의 수정이 반영되는지 보거나 다음 달 1일 UTC 00:00 이후 크레딧이 다시 들어오는지 확인합니다.'
+   }
+  ]
+ },
  tauri:{
   kind:'tool',
   depth:'B',
