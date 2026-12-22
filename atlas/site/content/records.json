@@ -2639,42 +2639,8 @@
     "id": "supabase",
     "name": "Supabase",
     "alias": "수파베이스 Postgres 포스트그레스 RLS 행수준보안 Realtime Broadcast Presence 익명로그인",
-    "lead": "관계형 데이터베이스인 PostgreSQL에 인증, 파일 저장, 실시간 기능을 묶은 서비스입니다.",
-    "fit": "학급, 활동, 기록을 표로 연결해 수업별 결과를 SQL로 집계할 때 유용합니다.",
-    "risk": "사용자별로 읽을 수 있는 행을 제한합니다. 로그인 성공만으로 다른 사람의 기록이 가려지지는 않습니다.",
-    "refs": [
-      [
-        "Supabase: 요금제 (영어)",
-        "https://supabase.com/pricing"
-      ],
-      [
-        "Supabase: Realtime 한도 (영어)",
-        "https://supabase.com/docs/guides/realtime/limits"
-      ],
-      [
-        "Supabase: 익명 로그인 (영어)",
-        "https://supabase.com/docs/guides/auth/auth-anonymous"
-      ],
-      [
-        "Supabase: 테스트 개요 (영어)",
-        "https://supabase.com/docs/guides/local-development/testing/overview"
-      ],
-      [
-        "Supabase: 리전 (영어)",
-        "https://supabase.com/docs/guides/platform/regions"
-      ]
-    ],
-    "essay": [
-      [
-        "검증 방법",
-        "시험 계정 두 개로 서로의 행을 읽고 수정하려 해서 모두 거부되는지 확인하고, supabase test db로 같은 정책을 자동 시험합니다. 요금 페이지와 Realtime 한도 문서의 동시 연결 수와 초당 메시지 수를 수업 인원과 동기화 빈도에 대조합니다."
-      ]
-    ],
-    "next": [
-      "baas",
-      "firebase",
-      "serverapi"
-    ]
+    "refs": [],
+    "next": []
   },
   {
     "id": "firebase",
