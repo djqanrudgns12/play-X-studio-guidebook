@@ -54,7 +54,6 @@ export function assemble(){
   const o=records.find(i=>i.id===key)
   assert(o&&example.title&&example.observe&&example.versus&&example.prompt&&new URL(example.url).protocol==='https:','사례 '+key)
   o.project=example
-  if(!o.refs.some(r=>r[1]===example.url))o.refs.push([example.kind+' · '+example.title,example.url])
  }
  for(const o of records){
   if(leads[o.id])o.lead=leads[o.id]
@@ -81,6 +80,11 @@ export function assemble(){
    assert(!hasExisting,'칸별 단일 출처 위반(기존 원고 중복) '+key+'.'+k)
    o[k]=v
   }
+ }
+ // 사례의 원문 주소는 분야 원고의 refs를 채운 뒤에 더합니다. 먼저 더하면 refs가 두 곳에 있는 것으로 읽힙니다.
+ for(const [key,example] of Object.entries(cases)){
+  const o=byId.get(key)
+  if(!o.refs.some(r=>r[1]===example.url))o.refs=[...o.refs,[example.kind+' · '+example.title,example.url]]
  }
  for(const [key,ext] of Object.entries(extras)){
   const o=byId.get(key)

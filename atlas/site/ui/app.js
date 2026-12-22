@@ -141,8 +141,9 @@ async function render(){
    await Promise.all([idsA,idsB].map(PX_LOAD.article))
    if(cycle===revision&&(x&&!PAIRS[Number(x)]||y&&!ids.includes(y)||z&&(!ids.includes(z)||z===y)))saveVisit(history.state,'#compare/'+PAIRS.indexOf(family)+'/'+idsA+'/'+idsB)
   }
-  if(key==='sources')await Promise.all([PX_LOAD.script('scripts/refs.js'),lexiconReady().catch(()=>null)])
-  if(key==='lexicon')await lexiconReady().catch(()=>null)
+  if(key==='lexicon')await termsReady()
+  if(key==='errors')await termsReady().catch(()=>null)
+  if(key==='sources')await Promise.all([PX_LOAD.script('scripts/refs.js'),termsReady().catch(()=>null),lexiconReady().catch(()=>null)])
   if(key==='errors'&&!missing&&!window.PX_ERRORS)await PX_LOAD.script('scripts/errors.js')
  }catch(err){fault=true}
  if(cycle!==revision)return
@@ -244,9 +245,10 @@ function openFinder(){
   const task=findTasks(q)
   const empty=q&&!results.length&&!task&&!errHits.length?(ART['t2-empty-search']?`<img class="px-empty-spot" src="${ART['t2-empty-search']}" width="180" height="101" loading="lazy" decoding="async" alt="">`:'')+'<div class="topics">'+fieldList()+'</div>':''
   const articleBlock=page.length?`<p aria-live="polite">${['메시','메쉬'].includes(q)?'표면 구조와 생성 서비스 두 가지 뜻이 있습니다. ':''}${q?(results.length?'검색 결과 '+results.length+'건':task?'처음 시작하기':'일치하는 글이 없습니다. 가까운 주제를 선택할 수 있습니다.'):'주요 항목'}</p>${page.map(hit).join('')}`:''
-  $('#results').innerHTML=`${cue}${strongErr?errList:''}${task}${articleBlock}${strongErr?'':errList}${termList}${empty}${results.some(o=>o.id==='legacy')?'<p>보관된 자료 · 신규 사용 비추천</p>'+hit(item('legacy')):''}${textAction('contents','전체 목차')}</div>`
+  $('#results').innerHTML=`${cue}${strongErr?errList:''}${task}${articleBlock}${strongErr?'':errList}${termList}${empty}${textAction('contents','전체 목차')}</div>`
  }
  input.oninput=update;update()
+ termsReady().then(()=>{if(modal.open&&input.isConnected&&input.value.trim())update()}).catch(()=>null)
  modal.showModal();input.focus();input.select()
 }
 document.addEventListener('click',async e=>{

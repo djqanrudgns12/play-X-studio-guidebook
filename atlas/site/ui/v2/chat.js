@@ -128,8 +128,8 @@ const guideChat=(()=>{
  const COMMAND=[[/^(춤|댄스)/,'dance','춤을 춥니다.'],[/^(점프|뛰어)/,'jump','힘껏 뜁니다.'],[/^(인사|안녕|하이|손 ?흔들)/,'wave','반갑습니다. 게임을 만들다 막힌 곳을 물어보면 됩니다.'],[/^(앉아|앉기)/,'sit','잠시 앉아 있겠습니다.'],[/^(자라|잘 ?자|낮잠)/,'sleep','조금 쉬겠습니다. 부르면 일어납니다.'],[/^게임 ?(해 ?봐|하자|하기|해 ?줘)/,'play','배에 있는 버튼을 눌러 봅니다.']]
  const sourceOf=(h,n)=>({n,id:h.id,title:h.title,link:h.link,url:h.url||''})
  async function termAnswer(id){
-  const name=id.slice(2).replace(/:\d+$/,''),t=DATA.terms.find(v=>v.term===name);if(!t)return null
-  await PX_LOAD.script('scripts/lexicon.js');const [meaning,example,contrast]=PX_LEXICON[t.term]
+  const name=id.slice(2).replace(/:\d+$/,'');await termsReady();const t=DATA.terms.find(v=>v.term===name);if(!t)return null
+  await lexiconReady(t.group);const [meaning,example,contrast]=PX_LEXICON[t.term]
   return {text:`**${t.term}${t.ko&&t.ko!==t.term?' · '+t.ko:''}**\n${meaning} [1]${example?'\n\n**예시** '+example:''}${contrast?'\n\n**차이** '+contrast:''}`,title:t.term}
  }
  // 뜻 검색: 서버가 질문의 뜻과 가까운 글을 골라 줍니다. 연결되지 않으면 브라우저 검색 결과를 그대로 씁니다.

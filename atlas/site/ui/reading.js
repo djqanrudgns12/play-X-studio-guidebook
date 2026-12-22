@@ -4,45 +4,35 @@ const TERM_LEVELS=['','교양','심화','실무','핵심','필수']
 const ERA_NAMES={legacy:'레거시',core:'기본',trend:'최신'}
 const termStars=n=>n?`<span class="vstars" role="img" aria-label="중요도 5점 중 ${n}점, ${TERM_LEVELS[n]}"><span aria-hidden="true">${'★'.repeat(n)}<span>${'☆'.repeat(5-n)}</span></span></span>`:''
 const eraTag=e=>e&&e!=='core'&&ERA_NAMES[e]?`<i class="era ${e}">${ERA_NAMES[e]}</i>`:''
-const termFull=t=>{const d=window.PX_LEXICON?.[t.term];return d?{...t,meaning:d[0],example:d[1],contrast:d[2],say:d[3],ref:d[4]?[d[4],d[5]]:t.ref}:t}
-const lexiconReady=()=>window.PX_LEXICON?Promise.resolve():PX_LOAD.script('scripts/lexicon.js')
-let termIconCache=null
-const termGroupIcon=name=>(termIconCache||(termIconCache={'바이브코딩·AI':icon('sparkles',20),'프로그래밍 기초':icon('braces',20),'개발 도구·협업':icon('git-branch',20),'프런트엔드':icon('panels-top-left',20),'백엔드·데이터':icon('database',20),'웹·앱 플랫폼':icon('monitor-smartphone',20),'배포·인프라':icon('cloud-upload',20),'그래픽·렌더링':icon('layers',20),'애니메이션·리깅':icon('clapperboard',20),'게임 개발':icon('gamepad-2',20),'기획·디자인':icon('pencil-ruler',20)}))[name]||icon('library-big',20)
-const lexiconGroups=()=>DATA.termGroups||[...new Set(DATA.terms.map(t=>t.group))].map(name=>({name,subs:[...new Set(DATA.terms.filter(t=>t.group===name).map(t=>t.sub))]}))
-const topicsFor=(entry)=>{
- if(Array.isArray(entry.relatedTerms)){
-  return entry.relatedTerms.map(name=>termByName.get(name)).filter(Boolean)
- }
- const matches=termsByArticle.get(entry.id)?[...termsByArticle.get(entry.id)]:[]
- const context=stripMarkup([entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' '))
- for(const t of DATA.terms){
-  if(matches.includes(t)||t.term.length<2||(t.star||3)<3)continue
-  if(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
-    ||(t.ko.length>1&&context.includes(t.ko)))matches.push(t)
- }
- const area={basics:'바이브코딩·AI',design:'게임 개발','design/view':'그래픽·렌더링','design/depth':'그래픽·렌더링',mechanics:'게임 개발','mechanics/speed':'그래픽·렌더링',art:'그래픽·렌더링','art/motion':'애니메이션·리깅',engine:'게임 개발',frontend:'프런트엔드',platform:'웹·앱 플랫폼',backend:'백엔드·데이터',deploy:'배포·인프라'},field=area[entry.cat+'/'+entry.slug]||area[entry.cat]
- const weight=t=>(t.id===entry.id?8:0)+(field===t.group?2:0)+(entry.lead.includes(t.term)?1:0)+(t.star||3)*.3
- return matches.sort((a,b)=>weight(b)-weight(a)).slice(0,5)
+const termFull=t=>{const d=window.PX_LEXICON?.[t.term];return d?{...t,meaning:d[0],example:d[1],contrast:d[2],say:d[3],ref:d[4]?[d[4],d[5]]:t.ref,seen:d[6],code:d[7],checked:d[8]}:t}
+// 용어 하나를 펼칠 때는 그 분야 파일만 받습니다. 전체가 필요하면 한 파일씩 차례로 받고, 끊기면 한 번 더 시도합니다.
+const lexiconPart=i=>loadTwice('scripts/lexicon-'+i+'.js')
+const lexiconReady=name=>{
+ const at=DATA.termGroups.findIndex(g=>g.name===name)
+ return at>=0?lexiconPart(at):DATA.termGroups.reduce((wait,_,i)=>wait.then(()=>lexiconPart(i)),Promise.resolve())
 }
+let termIconCache=null
+const termGroupIcon=name=>(termIconCache||(termIconCache={'바이브코딩·AI':icon('sparkles',20),'프로그래밍 기초':icon('braces',20),'개발 도구·협업':icon('git-branch',20),'프런트엔드':icon('panels-top-left',20),'백엔드·데이터':icon('database',20),'웹·앱 플랫폼':icon('monitor-smartphone',20),'배포·인프라':icon('cloud-upload',20),'그래픽·렌더링':icon('layers',20),'애니메이션·리깅':icon('clapperboard',20),'게임 개발':icon('gamepad-2',20),'기획·디자인':icon('pencil-ruler',20),'학교와 권리':icon('school',20)}))[name]||icon('library-big',20)
+const lexiconGroups=()=>DATA.termGroups||[...new Set(DATA.terms.map(t=>t.group))].map(name=>({name,subs:[...new Set(DATA.terms.filter(t=>t.group===name).map(t=>t.sub))]}))
 function inlineTerms(o){
- const selected=topicsFor(o)
+ const selected=o.keyTerms||[]
  if(!selected.length)return ''
  return `<div class="definitions"${o.extras?'':' data-rail="핵심 용어"'}><h2>핵심 용어</h2>${selected.map(t=>termLine(t,o.id)).join('')}</div>`
 }
 function termLine(t,id=''){
- return `<details class="term" data-term="${esc(t.term)}" data-from="${esc(id)}"><summary><b>${esc(t.term)}</b><span>${esc(t.ko)}</span><span class="tmeta">${termStars(t.star)}${eraTag(t.era)}</span><em>${esc(t.short||'')}</em>${icon('chevron-down',16)}</summary>${window.PX_LEXICON?termBody(t,id):'<div class="termBody" data-pending><p class="fine">설명을 불러오는 중입니다.</p></div>'}</details>`
+ return `<details class="term" data-term="${esc(t.term)}" data-from="${esc(id)}"><summary><b>${esc(t.term)}</b><span>${esc(t.ko)}</span><span class="tmeta">${termStars(t.star)}${eraTag(t.era)}</span><em>${esc(t.short||'')}</em>${icon('chevron-down',16)}</summary>${window.PX_LEXICON?.[t.term]?termBody(t,id):'<div class="termBody" data-pending><p class="fine">설명을 불러오는 중입니다.</p></div>'}</details>`
 }
 function termBody(raw,id=''){
  const t=termFull(raw),o=t.id?item(t.id):null
- return `<div class="termBody"><p>${esc(t.meaning||t.short||'')}</p>${t.example?`<p><strong>예시</strong>　${esc(t.example)}</p>`:''}${t.contrast?`<p><strong>차이</strong>　${esc(t.contrast)}</p>`:''}${t.say?`<small class="sayLabel">AI에게 이렇게 요청</small><div class="say"><p>“${esc(t.say)}”</p><button aria-label="요청 문장 복사" data-action="copy">${icon('copy',17)}</button></div>`:''}${t.aka?.length?`<p class="aka"><strong>다른 이름</strong>　${t.aka.map(esc).join(' · ')}</p>`:''}<div class="termLinks">${o&&id!==t.id?textAction('read/'+t.id,o.name):''}${t.ref?`<a target="_blank" rel="noopener noreferrer" href="${esc(t.ref[1])}">원문 ${icon('arrow-up-right',14)}</a>`:''}${o?askChip(o,t.term+'의 뜻을 다른 예로 설명해 주십시오.'):''}</div></div>`
+ return `<div class="termBody"><p>${esc(t.meaning||t.short||'')}</p>${t.seen?`<p><strong>보는 곳</strong>　${esc(t.seen)}</p>`:''}${t.code?`<pre class="termCode" tabindex="0" aria-label="${esc(t.term)} 코드 예시"><code>${esc(t.code)}</code></pre>`:''}${t.example?`<p><strong>예시</strong>　${esc(t.example)}</p>`:''}${t.contrast?`<p><strong>차이</strong>　${esc(t.contrast)}</p>`:''}${t.say?`<small class="sayLabel">AI에게 이렇게 요청</small><div class="say"><p>“${esc(t.say)}”</p><button aria-label="요청 문장 복사" data-action="copy">${icon('copy',17)}</button></div>`:''}${t.aka?.length?`<p class="aka"><strong>다른 이름</strong>　${t.aka.map(esc).join(' · ')}</p>`:''}${t.checked?`<p class="fine">수치 확인일 ${t.checked}</p>`:''}<div class="termLinks">${o&&id!==t.id?textAction('read/'+t.id,o.name):''}${t.ref?`<a target="_blank" rel="noopener noreferrer" href="${esc(t.ref[1])}">원문 ${icon('arrow-up-right',14)}</a>`:''}${o?askChip(o,t.term+'의 뜻을 다른 예로 설명해 주십시오.'):''}</div></div>`
 }
 document.addEventListener('toggle',e=>{
  const d=e.target
  if(!d.matches?.('details.term')||!d.open)return
  const pending=d.querySelector('.termBody[data-pending]')
  if(!pending)return
- lexiconReady().then(()=>{
-  const t=DATA.terms.find(x=>x.term===d.dataset.term)
+ const same=x=>x.term===d.dataset.term,t=item(d.dataset.from)?.keyTerms?.find(same)||DATA.terms.find(same)
+ lexiconReady(t?.group).then(()=>{
   if(t&&pending.isConnected)pending.outerHTML=termBody(t,d.dataset.from)
  }).catch(()=>{if(pending.isConnected)pending.innerHTML='<p class="fine">설명을 불러오지 못했습니다. 연결을 확인한 뒤 다시 펼칩니다.</p>'})
 },true)
@@ -77,7 +67,10 @@ function loadLexicon(){
  // 이름은 괄호 풀이와 "A / B" 묶음을 나눠 봅니다. "훅(기능 연결 함수)"도 "훅"으로 바로 찾습니다.
  const names=t=>[t.term,t.ko,...(t.aka||[])].flatMap(w=>[w,...w.split(/ \/ |[()]/)]).map(norm).filter(Boolean)
  const rows=list=>list.map(t=>termLine(t)).join('')
- const draw=()=>{
+ // 이름과 한 줄 뜻으로 먼저 찾습니다. 검색을 시작하면 설명을 받아 두었다가 본문까지 넓혀 다시 찾습니다.
+ let full=null
+ const widen=()=>full=full||lexiconReady().then(()=>{hay.clear();if(box.isConnected&&box.value.trim())draw(true)}).catch(()=>{full=null})
+ const draw=(keep=false)=>{
   const q=norm(box.value),min=Number(stars.value)||0,narrowed=!!(q||filter.value||min||era.value)
   const terms=DATA.terms.filter(t=>(!filter.value||filter.value===t.group)&&(!min||t.star>=min)&&(!era.value||t.era===era.value)&&(!q||text(t).includes(q)))
   const exact=q?terms.filter(t=>names(t).includes(q)).sort(order):[]
@@ -100,13 +93,16 @@ function loadLexicon(){
     return `<div class="termSub" id="lx-${gi}-${si}"><h3>${esc(s)} <small>${arr.length}개</small></h3>${rows(top)}${arr.length>top.length?`<details class="moreTerms"><summary>${arr.length-top.length}개 더 보기 ${icon('chevron-down',16)}</summary>${rows(arr.slice(top.length))}</details>`:''}</div>`
    }).join('')}</section>`
   }).join('')
+  const opened=new Set([...body.querySelectorAll('details.term[open]')].map(d=>d.dataset.term))
   body.innerHTML=html
+  if(keep)body.querySelectorAll('details.term').forEach(d=>{if(opened.has(d.dataset.term))d.open=true})
   const first=exact.length===1||lead.length===1?body.querySelector('.termExact details.term'):q&&terms.length===1?body.querySelector('details.term'):null
   if(first)first.open=true
+  if(q)widen()
  }
  let timer=0
  box.oninput=()=>{clearTimeout(timer);timer=setTimeout(draw,110)}
- filter.onchange=stars.onchange=era.onchange=draw
+ filter.onchange=stars.onchange=era.onchange=()=>draw()
  body.onclick=e=>{
   const b=e.target.closest('[data-jump-term]')
   if(!b)return

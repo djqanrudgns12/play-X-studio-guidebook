@@ -70,7 +70,7 @@ for (const ch of DATA.items) {
 
 const expected = new Set(['index.html', '404.html', 'robots.txt', '_headers', 'styles/guide.css',
   'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png', 'site.webmanifest',
-  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/lexicon.js', 'scripts/errors.js',
+  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/errors.js',
   'scripts/chat-index.js', 'models/station.glb', 'models/coast.glb', 'models/cat.glb'])
 for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','pet','phaser','pixi','planck','rapier','space'])
   expected.add('engines/' + engine + '.js')
@@ -123,11 +123,21 @@ for (const path of [...Object.values(ART), ...Object.values(SOURCES).flatMap(s =
   assert.match(path, /^images\/[a-z0-9-]+\.webp$/)
   expected.add(path)
 }
-assert(DATA.items.length && DATA.terms.length && DATA.choices.length, '목차가 비었습니다.')
-const lexiconRaw = read('scripts/lexicon.js')
-assert(lexiconRaw.startsWith('window.PX_LEXICON=') && lexiconRaw.endsWith(';'), '용어 설명 파일의 형식을 확인합니다.')
-const LEXICON = JSON.parse(lexiconRaw.slice('window.PX_LEXICON='.length, -1))
-for (const t of DATA.terms) assert(LEXICON[t.term]?.[0] && LEXICON[t.term][5]?.startsWith('https://') && t.short && t.star >= 1 && t.star <= 5, '용어 설명 누락 ' + t.term)
+// 전체 용어 요약은 첫 화면 목록에 싣지 않고 terms.js로 따로 보냅니다.
+const termsHead = 'DATA.terms=', termsRaw = read('scripts/terms.js')
+expected.add('scripts/terms.js')
+assert(DATA.terms.length === 0 && termsRaw.startsWith(termsHead) && termsRaw.endsWith(';'), '용어 요약 파일의 형식을 확인합니다.')
+const TERMS = JSON.parse(termsRaw.slice(termsHead.length, -1))
+assert(DATA.items.length && TERMS.length && DATA.choices.length, '목차가 비었습니다.')
+// 용어 설명은 분야마다 한 파일입니다. 용어는 자기 분야의 파일에 있어야 펼칠 때 찾을 수 있습니다.
+const lexiconHead = 'Object.assign(window.PX_LEXICON=window.PX_LEXICON||{},'
+const LEXICON = Object.fromEntries(DATA.termGroups.map((g, i) => {
+  const path = 'scripts/lexicon-' + i + '.js', raw = read(path)
+  expected.add(path)
+  assert(raw.startsWith(lexiconHead) && raw.endsWith(');'), '용어 설명 파일의 형식을 확인합니다. ' + path)
+  return [g.name, JSON.parse(raw.slice(lexiconHead.length, -2))]
+}))
+for (const t of TERMS) assert(LEXICON[t.group]?.[t.term]?.[0] && LEXICON[t.group][t.term][5]?.startsWith('https://') && t.short && t.star >= 1 && t.star <= 5, '용어 설명 누락 ' + t.term)
 const errorsRaw = read('scripts/errors.js')
 assert(errorsRaw.startsWith('window.PX_ERRORS=') && errorsRaw.endsWith(';'), '오류 사전 파일의 형식을 확인합니다.')
 const ERRORS = JSON.parse(errorsRaw.slice('window.PX_ERRORS='.length, -1))
@@ -152,7 +162,7 @@ for (const {id} of DATA.items) {
   assert(entry.startsWith(prefix) && entry.endsWith(';'), '본문 형식 오류 ' + id)
   const body = JSON.parse(entry.slice(prefix.length, -1))
   assert(body.id === id && body.lead && body.refs?.length, '본문 또는 근거 누락 ' + id)
-  assert(Array.isArray(body.relatedTerms), '사전 계산 핵심 용어 누락 ' + id)
+  assert(Array.isArray(body.keyTerms) && Array.isArray(body.leadTerms), '사전 계산 핵심 용어 누락 ' + id)
 }
 // 챗봇 지식: 색인의 모든 조각이 정해진 파일에 있고 링크가 실제 글이나 용어로 이어져야 합니다.
 const PX_CHAT_INDEX = runInNewContext(read('scripts/chat-index.js') + ';PX_CHAT_INDEX', {TextEncoder})
@@ -174,7 +184,7 @@ assert.equal(lstatSync(join(root, 'chat/vectors.bin')).size, PX_CHAT_INDEX.meta.
 assert.equal(lstatSync(join(root, 'chat/basis.bin')).size, 262144, '뜻 검색 축 크기가 다릅니다.')
 assert.deepEqual([...chunks.keys()].sort(), Array.from(PX_CHAT_INDEX.meta, m => m[0]).sort(), '챗봇 색인과 자료가 다릅니다.')
 for (const {id} of DATA.items) assert(chunks.has('a:' + id), '챗봇 자료에 빠진 글 ' + id)
-assert.equal([...chunks.keys()].filter(id => id.startsWith('t:')).length, DATA.terms.length, '챗봇 자료의 용어 수가 다릅니다.')
+assert.equal([...chunks.keys()].filter(id => id.startsWith('t:')).length, TERMS.length, '챗봇 자료의 용어 수가 다릅니다.')
 assert(lstatSync(join(root, 'models/cat.glb')).size <= 1.5e6, '고양이 모형 용량 초과')
 for (const k of ['petIdle', 'petFace']) assert(lstatSync(join(root, ART[k])).size <= 30720, '고양이 준비 그림 용량 초과 ' + k)
 assert.deepEqual([...files].sort(), [...expected].sort(), '누락된 파일이나 공개 목록 밖의 파일이 있습니다.')

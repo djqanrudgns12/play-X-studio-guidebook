@@ -258,6 +258,8 @@ button.bare,.utility button,.mapBtn{min-width:40px;min-height:40px}
 .era{font-style:normal;font-size:12px;font-weight:600;line-height:1;padding:4px 6px 3px;border-radius:6px;white-space:nowrap;letter-spacing:0}
 .era.legacy{background:var(--px-bg-grouped);color:var(--px-text-muted)}
 .era.trend{background:var(--px-accent-soft);color:var(--px-accent)}
+#main .termCode{margin:4px 0 12px;padding:11px 14px;max-width:100%;overflow-x:auto;background:var(--px-surface-tint);border-radius:10px;color:var(--px-surface-stage-deep)}
+#main .termCode code{font-family:var(--px-font-mono);font-size:14px;line-height:1.6;white-space:pre}
 .termMap{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px;margin:8px 0 36px}
 .termArea{background:var(--soft);border-radius:14px;padding:13px 14px 14px}
 .termArea>button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-size:17px;color:var(--ink);padding:2px 0 10px;min-height:36px}
