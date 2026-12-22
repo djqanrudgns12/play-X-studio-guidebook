@@ -85,6 +85,39 @@
   margin-bottom: var(--px-raw-space-2);
 }
 
+.px-brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--px-radius-sm);
+  border: 1px solid var(--px-line-hairline);
+  background: var(--px-bg-canvas);
+  box-shadow: var(--px-shadow-card);
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.px-brand-mark img,
+.px-brand-mark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.px-brand-mark-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--px-radius-xs);
+}
+
+.smallbrand {
+  align-items: center;
+  gap: var(--px-raw-space-2);
+}
+
 .px-gate-brand b {
   display: block;
   font-size: var(--px-fs-title3);
@@ -953,6 +986,10 @@ body.gate-open #siteFooter.px-footer {
 
 .px-f-mark-body {
   fill: var(--px-footer-mark-fill);
+}
+
+.px-f-mark-play {
+  fill: var(--px-footer-ring-accent);
 }
 
 .px-f-mark-cut {

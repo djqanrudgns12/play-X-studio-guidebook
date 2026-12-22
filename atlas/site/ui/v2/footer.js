@@ -11,7 +11,7 @@ const PX_FOOTER=(()=>{
  let curX=180,curY=110,tarX=180,tarY=110,activeLit=false
  let hostEl=null,ringCircle=null
 
- const monoMark=`<svg aria-hidden="true" focusable="false" viewBox="0 0 44 44" width="18" height="18"><path class="px-f-mark-body" d="M4 7.5Q4 2 9 4L37 19Q42 22 37 25L9 40Q4 42 4 36Z"/><path class="px-f-mark-cut" d="m13 13.5 15 8.5-15 8.5z"/></svg>`
+ const monoMark=`<svg aria-hidden="true" focusable="false" viewBox="0 0 64 64" width="20" height="20"><path class="px-f-mark-body" d="M29.8 32 L42.4 13.8 C43 13 43.8 12.6 44.8 12.6 H51.2 C52.4 12.6 53 13.9 52.3 14.9 L40.3 32 L52.3 49.1 C53 50.1 52.4 51.4 51.2 51.4 H44.8 C43.8 51.4 43 51 42.4 50.2 Z"/><path class="px-f-mark-play" fill-rule="evenodd" d="M13 15.2 C13 13 15.4 11.7 17.3 12.8 L44.3 29.6 C46 30.7 46 33.3 44.3 34.4 L17.3 51.2 C15.4 52.3 13 51 13 48.8 Z M20.5 23.4 V40.6 L34.6 32 Z"/></svg>`
 
  function watermarkSVG(idSuffix,cls){
   const grad=idSuffix?`<defs><linearGradient id="pxWmGrad${idSuffix}" x1="0" y1="0" x2="0.92" y2="1"><stop offset="0%" stop-color="currentColor" stop-opacity="0.056"/><stop offset="58%" stop-color="currentColor" stop-opacity="0.028"/><stop offset="100%" stop-color="currentColor" stop-opacity="0.008"/></linearGradient></defs>`:''
