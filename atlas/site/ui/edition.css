@@ -1,6 +1,6 @@
 /* 두 번째 판. 한 장면, 한 경로, 같은 기준의 비교를 우선합니다. */
 [hidden]{display:none!important}
-.gicon.frontend{color:var(--px-tone-purple)}.gicon.cloud{color:var(--px-line-dark)}
+.gicon.frontend{color:var(--px-tone-purple)}
 .cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(330px,25.2vw,400px);border-radius:23px;background:linear-gradient(115deg,var(--px-accent-soft),var(--px-raw-blue-100) 57%,var(--px-line-hairline));box-shadow:0 3px 9px var(--px-accent-soft),inset 0 0 0 1px var(--px-accent-soft);color:var(--px-surface-stage-deep)}
 .miniature{position:absolute;inset:0 0 0 35%;z-index:-1;mask-image:linear-gradient(to right,transparent,var(--px-text-primary) 22%);-webkit-mask-image:linear-gradient(to right,transparent,var(--px-text-primary) 22%)}
 .miniature img{width:100%;height:100%;object-fit:cover;object-position:52% 52%}

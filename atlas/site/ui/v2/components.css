@@ -1457,3 +1457,215 @@ body.gate-open #siteFooter.px-footer {
     transition: none;
   }
 }
+
+/* 절차 글 · 하는 순서 · 막힐 때 · 순서대로 읽기 */
+#main .howto {
+  margin-bottom: var(--px-raw-space-6);
+  padding: var(--px-raw-space-6);
+  background: var(--px-bg-grouped);
+  border-radius: var(--px-radius-lg);
+}
+
+#main .howto > h2,
+#main .traps > h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--px-raw-space-2);
+  margin: 0 0 var(--px-raw-space-4);
+  font-size: var(--px-fs-title3);
+  font-weight: var(--px-fw-semibold);
+}
+
+#main .howto > h2 svg,
+#main .traps > h2 svg {
+  flex: none;
+  color: var(--px-text-muted);
+}
+
+#main .howto ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: howto;
+}
+
+#main .howto li {
+  position: relative;
+  padding: 0 0 var(--px-raw-space-5) calc(28px + var(--px-raw-space-3));
+  counter-increment: howto;
+}
+
+#main .howto li::before {
+  content: counter(howto);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--px-line-strong);
+  border-radius: var(--px-radius-full);
+  background: var(--px-bg-canvas);
+  color: var(--px-text-secondary);
+  font-size: var(--px-fs-caption);
+  font-weight: var(--px-fw-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+#main .howto li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 34px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--px-line-strong);
+}
+
+#main .howto li h3,
+#main .traps h3 {
+  margin: 0;
+  color: var(--px-text-primary);
+  font-size: var(--px-fs-body);
+  font-weight: var(--px-fw-semibold);
+  line-height: 28px;
+}
+
+#main .howto li p,
+#main .traps p {
+  margin: var(--px-raw-space-1) 0 0;
+  color: var(--px-text-secondary);
+  font-size: var(--px-fs-body);
+}
+
+#main .howto .howdone,
+#main .subdone {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--px-raw-space-2);
+  max-width: none;
+}
+
+#main .howto .howdone {
+  margin: 0;
+  padding-top: var(--px-raw-space-4);
+  border-top: 1px solid var(--px-line-hairline);
+  color: var(--px-text-primary);
+  font-size: var(--px-fs-body);
+}
+
+#main .howdone svg,
+#main .subdone svg {
+  flex: none;
+  margin-top: 4px;
+  color: var(--px-success);
+}
+
+#main .howdone b {
+  display: block;
+  font-weight: var(--px-fw-semibold);
+}
+
+#main .traps {
+  margin-bottom: var(--px-raw-space-6);
+}
+
+#main .traps > div {
+  padding: var(--px-raw-space-4) 0;
+  border-top: 1px solid var(--px-line-hairline);
+}
+
+#main .stepnav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--px-raw-space-3);
+  margin-top: var(--px-raw-space-8);
+}
+
+#main .stepnav a {
+  display: flex;
+  align-items: center;
+  gap: var(--px-raw-space-3);
+  min-width: 0;
+  min-height: var(--px-touch-min);
+  padding: var(--px-raw-space-4);
+  border: 1px solid var(--px-line-hairline);
+  border-radius: var(--px-radius-md);
+  justify-content: flex-start;
+}
+
+#main .stepnav a:hover {
+  background: var(--px-bg-hover);
+}
+
+#main .stepnav a.next {
+  grid-column: 2;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+#main .stepnav span,
+#main .stepnav small,
+#main .stepnav b {
+  display: block;
+  min-width: 0;
+}
+
+#main .stepnav small {
+  color: var(--px-text-muted);
+  font-size: var(--px-fs-caption);
+}
+
+#main .stepnav b {
+  color: var(--px-text-primary);
+  font-size: var(--px-fs-body);
+  font-weight: var(--px-fw-semibold);
+}
+
+#main .stepnav svg {
+  flex: none;
+  color: var(--px-text-muted);
+}
+
+/* 분야 화면 · 소분류 설명과 단계 표시 */
+#main .stepno {
+  margin-right: var(--px-raw-space-2);
+  color: var(--px-accent);
+}
+
+#main .subabout {
+  margin: 0 0 var(--px-raw-space-2);
+  color: var(--px-text-secondary);
+  font-size: var(--px-fs-body);
+}
+
+#main .subdone {
+  margin: 0 0 var(--px-raw-space-3);
+  color: var(--px-text-secondary);
+  font-size: var(--px-fs-label);
+}
+
+#main .subdone svg {
+  margin-top: 2px;
+}
+
+#main .subdone b {
+  margin-right: var(--px-raw-space-1);
+  color: var(--px-text-primary);
+  font-weight: var(--px-fw-semibold);
+}
+
+@media (max-width: 767px) {
+  #main .howto {
+    padding: var(--px-raw-space-5) var(--px-raw-space-4);
+  }
+
+  #main .stepnav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #main .stepnav a.next {
+    grid-column: 1;
+  }
+}

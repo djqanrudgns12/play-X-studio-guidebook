@@ -111,10 +111,10 @@ const run = async (type,width,height) => {
     await p.evaluate(()=>{location.hash='read/vibe'})
     await ready('read/vibe')
     const crumb=p.locator('main > .px-crumb')
-    assert.deepEqual(await crumb.locator('li').allTextContents(),['홈','바이브 코딩','기획과 검증','바이브 코딩'])
+    assert.deepEqual(await crumb.locator('li').allTextContents(),['홈','바이브 코딩 6단계','만들 것 정하기','바이브 코딩'])
     await p.click('main .actions [data-save="vibe"]')
-    await crumb.locator('a[href="#topic/basics/design"]').click()
-    await ready('topic/basics/design')
+    await crumb.locator('a[href="#topic/basics/plan"]').click()
+    await ready('topic/basics/plan')
     for(const route of ['paths','compare','scenes','lexicon','contents','sources','saved']){
       await p.evaluate(route=>{location.hash=route},route)
       await ready(route)
@@ -145,6 +145,23 @@ const runFreshGate = async () => {
     await p2.goto(base+'#read/station')
     await p2.waitForFunction(()=>!document.body.classList.contains('gate-open')&&pathNow==='read/station')
     console.log(JSON.stringify({name:'fresh-gate-and-deeplink',build,ok:true}))
+    // 사이드바 구조: 항목 수를 늘리지 않고, 개편 전 분류 주소도 계속 열려야 합니다.
+    const p3 = await browser.newPage({viewport:{width:1440,height:900},locale:'ko-KR',reducedMotion:'reduce'})
+    await p3.goto(base+'#topic/basics')
+    await p3.waitForFunction(()=>pathNow==='topic/basics')
+    const side = await p3.evaluate(()=>({links:document.querySelectorAll('#nav .px-nav-items>a,#nav .primary>a').length,groups:document.querySelectorAll('#nav .px-nav-group').length,steps:document.querySelectorAll('#nav .subnav.is-steps a').length}))
+    assert(side.links<=16&&side.groups<=5,'사이드바 항목이 늘었습니다. '+JSON.stringify(side))
+    assert.equal(side.steps,6,'바이브 코딩 단계 수')
+    const old = await p3.evaluate(()=>Object.entries(DATA.moved).flatMap(([id,[,...subs]])=>[id,...subs.map(([slug])=>id+'/'+slug),...subs.map((_,i)=>id+'/'+(i+1))]))
+    const lost = await p3.evaluate(list=>list.filter(k=>{const t=movedTopic('topic/'+k)||'topic/'+k,[,c,y]=t.split('/');return !cat(c)||(y&&!subgroup(cat(c),y))}),old)
+    assert.deepEqual(lost,[],'열리지 않는 옛 분류 주소')
+    for(const [from,to] of [['topic/genre/battle','topic/design/genres'],['topic/physics/principle','topic/mechanics/contact'],['topic/cloud/vm','topic/deploy/vm']]){
+      await p3.goto(base+'#'+from)
+      await p3.waitForFunction(k=>pathNow===k&&location.hash==='#'+k&&!document.querySelector('main.lost'),to)
+    }
+    await p3.goto(base+'#read/request')
+    await p3.waitForFunction(()=>pathNow==='read/request'&&document.querySelectorAll('.howto li').length>=3&&document.querySelectorAll('.stepnav a').length===2)
+    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length}))
   } finally {await browser.close()}
 }
 ;(async()=>{

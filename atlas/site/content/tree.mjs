@@ -1,43 +1,89 @@
 // 키는 정렬 순서와 무관한 공개 주소입니다. 각 항목의 주 경로는 하나만 둡니다.
+// 묶음: [묶음 id, 이름, 분야들] · 분야: [id, 이름, 아이콘, 설명, 소분류들, 옵션]
+// 소분류: [id, 이름, 글 목록, 이 묶음에서 얻는 것, 넘어가는 기준(순서가 있는 분야만)]
+// 옵션의 steps:true는 소분류가 순서대로 이어지는 절차임을 뜻합니다.
 export const tree=[
- ['시작과 설계',[
- ['basics','바이브 코딩','terminal','AI에 전달할 동작과 결과를 확인하는 기준을 정합니다.',[
- ['design','기획과 검증','vibe loop prd prototype'],['workflow','작업 관리','context harness debug git']]],
- ['genre','게임 장르','gamepad-2','한 판에서 반복하는 행동에 따라 장르를 구분합니다.',[
- ['rules','장르의 기준','introgenre'],['timing','이동과 타이밍','platformer racing rhythm'],['battle','전투와 탐색','shooter roguelike'],['strategy','배치와 전략','defense strategy puzzle']]],
- ['view','시점과 공간','scan','시점과 투영을 선택하고 평면에서 깊이를 표현합니다.',[
- ['camera','카메라와 투영','topdown projection iso follow'],['depth','2.5D 표현','depth parallax billboard']]]]],
- ['게임 개발',[
- ['engine','게임 엔진','box','편집기에서 장면을 구성하고 동작을 연결하는 도구입니다.',[
- ['studio','범용 엔진','unity godot unreal'],['visual','시각적 편집','gdevelop construct'],['compact','2D·이야기 게임','defold cocos renpy'],['code','코드 중심 엔진과 프레임워크','bevy love pygame libgdx monogame'],['automation','자동화','unitycli']]],
- ['framework','웹 게임과 3D','blocks','브라우저에서 게임의 규칙을 실행하거나 장면을 그립니다.',[
- ['web2d','2D 게임','phaser excalibur'],['draw','2D 그리기','pixi konva'],['web3d','3D 렌더링','three babylon playcanvas reactthreefiber']]],
- ['physics','물리와 충돌','orbit','접촉을 감지하는 기준과 움직임을 계산하는 도구를 구분합니다.',[
- ['principle','충돌의 원리','body collision joint step'],['flat','2D 물리','arcade matter planck box2d'],['space','3D와 다차원 물리','rapier jolt']]],
- ['mechanics','게임 구현 기법','workflow','입력을 결과로 바꾸고 반복되는 계산을 관리합니다.',[
- ['input','입력과 상태','state jump pointer'],['logic','경로와 성능','astar pool seed']]]]],
- ['시각 제작',[
- ['render','그래픽과 렌더링','layers','화면을 구성하는 이미지와 연산 방식을 구분합니다.',[
- ['image','벡터와 픽셀','raster svg canvas'],['surface','표면과 재질','mesh shader'],['gpu','화면 출력과 성능','webgl webgpu drawcall']]],
- ['assets','에셋 제작','shapes','제작 도구와 게임에서 실제로 읽을 파일 형식을 선택합니다.',[
- ['source','원화와 소리','pixel imageai audio'],['model','3D 모델과 파일','blender glb uv station'],['generate','AI 제작 도구','tripo meshy higgsfield']]],
- ['motion','애니메이션','clapperboard','움직임을 만드는 방식과 장면에서 전환하는 조건을 정합니다.',[
- ['forms','그림과 뼈대','sprites rig spine'],['timing','속도와 전환','easing particles stateanim']]]]],
- ['화면과 서버',[
- ['frontend','프런트엔드','panels-top-left','게임 바깥의 설정, 점수표, 자료 화면을 구성합니다.',[
- ['ui','화면 구성','webui react vue svelte angular'],['island','기존 화면에 기능 추가','preact solid htmx'],['app','웹 프레임워크','astro nextjs nuxt sveltekit'],['styling','스타일과 접근성','tailwind responsive motionpref'],['tooling','개발 도구와 언어','vite typescript rust']]],
- ['backend','백엔드','network','점수를 받고 보관하거나 여러 기기의 상태를 맞춥니다.',[
- ['api','요청과 응답','serverapi api hono fastapi'],['services','서버 프레임워크','express fastify nestjs django'],['data','저장과 권한 · BaaS','local baas supabase firebase appwrite pocketbase convex'],['room','실시간 게임 서버','sync colyseus nakama durableobjects']]],
- ['cloud','클라우드 인프라','cloud','실행 환경과 보안 업데이트를 누가 관리할지 결정합니다.',[
- ['functions','함수와 엣지 · FaaS','faas cloudflareworkers lambda denodeploy'],['managed','관리형 배포 · PaaS','paas cloudrun render flyio railway'],['vm','가상 서버 · IaaS','iaas lightsail ec2 ncpserver digitalocean'],['service','완성형 서비스','saas']]]]],
- ['배포와 운영',[
- ['platform','플랫폼과 앱','monitor-smartphone','웹 주소, 데스크톱 설치 파일, 모바일 앱 중 전달 형식을 정합니다.',[
- ['desktop','웹을 데스크톱 앱으로','tauri electron wails neutralino'],['hybrid','웹을 모바일 앱으로','pwa capacitor ionic'],['mobile','모바일 공통 개발','flutter flame reactnative expo nativescript'],['share','코드와 화면 공유','kmp compose maui'],['native','기기별 기본 화면','swiftui jetpack winui'],['window','여러 운영체제의 창','avalonia qtquick']]],
- ['deploy','웹 배포','cloud-upload','가이드와 게임 파일을 웹에 올리고 화면과 파일 전송을 확인합니다.',[
- ['delivery','정적 사이트와 게임','deploy workersstatic netlify githubpages itch'],['git','저장소에서 바로 배포','gitlabpages codeberg surge'],['apps','웹 앱과 서버 렌더링','vercel firebasehosting amplify azurestatic'],['files','대용량 파일','r2']]]]]
+ ['make','만드는 순서',[
+ ['basics','바이브 코딩 6단계','list-checks','만들 것을 정하고 공개하기까지, 단계마다 할 일과 다음으로 넘어가는 기준을 정리했습니다.',[
+ ['plan','만들 것 정하기','vibe scope prd','한 판의 크기를 줄이고 끝난 상태를 문장으로 적습니다.','한 판의 시작과 성공, 실패를 각각 한 문장으로 적었습니다.'],
+ ['setup','작업 환경 준비','aitool harness context','AI가 파일을 고치고 바로 실행해 볼 수 있게 준비합니다.','고친 게임을 직접 실행할 수 있고, 지킬 규칙이 파일로 남아 있습니다.'],
+ ['request','요청하기','request prototype slice showing','한 번에 한 동작씩, 확인할 방법까지 함께 전달합니다.','요청 하나에 바뀌는 동작이 하나이고, 눈으로 확인할 방법이 적혀 있습니다.'],
+ ['verify','실행하고 확인하기','playcheck diffcheck','설명을 믿기 전에 직접 눌러 보고 바뀐 곳을 훑습니다.','첫 실행, 실패, 다시 시작을 눌러 보았고 요청하지 않은 변경이 없습니다.'],
+ ['fix','고치고 되돌리기','debug stuck git','문제를 다시 만들고, 안 풀리면 작동하던 시점으로 돌아갑니다.','문제가 생기는 순서를 다시 만들 수 있고, 돌아갈 시점이 저장되어 있습니다.'],
+ ['finish','공개 전 점검','safecheck handoff','공개하면 안 되는 값을 걸러 내고 다음 작업을 위한 기록을 남깁니다.','비밀값과 학생 정보가 없고, 이어서 할 일이 적혀 있습니다.']],{steps:true}]]],
+ ['game','게임 만들기',[
+ ['design','게임 설계','gamepad-2','반복할 행동과 장르, 화면을 보는 방향을 정합니다.',[
+ ['rules','규칙과 재미','introgenre loop','무엇을 반복하고 무엇을 고르는 게임인지 정합니다.'],
+ ['genres','장르별 규칙','platformer racing rhythm shooter roguelike defense strategy puzzle','여덟 장르의 짧은 장면에서 규칙의 차이를 봅니다.'],
+ ['view','시점과 카메라','topdown projection iso follow','어느 방향에서 볼지, 카메라가 언제 따라갈지 정합니다.'],
+ ['depth','평면에서 깊이 표현','depth parallax billboard','2D 그림의 앞뒤와 거리를 표현합니다.']]],
+ ['mechanics','게임 기능 구현','workflow','조작, 충돌, 적, 점수처럼 게임에 붙일 기능을 하나씩 만듭니다.',[
+ ['input','조작 입력','pointer jump','터치와 마우스를 함께 받고, 늦거나 이른 점프를 보완합니다.'],
+ ['contact','이동과 충돌','body collision step joint','닿는 범위를 정하고 통과, 정지, 연결을 구분합니다.'],
+ ['flow','상태와 화면 전환','state sceneflow','지금 할 수 있는 행동을 정하고 시작부터 결과까지 잇습니다.'],
+ ['enemy','적과 맵, 난이도','astar wave seed','적이 길을 찾고, 나타나는 간격과 맵이 달라지게 합니다.'],
+ ['reward','반응과 점수','feedback scoring','조작한 결과를 바로 알리고 점수를 남깁니다.'],
+ ['speed','느려질 때','pool drawcall','만들고 버리는 횟수와 그리는 횟수를 줄입니다.']]],
+ ['art','그림·모델·소리','shapes','게임에 넣을 그림, 입체 모형, 움직임과 소리를 준비합니다.',[
+ ['image','2D 그림','raster svg pixel','확대했을 때의 차이를 보고 파일 형식을 고릅니다.'],
+ ['model','3D 모델','mesh uv blender glb station','모형의 면과 표면 그림을 만들고 게임에서 읽을 파일로 내보냅니다.'],
+ ['generate','AI로 만들기','imageai tripo meshy higgsfield','생성한 그림과 모형, 영상을 게임에 쓰기 전에 살핍니다.'],
+ ['motion','움직임과 소리','sprites rig spine easing particles stateanim audio','자세와 속도, 효과음을 장면에 맞춥니다.'],
+ ['gpu','화면에 그리는 방식','canvas webgl webgpu shader','브라우저가 그림을 그리는 방법과 표면 색을 계산하는 방법입니다.']]]]],
+ ['tools','도구 고르기',[
+ ['engine','엔진과 라이브러리','box','게임 전체를 만드는 엔진과 필요한 기능만 더하는 라이브러리를 나누어 고릅니다.',[
+ ['studio','설치해서 쓰는 엔진','unity godot unreal unitycli','PC에 설치한 편집기에서 장면과 동작을 만듭니다.'],
+ ['visual','조건표로 만드는 엔진','gdevelop construct','코드 대신 조건과 행동을 짝지어 규칙을 만듭니다.'],
+ ['web2d','웹 2D','phaser excalibur pixi konva','브라우저에서 2D 게임을 실행하거나 그림을 움직입니다.'],
+ ['web3d','웹 3D','three babylon playcanvas reactthreefiber','브라우저에서 입체 장면을 그립니다.'],
+ ['compact','2D와 이야기 게임','defold cocos renpy','작은 2D 게임이나 대화 중심 게임에 맞춘 도구입니다.'],
+ ['code','코드로 만드는 도구','bevy love pygame libgdx monogame','편집기 없이 코드로 장면과 규칙을 만듭니다.'],
+ ['physics','물리 계산','arcade matter planck box2d rapier jolt','충돌과 회전을 계산하는 기능만 따로 붙입니다.']]],
+ ['frontend','화면과 UI','panels-top-left','게임 바깥의 설정, 점수표, 자료 화면을 구성합니다.',[
+ ['ui','화면의 기본','webui responsive motionpref tailwind','기기 크기와 접근성을 고려해 버튼과 점수표를 놓습니다.'],
+ ['library','화면 라이브러리','react vue svelte angular preact solid htmx','값이 바뀌면 화면도 바뀌게 하는 도구입니다.'],
+ ['app','웹 프레임워크','astro nextjs nuxt sveltekit','여러 쪽으로 된 사이트의 주소와 자료 읽기를 함께 다룹니다.'],
+ ['tooling','언어와 빌드','vite typescript rust','쓸 언어를 고르고, 코드를 점검해 배포할 파일로 묶습니다.']]],
+ ['platform','앱 제작 도구','monitor-smartphone','웹 주소, 데스크톱 설치 파일, 모바일 앱 중 전달 형식을 정합니다.',[
+ ['desktop','웹을 데스크톱 앱으로','tauri electron wails neutralino','만들어 둔 웹 화면을 PC에 설치하는 프로그램으로 묶습니다.'],
+ ['hybrid','웹을 모바일 앱으로','pwa capacitor ionic','웹 화면을 유지하면서 휴대전화 기능을 연결합니다.'],
+ ['mobile','모바일 앱 새로 만들기','flutter flame reactnative expo nativescript','Android와 iOS에서 함께 쓸 화면을 새로 만듭니다.'],
+ ['share','여러 운영체제에서 공유','kmp compose maui avalonia qtquick','코드나 화면을 여러 운영체제에서 함께 씁니다.'],
+ ['native','운영체제 전용 화면','swiftui jetpack winui','한 운영체제의 기본 화면과 기능에 맞춥니다.']]]]],
+ ['publish','저장과 공개',[
+ ['backend','저장과 서버','database','점수를 받고 보관하거나 여러 기기의 상태를 맞춥니다.',[
+ ['place','저장 위치 정하기','local serverapi baas sync','이 기기, 서버, 실시간 공유 중 필요한 범위를 정합니다.'],
+ ['data','로그인과 데이터 서비스 · BaaS','supabase firebase appwrite pocketbase convex','회원 확인과 기록 보관을 맡길 서비스를 비교합니다.'],
+ ['api','요청을 처리하는 서버','api hono fastapi express fastify nestjs django','점수 검사와 AI 호출처럼 서버에서 할 일을 만듭니다.'],
+ ['room','실시간 게임 서버','colyseus nakama durableobjects','같은 방의 차례와 상태를 맞춥니다.']]],
+ ['deploy','배포와 호스팅','cloud-upload','만든 파일을 주소로 공개하고, 서버가 필요하면 누가 관리할지 정합니다.',[
+ ['delivery','웹 게임과 파일 올리기','deploy workersstatic netlify githubpages itch gitlabpages codeberg surge r2','완성한 파일을 올려 링크로 공유합니다.'],
+ ['apps','웹 앱 올리기','vercel firebasehosting amplify azurestatic','로그인이나 서버 기능이 붙은 웹 앱을 공개합니다.'],
+ ['functions','함수만 실행 · FaaS','faas cloudflareworkers lambda denodeploy','요청이 올 때만 짧은 코드를 실행합니다.'],
+ ['managed','서버 운영 맡기기 · PaaS와 SaaS','paas saas cloudrun render flyio railway','실행 환경의 관리를 서비스에 맡깁니다.'],
+ ['vm','서버 직접 관리 · IaaS','iaas lightsail ec2 ncpserver digitalocean','가상 서버를 빌려 설정과 보안까지 직접 관리합니다.']]]]]
 ]
+// 2026-12-22 개편 전의 분류 주소입니다. 공유된 링크가 새 위치로 이어지게 합니다.
+// 첫 값은 분야 전체의 새 위치, 나머지는 [옛 소분류, 새 위치]이며 순서는 옛 번호 주소(#topic/engine/1)와 같습니다.
+export const moved={
+ basics:['basics',['design','basics/plan'],['workflow','basics/setup']],
+ genre:['design/genres',['rules','design/rules'],['timing','design/genres'],['battle','design/genres'],['strategy','design/genres']],
+ view:['design/view',['camera','design/view'],['depth','design/depth']],
+ engine:['engine',['studio','engine/studio'],['visual','engine/visual'],['compact','engine/compact'],['code','engine/code'],['automation','engine/studio']],
+ framework:['engine/web2d',['web2d','engine/web2d'],['draw','engine/web2d'],['web3d','engine/web3d']],
+ physics:['engine/physics',['principle','mechanics/contact'],['flat','engine/physics'],['space','engine/physics']],
+ mechanics:['mechanics',['input','mechanics/input'],['logic','mechanics/enemy']],
+ render:['art/gpu',['image','art/image'],['surface','art/model'],['gpu','art/gpu']],
+ assets:['art',['source','art/image'],['model','art/model'],['generate','art/generate']],
+ motion:['art/motion',['forms','art/motion'],['timing','art/motion']],
+ frontend:['frontend',['ui','frontend/ui'],['island','frontend/library'],['app','frontend/app'],['styling','frontend/ui'],['tooling','frontend/tooling']],
+ backend:['backend',['api','backend/api'],['services','backend/api'],['data','backend/data'],['room','backend/room']],
+ cloud:['deploy/functions',['functions','deploy/functions'],['managed','deploy/managed'],['vm','deploy/vm'],['service','deploy/managed']],
+ platform:['platform',['desktop','platform/desktop'],['hybrid','platform/hybrid'],['mobile','platform/mobile'],['share','platform/share'],['native','platform/native'],['window','platform/share']],
+ deploy:['deploy',['delivery','deploy/delivery'],['git','deploy/delivery'],['apps','deploy/apps'],['files','deploy/delivery']]
+}
 export const tracks=[
- ['첫 게임의 규칙','입력 한 번으로 성공과 실패를 구별하는 점프 게임입니다.','vibe loop platformer jump phaser deploy'],
+ ['첫 게임의 규칙','입력 한 번으로 성공과 실패를 구별하는 점프 게임입니다.','scope loop platformer jump playcheck phaser deploy'],
  ['열차의 정차 판정','차체와 승강장의 위치를 비교하고 정차 신호를 만듭니다.','station glb collision unity godot unreal'],
  ['2.5D 지도','건물 뒤로 들어간 캐릭터가 가려지는 입체 지도를 만듭니다.','projection iso depth parallax billboard'],
  ['포탑의 사거리','길 위의 적을 감지하고 한 번 공격한 뒤 다음 대상을 고릅니다.','defense astar collision state pool'],

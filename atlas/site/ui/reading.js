@@ -11,14 +11,14 @@ const termGroupIcon=name=>(termIconCache||(termIconCache={'바이브코딩·AI':
 const lexiconGroups=()=>DATA.termGroups||[...new Set(DATA.terms.map(t=>t.group))].map(name=>({name,subs:[...new Set(DATA.terms.filter(t=>t.group===name).map(t=>t.sub))]}))
 const topicsFor=(entry)=>{
  const matches=DATA.terms.filter(t=>t.id===entry.id)
- const context=[entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.caseStudy?.decision].join(' ')
+ const context=[entry.lead,entry.fit,entry.risk,entry.essay?.flat().join(' '),entry.howto?.steps.flat().join(' '),entry.caseStudy?.decision].join(' ')
  for(const t of DATA.terms){
   if(matches.includes(t)||t.term.length<2||(t.star||3)<3)continue
   if(new RegExp('(^|[^A-Za-z])'+t.term.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','i').test(context)
     ||(t.ko.length>1&&context.includes(t.ko)))matches.push(t)
  }
- const area={basics:'바이브코딩·AI',genre:'게임 개발',view:'그래픽·렌더링',engine:'게임 개발',framework:'게임 개발',physics:'게임 개발',mechanics:'게임 개발',render:'그래픽·렌더링',assets:'그래픽·렌더링',motion:'애니메이션·리깅',frontend:'프런트엔드',platform:'웹·앱 플랫폼',backend:'백엔드·데이터',deploy:'배포·인프라',cloud:'배포·인프라'}
- const weight=t=>(t.id===entry.id?8:0)+(area[entry.cat]===t.group?2:0)+(entry.lead.includes(t.term)?1:0)+(t.star||3)*.3
+ const area={basics:'바이브코딩·AI',design:'게임 개발','design/view':'그래픽·렌더링','design/depth':'그래픽·렌더링',mechanics:'게임 개발','mechanics/speed':'그래픽·렌더링',art:'그래픽·렌더링','art/motion':'애니메이션·리깅',engine:'게임 개발',frontend:'프런트엔드',platform:'웹·앱 플랫폼',backend:'백엔드·데이터',deploy:'배포·인프라'},field=area[entry.cat+'/'+entry.slug]||area[entry.cat]
+ const weight=t=>(t.id===entry.id?8:0)+(field===t.group?2:0)+(entry.lead.includes(t.term)?1:0)+(t.star||3)*.3
  return matches.sort((a,b)=>weight(b)-weight(a)).slice(0,5)
 }
 function inlineTerms(o){
@@ -159,6 +159,20 @@ function mountReader(entry){
  lateral.querySelector('[data-cite]').onclick=copy
  main.querySelector('[data-articlelink]').onclick=copy
  return ()=>{window.removeEventListener('scroll',scroll);cancelAnimationFrame(frame)}
+}
+// 절차 글은 순서와 확인 기준을 먼저 보여 주고, 막히는 상황은 증상으로 찾게 합니다.
+function howtoBlock(o){
+ const h=o.howto
+ if(!h)return ''
+ return `<section class="howto" data-rail="하는 순서"><h2>${icon('list-checks',20)} 하는 순서</h2><ol>${h.steps.map(([title,text])=>`<li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join('')}</ol><p class="howdone">${icon('circle-check',20)}<span><b>다 됐는지 확인</b>${esc(h.done)}</span></p></section>${h.traps.length?`<section class="traps" data-rail="막힐 때"><h2>${icon('life-buoy',20)} 막힐 때</h2>${h.traps.map(([title,text])=>`<div><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`).join('')}</section>`:''}`
+}
+function stepNav(o){
+ const c=cat(o.cat)
+ if(!c.steps)return ''
+ const list=members(c.id),at=list.findIndex(v=>v.id===o.id),label=v=>c.subs.findIndex(([slug])=>slug===v.slug)+1+'단계 · '+v.sub
+ const step=(v,name,css)=>v?link('read/'+v.id,`${css==='prev'?icon('arrow-left',18):''}<span><small>${name} · ${esc(label(v))}</small><b>${esc(v.name)}</b></span>${css==='next'?icon('arrow-right',18):''}`,css):''
+ const last=at===list.length-1
+ return `<nav class="stepnav" aria-label="순서대로 읽기">${step(list[at-1],'이전','prev')}${last?link('topic/deploy',`<span><small>마친 뒤</small><b>배포와 호스팅</b></span>${icon('arrow-right',18)}`,'next'):step(list[at+1],'다음','next')}</nav>`
 }
 function loadError(missing){
  return `<div class="empty"><h1>${missing?'해당 항목을 찾을 수 없습니다.':'자료를 불러오지 못했습니다.'}</h1><p>${missing?'검색에서 도구 이름이나 비슷한 표현을 찾을 수 있습니다.':'네트워크 상태와 압축 해제한 폴더의 파일을 확인합니다.'}</p><div class="recovery">${textAction('contents','전체 목차')}<button class="soft" data-action="search">검색</button>${missing?'':'<button class="soft" data-retry>다시 시도</button>'}</div></div>`

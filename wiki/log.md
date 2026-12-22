@@ -1,5 +1,10 @@
 # Play-X Studio Wiki 변경 기록 (append-only)
 
+## [2026-12-22] update | 사이드바 재편과 절차 원고 추가 (ADR-0005)
+- 분야 15개와 준비 중인 실험실을 **9개 분야 · 5개 묶음**으로 합치고, 사이드바에 바로 보이는 항목을 23개에서 16개로 줄임. 옛 분류 주소 67개는 `moved`로 새 위치에 연결
+- `바이브 코딩`을 6단계 절차(만들 것 정하기 → 작업 환경 준비 → 요청하기 → 실행하고 확인하기 → 고치고 되돌리기 → 공개 전 점검)로, `게임 구현 기법`을 기능별 6묶음으로 다시 나눔
+- 새 글 14편과 절차 원고 33편(`guides.mjs`) 추가, 본문에 `하는 순서` · `막힐 때` · 이전/다음 단계 표시
+
 ## [2026-12-22] update | Phase 1~3 UI/UX 전면 리뉴얼 구현 완료 (래칫 0 달성)
 - **Phase 1**: `PretendardVariable.woff2`(SHA-256 검증) + `Pretendard-OFL.txt` 교체, `fonts.py` `stdin` 코퍼스·`subset→instancer`·`fvar 400/400/700`·`PX Guide` 전면 개명(`ui.woff2` 151,752 B), `PX_VERSION` 전체 CSS·서체 해시, `preload` 완전 일치, `1023/1024px` 경계, `#main` 조기 반환 순서 수정, `pages.yml`·`pages-check.cjs` 확장
 - **Phase 2**: Tier-1 7종(144×144, 12,458 B)·Tier-2 4종(480×270, 40,250 B)·Simple Icons CC0(`brand-icons.mjs`)·`creators.json`(`박준효`·`찰떡쌤` 5채널), 수준 게이트·WAI Disclosure·Quiet Chrome 셸·15종 브레드크럼(PC 4/태블릿 3/모바일 2단)·수준 스위처·팔로우 모달/시트·WAAPI 스택 전환·모바일 4탭

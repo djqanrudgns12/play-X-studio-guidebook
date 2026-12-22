@@ -85,7 +85,7 @@ function levelGateHTML(){
    <article class="px-gate-card is-active">
     <div class="px-gate-card-top">${gateIcon('t1-expert')}<span class="px-badge-active">이용 가능</span></div>
     <h2>전문가</h2>
-    <p>172편의 원고, 12종 엔진 시연, 52개 상황별 추천, 용어 백과 전체를 바로 봅니다.</p>
+    <p>${items.length}편의 원고, 12종 엔진 시연, 52개 상황별 추천, 용어 백과 전체를 바로 봅니다.</p>
     <button type="button" class="px-btn-primary px-gate-cta" data-choose-level="expert">전문가 가이드 시작하기${icon('arrow-right',16)}</button>
    </article>
   </div>
