@@ -1,5 +1,68 @@
 // 배포와 호스팅(deploy) 원고·확장 데이터 단일 출처 (ADR-0007)
 export const body = {
+ firebasehosting:{
+  lead:'Firebase Hosting은 게임 파일을 올려 웹 주소로 공유하는 서비스입니다. 한 프로젝트에 올린 게임은 저장 공간과 전송량을 나눠 씁니다.',
+  fit:'학생에게 방마다 다른 주소를 나눠 주는 게임에 잘 맞습니다. 첫 화면 파일 하나가 주소를 읽어 알맞은 방을 보여 줄 수 있습니다.',
+  risk:'여러 반이 큰 영상을 거듭 받으면 무료 전송량을 넘길 수 있습니다. 영상과 그림을 따로 제공하려면 정적 파일 요청이 무료인 Cloudflare Workers도 검토합니다.',
+  essay:[
+   ['두 문서의 전송 기준이 다릅니다','Firebase 요금표는 Hosting 전송량을 하루 단위로, 사용량 안내는 월 단위로 적습니다. 하루 기준만 넘을 때도 사이트가 멈추는지는 두 문서에서 확인할 수 없습니다. 수업 전에 학생 기기로 한 판을 열어 실제로 받은 용량을 잽니다. 전송망에 이미 있던 파일도 학생에게 보내면 사용량에 들어갑니다.'],
+   ['수업 안내문에는 정식 주소를 씁니다','검토용 주소는 처음 만든 날부터 기본 7일간 열립니다. 명령줄에서 `--expires`로 배포일부터 최대 30일까지 지정할 수 있습니다. 정식 채널은 만료되지 않습니다. 미리보기도 주소를 알면 열 수 있으므로 시험 자료에서 학생 이름을 뺍니다.']
+  ],
+  prompt:'Firebase Hosting에서 /room/blue를 직접 열면 파란 방이 보이게 해 주십시오. firebase.json에 있는 기존 규칙을 유지합니다. rewrites 마지막에 모든 경로에 일치하고 destination이 /index.html인 규칙을 추가합니다. 미리보기에서 방 주소를 새로 고쳐도 같은 방과 그림이 보이는지 확인해 주십시오.',
+  refs:[
+   ['Firebase: Hosting 사용량과 요금 (영어)','https://firebase.google.com/docs/hosting/usage-quotas-pricing'],
+   ['Firebase: 제품별 요금표 (영어)','https://firebase.google.com/pricing'],
+   ['Firebase: firebase.json 경로 설정 (영어)','https://firebase.google.com/docs/hosting/full-config'],
+   ['Cloudflare Workers: 정적 파일 요청 과금 (영어)','https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/'],
+   ['Firebase: 미리보기 채널과 보관 기간 (영어)','https://firebase.google.com/docs/hosting/manage-hosting-resources'],
+   ['Firebase: 미리보기 주소 공유 (영어)','https://firebase.google.com/docs/hosting/test-preview-deploy']
+  ],
+  next:['firebase','baas','godot']
+ },
+ amplify:{
+  lead:'AWS Amplify는 웹 앱을 배포하고 로그인과 데이터 저장을 함께 제공합니다. 무료 Basic은 전송량이나 요청 한도에 닿으면 사이트가 멈춥니다.',
+  fit:'학생이 로그인해 지난 시간에 틀린 문제를 다시 푸는 앱에 맞습니다. Basic에 인증 기능과 PostgreSQL 데이터베이스가 들어 있습니다.',
+  risk:'브라우저에 파일 처리 방법을 알려 주는 정보를 응답 헤더라고 합니다. 새 Amplify에 정적 파일만 올리면 이 값을 직접 정할 수 없으므로 필요한 경우 Next.js 설정을 씁니다.',
+  essay:[
+   ['무료 계정과 Basic의 기한을 구분합니다','Basic 자체에는 만료일이 없습니다. AWS 신규 고객은 가입할 때 크레딧 100달러를 받고, 활동에 따라 최대 100달러를 더 받을 수 있습니다. AWS 무료 계정은 가입 후 **6개월**이 지나거나 크레딧을 먼저 다 쓰면 무료 이용이 끝납니다.'],
+   ['80% 알림이 오면 항목부터 봅니다','Amplify는 포함량의 50%, 80%, 100%에 도달할 때 알립니다. 전송량은 앞으로 학생들이 받을 파일 크기와 비교합니다. 호스팅 연산량이라면 미리보기 배포 횟수도 살핍니다. 미리보기를 만들 때와 서버가 화면을 그릴 때 같은 연산 한도를 쓰기 때문입니다.'],
+   ['처음 배포할 때 로그인까지 시험합니다','코드를 저장소에 올려 첫 화면이 열려도 로그인과 점수 저장을 맡을 서버는 아직 없을 수 있습니다. 이 부분을 백엔드라고 합니다. 명령줄에서 `aws amplifygen3 deploy`를 처음 실행하면 백엔드가 생깁니다. 압축 파일로 올릴 때는 압축을 푼 뒤 한 파일이 100 MB, 합계가 1 GB를 넘지 않는지 살핍니다.']
+  ],
+  prompt:'새 AWS Amplify에 올릴 Next.js 퀴즈의 응답 헤더를 next.config.js에 설정해 주십시오. 조건이 필요한 규칙은 미들웨어로 옮깁니다. 빌드 경고와 실제 응답 헤더를 확인하고 별도 요금이 붙는 AWS 서비스 목록도 적어 주십시오.',
+  refs:[
+   ['AWS: Amplify 요금과 사용량 알림 (영어)','https://aws.amazon.com/amplify/pricing/'],
+   ['AWS: 저장소 연결과 첫 배포 (영어)','https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html'],
+   ['AWS: 프레임워크별 응답 헤더 (영어)','https://docs.aws.amazon.com/amplify/latest/userguide/custom-headers.html'],
+   ['Amazon: 새 Amplify 발표 (영어)','https://www.aboutamazon.com/news/aws/what-is-aws-amplify'],
+   ['AWS: 신규 계정과 무료 크레딧 (영어)','https://aws.amazon.com/free/free-tier-faqs/'],
+   ['AWS: 기존 Amplify Hosting의 헤더 (영어)','https://docs.aws.amazon.com/amplify/hosting/userguide/custom-headers.html'],
+   ['AWS: 무료 계정 플랜 종료 조건 (영어)','https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html'],
+   ['AWS: 새 Amplify의 빌드 한도와 지역 (영어)','https://docs.aws.amazon.com/amplify/latest/userguide/quotas-chapter.html']
+  ],
+  next:['lambda','ec2','vercel']
+ },
+ azurestatic:{
+  lead:'Azure Static Web Apps는 웹 화면과 채점 함수를 함께 제공합니다. 기본 로그인은 학교 밖 Microsoft 계정도 허용합니다.',
+  fit:'Microsoft 계정으로 들어와 답안을 제출하는 퀴즈에 알맞습니다. 웹 요청을 받을 때 채점하는 함수는 Free에서도 붙일 수 있습니다.',
+  risk:'Free에는 서비스 수준 보장 약정이 없습니다. 운영 보장이 필요하거나 기존 Azure Functions 앱을 연결하려면 Standard를 검토합니다.',
+  essay:[
+   ['학교 로그인과 교사 권한을 따로 정합니다','Microsoft 로그인 버튼은 `/.auth/login/aad`로 연결합니다. 이때 학생과 교사 모두 로그인한 사용자로 분류됩니다. `staticwebapp.config.json`에서 교사용 경로에 교사 역할을 요구하고, 정답을 보내는 함수에서도 역할을 확인합니다.'],
+   ['퀴즈를 풀 학생에게 구독을 신청시키지 않습니다','퀴즈에 로그인하는 일과 Azure에 앱을 올릴 구독을 신청하는 일은 별개입니다. Azure for Students는 18세 이상으로, 인가받은 2년제 또는 4년제 대학에 전일제로 다니는 학생이 대상입니다.'],
+   ['크기를 줄일지 미리보기를 정리할지 결정합니다','운영본 하나가 한도를 넘으면 게임 파일부터 줄입니다. 한 버전씩은 들어가는데 합계만 넘는다면 검토가 끝난 사본부터 정리합니다. Standard에서는 한 환경에 500 MB, 앱 전체에 2 GB까지 쓸 수 있습니다.']
+  ],
+  prompt:'Azure Static Web Apps에서 학교 조직으로 로그인을 제한하고 수업 자료는 승인된 참여자에게만 보여 주십시오. 교사만 정답을 읽거나 바꾸도록 서버에서 역할을 검사합니다. 미등록 계정은 로그인이 막히고, 초대받은 외부인은 승인 없이 자료를 볼 수 없으며, 학생은 정답을 고칠 수 없는지 시험해 주십시오.',
+  refs:[
+   ['Microsoft: Free와 Standard 비교 (영어)','https://learn.microsoft.com/en-us/azure/static-web-apps/plans'],
+   ['Microsoft: 구독 및 앱 한도 (영어)','https://learn.microsoft.com/en-us/azure/static-web-apps/quotas'],
+   ['Microsoft: 경로와 역할 설정 (영어)','https://learn.microsoft.com/en-us/azure/static-web-apps/configuration'],
+   ['Microsoft: Microsoft 계정 로그인 (영어)','https://learn.microsoft.com/en-us/azure/static-web-apps/authentication-authorization'],
+   ['Microsoft: 학교 조직으로 로그인 제한 (영어)','https://learn.microsoft.com/en-us/azure/static-web-apps/authentication-custom'],
+   ['Microsoft: 전송 한도 초과 시 처리 (영어)','https://azure.microsoft.com/en-us/pricing/details/app-service/static/'],
+   ['Microsoft: Azure for Students 자격 (영어)','https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0170p/'],
+   ['Microsoft: 단일 조직의 게스트 계정 (영어)','https://learn.microsoft.com/en-us/entra/identity-platform/single-and-multi-tenant-apps']
+  ],
+  next:['faas','netlify','githubpages']
+ },
  faas:{
   lead:'FaaS는 답안 제출처럼 정해 둔 일이 생길 때만 짧은 코드인 함수를 실행합니다. 다음 채점에도 필요한 점수는 함수 밖에 남깁니다.',
   fit:'게임이 끝날 때 한 번 답안을 검사하고 결과를 돌려주면 되는 앱에 맞습니다. 요청이 없을 때는 연산 비용을 받지 않는 종량제라면 쉬는 시간에 채점 비용이 들지 않습니다.',
@@ -202,10 +265,237 @@ export const body = {
    ['Railway: 볼륨을 연결할 경로 (영어)','https://docs.railway.com/volumes']
   ],
   next:['colyseus','render','flyio']
+ },
+ iaas:{
+  lead:'IaaS는 가상 컴퓨터와 네트워크를 빌려 쓰는 방식입니다. 운영체제와 설치한 게임 서버의 보안 업데이트는 직접 맡습니다.',
+  fit:'게임 서버가 특정 운영체제나 통신 설정을 요구할 때 검토합니다. 설치한 뒤 방화벽과 장애 복구를 맡을 사람도 정해 둡니다.',
+  risk:'답안이 도착할 때만 채점한다면 요청마다 함수를 실행하는 FaaS로 충분할 수 있습니다. 서버 앱을 통째로 올리되 운영체제 관리를 맡기려면 PaaS를 고릅니다.',
+  essay:[
+   ['학생 기기와 교사 기기에서 번갈아 엽니다','시험용 웹 서버가 80번 포트로 요청을 받는다고 가정합니다. 방화벽에서 교사 기기의 주소만 허용하면 교사에게는 첫 화면이 뜨고 학생은 연결할 수 없습니다. 수업용 기기의 주소까지 허용한 뒤 학생 화면에서도 게임이 열리는지 봅니다. 이때 서버를 관리하는 통신까지 열 필요는 없습니다.'],
+   ['백업한 점수를 다른 곳에서 읽어 봅니다','EC2에서는 게임 기록이 든 디스크의 사본을 주기적으로 만듭니다. 사본을 별도 환경에서 복원해 **마지막 점수**를 읽어 봐야 복구 절차를 확인할 수 있습니다. 보안 연결에 쓰는 인증서를 Certbot으로 관리한다면 `certbot renew --dry-run`으로 갱신 설정도 시험합니다.']
+  ],
+  prompt:'전용 게임 서버에 필요한 운영체제와 통신 규칙부터 적어 주십시오. 운영체제와 앱 업데이트, 방화벽 검토, 백업과 복구 시험, 인증서 갱신을 누가 언제 맡을지 표로 정리합니다. 시험용 사본에서 마지막 점수가 복원되는지도 확인해 주십시오.',
+  refs:[
+   ['Microsoft: 클라우드 관리 책임 (영어)','https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility'],
+   ['AWS: 보안 업데이트 분담 (영어)','https://aws.amazon.com/compliance/shared-responsibility-model/'],
+   ['Microsoft: 가상 머신의 상태와 과금 (영어)','https://learn.microsoft.com/en-us/azure/virtual-machines/states-billing'],
+   ['Google Cloud: 가상 머신을 고르는 조건 (영어)','https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate'],
+   ['AWS: EC2 백업과 복구 (영어)','https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-best-practices.html'],
+   ['Certbot: 인증서 갱신 시험 (영어)','https://eff-certbot.readthedocs.io/en/stable/using.html'],
+   ['Microsoft: Azure 네트워크 보안 그룹의 적용 순서 (영어)','https://learn.microsoft.com/en-us/azure/virtual-network/network-security-group-how-it-works']
+  ],
+  next:['lightsail','ec2','ncpserver']
+ },
+ lightsail:{
+  lead:'Amazon Lightsail은 가상 서버와 디스크, 전송량을 묶어 제공하는 서비스입니다. 서버를 꺼 둔 시간에도 요금이 붙습니다.',
+  fit:'서울 리전에서 작은 게임 서버 한 대에 매달 얼마를 쓸지 미리 정할 때 알맞습니다. 공인 IPv4 주소가 있는 일반 Linux 서버는 월 5달러부터입니다.',
+  risk:'수업이 없는 날에 서버를 꺼서 연산 요금을 아끼려면 EC2를 검토합니다. EC2도 서버에 연결한 디스크 비용은 계속 청구합니다.',
+  essay:[
+   ['월 5달러에 무엇이 들어가는지 봅니다','공인 IPv4가 있는 일반 Linux 기본형은 가상 CPU 2개와 메모리 0.5 GB, SSD 20 GB를 제공합니다. 월 전송량 1 TB에는 학생이 받아 간 파일과 제출한 자료가 모두 들어갑니다. 30명이 20 MB씩 받고 1 MB씩 보내면 한 번에 630 MB입니다. 초과 요금은 한도를 넘긴 뒤 서버에서 내보낸 양에만 붙습니다.'],
+   ['서버를 정리한 뒤에도 주소가 남습니다','고정 IP를 연결해 두면 서버를 껐다 켜도 학생이 저장한 주소를 그대로 씁니다. 서버를 삭제하면 그 주소가 분리된 채로 계정에 남습니다. 다음 수업에 쓸 주소인지 확인하고 보관 비용을 따져 봅니다. 백업 사본도 GB당 월 0.05달러로 따로 계산합니다.']
+  ],
+  prompt:'서울 리전에서 Lightsail 서버 한 대를 쓸 비용을 계산해 주십시오. 학교망에서 IPv4가 필요한지 확인하고 전송량은 수신과 발신을 합칩니다. 방학에 중지했을 때와 백업을 보관하고 서버를 정리했을 때의 비용을 고정 IP까지 포함해 비교해 주십시오.',
+  refs:[
+   ['AWS: Lightsail 서버 묶음 요금 (영어)','https://aws.amazon.com/lightsail/pricing/'],
+   ['AWS: 중지와 고정 주소 비용 (영어)','https://aws.amazon.com/lightsail/faq/'],
+   ['AWS: Lightsail 서울 리전 (영어)','https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-regions-and-availability-zones-in-amazon-lightsail.html'],
+   ['AWS: EC2를 중지했을 때의 요금 (영어)','https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html']
+  ],
+  next:['iaas','ec2','ncpserver']
+ },
+ ec2:{
+  lead:'Amazon EC2는 서버 사양과 접속 규칙을 직접 정하는 AWS 가상 컴퓨터입니다. 서버를 중지해도 디스크와 고정 주소에는 요금이 붙습니다.',
+  fit:'수업 사이에 서버를 꺼서 연산 비용을 아끼려는 경우에 맞습니다. 게임에 그래픽 연산 장치인 GPU가 필요할 때도 선택할 수 있습니다.',
+  risk:'서버와 전송량의 기본 비용을 한눈에 보고 싶다면 Lightsail을 검토합니다. EC2에서는 서버를 쓴 시간과 별개로 공인 주소를 보유한 시간까지 계산해야 합니다.',
+  essay:[
+   ['무료로 쓸 수 있는 기간은 잔액에 달려 있습니다','AWS는 2025년 7월에 신규 고객에게 사용료를 대신 낼 크레딧을 주는 방식을 발표했습니다. 가입할 때 100달러를 받고, 활동에 따라 최대 100달러를 더 받습니다. 무료 플랜은 계정을 만든 지 6개월이 되거나 크레딧을 다 쓰면 끝납니다. 콘솔 홈의 **Cost and Usage**에서 남은 일수와 잔액을 확인합니다.'],
+   ['학생 기기에는 게임 접속만 허용합니다','보안 그룹은 서버가 어떤 통신을 허용할지 정하는 가상 방화벽입니다. 학생이 웹 게임을 여는 HTTPS의 기본 포트는 443입니다. 리눅스를 원격으로 관리하는 SSH의 22번 포트는 관리자 주소만 허용합니다. 출발지에 `0.0.0.0/0`을 적으면 모든 IPv4 주소에서 해당 포트로 접근할 수 있습니다.']
+  ],
+  prompt:'EC2로 수업용 웹 게임을 운영할 비용을 계산해 주십시오. 무료 플랜의 남은 기간과 크레딧, 서버 실행 시간, 디스크, 공인 IPv4를 구분합니다. 보안 그룹에서 학생용 HTTPS와 관리용 SSH의 허용 주소를 따로 정하고 학생 기기에서 관리 접속이 차단되는지 확인해 주십시오.',
+  refs:[
+   ['AWS: 무료 크레딧 제도 발표 (영어)','https://aws.amazon.com/about-aws/whats-new/2025/07/aws-free-tier-credits-month-free-plan/'],
+   ['AWS: 무료 플랜 만료와 비용 확인 (영어)','https://aws.amazon.com/free/free-tier-faqs/'],
+   ['AWS: 공인 IPv4 주소 요금 (영어)','https://aws.amazon.com/vpc/pricing/'],
+   ['AWS: EC2 상태별 청구 (영어)','https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html'],
+   ['AWS: EC2 중지와 시작 (영어)','https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Stop_Start.html'],
+   ['AWS: EC2 서버 사양 선택 (영어)','https://aws.amazon.com/compare/ec2-and-lightsail/'],
+   ['AWS: 웹과 원격 관리 접속 규칙 (영어)','https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-rules-reference.html'],
+   ['AWS: EC2 보안 그룹 (영어)','https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-security-groups.html']
+  ],
+  next:['iaas','lightsail','ncpserver']
+ },
+ ncpserver:{
+  lead:'네이버클라우드 Server는 국내 데이터센터에 만들 수 있는 가상 서버입니다. 서버 위치와 공공기관용 상품은 따로 고릅니다.',
+  fit:'한국어 안내를 보며 서버를 설정하고 게임을 시험하려는 교사에게 맞습니다. 한국 거주자는 조건을 충족하면 한 사람당 Micro 서버 한 대를 체험할 수 있습니다.',
+  risk:'체험용 Micro는 성능이나 접속 가능 시간을 보장하지 않습니다. 수업 내내 접속해야 한다면 일반 서버의 서비스 조건을 따로 확인합니다.',
+  essay:[
+   ['학교에서 지정한 상품을 먼저 찾습니다','한국 리전의 KR-1과 KR-2는 물리적으로 나뉜 데이터센터와 네트워크를 가리킵니다. 학교가 공공기관용 서비스를 요구한다면 `gov-ncloud.com`에서 클라우드보안인증(CSAP) 안내와 대상 상품을 대조합니다. 일반용과 공공기관용 요금표도 구분합니다.'],
+   ['실습을 마친 날 남은 자원을 확인합니다','시간 요금제와 월 요금제가 있습니다. 월 요금제로 한 달을 다 쓰지 않으면 사용한 일수로 계산합니다. 서버를 정지해도 추가 디스크 요금은 남습니다. 예산 알림은 전날 비용을 기준으로 오므로 실습이 끝나면 남아 있는 자원을 바로 확인합니다.']
+  ],
+  prompt:'네이버클라우드 한국 리전의 수업용 서버 견적을 작성해 주십시오. 학교에서 지정한 일반용 또는 공공기관용 요금표를 쓰고 시간제와 월 요금제를 비교합니다. Micro 무료 기간은 결제 수단을 처음 등록한 월부터 계산하고 공인 IP와 추가 디스크를 따로 표시해 주십시오.',
+  refs:[
+   ['네이버클라우드: 일반용 서버 요금과 정지 조건 (한국어)','https://www.ncloud.com/product/compute/server'],
+   ['네이버클라우드: 공공기관용 Server 요금 (한국어)','https://www.gov-ncloud.com/product/compute/server'],
+   ['네이버클라우드: 공공기관용 인증 안내 (한국어)','https://www.gov-ncloud.com/intro/securityComplianceSupport/public'],
+   ['NAVER Cloud: 신규 가입과 교육기관 혜택 (영어)','https://www.ncloud.com/main/creditEvent'],
+   ['네이버클라우드: 서버 사양과 지원 언어 (한국어)','https://guide.ncloud-docs.com/docs/server-spec-vpc'],
+   ['네이버클라우드: 한국 리전과 존 (한국어)','https://guide.ncloud-docs.com/docs/environment-environment-1-1'],
+   ['네이버클라우드: 공인 IP 신청과 반납 (한국어)','https://guide.ncloud-docs.com/docs/server-publicip-vpc'],
+   ['네이버클라우드: 예산 생성 (한국어)','https://guide.ncloud-docs.com/docs/costexplorer-budget']
+  ],
+  next:['iaas','lightsail','ec2']
+ },
+ digitalocean:{
+  lead:'DigitalOcean의 Droplet은 직접 관리하는 리눅스 서버입니다. App Platform을 고르면 서버 관리를 맡길 수 있습니다.',
+  fit:'전용 프로그램을 설치한다면 월 4달러부터인 Basic Droplet을 검토합니다. 코드만 올려 웹 서비스를 실행하는 App Platform의 요금은 월 5달러부터입니다.',
+  risk:'DigitalOcean의 데이터센터 목록에는 서울이 없습니다. 국내에 서버를 두어야 한다면 서울 리전이 있는 Lightsail을 검토합니다.',
+  essay:[
+   ['일주일만 쓰면 전송량도 줄어듭니다','월 4달러짜리 Basic Droplet은 28일 동안 보유해야 전송량 500 GiB를 다 받습니다. 한 대를 7일만 유지하면 500 × 7 ÷ 28 = **125 GiB**입니다. 같은 팀의 Droplet끼리 합산해 초과한 양에 GiB당 0.01달러를 냅니다. 구성 요소별로 비용을 매기는 v5 서버에는 28일 상한이 없습니다.'],
+   ['설치할 프로그램이 없다면 정적 앱을 살핍니다','브라우저에서 실행할 파일만 올리면 App Platform의 무료 정적 앱으로 시작할 수 있습니다. 앱 하나를 28일 유지하면 전송량 1 GiB가 쌓입니다. 30명이 40 MiB씩 한 번 받으면 1,200 MiB로, 1 GiB보다 176 MiB 많습니다. 팀에 다른 앱도 있다면 앱들의 허용량과 사용량을 합쳐 초과 여부를 판단합니다.']
+  ],
+  prompt:'게임이 정적 파일만으로 열리는지 먼저 확인해 주십시오. App Platform의 정적 앱과 웹 서비스, Basic Droplet을 비교합니다. 수업 인원과 한 판에 받는 파일 크기를 곱하고, 서버를 보유할 기간에 따라 쌓이는 전송량과 초과 요금을 계산해 주십시오. 실제 서버는 만들지 않습니다.',
+  refs:[
+   ['DigitalOcean: Droplet 과금 방식 (영어)','https://docs.digitalocean.com/products/droplets/details/pricing/'],
+   ['DigitalOcean: Basic 서버 사양과 가격 (영어)','https://www.digitalocean.com/pricing/droplets'],
+   ['DigitalOcean: 데이터센터 목록 (영어)','https://docs.digitalocean.com/platform/regional-availability/'],
+   ['DigitalOcean: 지출 알림의 적용 범위 (영어)','https://docs.digitalocean.com/platform/billing/spend-alerts/'],
+   ['DigitalOcean: App Platform 정적 앱과 웹 서비스 (영어)','https://docs.digitalocean.com/products/app-platform/details/pricing/'],
+   ['DigitalOcean: 첫 팀 가입 크레딧 (영어)','https://docs.digitalocean.com/platform/billing/signup-credit/'],
+   ['AWS: Lightsail 서울 리전 (영어)','https://docs.aws.amazon.com/lightsail/latest/userguide/understanding-regions-and-availability-zones-in-amazon-lightsail.html'],
+   ['DigitalOcean: 보유 시간에 따른 전송량 계산 (영어)','https://docs.digitalocean.com/platform/billing/bandwidth/']
+  ],
+  next:['iaas','lightsail','ec2']
  }
 }
 
 export const extras = {
+ firebasehosting:{
+  kind:'service',
+  depth:'B',
+  quick:{free:'저장 10 GB, 파일 하나 2 GB까지',over:'Spark는 새 배포 차단 또는 접속 중단',school:'미리보기 주소를 아는 사람은 누구나 접속'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{
+    kind:'billing',
+    text:'Blaze는 무료 전송량을 넘긴 부분에 **GB당 0.15달러**를 부과합니다. 예산 알림이 지출을 막아 주지는 않습니다.',
+    src:'https://firebase.google.com/docs/hosting/usage-quotas-pricing'
+   }
+  },
+  panel:{
+   title:'학생이 받는 양과 교사가 올리는 양',
+   intro:'학생 30명이 하루 한 번씩 2 MB를 새로 받고, 한 달에 20일 수업한다고 가정합니다.',
+   cols:['항목','무료 한도','30명 수업에서는'],
+   rows:[
+    ['하루 전송','요금표 360 MB','30 × 2 MB = 60 MB입니다.'],
+    ['한 달 전송','사용량 안내 10 GB','60 MB × 20일 = 1,200 MB입니다.'],
+    ['저장 공간','프로젝트 10 GB','접속 횟수는 무관합니다. 9 GB를 쓰고 있다면 새 파일 2 GB를 더해 11 GB가 되므로 한도를 넘습니다.'],
+    ['파일 하나','최대 2 GB','3 GB 영상은 한도보다 1 GB 큽니다. 올리기 전에 파일을 나눕니다.'],
+    ['미리보기','기본 7일','주소를 만든 뒤 다시 배포하거나 연장하지 않으면 8일 뒤에는 열리지 않습니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'게임 안에서는 방이 열리는데 새로 고치면 404가 뜹니다',
+    cause:'방마다 HTML 파일이 따로 있지 않으면, 새로 고칠 때 서버가 그 주소의 파일을 찾지 못합니다. `cleanUrls`는 주소에서 `.html`을 뺄 뿐 이 문제를 풀지 않습니다.',
+    fix:'`firebase.json`의 `hosting` 안에서 `rewrites`의 마지막 규칙이 모든 경로를 받아 `/index.html`을 보내도록 합니다. 게임은 그 주소를 읽어 방을 고릅니다.',
+    verify:'방 주소를 새 탭에서 열고 새로 고칩니다. 같은 방이 보이고 기존 그림도 뜨는지 살핍니다.'
+   },
+   {
+    symptom:'지금 게임은 작은데 Spark에서 저장 한도 때문에 새 배포가 막힙니다',
+    cause:'현재 버전뿐 아니라 **이전 배포 파일**도 저장 공간을 차지합니다.',
+    fix:'문제가 생겼을 때 되돌릴 버전은 남기고, 필요 없는 배포만 정리합니다. Hosting에서 보관할 개수도 정합니다.',
+    verify:'프로젝트 저장량이 10 GB 아래로 내려간 뒤 새 버전을 올려 봅니다.'
+   },
+   {
+    symptom:'새 버전을 올리지 않았는데 수업 중 여러 사이트가 함께 열리지 않습니다',
+    cause:'사용량 안내에 따르면 Spark에서 **월 10 GB**를 모두 전송하면 짧은 유예 기간 뒤 사이트 제공이 멈춥니다.',
+    fix:'프로젝트 전송량을 확인합니다. 한도에 닿았다면 다음 달 초까지 쓸 대체 주소를 안내합니다.',
+    verify:'다음 달에 원래 주소에서 게임과 그림이 모두 열리는지 확인합니다.'
+   }
+  ]
+ },
+ amplify:{
+  kind:'service',
+  depth:'B',
+  quick:{free:'Basic 월 100 GB, 요청 100만 건',over:'전송 한도 도달 시 다음 달까지 중단',school:'학기 중 무료 계정 종료일 확인'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{
+    kind:'billing',
+    text:'Basic은 월 0달러입니다. 연결한 **Amazon S3** 같은 다른 AWS 서비스에는 자체 요금이 적용됩니다.',
+    src:'https://aws.amazon.com/amplify/pricing/'
+   }
+  },
+  panel:{
+   title:'퀴즈 한 판과 배포가 쓰는 양',
+   intro:'학생 30명이 20일 동안 하루 한 판씩 풉니다. 한 판에 50번 요청해 20 MB를 받고 점수 기록 10 KB를 남긴다고 가정합니다.',
+   cols:['항목','무료 한도','30명 수업에서는'],
+   rows:[
+    ['전송량','월 100 GB','30 × 20일 × 20 MB = 12 GB입니다. 여섯 반이면 72 GB입니다.'],
+    ['전송망 요청','월 100만 건','30 × 20일 × 50건 = 30,000건입니다.'],
+    ['호스팅 연산','월 5 vCPU시간','학생 수와 별개로 가상 CPU 한 개를 3분씩 100번 온전히 쓰면 300분으로 한도를 채웁니다.'],
+    ['점수 저장','백엔드별 1 GB·월','30 × 20일 × 10 KB = 6,000 KB입니다. 한 달 동안 쌓인 기록의 크기입니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'주소는 열리는데 customHttp.yml에 적은 응답 헤더가 보이지 않습니다',
+    cause:'이 파일은 기존 Amplify Hosting용입니다. 새 Amplify는 프레임워크에 따라 설정 위치가 다릅니다.',
+    fix:'Next.js라면 `next.config.js`의 `headers()`에, Nuxt라면 `nuxt.config`의 `routeRules`에 옮깁니다.',
+    verify:'다시 배포하고 개발자 도구의 Network에서 해당 파일을 골라 Response Headers를 읽습니다.'
+   },
+   {
+    symptom:'Next.js 빌드에 특정 헤더 규칙을 건너뛴다는 경고가 뜹니다',
+    cause:'`headers()`에 `has`나 `missing` 조건이 붙으면 새 Amplify가 그 규칙을 건너뜁니다.',
+    fix:'조건이 필요하면 요청을 처리하는 중간 코드인 미들웨어에서 헤더를 설정합니다.',
+    verify:'경고가 사라지고 조건에 맞는 요청에만 헤더가 붙는지 확인합니다.'
+   },
+   {
+    symptom:'첫 화면은 보이는데 점수 조회만 실패합니다',
+    cause:'첫 화면이 캐시에 남아 있으면 점수 조회를 맡은 서버가 멈춰도 첫 화면은 보일 수 있습니다. 콘솔에서 백엔드 연산량을 확인합니다.',
+    fix:'Basic의 연산 한도를 채웠다면 다음 달까지 점수 저장 없이 진행할 활동을 안내합니다.',
+    verify:'한도가 갱신된 뒤 시험 점수를 저장하고 다시 조회합니다.'
+   }
+  ]
+ },
+ azurestatic:{
+  kind:'service',
+  depth:'B',
+  quick:{free:'환경당 250 MB, 합계 500 MB',over:'Free 월 100 GB 초과 시 제공 중단',school:'학교 조직으로 제한하려면 Standard'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{
+    kind:'billing',
+    text:'Standard에서는 구독의 월 100 GB를 넘긴 전송량에 **GB당 0.20달러**가 붙습니다.',
+    src:'https://learn.microsoft.com/en-us/azure/static-web-apps/quotas'
+   }
+  },
+  panel:{
+   title:'Free에서 한 반이 게임을 검토할 때',
+   intro:'학생 30명이 20일 동안 하루에 한 번 10 MB씩 받습니다. 교사는 각각 180 MB인 운영본 하나와 미리보기 둘을 올리려고 합니다.',
+   cols:['항목','무료 한도','30명 수업에서는'],
+   rows:[
+    ['한 환경','250 MB','운영본 한 개를 올리면 250 − 180 = 70 MB가 남습니다.'],
+    ['미리보기','앱당 3개','두 개를 만들면 개수로는 한 자리가 남습니다.'],
+    ['모든 환경','앱당 500 MB','180 × 3 = 540 MB입니다. 전체 한도를 **40 MB** 넘습니다.'],
+    ['월 전송량','구독당 100 GB','30 × 20 × 10 MB = 6,000 MB입니다. 같은 구독의 다른 앱도 함께 셉니다.']
+   ]
+  },
+  traps:[
+   {
+    symptom:'학교 밖의 개인 Microsoft 계정으로도 로그인이 됩니다',
+    cause:'기본 로그인은 Microsoft 계정인지 확인합니다. 어느 학교 소속인지는 가리지 않습니다.',
+    fix:'Standard에서 학교의 계정 관리 단위인 **테넌트**를 지정해 인증 공급자를 등록합니다. 초대받은 외부인도 들어올 수 있으므로 수업 자료에는 승인된 역할을 요구합니다.',
+    verify:'학교 계정, 학교에 등록하지 않은 개인 계정, 초대받은 외부 계정으로 로그인과 자료 열람을 따로 시험합니다.'
+   },
+   {
+    symptom:'학생이 메뉴를 눌렀더니 교사용 화면이 나타납니다',
+    cause:'경로 규칙은 서버에 보낸 요청에 적용됩니다. 브라우저 안에서만 화면을 바꾸면 검사를 거치지 않습니다.',
+    fix:'학생 메뉴에서 교사용 항목을 숨기고, 정답을 읽거나 고치는 서버 요청마다 교사 역할을 확인합니다.',
+    verify:'학생 계정으로 직접 정답을 요청해도 내용이 오지 않고 수정도 거절되는지 확인합니다.'
+   }
+  ]
+ },
  faas:{
   kind:'concept',
   depth:'B',
@@ -578,6 +868,139 @@ export const extras = {
     cause:'앱이 /app에서 ./data에 쓰면 실제 경로는 **/app/data**입니다. /data에 붙인 볼륨에는 이 파일이 들어가지 않습니다.',
     fix:'남아 있는 파일을 먼저 복사하고 앱이 쓰는 경로에 볼륨을 연결합니다.',
     verify:'새 시험 파일을 저장한 뒤 다시 배포해 같은 파일을 엽니다.'
+   }
+  ]
+ },
+ iaas:{
+  kind:'concept',
+  depth:'C',
+  quick:{scene:'교실 기기에서 시험 서버 접속',decide:'어떤 기기에 어느 포트를 열지',myth:'서버를 빌리면 보안 갱신도 맡아 준다는 오해'},
+  meta:{checked:'2026-12-22'},
+  scope:'수업용 게임에 필요한 운영체제를 직접 설치하고 유지할 수 있을 때 고릅니다.',
+  traps:[
+   {
+    symptom:'시험 서버에서 웹 페이지가 열리는데 교실 기기에서는 연결되지 않습니다',
+    cause:'Azure에서는 서버가 속한 작은 네트워크인 서브넷과 서버의 네트워크 카드에 각각 보안 규칙을 둘 수 있습니다. 두 곳 모두 허용해야 요청이 도착합니다.',
+    fix:'서버가 실제로 쓰는 포트와 시험 기기의 주소를 확인합니다. 서브넷과 네트워크 카드에서 어느 규칙이 그 요청을 막는지 찾아 고칩니다.',
+    verify:'같은 주소를 시험 기기에서 다시 엽니다. 허용하지 않은 기기는 여전히 접속할 수 없어야 합니다.'
+   },
+   {
+    symptom:'서버 안에서 전원을 껐는데 Azure의 연산 요금이 계속 붙습니다',
+    cause:'`Stopped (Allocated)`는 장비를 계속 배정받은 상태입니다.',
+    fix:'서버를 꺼 둘 동안 연산 비용을 멈추려면 Azure에서 할당을 해제합니다.',
+    verify:'`Stopped (Deallocated)` 표시를 보고 디스크 비용은 따로 확인합니다.'
+   }
+  ]
+ },
+ lightsail:{
+  kind:'service',
+  depth:'C',
+  quick:{free:'무료 체험 적용 여부는 AWS 계정에서 확인',over:'서울에서 내보낸 초과분은 GB당 0.13달러',school:'학교망에서 IPv4가 필요한지 먼저 확인'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{
+    kind:'billing',
+    text:'고정 IPv4는 서버에 연결하면 추가 요금이 없습니다. 연결하지 않은 채 1시간을 넘기면 시간당 0.005달러가 붙습니다.',
+    src:'https://aws.amazon.com/lightsail/faq/'
+   }
+  },
+  scope:'필요한 디스크 크기와 한 달 전송량을 미리 가늠할 수 있을 때 고릅니다.',
+  traps:[
+   {
+    symptom:'방학 내내 서버를 중지했는데도 청구서에 서버 요금이 나옵니다',
+    cause:'Lightsail은 중지한 서버에도 시간당 요금을 월 상한까지 매깁니다.',
+    fix:'서버를 계속 보관할지 정합니다. 더 쓰지 않는다면 백업 사본으로 복구할 수 있는지 시험합니다. 서버 자체의 요금은 삭제해야 멈춥니다.',
+    verify:'서버 사용 시간이 더 늘지 않는지 보고, 백업 사본과 연결이 풀린 고정 IP도 확인합니다.'
+   },
+   {
+    symptom:'월 3.50달러 서버에 고정 IPv4를 연결할 수 없습니다',
+    cause:'이 Linux 요금제는 IPv6 전용입니다.',
+    fix:'학교망에 IPv4가 필요하면 공인 IPv4 포함 묶음을 선택해 고정 IP를 연결합니다.',
+    verify:'시험 서버를 껐다 켠 뒤 같은 주소로 학교 기기에서 접속합니다.'
+   }
+  ]
+ },
+ ec2:{
+  kind:'service',
+  depth:'C',
+  quick:{free:'신규 고객 크레딧 100달러, 추가 최대 100달러',over:'크레딧을 다 쓰거나 6개월이 지나면 무료 종료',school:'웹 접속과 관리 접속의 허용 주소 구분'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{
+    kind:'billing',
+    text:'공인 IPv4는 연결 여부와 관계없이 시간당 0.005달러입니다. 주소 하나를 30일 내내 보유하면 크레딧 적용 전 **3.60달러**입니다.',
+    src:'https://aws.amazon.com/vpc/pricing/'
+   }
+  },
+  scope:'게임의 사양에 맞춰 CPU와 메모리를 고르고 접속 규칙까지 관리할 때 적합합니다.',
+  traps:[
+   {
+    symptom:'리눅스에서 halt를 실행했는데 콘솔에 running이 남습니다',
+    cause:'`halt`는 CPU 동작만 멈출 수 있습니다. EC2가 실행 중이면 접속자가 없어도 요금이 붙습니다.',
+    fix:'저장용 디스크인 EBS에서 부팅하는 서버라면 콘솔에서 해당 서버를 고릅니다. Instance state를 열고 Stop instance를 누릅니다.',
+    verify:'콘솔에 **stopped**가 표시되는지 확인하고 남은 디스크와 주소 요금을 따로 봅니다.'
+   },
+   {
+    symptom:'다시 켠 서버가 어제 나눠 준 숫자 주소로 열리지 않습니다',
+    cause:'자동으로 받은 공인 IPv4는 중지한 뒤 다시 켤 때 바뀔 수 있습니다.',
+    fix:'콘솔의 현재 주소와 안내문을 비교합니다. 주소를 계속 유지해야 한다면 고정 주소인 Elastic IP 비용을 계산합니다.',
+    verify:'학생 기기에서 현재 주소로 접속해 첫 화면이 열리는지 봅니다.'
+   }
+  ]
+ },
+ ncpserver:{
+  kind:'service',
+  depth:'C',
+  quick:{free:'Micro는 첫 결제 수단 등록 달부터 1년',over:'체험 뒤 반납하지 않으면 자동 과금',school:'학교가 지정한 포털과 인증 범위 확인'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{
+    kind:'billing',
+    text:'Micro의 무료 기간은 **결제 수단을 처음 등록한 달**부터 계산합니다. 서버를 나중에 만들어도 마찬가지입니다. 1년 뒤까지 반납하지 않으면 요금이 붙습니다.',
+    src:'https://www.ncloud.com/main/creditEvent'
+   }
+  },
+  scope:'국내 가상 서버를 직접 관리하고 학교의 클라우드 이용 기준을 확인할 수 있을 때 고릅니다.',
+  traps:[
+   {
+    symptom:'무료 Micro 서버를 쓰는데 공인 IP 요금이 나옵니다',
+    cause:'Micro 무료 체험에는 외부 접속용 공인 IP가 포함되지 않습니다. 서버와 연결을 끊어도 주소를 보유하는 동안 비용이 듭니다.',
+    fix:'Public IP에서 연결 대상을 찾습니다. 안내문과 다른 서비스에서 쓰지 않는 주소만 반납합니다.',
+    verify:'반납한 주소가 보유 목록에서 빠지고 이후 사용 시간이 더 늘지 않는지 봅니다.'
+   },
+   {
+    symptom:'방학 중 정지해 둔 서버의 반납 안내가 왔습니다',
+    cause:'정지 할인 대상은 한 번에 최대 90일, 12개월 동안 누적 180일이라는 제한이 있습니다.',
+    fix:'반납 전에 필요한 자료를 다른 곳에 백업합니다. 반납이 끝난 서버는 복구할 수 없습니다.',
+    verify:'사본에서 게임과 마지막 저장 기록이 열리는지 확인합니다.'
+   }
+  ]
+ },
+ digitalocean:{
+  kind:'service',
+  depth:'C',
+  quick:{free:'App Platform 정적 앱 최대 3개',over:'정적 앱 초과 전송은 GiB당 0.02달러',school:'Droplet은 생성 전에 결제 수단 등록'},
+  meta:{
+   checked:'2026-12-22',
+   notice:{
+    kind:'billing',
+    text:'CPU 묶음형 Droplet은 초 단위로 과금합니다. 최소 요금은 60초 사용료와 0.01달러 중 큰 금액입니다.',
+    src:'https://docs.digitalocean.com/products/droplets/details/pricing/'
+   }
+  },
+  scope:'게임 파일만 있는지, 별도로 설치할 서버 프로그램도 있는지부터 확인합니다.',
+  traps:[
+   {
+    symptom:'Power off로 꺼 둔 Droplet에 계속 요금이 붙습니다',
+    cause:'CPU 묶음형은 전원을 꺼도 메모리와 연산 자원을 계속 배정해 둡니다.',
+    fix:'저장한 자료의 사본을 만들고 복원할 수 있는지 먼저 확인합니다. 더 쓰지 않을 서버는 삭제해야 서버 요금이 멈춥니다.',
+    verify:'해당 서버의 사용 시간이 더 늘지 않는지 보고, 남겨 둔 사본의 저장료도 확인합니다.'
+   },
+   {
+    symptom:'Spend alerts에 정한 금액을 넘겨도 서버가 계속 실행됩니다',
+    cause:'Droplet의 지출 알림은 사용을 차단하지 않습니다. 전송량 초과 예상치만으로는 알림도 오지 않습니다.',
+    fix:'팀 결제 화면의 Droplet Transfer (Bandwidth) Overview에서 예상치를 보고 큰 파일을 줄입니다.',
+    verify:'다음 집계에서 실제 발신량과 예상 비용을 다시 비교합니다.'
    }
   ]
  }
