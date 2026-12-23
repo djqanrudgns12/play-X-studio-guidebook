@@ -24,7 +24,7 @@ function termLine(t,id=''){
 }
 function termBody(raw,id=''){
  const t=termFull(raw),o=t.id?item(t.id):null
- return `<div class="termBody"><p>${esc(t.meaning||t.short||'')}</p>${t.seen?`<p><strong>보는 곳</strong>　${esc(t.seen)}</p>`:''}${t.code?`<pre class="termCode" tabindex="0" aria-label="${esc(t.term)} 코드 예시"><code>${esc(t.code)}</code></pre>`:''}${t.example?`<p><strong>예시</strong>　${esc(t.example)}</p>`:''}${t.contrast?`<p><strong>차이</strong>　${esc(t.contrast)}</p>`:''}${t.say?`<small class="sayLabel">AI에게 이렇게 요청</small><div class="say"><p>“${esc(t.say)}”</p><button aria-label="요청 문장 복사" data-action="copy">${icon('copy',17)}</button></div>`:''}${t.aka?.length?`<p class="aka"><strong>다른 이름</strong>　${t.aka.map(esc).join(' · ')}</p>`:''}${t.checked?`<p class="fine">수치 확인일 ${t.checked}</p>`:''}<div class="termLinks">${o&&id!==t.id?textAction('read/'+t.id,o.name):''}${t.ref?`<a target="_blank" rel="noopener noreferrer" href="${esc(t.ref[1])}">원문 ${icon('arrow-up-right',14)}</a>`:''}${o?askChip(o,t.term+'의 뜻을 다른 예로 설명해 주십시오.'):''}</div></div>`
+ return `<div class="termBody"><p>${esc(t.meaning||t.short||'')}</p>${t.seen?`<p><strong>보는 곳</strong>　${esc(t.seen)}</p>`:''}${t.code?`<pre class="termCode" tabindex="0" aria-label="${esc(t.term)} 코드 예시"><code>${esc(t.code)}</code></pre>`:''}${t.example?`<p><strong>예시</strong>　${esc(t.example)}</p>`:''}${t.contrast?`<p><strong>차이</strong>　${esc(t.contrast)}</p>`:''}${t.say?`<small class="sayLabel">AI에게 이렇게 요청</small><div class="say"><p>“${esc(t.say)}”</p><button aria-label="요청 문장 복사" data-action="copy">${icon('copy',17)}</button></div>`:''}${t.aka?.length?`<p class="aka"><strong>다른 이름</strong>　${t.aka.map(esc).join(' · ')}</p>`:''}${t.checked?`<p class="fine">수치 확인일 ${t.checked}</p>`:''}<div class="termLinks">${atlasLinks(t)}${o&&id!==t.id?textAction('read/'+t.id,o.name):''}${t.ref?`<a target="_blank" rel="noopener noreferrer" href="${esc(t.ref[1])}">원문 ${icon('arrow-up-right',14)}</a>`:''}${o?askChip(o,t.term+'의 뜻을 다른 예로 설명해 주십시오.'):''}</div></div>`
 }
 document.addEventListener('toggle',e=>{
  const d=e.target
@@ -38,7 +38,7 @@ document.addEventListener('toggle',e=>{
 },true)
 function lexiconSwitch(active){
  const errCount=(DATA.errorIndex||[]).length
- return `<nav class="px-lex-switch" aria-label="사전 전환">${link('lexicon',`${icon('library-big',16)}<span>용어 백과</span><small>${DATA.terms.length.toLocaleString('ko-KR')}</small>`,active==='lexicon'?'is-active':'')}${link('errors',`${icon('terminal',16)}<span>오류 메시지 사전</span><small>${errCount}</small>`,active==='errors'?'is-active':'')}</nav>`
+ return `<nav class="px-lex-switch" aria-label="사전 전환">${link('lexicon',`${icon('library-big',16)}<span>용어 백과</span><small>${(DATA.terms.length||DATA.termCount).toLocaleString('ko-KR')}</small>`,active==='lexicon'?'is-active':'')}${link('ui',`${icon('panels-top-left',16)}<span>화면 도감</span><small>${DATA.uiCount}</small>`,active==='ui'?'is-active':'')}${link('errors',`${icon('terminal',16)}<span>오류 메시지 사전</span><small>${errCount}</small>`,active==='errors'?'is-active':'')}</nav>`
 }
 function lexicon(query=''){
  const groups=lexiconGroups(),subs=groups.reduce((n,g)=>n+g.subs.length,0)

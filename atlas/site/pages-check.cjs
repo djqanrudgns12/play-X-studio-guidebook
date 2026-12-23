@@ -752,6 +752,68 @@ const runResponsiveMatrix = async (engine, list) => {
     }
   } finally {await browser.close()}
 }
+// 화면 도감: 용어를 모두 열어 실물·문장·폭을 확인하고, 찾기부터 보관까지 한 번씩 써 봅니다. step으로 용어를 건너뛰며 볼 수 있습니다.
+const runUiAtlas = async (type,width,height,step=1) => {
+  const name=`ui-atlas-${type.name()}-${width}`,browser=await type.launch({args:type===chromium?['--enable-unsafe-swiftshader']:[]})
+  const limit=setTimeout(()=>{console.error(name,'브라우저 응답 시간 초과');process.exitCode=1;browser.close().catch(()=>{})},90000)
+  const errors=[]
+  let at='처음'
+  try {
+    const p=await browser.newPage({viewport:{width,height},locale:'ko-KR',reducedMotion:'reduce'})
+    await calm(p);await mockAuth(p)
+    await p.addInitScript(()=>{try{localStorage.setItem('px-guide-level',JSON.stringify('expert'))}catch{}})
+    p.setDefaultTimeout(12000)
+    p.on('pageerror',e=>errors.push(at+' '+e.message.slice(0,160)))
+    p.on('console',e=>{if(e.type()==='error')errors.push(at+' '+e.text().slice(0,160))})
+    const go=async key=>{at=key;await p.evaluate(h=>{location.hash=h},key);await p.waitForFunction(k=>pathNow===k&&document.querySelector('main .ua'),key)}
+    const fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' '+at+' 가로 넘침')
+    // 가이드 홈에서는 도감 파일을 받지 않습니다.
+    const early=[];p.on('request',r=>{if(at==='처음'&&/ui-(index|atlas|compare)/.test(r.url()))early.push(r.url())})
+    await p.goto(base+'#home')
+    await p.waitForFunction(()=>window.PX_RELEASE===true&&pathNow==='home')
+    assert.deepEqual(early,[],'도감 파일을 미리 받았습니다.')
+    await go('ui');await fits()
+    // 찾기: 생김새로 적어도 앞자리에 나오고, 두 이름을 적으면 비교가 먼저 나옵니다.
+    const input=p.locator('[data-ui-find] input'),found=()=>p.$$eval('[data-ui-results] .ua-tile',a=>a.map(x=>x.getAttribute('href').slice(4)))
+    await input.fill('아래에서 올라오는 창');assert((await found()).slice(0,3).includes('bottom-sheet'),'생김새 찾기: 바텀 시트')
+    await input.fill('모달과 시트');assert(await p.locator('[data-ui-results] .ua-set').count()>0,'두 이름 찾기: 비교')
+    await input.fill('쀍뛟');assert(await p.locator('[data-ui-results] .ua-empty').isVisible()&&await p.locator('[data-ui-rest]').isVisible(),'결과 없음 안내')
+    await input.fill('')
+    // 모습으로 고르기, 짚어 보기, 이름 떠올리기
+    await p.locator('[data-ui-look="0"]').click();assert(await p.locator('.ua-cand .ua-tile').count()>1,'모습 후보')
+    const pill=p.locator('.ua-names .ua-pill:visible').last(),said=await pill.innerText()
+    await pill.click();assert.equal(await p.locator('.ua-said h3').innerText(),said,'짚어 보기 이름')
+    await p.locator('.ua-switch button').nth(1).click();assert(await p.locator('.ua-s-game').isVisible(),'예시 화면 바꾸기')
+    await p.locator('[data-ui-quiz] [data-q=name]').click();await p.locator('[data-ui-quiz] [data-q=pick]').first().click()
+    assert(await p.locator('[data-ui-quiz] [data-q=next]').isVisible(),'떠올리기 다음 단추')
+    await fits()
+    const {ids,sets,chapters}=await p.evaluate(()=>({ids:PX_UI.index.terms.map(t=>[t.id,!!PX_UI.defs?.[t.id]||t.cat]),sets:PX_UI.index.sets.map(s=>s.id),chapters:PX_UI.index.chapters.map(c=>c.slug)}))
+    assert.equal(ids.length,160)
+    let pressed=0,stages=0
+    for(const [id] of ids.filter((x,i)=>i%step===0)){
+      await go('ui/'+id);await fits()
+      const now=await p.evaluate(()=>{const s=document.querySelector('.ua-stage'),knob=document.querySelector('.ua-opts [data-knob][aria-pressed=false]');return{h1:document.querySelector('main h1').textContent,box:s?s.querySelector('.ua-box').children.length:-1,fork:!!document.querySelector('.ua-blk .ua-tile'),line:document.querySelector('[data-ui-line]').textContent,knob:!!knob,low:[...document.querySelectorAll('.ua-opts button,.ua-ask .ua-btn')].filter(b=>b.getClientRects().length&&b.getBoundingClientRect().height<40).length,names:[...document.querySelectorAll('.ua-stage button,.ua-stage input:not([type=hidden]),.ua-stage select,.ua-stage textarea')].filter(b=>b.getClientRects().length&&!(b.textContent.trim()||b.getAttribute('aria-label')||b.getAttribute('aria-labelledby')||b.labels?.length)).length}})
+      assert(now.h1&&(now.box>0||now.box<0&&now.fork),id+' 실물 없음')
+      assert(/주세요\.$/.test(now.line),id+' 요청 문장: '+now.line)
+      assert.equal(now.low,0,id+' 누르는 곳이 작습니다.');assert.equal(now.names,0,id+' 이름 없는 단추가 있습니다.')
+      if(now.box>0)stages++
+      if(now.knob){await p.evaluate(()=>document.querySelector('.ua-opts [data-knob][aria-pressed=false]').click());assert.notEqual(await p.locator('[data-ui-line]').first().textContent(),now.line,id+' 고른 값이 문장에 없습니다.');await fits();pressed++}
+    }
+    for(const id of sets.filter((x,i)=>i%step===0)){await go('ui/compare/'+id);await fits();assert(await p.locator('.ua-stage .ua-box > *').count()>0,id+' 비교 실물')}
+    for(const slug of chapters.filter((x,i)=>i%step===0)){await go('ui/all/'+slug);await fits();assert(await p.locator('.ua-rows > *').count()>3,slug+' 설명집')}
+    // 없는 주소, 보관, 백과 연결
+    at='ui/nope';await p.evaluate(()=>{location.hash='ui/nope'});await p.waitForSelector('main.lost')
+    await go('ui/modal');await p.click('[data-ui-save]');assert.equal(await p.locator('[data-ui-save]').getAttribute('aria-pressed'),'true')
+    at='saved';await p.evaluate(()=>{location.hash='saved'});await p.waitForFunction(()=>pathNow==='saved')
+    assert(await p.locator('.px-ui-keeps a[href="#ui/modal"]').isVisible(),'보관함에 용어 없음')
+    await p.click('[data-ui-drop="modal"]');assert.equal(await p.locator('.px-ui-keeps').count(),0,'보관 해제')
+    at='lexicon/Modal';await p.evaluate(()=>{location.hash='lexicon/Modal'});await p.waitForSelector('main a[href="#ui/modal"]')
+    await p.evaluate(()=>{location.hash='home'});await p.waitForFunction(()=>pathNow==='home')
+    assert.deepEqual(errors,[])
+    console.log(JSON.stringify({name,build,stages,pressed,sets:sets.length,chapters:chapters.length,ok:true}))
+  } catch(e){console.error(name,at,errors.slice(0,4),String(e.stack).slice(0,420));process.exitCode=1}
+  finally {clearTimeout(limit);await browser.close()}
+}
 ;(async()=>{
   if(output)fs.mkdirSync(output,{recursive:true})
   const browsers=posArgs.slice(1)
@@ -762,6 +824,7 @@ const runResponsiveMatrix = async (engine, list) => {
     await run(chromium,1440,900,'read')
     await runFreshGate()
     await runBoundaryAndZoom()
+    await runUiAtlas(chromium,1280,800)
     await runResponsiveMatrix(chromium,[
       {width:320,height:568,mode:'xs320'},
       {width:844,height:390,mode:'land844'},
@@ -772,9 +835,11 @@ const runResponsiveMatrix = async (engine, list) => {
   if(!browsers.length||browsers.includes('chromium-mobile')){
     await run(chromium,360,740,'pet')
     await run(chromium,360,740,'read')
+    await runUiAtlas(chromium,320,640)
   }
   if(!browsers.length||browsers.includes('webkit')){
     await run(webkit,390,844)
+    await runUiAtlas(webkit,390,844,6)
     await runResponsiveMatrix(webkit,[{width:844,height:390,mode:'land844'}])
   }
 })().catch(e=>{console.error(e.message);process.exitCode=1})

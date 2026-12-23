@@ -10,11 +10,15 @@ code_refs:
   - atlas/site/build/index.mjs
   - atlas/site/build/check-public.mjs
   - atlas/site/content/chat-sources.mjs
+  - atlas/site/build/ui-atlas.mjs
+  - atlas/site/build/check-ui-demos.mjs
+  - atlas/site/ui/v2/atlas/atlas.js
+  - atlas/site/ui/v2/atlas/stage.js
 ---
 
 # 화면 용어 도감 구현 계획
 
-경험은 [ui-atlas.md](../design/ui-atlas.md), 용어는 [ui-atlas-terms.md](../content/ui-atlas-terms.md)를 따릅니다.
+경험은 [ui-atlas.md](../design/ui-atlas.md), 용어는 [ui-atlas-terms.md](../content/ui-atlas-terms.md)를 따릅니다. 2026-12-23에 다섯 단계를 한 번에 구현했습니다. 2~6절은 구현한 모습이고, 7절은 처음 계획입니다. 계획과 달라진 점과 남은 일은 11절에 있습니다.
 
 ## 1. 주소
 | 주소 | 화면 | 브레드크럼 |
@@ -33,28 +37,32 @@ code_refs:
 atlas/site/content/v2/ui/
   regions.mjs  moving.mjs  input.mjs  windows.mjs
   status.mjs   layout.mjs  look.mjs   motion.mjs     분류별 원고
-  compare.mjs  glossary.mjs  index.mjs               비교, 설명집 장, 조립과 검사
+  compare.mjs  glossary.mjs  origins.mjs  index.mjs  비교, 설명집 장, 유래, 조립과 검사
 atlas/site/ui/v2/atlas/
-  atlas.js  atlas.css      첫 화면, 용어 한 장, 비교, 설명집
-  minis.js                 축소 실물 SVG
+  open.js                  도감으로 들어가는 길. 처음 받는 파일에 드는 것은 이것뿐입니다.
+  atlas.js  atlas.css      첫 화면, 용어 한 장, 비교, 설명집, 찾기
+  scene.css                짚어 보기 세 장면
   stage.js                 실물 공통: 틀, 이름표, 초점, 정리
-  demos/<분류>.js          실물
-atlas/site/media/ui/       유래 그림 원본
+  demos/<분류>.js, .css    실물. compare는 비교에만 쓰는 실물 셋
+  minis/<분류>.js          축소 실물 SVG
+atlas/site/build/ui-atlas.mjs  위 파일을 공개 파일로 묶기
+atlas/site/media/ui/       유래 그림 14장
 ```
 
 공개본에는 다음이 생깁니다. 모두 `#ui`를 처음 열 때 받습니다.
 
 | 공개 파일 | 내용 | 상한(gzip) |
 |---|---|---:|
-| `scripts/ui-atlas.js` | 화면, 축소 실물, 실물 | 60 KiB |
-| `scripts/ui-index.js` | 이름, 한 줄 뜻, 다른 이름, 모습 말 | 25 KiB |
-| `scripts/ui-<분류>.js` 8개 | 용어 한 장 원고 | 각 15 KiB |
-| `styles/ui-atlas.css` | 도감 스타일 | 12 KiB |
+| `scripts/ui-atlas.js` | 화면, 찾기, 실물 틀, 축소 실물 | 40 KiB |
+| `scripts/ui-index.js` | 이름, 한 줄 뜻, 다른 이름, 모습 말, 비교 | 40 KiB |
+| `scripts/ui-<분류>.js` 8개 | 그 분류의 원고와 실물. 용어를 열 때 받습니다. | 각 34 KiB |
+| `scripts/ui-compare.js` | 비교에만 쓰는 실물 셋 | 10 KiB |
+| `styles/ui-atlas.css` | 도감과 모든 실물의 스타일 | 30 KiB |
 | `images/ui-<id>-<hash>.webp` | 유래 그림 | 장당 40 KiB |
 
-상한은 시안 실측에서 잡았습니다. 시안은 화면 14.8KB, 축소 실물 60개 3.6KB, 스타일 5.9KB, 163개 원고 전체 83KB, 이름과 뜻만 12.9KB입니다.
+상한은 `check-public.mjs`가 검사합니다.
 
-초기 자산은 거의 늘리지 않습니다. 초기 JS는 5 KiB, `guide.css`는 1 KiB까지만 늘립니다. 지금 남은 여유는 각각 20.2 KiB와 5.1 KiB입니다.
+초기 자산은 거의 늘리지 않습니다. 초기 JS는 5 KiB, `guide.css`는 1 KiB까지만 늘립니다.
 
 ## 3. 원고 계약
 ```js
@@ -63,10 +71,8 @@ atlas/site/media/ui/       유래 그림 원본
   one: '화면 맨 아래에서 위로 미끄러져 올라오는 패널입니다.',
   seek: ['아래에서 올라오는 창', '밑에서 올라오는', '아래 서랍'],
   use: '…', avoid: '…', vs: [['modal', '…'], ['drawer', '…']],
-  parts: ['손잡이', '뒤 화면', '시트'],
-  demo: 'sheet', knobs: [['높이', '화면 절반', '거의 전체'], ['뒤 화면', '막기', '계속 조작']],
-  refs: [['기관 이름', 'https://…'], ['다른 기관', 'https://…']],
-  origin: null, checked: '2026.12.23'
+  aka: ['하단 시트'], say: '… 주세요.', naming: '만드는 도구마다 부르는 이름',
+  refs: [['기관 이름', 'https://…'], ['다른 기관', 'https://…']]
 }
 ```
 
@@ -74,18 +80,19 @@ atlas/site/media/ui/       유래 그림 원본
 - 백과의 `ref`는 한 곳만 담고 모르는 칸이 있으면 빌드가 멈춥니다. 두 기관 이상의 출처는 백과 형식을 바꾸지 않고 도감 원고의 `refs`에 둡니다.
 - 백과의 `id`는 관련 글을 가리키므로 연결에 쓰지 않습니다.
 - 도감 용어 97개가 백과 항목 93개에 이어집니다. 하나에 여럿이 걸리므로 빌드 때 `term`에서 도감 id **배열**로 가는 표를 만듭니다. 백과 풀이와 챗봇 답변은 이 표로 링크를 모두 보여 줍니다.
+- 조절값, 부위 이름표, 값에 따라 바뀌는 문장은 실물 파일이 가집니다. 그림과 문장이 어긋나지 않게 하려는 것입니다. 유래는 `origins.mjs`에 따로 둡니다.
 - 원고는 `.mjs`로 씁니다. `chat-sources.mjs`는 `content/`에서 등록하지 않은 JSON을 만나면 빌드를 멈춥니다.
 - `ui/index.mjs`가 빌드 때 검사합니다. id 형식과 중복, 예약어, `term` 존재, 필수 칸, 글자 수 상한, 합쇼체, 비교 상대 존재, 실물 등록, 모습 말 3개 이상, 서로 다른 기관의 출처 2개 이상, 그림 파일 존재입니다.
 
 ## 4. 실물 계약
 ```js
-window.PX_UI = { html(route), mount(root, route) }      // 화면. mount는 정리 함수를 돌려줍니다.
-demo = { html(state, uid), line(state), mount(host, api) } // 실물. api: signal, reduced, set(), say()
+PX_UI.html(route); PX_UI.mount(root, route)               // 화면. mount는 정리 함수를 돌려줍니다.
+demo('id', { init, knobs, html(s, uid), line(s), mount(box, api) }) // 실물. api: signal, reduced, set(), say(), after()
 ```
 
+- 자세한 형식과 지킬 것은 `atlas/site/ui/v2/atlas/demos/README.md`에 있습니다. `check-ui-demos.mjs`가 모든 조절 조합을 그려 봅니다.
 - `state` 하나로 실물과 요청 문장을 함께 만듭니다. 둘을 따로 바꾸는 코드를 두지 않습니다.
 - 이벤트는 `AbortController` 하나로 묶어 화면을 떠날 때 모두 풉니다.
-- `app.js`는 지금 시연 하나의 정리 함수를 `clean`에 덮어씁니다. 정리 함수를 모아 차례로 부르도록 바꿉니다.
 - 한 화면에 같은 실물이 둘 있을 수 있으므로 `id`, `name`, SVG `clipPath`에 `uid`를 붙입니다.
 - 실물은 `contain: layout paint`인 틀 안에서만 움직입니다. `showModal()`, `showPopover()`, 전역 `position: fixed`, `body` 스크롤 잠금은 쓰지 않습니다.
 - `data-action`, `data-save`, `.demo`, `.dict input`처럼 전역에서 이미 쓰는 선택자와 겹치지 않게 `data-ui-*`와 `.ua-*`만 씁니다.
@@ -99,10 +106,10 @@ demo = { html(state, uid), line(state), mount(host, api) } // 실물. api: signa
 | `ui/reading.js` | `lexiconSwitch()`를 세 탭으로, 백과 풀이에 `도감에서 보기` 링크 |
 | `ui/v2/shell.js` | 브레드크럼, 모바일 탭 현재 위치 |
 | `ui/v2/components.css` | 전환 탭 세 개일 때 320px 배치 |
-| `ui/v2/reading-state.js`, `ui/catalog.js`, `ui/app.js` | 보관함은 `ui:<id>`, 최근 기록은 `ui/<id>`로 저장합니다. 지금은 글 id만 복원하고 `item(id).name`으로 그리므로, 복원 거르개와 보관함·이어 읽기·빠른 이동에 도감용 제목과 주소를 따로 더해야 합니다. 기존 글 기록의 형식은 그대로 둡니다. |
+| `ui/v2/reading-state.js`, `ui/catalog.js`, `ui/app.js` | 보관한 용어는 `px-guide-uiSaved`, 최근에 본 용어는 `px-guide-uiRecent`에 따로 저장합니다. 글 기록의 형식과 계정 동기화 형식은 그대로입니다. 공용 기기에서 기록을 함께 지우고 로그아웃하면 이 둘도 지웁니다. 보관한 용어는 아직 다른 기기와 맞추지 않습니다. |
 | `build/index.mjs` | 도감 묶음 생성, 글꼴 수집에 도감 글자 추가, 캐시 버전 계산에 포함 |
 | `build/check-public.mjs` | 새 공개 파일 등록, 2절의 상한 검사 |
-| `build/verify-design-tokens.mjs` | 공개된 `ui-atlas.css`도 검사 |
+| `build/verify-design-tokens.mjs` | 고치지 않았습니다. `ui/` 아래 CSS 원본을 모두 검사하므로 도감 스타일도 들어갑니다. |
 | `pages-check.cjs` | `runUiAtlas()`를 따로 둡니다. 기존 검사는 55초 제한에 가깝습니다. |
 | `content/v2/terms.json` | 새 용어 63개, 중복 이름과 차이 문장 정리 |
 | `content/chat-sources.mjs`, `ui/v2/chat-search.js`, `server/prompt.mjs` | 비교 18장을 챗봇 자료 `u:`로 추가 |
@@ -111,7 +118,7 @@ CSP는 바꾸지 않습니다. `<link>`는 `style-src 'self'`로 허용됩니다
 
 ## 6. 챗봇
 - 용어는 지금처럼 `t:` 자료로 답하고 답변 아래에 도감 링크를 붙입니다.
-- 비교 18장만 `u:` 자료로 넣습니다. 색인 여유가 19,585B이고 자료 하나가 평균 약 116B이므로, 새 용어 63개와 비교 18장은 약 9KB로 추정합니다. 도감 160장을 모두 넣으면 상한을 넘을 수 있습니다.
+- 비교 18장만 `u:` 자료로 넣습니다. 도감 160장을 모두 넣으면 상한을 넘을 수 있습니다.
 - `server/prompt.mjs`의 자료 번호 검사에 `u`를 더하지 않으면 서버가 답변 요청을 거부합니다.
 - `탭`, `칩`, `갭`, `표`처럼 한 글자 이름은 지금 뜻을 물어도 찾지 못합니다. 글자 수 제한만 풀면 `표`는 데이터베이스의 `Table`로 가고 `갭`은 `gap`에 닿지 않습니다. 도감의 한글 이름과 `term`을 짝지은 표를 따로 두고, `표`처럼 뜻이 둘이면 고르게 합니다.
 - 원고를 확정한 뒤 `chat-questions.mjs`, `chat-vectors.mjs` 순서로 한 번만 만듭니다. 두 명령의 `--check`가 0이어야 끝난 것입니다.
@@ -163,10 +170,23 @@ CSP는 바꾸지 않습니다. `<link>`는 `style-src 'self'`로 허용됩니다
 | 이름만 같은 다른 뜻에 연결 | `term`으로만 연결하고 용어표 5절의 짝을 모두 시험에 넣습니다. 교차 검토에서 연결 101개 가운데 6개의 뜻이 어긋난 것을 찾았습니다. |
 | 실물의 창이 가이드북 전체를 덮음 | 틀 안에 가두고 상단 바와 검색이 눌리는지 시험합니다. |
 | 이전 화면이 늦게 나타남 | 받기가 끝난 뒤 `revision`을 다시 확인합니다. |
-| 도감 기록이 기존 책갈피를 지움 | `ui:` 접두어로 나누고 옛 기록 복원을 시험합니다. |
+| 도감 기록이 기존 책갈피를 지움 | 저장 이름을 나누고 옛 기록 복원을 시험합니다. |
 | 조사 원고의 틀린 출처 | 조사 때 주소의 13%가 열리지 않았습니다. 확정 전에 모두 다시 엽니다. |
 | 새 용어가 챗봇 검색을 흐림 | 벡터를 만든 뒤 기존 평가 질문을 다시 돌립니다. |
 | 실물 160개의 무게 | 목록은 SVG만, 실물은 한 화면에 둘까지입니다. |
 
 ## 10. 시안
 시안은 저장소에 올리지 않은 `prototype/ui-atlas/`에 있습니다. 첫 화면, 용어 한 장, 비교 3장, 설명집 490개, 이름 떠올리기 3장면이 작동합니다. 조사 원고와 검토 보고서는 그 안의 `research/`에 있습니다. 시안 코드는 확인용이며 그대로 옮기지 않습니다.
+
+## 11. 구현 결과와 남은 일
+달라진 점
+
+- 단계마다 PR을 나누지 않고 한 번에 냈습니다.
+- 설명집은 490개가 아니라 552개입니다. 백과에 새로 쓴 용어 63개가 들어갔습니다.
+- 작동 표본에도 값을 바꾸는 버튼을 두었습니다. 160개 가운데 158개가 실물이고 `팝업`과 `패널`은 그림에서 고르는 장입니다.
+- 한 글자 이름은 도감 찾기에서 바로 찾습니다. 챗봇의 한 글자 이름 표는 만들지 않았습니다.
+
+남은 일
+
+- 새 자료 84개의 뜻 벡터가 비어 있습니다. Workers AI 하루 무료 사용량을 다 써서 만들지 못했고, 그동안 이 자료는 낱말 검색으로만 찾습니다. `chat-vectors.mjs`를 다시 실행하면 채워집니다.
+- 선생님 네 분의 사용 확인과 학교 태블릿 확인을 하지 않았습니다.

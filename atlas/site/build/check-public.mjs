@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, lstatSync } from 'node:fs'
 import { gzipSync } from 'node:zlib'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { runInNewContext } from 'node:vm'
+import { createContext, runInContext, runInNewContext } from 'node:vm'
 
 const root = process.argv[2] ? resolve(process.argv[2]) : fileURLToPath(new URL('../../../pages-v2/', import.meta.url))
 const read = file => readFileSync(join(root, file), 'utf8')
@@ -194,6 +194,36 @@ assert.equal(lstatSync(join(root, 'chat/basis.bin')).size, 262144, '뜻 검색 �
 assert.deepEqual([...chunks.keys()].sort(), Array.from(PX_CHAT_INDEX.meta, m => m[0]).sort(), '챗봇 색인과 자료가 다릅니다.')
 for (const {id} of DATA.items) assert(chunks.has('a:' + id), '챗봇 자료에 빠진 글 ' + id)
 assert.equal([...chunks.keys()].filter(id => id.startsWith('t:')).length, TERMS.length, '챗봇 자료의 용어 수가 다릅니다.')
+// 화면 도감: #ui를 열 때만 받는 파일입니다. 용어 160개가 모두 원고와 실물을 갖고, 첫 화면에는 실리지 않아야 합니다.
+const uiGz = path => { expected.add(path); return gzipSync(readFileSync(join(root, path)), {level: 9}).length }
+const UI_CATS = ['regions', 'moving', 'input', 'windows', 'status', 'layout', 'look', 'motion']
+const uiBox = {matchMedia: () => ({matches: false}), document: {}, ResizeObserver: class {}, AbortController}
+uiBox.window = uiBox
+const uiContext = createContext(uiBox)
+for (const [name, limit] of [['index', 40], ['atlas', 40], ...UI_CATS.map(c => [c, 34]), ['compare', 10]]) {
+  const path = 'scripts/ui-' + name + '.js', size = uiGz(path)
+  assert(size <= limit * 1024, '도감 파일 상한(' + limit + 'KB) 초과: ' + path + ' ' + size)
+  runInContext(read(path), uiContext, {filename: path})
+}
+const uiCssSize = uiGz('styles/ui-atlas.css')
+assert(uiCssSize <= 30 * 1024, '도감 스타일 상한(30KB) 초과: ' + uiCssSize)
+const PX_UI = uiBox.PX_UI, uiIds = new Set(PX_UI.index.terms.map(t => t.id)), termSet = new Set(TERMS.map(t => t.term))
+PX_UI.flush()
+assert.equal(uiIds.size, 160, '도감 용어 수가 다릅니다.')
+for (const t of PX_UI.index.terms) {
+  const text = PX_UI.text[t.id]
+  assert(text && text.refs.length >= 2 && PX_UI.minis[t.id] && (text.fork || PX_UI.defs[t.id]), '도감 원고나 실물 누락 ' + t.id)
+  assert(termSet.has(t.term), '도감에서 백과로 가는 연결 누락 ' + t.id)
+  if (text.origin?.img) {
+    assert.match(text.origin.img, /^images\/ui-[a-z0-9-]+-[a-f0-9]{8}\.webp$/)
+    assert(lstatSync(join(root, text.origin.img)).size <= 40960, '유래 그림 용량 초과 ' + t.id)
+    expected.add(text.origin.img)
+  }
+}
+for (const t of TERMS) for (const [id] of t.ui || []) assert(uiIds.has(id), '백과에서 도감으로 가는 연결 오류 ' + t.term)
+for (const c of PX_UI.index.chapters) for (const t of c.terms) assert(termSet.has(t), '설명집에 없는 용어 ' + t)
+for (const s of PX_UI.index.sets) assert(s.how !== 'one' || PX_UI.defs[s.demo], '비교 실물 누락 ' + s.id)
+assert(!html.includes('ui-atlas') && !/scripts\/ui-|styles\/ui-/.test(raw), '도감 파일이 첫 화면에 실렸습니다.')
 assert(lstatSync(join(root, 'models/cat.glb')).size <= 1.5e6, '고양이 모형 용량 초과')
 for (const k of ['petIdle', 'petFace', 'petHome', 'petHomeLit', 'petHomeFront']) assert(lstatSync(join(root, ART[k])).size <= 30720, '고양이 준비 그림 용량 초과 ' + k)
 assert.deepEqual([...files].sort(), [...expected].sort(), '누락된 파일이나 공개 목록 밖의 파일이 있습니다.')
