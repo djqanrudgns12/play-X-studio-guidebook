@@ -7,8 +7,8 @@ compatibility_date = "2026-12-01"
 # AI 답변(/api/ask)은 서버 비밀 ANTHROPIC_API_KEY와 CHAT_SALT로 켜져 있습니다. CHAT_ENABLED를 "0"으로 바꾸면 꺼집니다.
 [vars]
 CHAT_ENABLED = "1"
-CHAT_DAILY_USD = "1"
-CHAT_MONTHLY_USD = "10"
+CHAT_DAILY_USD = "8"
+CHAT_MONTHLY_USD = "80"
 CHAT_DEVICE_DAILY = "50"
 CHAT_IP_DAILY = "300"
 CHAT_DEVICE_CONCURRENT = "1"
