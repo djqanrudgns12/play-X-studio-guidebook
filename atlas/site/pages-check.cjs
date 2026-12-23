@@ -422,10 +422,14 @@ const runBoundaryAndZoom = async () => {
       const ov=await p.evaluate(()=>({sw:document.documentElement.scrollWidth,iw:innerWidth}))
       assert(ov.sw<=ov.iw+1,`${label} 가로 넘침: scrollWidth=${ov.sw} > innerWidth=${ov.iw}`)
     }
-    // 폭 경계 479/480
+    // 폭 경계 479/480 (6단계 선형 스텝퍼 + 일반 분야 탭 펼치기)
     await p.setViewportSize({width:479,height:800})
     await checkNoOverflow('w479')
     assert(await p.locator('#bar .px-brand-short').isVisible(),'479px 축약 브랜드 미표시')
+    assert(await p.locator('.px-stepper').isVisible(),'479px 6단계 스텝퍼 미표시')
+    await p.evaluate(()=>{location.hash='topic/engine'})
+    await p.waitForFunction(()=>pathNow==='topic/engine')
+    await checkNoOverflow('w479-engine')
     assert(await p.locator('.px-tabs-toggle').isVisible(),'479px 탭 펼치기 미표시')
     await p.setViewportSize({width:480,height:800})
     await checkNoOverflow('w480')
@@ -500,6 +504,15 @@ const runResponsiveMatrix = async (engine, list) => {
       if(mode==='xs320'){
         assert.equal(await p.locator('#bar .searchbtn').getAttribute('aria-label'),'가이드북 검색','320px 검색 버튼 aria-label 누락')
         assert(await p.locator('#bar .px-brand-short').isVisible(),'320px 축약 브랜드 숨김')
+        // 바이브 코딩은 6단계 스텝퍼, 다른 분야는 탭 펼치기를 씁니다.
+        assert.equal(await p.locator('.px-stepper .px-stepper-node').count(),6,'320px 6단계 스텝퍼 누락')
+        const lastStep=p.locator('.px-stepper .px-stepper-node').last()
+        await lastStep.scrollIntoViewIfNeeded()
+        const stepBox=await lastStep.boundingBox()
+        assert(stepBox.x>=0&&stepBox.x+stepBox.width<=width+1&&stepBox.height>=44,'320px 마지막 단계 접근 실패: '+JSON.stringify(stepBox))
+        await p.evaluate(()=>{location.hash='topic/engine'})
+        await p.waitForFunction(()=>pathNow==='topic/engine')
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'320px 엔진 분야 가로 넘침')
         assert(await p.locator('.px-tabs-toggle').isVisible(),'320px 탭 펼치기 버튼 누락')
         await p.click('.px-tabs-toggle')
         assert.equal(await p.locator('.px-tabs-toggle').getAttribute('aria-expanded'),'true')
