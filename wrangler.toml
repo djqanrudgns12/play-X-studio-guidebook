@@ -1,11 +1,12 @@
-# School-X · Play-X Studio 가이드북과 질문 API
+# School-X · Play-X Studio 가이드북과 질문·인증·커뮤니티 API
 name = "play-x-studio"
 pages_build_output_dir = "./pages-v2"
 compatibility_date = "2026-12-01"
 
 # 뜻 검색(/api/find)은 Workers AI로 답하며 비밀값이 필요 없습니다.
 # AI 답변(/api/ask)은 서버 비밀 ANTHROPIC_API_KEY와 CHAT_SALT로 켜져 있습니다. CHAT_ENABLED를 "0"으로 바꾸면 꺼집니다.
-# Google 로그인(/api/auth/*)은 서버 비밀 GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, AUTH_SECRET로 켜집니다. AUTH_ENABLED를 "0"으로 바꾸면 꺼집니다.
+# 통합 로그인(/api/auth/*)은 서버 비밀 AUTH_SECRET(필수)과 GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET(Google OAuth)으로 켜집니다.
+# 봇 방지(Turnstile)는 서버 비밀 TURNSTILE_SECRET으로 검증합니다. TURNSTILE_ENABLED를 "0"으로 바꾸면 꺼집니다.
 [vars]
 AUTH_ENABLED = "1"
 CHAT_ENABLED = "1"
@@ -17,12 +18,59 @@ CHAT_DEVICE_CONCURRENT = "1"
 # 하루 검색 횟수와 그중 재정렬 모델까지 쓰는 횟수. 넘으면 브라우저 검색으로 답합니다.
 FIND_DAILY = "3000"
 RANK_DAILY = "300"
+TURNSTILE_ENABLED = "1"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG9eh4Cu2cygMUVk"
+TURNSTILE_HOSTNAMES = "play-x-studio.pages.dev"
 
 [ai]
 binding = "AI"
 
+# 챗봇 한도·잠금·답변 캐시 전용 D1
 [[d1_databases]]
 binding = "CHAT_DB"
 database_name = "play-x-chat"
 database_id = "71389436-02a4-4819-974b-ccec13a20577"
 migrations_dir = "migrations"
+
+# 통합 회원·세션·학습동기화·관리자·권한(RBAC)·게시판·첨부 메타데이터 단일 정본 D1
+[[d1_databases]]
+binding = "APP_DB"
+database_name = "play-x-community"
+database_id = "dc9f4e77-26d8-4980-b186-11d98c6b522a"
+preview_database_id = "0b5ad085-9912-4251-a6c4-4f33f67d280b"
+migrations_dir = "migrations/app"
+
+# 게시글 사진·파일 첨부 전용 Cloudflare R2
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "play-x-media"
+preview_bucket_name = "play-x-media-preview"
+
+# Preview(테스트) 환경은 운영 회원·첨부 데이터를 건드리지 않도록 전용 프리뷰 리소스로 분리합니다.
+[env.preview.vars]
+AUTH_ENABLED = "1"
+CHAT_ENABLED = "0"
+FIND_DAILY = "300"
+RANK_DAILY = "30"
+TURNSTILE_ENABLED = "0"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG9eh4Cu2cygMUVk"
+TURNSTILE_HOSTNAMES = "play-x-studio.pages.dev,localhost,127.0.0.1"
+
+[env.preview.ai]
+binding = "AI"
+
+[[env.preview.d1_databases]]
+binding = "CHAT_DB"
+database_name = "play-x-chat"
+database_id = "71389436-02a4-4819-974b-ccec13a20577"
+migrations_dir = "migrations"
+
+[[env.preview.d1_databases]]
+binding = "APP_DB"
+database_name = "play-x-community-preview"
+database_id = "0b5ad085-9912-4251-a6c4-4f33f67d280b"
+migrations_dir = "migrations/app"
+
+[[env.preview.r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "play-x-media-preview"

@@ -65,7 +65,7 @@ jobs:
             const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
             const root = path.resolve("pages-v2");
             const mimes = {".html":"text/html; charset=utf-8",".js":"application/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".json":"application/json; charset=utf-8",".woff2":"font/woff2",".webp":"image/webp",".png":"image/png",".svg":"image/svg+xml",".txt":"text/plain; charset=utf-8",".glb":"model/gltf-binary"};
-            const csp = "default-src \x27self\x27; script-src \x27self\x27 \x27wasm-unsafe-eval\x27; style-src \x27self\x27 \x27unsafe-inline\x27; font-src \x27self\x27; img-src \x27self\x27 data: blob:; connect-src \x27self\x27; media-src \x27self\x27 blob:; object-src \x27none\x27; base-uri \x27self\x27; frame-ancestors \x27none\x27; form-action \x27none\x27";
+            const csp = "default-src \x27self\x27; script-src \x27self\x27 \x27wasm-unsafe-eval\x27 https://challenges.cloudflare.com; style-src \x27self\x27 \x27unsafe-inline\x27; font-src \x27self\x27; img-src \x27self\x27 data: blob:; connect-src \x27self\x27; media-src \x27self\x27 blob:; frame-src https://challenges.cloudflare.com; object-src \x27none\x27; base-uri \x27self\x27; frame-ancestors \x27none\x27; form-action \x27none\x27";
             http.createServer((req, res) => {
               const p = decodeURIComponent((req.url || "/").split("?")[0]);
               const full = path.resolve(root, "." + (p === "/" ? "/index.html" : p));

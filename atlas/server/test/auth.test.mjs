@@ -6,15 +6,17 @@ import {
   authDeleteAccount,
   authGoogleCallback,
   authGoogleStart,
+  authLogin,
   authLogout,
   authMe,
   authProfile,
+  authRegister,
   authSync,
   clearJwksCache
 } from '../auth.mjs'
 
-const chatMigration = readFileSync(new URL('../../../migrations/0001_chat.sql', import.meta.url), 'utf8')
-const authMigration = readFileSync(new URL('../../../migrations/0002_auth.sql', import.meta.url), 'utf8')
+const appMigration1 = readFileSync(new URL('../../../migrations/app/0001_community_core.sql', import.meta.url), 'utf8')
+const appMigration2 = readFileSync(new URL('../../../migrations/app/0002_auth_unified_and_attachments.sql', import.meta.url), 'utf8')
 const ORIGIN = 'https://play-x-studio.pages.dev'
 const CLIENT_ID = 'test-client-id.apps.googleusercontent.com'
 const CLIENT_SECRET = 'test-client-secret'
@@ -23,8 +25,9 @@ const AUTH_SECRET = '0123456789abcdef0123456789abcdef'
 class FakeD1 {
   db = new DatabaseSync(':memory:')
   constructor() {
-    this.db.exec(chatMigration)
-    this.db.exec(authMigration)
+    this.db.exec('PRAGMA foreign_keys = ON;')
+    this.db.exec(appMigration1)
+    this.db.exec(appMigration2)
   }
   prepare(sql) {
     return {
@@ -103,7 +106,7 @@ async function setup(t, envOverrides = {}) {
     GOOGLE_CLIENT_ID: CLIENT_ID,
     GOOGLE_CLIENT_SECRET: CLIENT_SECRET,
     AUTH_SECRET,
-    CHAT_DB: db,
+    APP_DB: db,
     ...envOverrides
   }
   return { db, signer, env }
@@ -172,14 +175,18 @@ async function completeLogin({ env, signer, now = 1_766_000_000_000, returnTo = 
   return { startRes, cbRes, cbCookies, sessionCookieName, seenUrls }
 }
 
-test('Google OAuth 전체 로그인·세션 조회·프로필 수정·동기화·로그아웃·탈퇴 흐름', async t => {
+test('Google OAuth 전체 로그인·세션 조회·프로필 수정·동기화·로그아웃·탈퇴 흐름 (APP_DB 통합)', async t => {
   const { db, signer, env } = await setup(t)
   const now = 1_766_000_000_000
 
   // 1. 비로그인 조회
   const guestRes = await authMe({ request: new Request(`${ORIGIN}/api/auth/me`), env }, { now })
   assert.equal(guestRes.status, 200)
-  assert.deepEqual(await guestRes.json(), { enabled: true, user: null, state: null })
+  const guestBody = await guestRes.json()
+  assert.equal(guestBody.enabled, true)
+  assert.equal(guestBody.user, null)
+  assert.equal(guestBody.state, null)
+  assert.deepEqual(guestBody.providers, { google: true, email: true })
 
   // 2. OAuth 로그인 완료
   const { cbRes, cbCookies, sessionCookieName, seenUrls } = await completeLogin({ env, signer, now, returnTo: '#mypage/profile' })
@@ -194,20 +201,24 @@ test('Google OAuth 전체 로그인·세션 조회·프로필 수정·동기화�
   assert.match(cbCookies.get('__Host-px_oauth').raw, /Max-Age=0/)
 
   // DB에 세션 원문이 저장되지 않았는지 확인
-  const sessionRows = db.rows('sessions')
+  const sessionRows = db.rows('user_sessions')
   assert.equal(sessionRows.length, 1)
   assert.notEqual(sessionRows[0].token_hash, sessionCookie.value)
   assert.match(sessionRows[0].token_hash, /^[a-f0-9]{64}$/)
 
   const cookieHeader = `${sessionCookieName}=${sessionCookie.value}`
 
-  // 3. 로그인 후 /api/auth/me 조회
+  // 3. 로그인 후 /api/auth/me 조회 (프런트 호환 필드 + RBAC 권한 포함)
   const meRes = await authMe({ request: new Request(`${ORIGIN}/api/auth/me`, { headers: { Cookie: cookieHeader } }), env }, { now })
   assert.equal(meRes.status, 200)
   const meBody = await meRes.json()
   assert.equal(meBody.enabled, true)
   assert.equal(meBody.user.email, 'teacher@school.kr')
   assert.equal(meBody.user.name, '김교사')
+  assert.equal(meBody.user.role, '수업 게임 제작자')
+  assert.equal(meBody.user.roleId, 'member')
+  assert.equal(meBody.user.roleRank, 10)
+  assert.ok(meBody.user.permissions.includes('post:create'))
   assert.equal(meBody.user.hasGoogleAvatar, true)
   assert.ok(meBody.user.avatar.startsWith('data:image/png;base64,'))
   assert.equal(meBody.state, null)
@@ -217,13 +228,15 @@ test('Google OAuth 전체 로그인·세션 조회·프로필 수정·동기화�
     request: new Request(`${ORIGIN}/api/auth/profile`, {
       method: 'PATCH',
       headers: { Origin: ORIGIN, 'Content-Type': 'application/json', Cookie: cookieHeader },
-      body: JSON.stringify({ name: '박선생', role: '초등 5학년 게임 수업', avatar: '', avatarPreset: 'sparkles' })
+      body: JSON.stringify({ name: '박선생', role: '초등 5학년 게임 수업', schoolLevel: 'elementary', avatar: '', avatarPreset: 'sparkles' })
     }),
     env
   }, { now: now + 1000 })
   assert.equal(profRes.status, 200)
   const profBody = await profRes.json()
   assert.equal(profBody.user.name, '박선생')
+  assert.equal(profBody.user.role, '초등 5학년 게임 수업')
+  assert.equal(profBody.user.schoolLevel, 'elementary')
   assert.equal(profBody.user.avatar, '')
   assert.equal(profBody.user.avatarPreset, 'sparkles')
 
@@ -269,7 +282,7 @@ test('Google OAuth 전체 로그인·세션 조회·프로필 수정·동기화�
     env
   })
   assert.equal(outRes.status, 200)
-  assert.equal(db.rows('sessions').length, 0)
+  assert.equal(db.rows('user_sessions').length, 0)
   const afterOut = await authMe({ request: new Request(`${ORIGIN}/api/auth/me`, { headers: { Cookie: cookieHeader } }), env }, { now: now + 4000 })
   assert.equal((await afterOut.json()).user, null)
 
@@ -290,20 +303,202 @@ test('Google OAuth 전체 로그인·세션 조회·프로필 수정·동기화�
   }, { now: now + 6000 })
   assert.equal(delRes.status, 200)
   assert.equal(db.rows('users').length, 0)
-  assert.equal(db.rows('sessions').length, 0)
+  assert.equal(db.rows('user_sessions').length, 0)
   assert.equal(db.rows('user_state').length, 0)
+})
+
+test('이메일 회원가입·로그인 · PBKDF2 해시 · 관리자 승격 차단 · 정지 계정 차단', async t => {
+  const { db, env } = await setup(t)
+  const now = 1_766_100_000_000
+
+  // 약한 비밀번호 거부
+  const weakRes = await authRegister({
+    request: new Request(`${ORIGIN}/api/auth/register`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'new@school.kr', password: 'onlyletters', name: '이교사' })
+    }),
+    env
+  }, { now })
+  assert.equal(weakRes.status, 400)
+
+  // 정상 가입 (클라이언트가 roleId: 'super_admin'을 보내도 무시되고 member로 고정)
+  const regRes = await authRegister({
+    request: new Request(`${ORIGIN}/api/auth/register`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'Teacher2@School.KR',
+        password: 'PlayX2026!password',
+        name: '이교사',
+        nickname: '코딩선생',
+        schoolLevel: 'middle',
+        roleId: 'super_admin'
+      })
+    }),
+    env
+  }, { now })
+  assert.equal(regRes.status, 201)
+  const regBody = await regRes.json()
+  assert.equal(regBody.user.email, 'teacher2@school.kr')
+  assert.equal(regBody.user.nickname, '코딩선생')
+  assert.equal(regBody.user.roleId, 'member')
+  assert.equal(regBody.user.authProvider, 'email')
+
+  // DB에 비밀번호 평문이 아니라 PBKDF2 해시만 저장되었는지 확인
+  const stored = db.rows('users')[0]
+  assert.ok(stored.password_hash.startsWith('pbkdf2_sha256$100000$'))
+  assert.ok(!stored.password_hash.includes('PlayX2026!password'))
+  // 최고 관리자는 자동 등록되지 않음 확인
+  assert.equal(db.rows('admin_profiles').length, 0)
+
+  // 중복 이메일 차단
+  const dupEmail = await authRegister({
+    request: new Request(`${ORIGIN}/api/auth/register`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'teacher2@school.kr', password: 'PlayX2026!password', name: '다른사람' })
+    }),
+    env
+  }, { now: now + 100 })
+  assert.equal(dupEmail.status, 409)
+
+  // 잘못된 비밀번호 로그인 차단
+  const badPw = await authLogin({
+    request: new Request(`${ORIGIN}/api/auth/login`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'teacher2@school.kr', password: 'WrongPassword99' })
+    }),
+    env
+  }, { now: now + 200 })
+  assert.equal(badPw.status, 401)
+
+  // 정상 로그인 및 쿠키 발급
+  const okLogin = await authLogin({
+    request: new Request(`${ORIGIN}/api/auth/login`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'TEACHER2@school.kr', password: 'PlayX2026!password' })
+    }),
+    env
+  }, { now: now + 300 })
+  assert.equal(okLogin.status, 200)
+  const loginCookies = parseSetCookies(okLogin)
+  const sessionVal = loginCookies.get('__Host-px_session')?.value
+  assert.ok(sessionVal)
+
+  // 계정 정지 시 로그인 및 기존 세션 즉시 차단
+  db.db.prepare(`UPDATE users SET status = 'suspended' WHERE id = ?`).run(stored.id)
+  const meSuspended = await authMe({
+    request: new Request(`${ORIGIN}/api/auth/me`, { headers: { Cookie: `__Host-px_session=${sessionVal}` } }),
+    env
+  }, { now: now + 400 })
+  assert.equal((await meSuspended.json()).user, null)
+
+  const loginSuspended = await authLogin({
+    request: new Request(`${ORIGIN}/api/auth/login`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'teacher2@school.kr', password: 'PlayX2026!password' })
+    }),
+    env
+  }, { now: now + 500 })
+  assert.equal(loginSuspended.status, 403)
+})
+
+test('Turnstile 검증: 토큰 누락·action 불일치·hostname 불일치 차단 및 정상 통과', async t => {
+  const { env } = await setup(t, {
+    TURNSTILE_ENABLED: '1',
+    TURNSTILE_SITE_KEY: '0x4AAAAAA_test_sitekey',
+    TURNSTILE_SECRET: '0x4AAAAAA_test_secret',
+    TURNSTILE_HOSTNAMES: 'play-x-studio.pages.dev,localhost'
+  })
+  const now = 1_766_200_000_000
+
+  // 토큰 누락 -> 400
+  const missingRes = await authRegister({
+    request: new Request(`${ORIGIN}/api/auth/register`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'ts@school.kr', password: 'PlayX2026!password', name: '검증교사' })
+    }),
+    env
+  }, { now })
+  assert.equal(missingRes.status, 400)
+
+  // action 불일치 -> 403
+  const wrongAction = await authRegister({
+    request: new Request(`${ORIGIN}/api/auth/register`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'ts@school.kr',
+        password: 'PlayX2026!password',
+        name: '검증교사',
+        turnstileToken: 'tok-1'
+      })
+    }),
+    env
+  }, {
+    now,
+    fetch: async () => Response.json({ success: true, action: 'login', hostname: 'play-x-studio.pages.dev' })
+  })
+  assert.equal(wrongAction.status, 403)
+
+  // 운영 요청에서 localhost hostname 응답 -> 403 차단
+  const wrongHost = await authRegister({
+    request: new Request(`${ORIGIN}/api/auth/register`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'ts@school.kr',
+        password: 'PlayX2026!password',
+        name: '검증교사',
+        turnstileToken: 'tok-2'
+      })
+    }),
+    env
+  }, {
+    now,
+    fetch: async () => Response.json({ success: true, action: 'register', hostname: 'localhost' })
+  })
+  assert.equal(wrongHost.status, 403)
+
+  // 정상 siteverify -> 201
+  const okRes = await authRegister({
+    request: new Request(`${ORIGIN}/api/auth/register`, {
+      method: 'POST',
+      headers: { Origin: ORIGIN, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'ts@school.kr',
+        password: 'PlayX2026!password',
+        name: '검증교사',
+        turnstileToken: 'tok-valid'
+      })
+    }),
+    env
+  }, {
+    now,
+    fetch: async (url, init) => {
+      assert.equal(String(url), 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
+      const form = new URLSearchParams(init.body)
+      assert.equal(form.get('secret'), '0x4AAAAAA_test_secret')
+      assert.equal(form.get('response'), 'tok-valid')
+      return Response.json({ success: true, action: 'register', hostname: 'play-x-studio.pages.dev' })
+    }
+  })
+  assert.equal(okRes.status, 201)
 })
 
 test('보안 검증: Open Redirect · CSRF · state 불일치 · 동의 취소 · 위조 서명 · 미인증 이메일 차단', async t => {
   const { signer, env } = await setup(t)
   const now = 1_766_000_000_000
 
-  // Open Redirect 차단 -> #mypage 강제
   const evilStart = await completeLogin({ env, signer, now, returnTo: 'https://evil.example/steal' })
   assert.equal(evilStart.cbRes.headers.get('Location'), `${ORIGIN}/?auth=ok#mypage`)
   const cookie = `${evilStart.sessionCookieName}=${evilStart.cbCookies.get(evilStart.sessionCookieName).value}`
 
-  // CSRF: 잘못된 Origin 차단
   const csrfProf = await authProfile({
     request: new Request(`${ORIGIN}/api/auth/profile`, {
       method: 'PATCH',
@@ -314,7 +509,6 @@ test('보안 검증: Open Redirect · CSRF · state 불일치 · 동의 취소 �
   }, { now })
   assert.equal(csrfProf.status, 403)
 
-  // 동의 취소 (access_denied)
   const cancelRes = await authGoogleCallback({
     request: new Request(`${ORIGIN}/api/auth/callback?error=access_denied`),
     env
@@ -322,7 +516,6 @@ test('보안 검증: Open Redirect · CSRF · state 불일치 · 동의 취소 �
   assert.equal(cancelRes.status, 302)
   assert.equal(cancelRes.headers.get('Location'), `${ORIGIN}/?auth_error=cancelled#mypage`)
 
-  // state 변조 차단
   const startRes = await authGoogleStart({ request: new Request(`${ORIGIN}/api/auth/google`), env }, { now })
   const oauthCookie = parseSetCookies(startRes).get('__Host-px_oauth').value
   const badStateRes = await authGoogleCallback({
@@ -333,11 +526,9 @@ test('보안 검증: Open Redirect · CSRF · state 불일치 · 동의 취소 �
   }, { now })
   assert.equal(badStateRes.headers.get('Location'), `${ORIGIN}/?auth_error=expired#mypage`)
 
-  // 미인증 이메일 차단
   const unverified = await completeLogin({ env, signer, now: now + 100, claims: { email_verified: false } })
   assert.equal(unverified.cbRes.headers.get('Location'), `${ORIGIN}/?auth_error=verify#mypage`)
 
-  // 다른 키로 서명된 위조 JWT 차단
   const fakeSigner = await createSigner('test-kid-1')
   const start2 = await authGoogleStart({ request: new Request(`${ORIGIN}/api/auth/google`), env }, { now })
   const loc2 = new URL(start2.headers.get('Location'))
@@ -376,7 +567,10 @@ test('로컬 HTTP(localhost) 개발 쿠키 분기 및 기능 비활성화 상태
 
   const disabledEnv = { ...env, AUTH_ENABLED: '0' }
   const meOff = await authMe({ request: new Request(`${ORIGIN}/api/auth/me`), env: disabledEnv })
-  assert.deepEqual(await meOff.json(), { enabled: false, user: null, state: null })
+  const meOffBody = await meOff.json()
+  assert.equal(meOffBody.enabled, false)
+  assert.equal(meOffBody.user, null)
+  assert.equal(meOffBody.state, null)
   const startOff = await authGoogleStart({ request: new Request(`${ORIGIN}/api/auth/google`), env: disabledEnv })
   assert.equal(startOff.headers.get('Location'), `${ORIGIN}/?auth_error=unavailable#mypage`)
 })

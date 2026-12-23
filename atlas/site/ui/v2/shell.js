@@ -156,6 +156,11 @@ function breadcrumbHTML(key,c,o,sub){
   const sec=typeof pxAccount==='object'?pxAccount.sectionOf(slug):null
   if(slug&&sec&&sec[0]!=='profile')parts.push(['mypage','마이페이지'],['',sec[1]])
   else parts.push(['','마이페이지'])
+ }else if(key==='community'){
+  const seg=location.hash.split('/')[1]||''
+  const labels={write:'글쓰기',edit:'글 수정',post:'게시글',notice:'공지사항',free:'자유·질문',showcase:'작품 공유',tips:'수업 활용 팁'}
+  if(seg&&labels[seg])parts.push(['community','커뮤니티'],['',labels[seg]])
+  else parts.push(['','커뮤니티'])
  }else if(key!=='home'){
   parts.push(['',shell[key]||'찾을 수 없는 페이지'])
  }

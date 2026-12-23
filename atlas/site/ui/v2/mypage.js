@@ -1,6 +1,9 @@
 'use strict'
 // 마이페이지 지연 로드 모듈 (scripts/mypage.js)
 window.PX_MYPAGE=(()=>{
+ const SCHOOLS=[['','선택 안 함'],['elementary','초등학교'],['middle','중학교'],['high','고등학교'],['other','기타']]
+ let authMode='login'
+
  function formatTime(ms){
   if(!ms)return '동기화 대기 중'
   try{return new Date(ms).toLocaleString('ko-KR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}
@@ -28,18 +31,65 @@ window.PX_MYPAGE=(()=>{
    img.src=url
   })
  }
- function accountCardHTML(st){
+ function schoolOptionsHTML(selected){
+  return SCHOOLS.map(([v,l])=>`<option value="${v}"${selected===v?' selected':''}>${l}</option>`).join('')
+ }
+ function emailAuthHTML(){
+  const isReg=authMode==='register'
+  return `<div class="px-mp-auth-sep"><span>또는 이메일 계정으로 시작하기</span></div>
+   <div class="px-mp-auth-tabs" role="tablist" aria-label="이메일 인증 방식">
+    <button type="button" role="tab" class="px-mp-auth-tab" aria-selected="${!isReg}" data-mp-auth-tab="login">${icon('log-in',15)}<span>이메일 로그인</span></button>
+    <button type="button" role="tab" class="px-mp-auth-tab" aria-selected="${isReg}" data-mp-auth-tab="register">${icon('user-plus',15)}<span>이메일 회원가입</span></button>
+   </div>
+   ${isReg
+    ?`<form class="px-mp-form px-mp-auth-form" data-mp-auth-form="register">
+      <div class="px-mp-grid2">
+       <label class="px-mp-field"><span>이메일</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="teacher@school.kr"></label>
+       <label class="px-mp-field"><span>비밀번호</span><input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="128" placeholder="영문·숫자·특수문자 중 2종, 8자 이상"></label>
+      </div>
+      <div class="px-mp-grid3">
+       <label class="px-mp-field"><span>이름</span><input type="text" name="name" autocomplete="name" required maxlength="24" placeholder="예: 김교사"></label>
+       <label class="px-mp-field"><span>닉네임 (선택)</span><input type="text" name="nickname" minlength="2" maxlength="24" placeholder="게시판 표시 이름"></label>
+       <label class="px-mp-field"><span>학교급 (선택)</span><select name="schoolLevel">${schoolOptionsHTML('')}</select></label>
+      </div>
+      <div class="px-turnstile-slot" data-turnstile-slot="register"></div>
+      <div class="px-mp-form-foot">
+       <p class="px-mp-status" data-mp-auth-status role="status" aria-live="polite"></p>
+       <button type="submit" class="px-btn-primary">${icon('user-plus',16)}회원가입</button>
+      </div>
+     </form>`
+    :`<form class="px-mp-form px-mp-auth-form" data-mp-auth-form="login">
+      <div class="px-mp-grid2">
+       <label class="px-mp-field"><span>이메일</span><input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="teacher@school.kr"></label>
+       <label class="px-mp-field"><span>비밀번호</span><input type="password" name="password" autocomplete="current-password" required maxlength="128" placeholder="비밀번호 입력"></label>
+      </div>
+      <div class="px-turnstile-slot" data-turnstile-slot="login"></div>
+      <div class="px-mp-form-foot">
+       <p class="px-mp-status" data-mp-auth-status role="status" aria-live="polite"></p>
+       <button type="submit" class="px-btn-primary">${icon('log-in',16)}이메일로 로그인</button>
+      </div>
+     </form>`}`
+ }
+ function accountCardHTML(st,showEmailForm=true){
   const banner=st.error?`<div class="px-mp-banner" role="alert"><span>${esc(st.error)}</span><button type="button" class="bare" data-mp-clear-error aria-label="안내 닫기">${icon('x',16)}</button></div>`:''
   if(st.signedIn){
+   const providerLabel=st.authProvider==='email'?'이메일 인증 계정':'Google OAuth 2.0 인증 계정'
    return `${banner}<section class="px-mp-card">
     <div class="px-mp-card-head">
-     <div class="px-mp-head-row"><h2>Google 계정 연결됨</h2><span class="px-mp-sync-pill">${icon('check',14)}<span>${st.syncing?'동기화 중':esc(formatTime(st.lastSyncedAt))}</span></span></div>
-     <p>프로필, 보관함, 완료 확인표, 학습 환경이 계정에 안전하게 저장됩니다.</p>
+     <div class="px-mp-head-row">
+      <h2>계정 연결됨</h2>
+      <div class="px-mp-pills">
+       <span class="px-mp-role-pill">${icon('shield',14)}<span>${esc(st.roleName||'일반 회원')}</span></span>
+       <span class="px-mp-sync-pill">${icon('check',14)}<span>${st.syncing?'동기화 중':esc(formatTime(st.lastSyncedAt))}</span></span>
+      </div>
+     </div>
+     <p>프로필, 보관함, 완료 확인표, 학습 환경과 커뮤니티 활동이 계정에 안전하게 저장됩니다.</p>
     </div>
     <div class="px-mp-rows">
      <div class="px-mp-row">
-      <div><b>${esc(st.email)}</b><small>Google OAuth 2.0 인증 계정</small></div>
+      <div><b>${esc(st.email)}</b><small>${esc(providerLabel)}</small></div>
       <div class="px-mp-actions">
+       <a href="#community" class="px-btn-secondary">${icon('message-square',15)}커뮤니티</a>
        <button type="button" class="px-btn-secondary" data-mp-sync>${icon('refresh-cw',15)}지금 동기화</button>
        <button type="button" class="px-btn-secondary" data-account-logout>${icon('log-out',15)}로그아웃</button>
       </div>
@@ -49,10 +99,11 @@ window.PX_MYPAGE=(()=>{
   }
   if(st.enabled){
    return `${banner}<section class="px-mp-card">
-    <div class="px-mp-card-head"><h2>Google 계정으로 로그인</h2><p>로그인하면 보관함, 완료 확인표, 프로필을 학교 컴퓨터와 개인 기기에서 그대로 이어 씁니다.</p></div>
+    <div class="px-mp-card-head"><h2>로그인 · 회원가입</h2><p>로그인하면 보관함, 완료 확인표, 프로필을 여러 기기에서 이어 쓰고 커뮤니티에 글을 작성할 수 있습니다.</p></div>
     <div class="px-mp-actions">
      <button type="button" class="px-google-btn" data-account-google>${pxAccount.GOOGLE_MARK}<span>Google 계정으로 로그인</span></button>
     </div>
+    ${showEmailForm?emailAuthHTML():''}
     <p class="px-mp-help">기본 프로필과 이메일만 사용하며 광고·외부 공유에 쓰지 않습니다. <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></p>
    </section>`
   }
@@ -67,9 +118,9 @@ window.PX_MYPAGE=(()=>{
   if(sid==='profile'){
    const presetBtns=pxAccount.PRESETS.map(([key,title])=>`<button type="button" class="px-mp-preset" data-avatar-preset="${key}" aria-pressed="${!st.avatar&&st.avatarPreset===key}" aria-label="${esc(title)} 아이콘 선택">${icon(key,18)}<span>${esc(title)}</span></button>`).join('')
    const restoreBtn=st.signedIn&&st.hasGoogleAvatar?`<button type="button" class="px-btn-secondary" data-avatar-google>Google 사진 복원</button>`:''
-   body=`${accountCardHTML(st)}
+   body=`${accountCardHTML(st,true)}
    <section class="px-mp-card">
-    <div class="px-mp-card-head"><h2>프로필 아이콘</h2><p>상단 메뉴와 AI 채팅창의 내 프로필 아이콘에 함께 반영됩니다.</p></div>
+    <div class="px-mp-card-head"><h2>프로필 아이콘</h2><p>상단 메뉴, AI 채팅창, 커뮤니티 작성자 프로필에 함께 반영됩니다.</p></div>
     <div class="px-mp-avatar-row">
      <div class="px-mp-avatar-preview">${pxAccount.avatarHTML(76,'px-mp-avatar-lg')}</div>
      <div class="px-mp-avatar-controls">
@@ -87,11 +138,17 @@ window.PX_MYPAGE=(()=>{
     </div>
    </section>
    <section class="px-mp-card">
-    <div class="px-mp-card-head"><h2>기본 정보</h2><p>사용자 메뉴와 마이페이지에 보이는 이름과 소개입니다.</p></div>
+    <div class="px-mp-card-head"><h2>기본 정보</h2><p>사용자 메뉴와 마이페이지, 게시판에 보이는 이름과 소개입니다.</p></div>
     <form class="px-mp-form" data-mp-profile-form>
      ${st.signedIn?`<label class="px-mp-field"><span>연결된 이메일</span><input type="email" value="${esc(st.email)}" readonly disabled></label>`:''}
-     <label class="px-mp-field"><span>이름</span><input type="text" name="name" maxlength="24" required value="${esc(st.name)}" placeholder="예: 김교사"></label>
-     <label class="px-mp-field"><span>역할 · 한 줄 소개</span><input type="text" name="role" maxlength="48" value="${esc(st.role)}" placeholder="예: 초등 수업 게임 제작"></label>
+     <div class="px-mp-grid2">
+      <label class="px-mp-field"><span>이름</span><input type="text" name="name" maxlength="24" required value="${esc(st.name)}" placeholder="예: 김교사"></label>
+      ${st.signedIn?`<label class="px-mp-field"><span>닉네임</span><input type="text" name="nickname" minlength="2" maxlength="24" required value="${esc(st.nickname)}" placeholder="게시판 표시 이름"></label>`:''}
+     </div>
+     <div class="px-mp-grid2">
+      <label class="px-mp-field"><span>역할 · 한 줄 소개</span><input type="text" name="role" maxlength="48" value="${esc(st.role)}" placeholder="예: 초등 수업 게임 제작"></label>
+      ${st.signedIn?`<label class="px-mp-field"><span>학교급</span><select name="schoolLevel">${schoolOptionsHTML(st.schoolLevel)}</select></label>`:''}
+     </div>
      <div class="px-mp-form-foot">
       <p class="px-mp-status" role="status" aria-live="polite"></p>
       <button type="submit" class="px-btn-primary">${icon('check',16)}변경 사항 저장</button>
@@ -140,7 +197,7 @@ window.PX_MYPAGE=(()=>{
      </div>
     </section>
     <section class="px-mp-card">
-     <div class="px-mp-card-head"><h2>계정 및 서버 데이터 삭제</h2><p>Play-X Studio 서버에 저장된 프로필, 세션, 보관함·완료 확인표 동기화 기록을 즉시 영구 삭제합니다. Google 계정 자체에는 영향을 주지 않습니다.</p></div>
+     <div class="px-mp-card-head"><h2>계정 및 서버 데이터 삭제</h2><p>Play-X Studio 서버에 저장된 프로필, 세션, 보관함·완료 확인표 동기화 기록을 삭제합니다. 작성한 게시글이 있는 경우 식별 정보만 익명화됩니다.</p></div>
      <div class="px-mp-rows">
       <div class="px-mp-row">
        <div><b>회원 탈퇴</b><small>삭제 후에는 복구할 수 없습니다.</small></div>
@@ -150,7 +207,7 @@ window.PX_MYPAGE=(()=>{
      <p class="px-mp-help"><a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></p>
     </section>`
    }else{
-    body=`${accountCardHTML(st)}
+    body=`${accountCardHTML(st,false)}
     <section class="px-mp-card">
      <div class="px-mp-card-head"><h2>이 브라우저에 저장된 정보</h2><p>비로그인 상태의 이름, 소개, 아이콘은 이 브라우저에만 저장됩니다. 함께 쓰는 컴퓨터에서는 사용 후 초기화하십시오.</p></div>
      <div class="px-mp-rows">
@@ -178,6 +235,11 @@ window.PX_MYPAGE=(()=>{
  function mount(){
   const layout=main.querySelector('.px-mp-layout')
   if(!layout)return ()=>{}
+  let tsHandle=null
+  const slot=layout.querySelector('[data-turnstile-slot]')
+  if(slot){
+   tsHandle=pxAccount.mountTurnstile(slot,slot.dataset.turnstileSlot||'login')
+  }
   const onChange=async e=>{
    const input=e.target.closest('[data-avatar-file]')
    if(!input||!input.files?.[0])return
@@ -193,6 +255,12 @@ window.PX_MYPAGE=(()=>{
    }
   }
   const onClick=async e=>{
+   const tab=e.target.closest('[data-mp-auth-tab]')
+   if(tab){
+    authMode=tab.dataset.mpAuthTab==='register'?'register':'login'
+    pathNow='';render()
+    return
+   }
    if(e.target.closest('[data-mp-clear-error]')){
     pxAccount.clearError()
     pathNow='';render()
@@ -267,24 +335,67 @@ window.PX_MYPAGE=(()=>{
    }
   }
   const onSubmit=async e=>{
+   const aForm=e.target.closest('[data-mp-auth-form]')
+   if(aForm){
+    e.preventDefault()
+    const mode=aForm.dataset.mpAuthForm
+    const fd=new FormData(aForm)
+    const status=aForm.querySelector('[data-mp-auth-status]')
+    const btn=aForm.querySelector('button[type="submit"]')
+    const turnstileToken=tsHandle?.getToken?.()||''
+    if(tsHandle?.required&&!turnstileToken){
+     if(status){status.className='px-mp-status is-error';status.textContent='보안 확인을 완료해 주십시오.'}
+     return
+    }
+    if(btn)btn.disabled=true
+    if(status){status.className='px-mp-status';status.textContent='처리 중입니다...'}
+    try{
+     if(mode==='register'){
+      await pxAccount.registerEmail({
+       email:String(fd.get('email')||'').trim(),
+       password:String(fd.get('password')||''),
+       name:String(fd.get('name')||'').trim(),
+       nickname:String(fd.get('nickname')||'').trim()||undefined,
+       schoolLevel:String(fd.get('schoolLevel')||'')||undefined,
+       turnstileToken
+      })
+     }else{
+      await pxAccount.loginEmail({
+       email:String(fd.get('email')||'').trim(),
+       password:String(fd.get('password')||''),
+       turnstileToken
+      })
+     }
+     pathNow='';render()
+    }catch(err){
+     tsHandle?.reset?.()
+     if(status){status.className='px-mp-status is-error';status.textContent=err?.message||'인증에 실패했습니다.'}
+    }finally{
+     if(btn)btn.disabled=false
+    }
+    return
+   }
    const pForm=e.target.closest('[data-mp-profile-form]')
    if(!pForm)return
    e.preventDefault()
    const fd=new FormData(pForm)
    const name=String(fd.get('name')||'').trim()
    const role=String(fd.get('role')||'').trim()
+   const patch={name,role}
+   if(fd.has('nickname'))patch.nickname=String(fd.get('nickname')||'').trim()
+   if(fd.has('schoolLevel'))patch.schoolLevel=String(fd.get('schoolLevel')||'')
    const status=pForm.querySelector('.px-mp-status')
    const submitBtn=pForm.querySelector('button[type="submit"]')
    if(!name){if(status)status.textContent='이름을 입력해 주십시오.';return}
    if(submitBtn)submitBtn.disabled=true
    try{
-    await pxAccount.updateProfile({name,role})
-    if(status)status.textContent='프로필 정보를 저장했습니다.'
+    await pxAccount.updateProfile(patch)
+    if(status){status.className='px-mp-status';status.textContent='프로필 정보를 저장했습니다.'}
     say('프로필 정보를 저장했습니다.')
     const sideB=layout.querySelector('.px-mp-side-profile b')
     if(sideB)sideB.textContent=name
    }catch(err){
-    if(status)status.textContent=err?.message||'저장에 실패했습니다.'
+    if(status){status.className='px-mp-status is-error';status.textContent=err?.message||'저장에 실패했습니다.'}
     say(err?.message||'프로필을 저장하지 못했습니다.')
    }finally{
     if(submitBtn)submitBtn.disabled=false
@@ -294,6 +405,7 @@ window.PX_MYPAGE=(()=>{
   layout.addEventListener('click',onClick)
   layout.addEventListener('submit',onSubmit)
   return ()=>{
+   tsHandle?.destroy?.()
    layout.removeEventListener('change',onChange)
    layout.removeEventListener('click',onClick)
    layout.removeEventListener('submit',onSubmit)
