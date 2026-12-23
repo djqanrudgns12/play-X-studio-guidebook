@@ -4234,13 +4234,23 @@ body.gate-open #siteFooter.px-footer {
 }
 
 .px-deck-card .lead {
-  max-width: 54%;
+  max-width: 48%;
   position: relative;
   z-index: 1;
 }
 
+.px-deck-card .miniature img {
+  object-fit: cover;
+  object-position: center;
+}
+
 .px-deck-card > small {
   bottom: 70px;
+  padding: 2px 10px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-surface-white-glass);
+  color: var(--px-text-primary);
+  z-index: 2;
 }
 
 .px-deck-bar {
