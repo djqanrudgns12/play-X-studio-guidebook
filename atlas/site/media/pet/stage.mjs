@@ -16,11 +16,31 @@ function blob() {
 }
 /** 반사에 비칠 작은 촬영장: 밝은 천장, 큰 조명판 둘, 어두운 바닥. */
 function studio(renderer) {
-  const room = new Scene(), dome = new SphereGeometry(10, 32, 24), n = dome.attributes.position.count, col = new Float32Array(n * 3), up = new Color(.80, .88, 1.02), mid = new Color(.62, .68, .78), low = new Color(.56, .58, .66), c = new Color()
+  const room = new Scene(), dome = new SphereGeometry(10, 32, 24), n = dome.attributes.position.count, col = new Float32Array(n * 3), up = new Color(.90, .91, .94), mid = new Color(.70, .70, .72), low = new Color(.64, .61, .60), c = new Color()
   for (let i = 0; i < n; i++) {const y = dome.attributes.position.getY(i) / 10; y > 0 ? c.lerpColors(mid, up, y) : c.lerpColors(mid, low, -y); c.toArray(col, i * 3)}
   dome.setAttribute('color', new Float32BufferAttribute(col, 3)); room.add(new Mesh(dome, new MeshBasicMaterial({vertexColors: true, side: BackSide})))
   for (const [x, y, z, w, h, k] of [[-4.5, 5, 5, 4.4, 3.2, 9], [5.5, 2.4, 3, 1.6, 5, 4.5], [0, 7.5, -2, 6, 3, 5], [3, 3, -6, 3, 4, 5]]) {const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({color: new Color(k, k, k * 1.02), side: 2})); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m)}
   const gen = new PMREMGenerator(renderer), map = gen.fromScene(room, .035).texture; gen.dispose(); return map
+}
+
+/** 손으로 빚은 점토 표면. 몸을 따라 붙는 3차원 무늬라 UV 이음매가 없고 파일 용량도 늘지 않습니다. size는 정점 좌표를 키 1.0으로 바꾸는 배율입니다. */
+function clay(material, size) {
+  material.onBeforeCompile = s => {
+    s.uniforms.claySize = {value: size}
+    s.vertexShader = 'uniform float claySize; varying vec3 vClay;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvClay = position * claySize;')
+    s.fragmentShader = `varying vec3 vClay;
+      float clayHash(vec3 p) {p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z));}
+      float clayNoise(vec3 p) {vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); vec2 e = vec2(0., 1.);
+        return mix(mix(mix(clayHash(i), clayHash(i + e.yxx), f.x), mix(clayHash(i + e.xyx), clayHash(i + e.yyx), f.x), f.y), mix(mix(clayHash(i + e.xxy), clayHash(i + e.yxy), f.x), mix(clayHash(i + e.xyy), clayHash(i + e.yyy), f.x), f.y), f.z);}
+      ` + s.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float clayPress = clayNoise(vClay * 9. + 40.), clayGrain = clayNoise(vClay * 64. + 90.);
+        diffuseColor.rgb *= 1. + (clayPress - .5) * .06 + (clayGrain - .5) * .07;`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        {float h = clayPress * .0060 + clayGrain * .0013; vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1);
+        normal = normalize(abs(det) * normal - sign(det) * (dFdx(h) * r1 + dFdy(h) * r2));}`)
+  }
+  return material
 }
 
 export async function createPet(canvas, {data, random} = {}) {
@@ -35,16 +55,18 @@ export async function createPet(canvas, {data, random} = {}) {
   const loader = new GLTFLoader().register(parser => {parser.textureLoader = new TextureLoader(parser.options.manager); return {name: 'PX_image_texture'}})
   const gltf = await loader.parseAsync(data, ''), model = gltf.scene; spin.add(model); root.updateMatrixWorld(true)
   const node = {}, skins = {}
+  // 홈 그림의 점토 모형처럼 광택 코팅 없이, 가장자리만 부드럽게 밝힙니다.
+  const MATTE = {roughness: .94, specularIntensity: .45, sheen: .30, sheenRoughness: .55, sheenColor: new Color(.80, .80, .78)}
   const skin = m => skins[m.name] ??= (o => new MeshPhysicalMaterial({name: m.name, color: m.color, map: m.map, emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, ...o}))(
-    {body: {roughness: .50, clearcoat: .30, clearcoatRoughness: .42}, tail: {roughness: .50, clearcoat: .30, clearcoatRoughness: .42}, lid: {roughness: .50, clearcoat: .30, clearcoatRoughness: .42}, eye: {roughness: .10, clearcoat: 1, clearcoatRoughness: .03, vertexColors: true}, glint: {roughness: .4}, nose: {roughness: .30, clearcoat: .6, clearcoatRoughness: .2}, ink: {roughness: .55}, tongue: {roughness: .35, clearcoat: .5}}[m.name] || {roughness: .30, clearcoat: .7, clearcoatRoughness: .18})
+    {body: MATTE, lid: MATTE, eye: {roughness: .34, clearcoat: .35, clearcoatRoughness: .22, vertexColors: true}, glint: {roughness: .6}, nose: {roughness: .78}, ink: {roughness: .85}, tongue: {roughness: .7}}[m.name] || {roughness: .66})
   model.traverse(o => {
     node[o.name.replace(/^mixamorig:?/, '')] = o; if (!o.isMesh) return
-    o.frustumCulled = false; o.material = skin(o.material); if (o.isSkinnedMesh) {o.normalizeSkinWeights(); o.castShadow = o.receiveShadow = true; if (o.material.map) o.material.map.anisotropy = 8}
+    o.frustumCulled = false; o.material = skin(o.material); if (o.isSkinnedMesh) {o.material = clay(o.material.clone(), o.skeleton.boneInverses[0].getMaxScaleOnAxis()); o.normalizeSkinWeights(); o.castShadow = o.receiveShadow = true; if (o.material.map) o.material.map.anisotropy = 8}
     else o.receiveShadow = !/Glint|Eye/.test(o.name)
     if (o.material.name === 'eye') {
-      // 눈동자 아래쪽에 푸른 기를 넣어 유리구슬처럼 보이게 합니다.
+      // 눈동자 아래쪽에 옅은 푸른 기를 넣어 까만 점토가 납작해 보이지 않게 합니다.
       const at = o.geometry.attributes.position, n = at.count, col = new Float32Array(n * 3); o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox, zs = b.max.z - b.min.z, xs = b.max.x - b.min.x
-      for (let i = 0; i < n; i++) {const v = (at.getZ(i) - b.min.z) / zs, u = (at.getX(i) - b.min.x) / xs - .5, g = smooth(.52, .96, v) * (1 - smooth(.18, .5, Math.abs(u))); col.set([.85 + g * 1.6, .9 + g * 3.6, 1 + g * 9.5], i * 3)}
+      for (let i = 0; i < n; i++) {const v = (at.getZ(i) - b.min.z) / zs, u = (at.getX(i) - b.min.x) / xs - .5, g = smooth(.52, .96, v) * (1 - smooth(.18, .5, Math.abs(u))); col.set([.9 + g * 1.0, .9 + g * 2.2, 1 + g * 4.2], i * 3)}
       o.geometry.setAttribute('color', new Float32BufferAttribute(col, 3))
     }
   })
