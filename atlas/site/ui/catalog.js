@@ -259,7 +259,20 @@ function mountHeroDeck(){
    )
    anim.onfinish=anim.oncancel=()=>{anim=null}
   }
-  if(deck.matches(':hover'))startLive()
+  bindMedia()
+ }
+ let mediaNode=null
+ const bindMedia=()=>{
+  if(mediaNode){
+   mediaNode.removeEventListener('pointerenter',startLive)
+   mediaNode.removeEventListener('pointerleave',stopLive)
+   mediaNode=null
+  }
+  mediaNode=stage.querySelector('[data-deck-media]')
+  if(mediaNode){
+   mediaNode.addEventListener('pointerenter',startLive)
+   mediaNode.addEventListener('pointerleave',stopLive)
+  }
  }
  const onClick=e=>{
   const stepBtn=e.target.closest('[data-deck-step]')
@@ -278,19 +291,20 @@ function mountHeroDeck(){
   touchX=touchY=null
   if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.3)go(heroDeckIndex+(dx<0?1:-1),dx<0?1:-1)
  }
+ bindMedia()
  deck.addEventListener('click',onClick)
  deck.addEventListener('keydown',onKey)
- deck.addEventListener('pointerenter',startLive)
- deck.addEventListener('pointerleave',stopLive)
  deck.addEventListener('touchstart',onTouchStart,{passive:true})
  deck.addEventListener('touchend',onTouchEnd,{passive:true})
  return ()=>{
   stopLive()
+  if(mediaNode){
+   mediaNode.removeEventListener('pointerenter',startLive)
+   mediaNode.removeEventListener('pointerleave',stopLive)
+  }
   if(anim)anim.cancel()
   deck.removeEventListener('click',onClick)
   deck.removeEventListener('keydown',onKey)
-  deck.removeEventListener('pointerenter',startLive)
-  deck.removeEventListener('pointerleave',stopLive)
   deck.removeEventListener('touchstart',onTouchStart)
   deck.removeEventListener('touchend',onTouchEnd)
  }
