@@ -1,7 +1,7 @@
 ---
 id: arch-ui-atlas-build
 category: architecture
-status: proposed
+status: accepted
 updated: 2026-12-23
 code_refs:
   - atlas/site/ui/app.js

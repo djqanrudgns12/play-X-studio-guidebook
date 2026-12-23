@@ -1,7 +1,7 @@
 ---
 id: adr-0011
 category: decisions
-status: proposed
+status: accepted
 updated: 2026-12-23
 code_refs:
   - atlas/site/ui/reading.js
@@ -36,7 +36,7 @@ code_refs:
 ## 결과
 - 도감 160개 가운데 97개는 백과의 뜻을 그대로 쓰고 63개는 백과에 새로 씁니다. 새 용어는 챗봇 질문과 벡터도 함께 만듭니다.
 - 도감 CSS와 JS는 `#ui`를 처음 열 때 받습니다. CSS 지연 로드 기능이 새로 필요합니다.
-- 이 결정은 제안 상태입니다. 승인하면 `accepted`로 바꾸고 구현을 시작합니다.
+- 2026-12-23에 승인받아 구현을 시작했습니다.
 
 ## 관련 문서
 - 화면과 경험: [ui-atlas.md](../design/ui-atlas.md)

@@ -1,7 +1,7 @@
 ---
 id: design-ui-atlas
 category: design
-status: proposed
+status: accepted
 updated: 2026-12-23
 code_refs:
   - atlas/site/ui/tokens.css

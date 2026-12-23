@@ -1,7 +1,7 @@
 ---
 id: content-ui-atlas-terms
 category: content
-status: proposed
+status: accepted
 updated: 2026-12-23
 code_refs:
   - atlas/site/content/v2/terms.json
