@@ -147,8 +147,100 @@ const refsHTML=list=>list.map(([name,url])=>{
  const kind=domain.includes('reddit.com')?'커뮤니티':domain==='github.com'?'GitHub':domain
  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="ref"><span>${esc(name)}</span><small>${esc(kind)} ${icon('arrow-up-right',15)}</small></a>`
 }).join('')
+const HERO_DECK=[
+ {id:'station',art:'station',alt:'청록색 지붕의 역과 주황색 열차를 입체로 만든 장면',icon:'box',kind:'3D로 보는 게임 규칙',title:'열차가 멈춘 순간',desc:'열차가 역을 지나치면 왜 도착으로 기록되지 않는지 살펴봅니다.',cta:'정차와 통과 비교',credit:'Blender · Three.js'},
+ {id:'vibe',art:'arrival',alt:'역 승강장에 도착한 열차와 안내 표시 장면',icon:'sparkles',kind:'AI와 함께 만드는 수업 게임',title:'바이브 코딩 첫걸음',desc:'코드 한 줄부터 시작하지 않고, 규칙과 장면을 말로 정리해 프로토타입을 만듭니다.',cta:'바이브 코딩 흐름 보기',credit:'Play-X 입문'},
+ {id:'introgenre',art:'racing',alt:'레이싱 게임 트랙과 차량 이동 장면',icon:'layers',kind:'8가지 장르 규칙 비교',title:'게임 장르의 차이',desc:'플랫포머·퍼즐·레이싱·디펜스가 어떤 입력과 판정 구조로 갈리는지 비교합니다.',cta:'여덟 장면 살펴보기',credit:'Phaser · 장르 시연'},
+ {id:'matter',art:'cradle',alt:'충돌하며 움직이는 뉴턴 진자 물리 시연',icon:'target',kind:'힘·중력·마찰의 계산',title:'물리 엔진과 충돌',desc:'물체가 부딪히고 튕기는 장면을 직접 조작하며 2D 물리 엔진의 원리를 익힙니다.',cta:'충돌 시연 열어보기',credit:'Matter.js 시연'},
+ {id:'serverapi',art:'server',alt:'기기와 서버 사이의 데이터 흐름을 나타낸 그림',icon:'globe',kind:'로컬 저장과 서버의 경계',title:'점수 저장과 공유',desc:'내 기기에만 남길 기록과 학급 전체가 함께 볼 순위표가 어떻게 달라지는지 정리합니다.',cta:'저장 구조 비교하기',credit:'웹 · 서버 기초'}
+]
+let heroDeckIndex=0
+function heroCardHTML(card,idx,total){
+ const num=String(idx+1).padStart(2,'0'),all=String(total).padStart(2,'0')
+ return `<div class="cover px-deck-card" data-deck-card>
+  <div class="miniature">${image(card.art,card.alt)}</div>
+  <div class="lead">
+   <div class="kind">${icon(card.icon,18)} ${esc(card.kind)}</div>
+   <h2 id="leadtitle">${esc(card.title)}</h2>
+   <p>${esc(card.desc)}</p>
+   ${link('read/'+card.id,esc(card.cta)+icon('arrow-right',17),'cta')}
+  </div>
+  <small>${esc(card.credit)}</small>
+  <div class="px-deck-bar">
+   <span class="px-deck-count" aria-live="polite" aria-atomic="true"><b>${num}</b> / ${all}</span>
+   <div class="px-deck-dots" role="tablist" aria-label="핵심 카드 선택">${HERO_DECK.map((c,i)=>`<button type="button" role="tab" class="px-deck-dot" aria-selected="${i===idx}" aria-label="${i+1}번 카드: ${esc(c.title)}" data-deck-go="${i}"></button>`).join('')}</div>
+   <div class="px-deck-nav">
+    <button type="button" class="px-deck-btn" data-deck-step="-1" aria-label="이전 카드">${icon('chevron-left',18)}</button>
+    <button type="button" class="px-deck-btn is-next" data-deck-step="1" aria-label="다음 카드"><span>다음</span>${icon('chevron-right',18)}</button>
+   </div>
+  </div>
+ </div>`
+}
 function feature(){
- return `<section class="cover" aria-labelledby="leadtitle"><div class="miniature">${image('station','청록색 지붕의 역과 주황색 열차를 입체로 만든 장면')}</div><div class="lead"><div class="kind">${icon('box',18)} 3D로 보는 게임 규칙</div><h2 id="leadtitle">열차가 멈춘 순간</h2><p>열차가 역을 지나치면 왜 도착으로<br>기록되지 않는지 살펴봅니다.</p>${link('read/station','정차와 통과 비교'+icon('arrow-right',17),'cta')}</div><small>Blender · Three.js</small></section>`
+ const total=HERO_DECK.length
+ const idx=((heroDeckIndex%total)+total)%total
+ const next1=HERO_DECK[(idx+1)%total],next2=HERO_DECK[(idx+2)%total]
+ return `<section class="px-hero-deck" aria-roledescription="카드덱" aria-labelledby="leadtitle" tabindex="0">
+  <div class="px-deck-stack" aria-hidden="true">
+   <div class="px-deck-ghost is-back"><span>${esc(next2.title)}</span></div>
+   <div class="px-deck-ghost is-mid"><span>${esc(next1.title)}</span></div>
+  </div>
+  <div class="px-deck-stage">${heroCardHTML(HERO_DECK[idx],idx,total)}</div>
+ </section>`
+}
+function mountHeroDeck(){
+ const deck=main.querySelector('.px-hero-deck')
+ if(!deck)return ()=>{}
+ const stage=deck.querySelector('.px-deck-stage')
+ const midLabel=deck.querySelector('.px-deck-ghost.is-mid span')
+ const backLabel=deck.querySelector('.px-deck-ghost.is-back span')
+ const total=HERO_DECK.length
+ let anim=null,touchX=null,touchY=null
+ const go=(nextIdx,dir=1)=>{
+  const target=((nextIdx%total)+total)%total
+  if(target===heroDeckIndex)return
+  heroDeckIndex=target
+  if(anim){anim.cancel();anim=null}
+  stage.innerHTML=heroCardHTML(HERO_DECK[target],target,total)
+  if(midLabel)midLabel.textContent=HERO_DECK[(target+1)%total].title
+  if(backLabel)backLabel.textContent=HERO_DECK[(target+2)%total].title
+  const card=stage.firstElementChild
+  if(card&&typeof card.animate==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   anim=card.animate(
+    [{opacity:0.25,transform:`translate3d(${dir*24}px, 0, 0) scale(0.985)`},{opacity:1,transform:'translate3d(0, 0, 0) scale(1)'}],
+    {duration:200,easing:'cubic-bezier(0.2, 0.8, 0.2, 1)'}
+   )
+   anim.onfinish=anim.oncancel=()=>{anim=null}
+  }
+ }
+ const onClick=e=>{
+  const stepBtn=e.target.closest('[data-deck-step]')
+  if(stepBtn){const d=Number(stepBtn.dataset.deckStep)||1;go(heroDeckIndex+d,d);return}
+  const dotBtn=e.target.closest('[data-deck-go]')
+  if(dotBtn){const to=Number(dotBtn.dataset.deckGo);go(to,to>=heroDeckIndex?1:-1)}
+ }
+ const onKey=e=>{
+  if(e.key==='ArrowRight'){e.preventDefault();go(heroDeckIndex+1,1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(heroDeckIndex-1,-1)}
+ }
+ const onTouchStart=e=>{if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}}
+ const onTouchEnd=e=>{
+  if(touchX==null||!e.changedTouches.length)return
+  const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY
+  touchX=touchY=null
+  if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.3)go(heroDeckIndex+(dx<0?1:-1),dx<0?1:-1)
+ }
+ deck.addEventListener('click',onClick)
+ deck.addEventListener('keydown',onKey)
+ deck.addEventListener('touchstart',onTouchStart,{passive:true})
+ deck.addEventListener('touchend',onTouchEnd,{passive:true})
+ return ()=>{
+  if(anim)anim.cancel()
+  deck.removeEventListener('click',onClick)
+  deck.removeEventListener('keydown',onKey)
+  deck.removeEventListener('touchstart',onTouchStart)
+  deck.removeEventListener('touchend',onTouchEnd)
+ }
 }
 const picks=[
  [ART.unity8?'unity8':'engine','unity','Unity의 조명과 재질',ART.unity8?'URP 예제 네 장면':'렌더링과 프리팹'],
