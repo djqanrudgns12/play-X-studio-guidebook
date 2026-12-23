@@ -1,0 +1,3 @@
+/* 창과 패널 */
+.ua-windows-spot{position:absolute;z-index:2;left:0;right:0;top:56px;height:44px;pointer-events:none}
+.ua-windows-full{inset:0;padding:18px 16px;animation:ua-rise var(--px-dur-sheet) var(--px-ease)}

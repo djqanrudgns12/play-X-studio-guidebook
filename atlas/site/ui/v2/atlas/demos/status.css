@@ -1,0 +1,4 @@
+/* 상태와 알림 */
+.ua-status-save{position:absolute;left:14px;right:14px;bottom:72px}
+.ua-status-toast{position:absolute;z-index:3;left:0;right:0;bottom:16px;display:flex;align-items:center;gap:8px;width:max-content;margin:0 auto;padding:11px 16px;border-radius:var(--px-radius-full);background:var(--px-accent);color:var(--px-text-on-accent);font-size:13px;font-weight:var(--px-fw-medium);animation:ua-lift var(--px-dur-sheet) var(--px-ease)}
+.ua-status-toast.is-top{top:12px;bottom:auto}

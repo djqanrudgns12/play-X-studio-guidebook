@@ -1,0 +1,6 @@
+/* 움직임 */
+.ua-motion-track{position:relative;height:56px;margin:0 28px;border-bottom:2px solid var(--px-line-hairline)}
+.ua-motion-track i{position:absolute;bottom:-5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--px-line-strong)}
+.ua-motion-ball{position:absolute;left:0;right:0;bottom:8px;height:40px;transform:translate3d(100%,0,0);animation:ua-motion-go linear both}
+.ua-motion-ball::before{content:"";position:absolute;left:-20px;width:40px;height:40px;border-radius:var(--px-radius-xs);background:var(--px-accent-bright)}
+@keyframes ua-motion-go{from{transform:translate3d(0,0,0)}to{transform:translate3d(100%,0,0)}}

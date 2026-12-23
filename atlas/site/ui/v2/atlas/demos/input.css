@@ -1,0 +1,6 @@
+/* 누르고 고르기 */
+.ua-input-field{display:grid;gap:8px}
+.ua-input-field label{justify-self:start;font-size:14px;font-weight:var(--px-fw-semibold)}
+.ua-input-field .ua-in[aria-invalid=true]{border-color:var(--px-danger)}
+.ua-input-help{justify-self:start;min-height:20px;font-size:13px;color:var(--px-text-muted)}
+.ua-input-help.is-bad{color:var(--px-danger)}

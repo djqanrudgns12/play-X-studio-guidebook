@@ -1,0 +1,6 @@
+/* 간격과 배치 */
+.ua-layout-card{border:1.5px solid var(--px-accent-bright);border-radius:var(--px-radius-sm);overflow:hidden}
+.ua-layout-body{display:grid;gap:2px;background:var(--px-bg-canvas);font-size:15px}
+.ua-layout-body b{font-weight:var(--px-fw-semibold)}
+.ua-layout-body span{color:var(--px-text-muted);font-size:13px}
+.ua-layout-ghost{padding:14px 16px;border:1px solid var(--px-line-hairline);border-radius:var(--px-radius-sm);color:var(--px-text-muted);font-size:14px}
