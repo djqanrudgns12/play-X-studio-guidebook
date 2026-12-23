@@ -9,13 +9,16 @@
 - [responsive.md](design/responsive.md) — 3축 반응형(폭·높이/방향·컨테이너)·정본 치수·가로/태블릿/전자칠판·필수 8케이스
 - [motion.md](design/motion.md) — 잔상 0% GPU 단일 패널 전환 및 `prefers-reduced-motion` 규약
 - [a11y.md](design/a11y.md) — WCAG 2.2 AA 대비·320px 리플로와 200% 확대 독립 검사·표 열 이름·키보드/ARIA
+- [ui-atlas.md](design/ui-atlas.md) — 화면 용어 도감 PRD(제안): 화면 넷·그림 규칙·합격 기준
 
 ## 아키텍처 (`wiki/architecture/`)
 - [routes-and-state.md](architecture/routes-and-state.md) — 해시 라우트·`#errors` 예정·본문 불러오기 복구·`data-rail` 선별·`px-guide-*` 저장소
 - [build-and-csp.md](architecture/build-and-csp.md) — 정적 빌드·CSP·원고 빌드 검사·`chapters` 허용 키·성능 예산·CI 게이트
+- [ui-atlas-build.md](architecture/ui-atlas-build.md) — 화면 용어 도감 구현 계획(제안): 주소·원고와 실물 계약·5단계·위험
 
 ## 콘텐츠 (`wiki/content/`)
 - [style-guide.md](content/style-guide.md) — 합쇼체·Plain-Only·확장 키 14종·`kind`×`depth`·조사 대응표·상투 방지 7대 금지선
+- [ui-atlas-terms.md](content/ui-atlas-terms.md) — 화면 용어 도감 용어표(제안): 8분류 160개·비교 18장·설명집 13장·중복 정리
 
 ## 의사결정 (`wiki/decisions/`)
 - [ADR-0001-level-gate-and-deeplinks.md](decisions/ADR-0001-level-gate-and-deeplinks.md) — 3단계 수준 게이트와 기존 딥링크 공존
@@ -28,6 +31,7 @@
 - [ADR-0008-what-to-include.md](decisions/ADR-0008-what-to-include.md) — 글과 용어를 넣고 버리는 기준, 뺀 글의 주소 연결
 - [ADR-0009-floating-cat-and-chat.md](decisions/ADR-0009-floating-cat-and-chat.md) — 떠 있는 고양이와 채팅창, 가이드북 검색 답변
 - [ADR-0010-content-by-level.md](decisions/ADR-0010-content-by-level.md) — (제안) 입문·전문가 등 수준별 내용 구분과 현재 UI/UX 문제
+- [ADR-0011-ui-atlas.md](decisions/ADR-0011-ui-atlas.md) — 화면 용어 도감을 용어 백과의 탭으로 두는 결정(제안)
 
 ## 운영·스키마
 - [SCHEMA.md](SCHEMA.md) · [log.md](log.md)
