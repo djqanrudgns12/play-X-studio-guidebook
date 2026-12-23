@@ -6,7 +6,7 @@ window.PXPet=(()=>{
  const S=chatStore,SIZES={wide:{s:120,m:160,l:208},mid:{s:104,m:136,l:172},small:{s:84,m:108,l:134}},VIEW=2.1
  const NAMES={wave:'인사',jump:'점프',dance:'춤',backflip:'공중제비',spinjump:'회전',punch:'냥펀치',stretch:'기지개',groom:'세수',rollover:'뒹굴기',tailchase:'꼬리잡기',play:'게임',sleep:'낮잠'}
  // 키의 몇 배를 1초에 가는지
- const SPEED={walk:.30,sneak:.15,trot:.58,dash:2.3},HOUSE=1.72,SEAT=.112,INSIDE=.94,HOLD=.20,SMALL=.6
+ const SPEED={walk:.30,sneak:.15,trot:.58,dash:2.3},HOUSE=1.72,SEAT=.112,INSIDE=.80,HOLD=.20,SMALL=.6
  // [동작, 나올 비중]. 최근에 한 동작은 다시 고르지 않습니다.
  const PLAY=[['glance',2],['lookaround',5],['scout',2.4],['earflick',1],['tailcurl',1],['tilt',2],['yawn',1.5],['stretch',2.6],['groom',3],['scratch',2],['sneeze',1.2],['shake',1.2],['knead',1.7],['tailchase',1.4],['rollover',1.8],['punch',1.4],['hop',.8],['jump',.7],['spinjump',.6],['backflip',.6],['play',1.6],['dance',1],['heart',.6],['wave',.9],['giggle',.8]]
  // 뛰는 동작은 본문 양옆 여백에서만, 그것도 가끔 합니다.

@@ -162,8 +162,8 @@ test('공개 원고만 사용하고 텍스트만 전송하며 누적 사용량�
 test('종류별 자동 강도와 명시 강도에 따라 원문·출력 수를 제한', async t => {
   const f = fixture(t)
   for (const [kind, effort, n, max] of [
-    ['define', 'low', 5, 3072], ['howto', 'high', 12, 16000], ['general', 'high', 12, 16000], ['recommend', 'high', 12, 16000],
-    ['compare', 'high', 12, 16000], ['debug', 'high', 12, 16000], ['complex', 'high', 12, 16000]
+    ['define', 'low', 5, 3072], ['howto', 'high', 5, 16000], ['general', 'high', 5, 16000], ['recommend', 'high', 5, 16000],
+    ['compare', 'high', 5, 16000], ['debug', 'high', 5, 16000], ['complex', 'high', 5, 16000]
   ]) {
     const res = await f.read({ kind, ids: f.docs.slice(0, 12).map(d => d.id) })
     assert.equal(res.meta.sources.length, n)

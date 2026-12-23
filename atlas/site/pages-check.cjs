@@ -259,6 +259,17 @@ const runFreshGate = async () => {
     const side = await p3.evaluate(()=>({links:document.querySelectorAll('#nav .px-nav-items>a,#nav .primary>a').length,groups:document.querySelectorAll('#nav .px-nav-group').length,steps:document.querySelectorAll('#nav .subnav.is-steps a').length}))
     assert(side.links<=16&&side.groups<=5,'사이드바 항목이 늘었습니다. '+JSON.stringify(side))
     assert.equal(side.steps,6,'바이브 코딩 단계 수')
+    // 사이드바 위계: 묶음 제목이 분야 이름보다 굵고 작지 않아야 합니다.
+    const type = await p3.evaluate(()=>['.px-nav-group-btn','#nav .px-nav-items>a:not([aria-current])'].map(q=>{const s=getComputedStyle(document.querySelector(q));return [parseFloat(s.fontSize),Number(s.fontWeight)]}))
+    assert(type[0][0]>=type[1][0]&&type[0][1]>type[1][1],'사이드바 묶음 제목이 분야보다 약합니다. '+JSON.stringify(type))
+    // 접기는 사이드바 머리글, 펼치기는 상단 바에 하나씩만 보이고, 초점은 반대편 버튼으로 이어집니다.
+    const toggles = ()=>p3.evaluate(()=>[...document.querySelectorAll('[data-action="menu"]')].filter(n=>n.getClientRects().length).map(n=>({at:n.closest('#nav')?'nav':'bar',y:Math.round(n.getBoundingClientRect().y),focus:n===document.activeElement})))
+    const opened = await toggles()
+    assert.deepEqual(opened.map(t=>t.at),['nav'],'열린 사이드바의 접기 버튼 위치')
+    await p3.click('#nav [data-action="menu"]')
+    assert.deepEqual(await toggles(),[{at:'bar',y:opened[0].y,focus:true}],'접은 뒤 펼치기 버튼의 위치와 초점')
+    await p3.keyboard.press('Enter')
+    assert.deepEqual(await toggles(),[{...opened[0],focus:true}],'펼친 뒤 접기 버튼의 위치와 초점')
     // 다른 글의 시연을 빌려 쓰는 글에서도 시연 설명이 비지 않아야 합니다.
     assert.deepEqual(await p3.evaluate(()=>items.filter(o=>o.demo&&/undefined/.test(stageHTML(o))).map(o=>o.id)),[])
     const old = await p3.evaluate(()=>Object.entries(DATA.moved).flatMap(([id,[,...subs]])=>[id,...subs.map(([slug])=>id+'/'+slug),...subs.map((_,i)=>id+'/'+(i+1))]))

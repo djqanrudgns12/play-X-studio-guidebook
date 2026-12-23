@@ -80,7 +80,7 @@ function closeFollowDialog(){
  if(t&&t.isConnected&&!(narrow.matches&&t.closest('#nav')&&!document.body.classList.contains('hasNav'))&&t.getClientRects().length){
   t.focus({preventScroll:true})
  }else{
-  const fallback=$('#bar [data-action="menu"]')
+  const opener=$('#bar [data-action="menu"]'),fallback=opener?.getClientRects().length?opener:$('#nav [data-action="menu"]')
   if(fallback?.isConnected)fallback.focus({preventScroll:true})
  }
 }

@@ -76,8 +76,51 @@ body.gate-open #work {
   margin-left: 0;
 }
 
+/* 머리글 높이를 상단 바와 맞춰 접기 버튼과 펼치기 버튼이 같은 줄에 놓이게 합니다. */
 #nav .brand {
-  padding: var(--px-raw-space-5) var(--px-raw-space-3) var(--px-raw-space-4);
+  min-height: var(--px-topbar-h);
+  padding: var(--px-raw-space-2) var(--px-raw-space-2) var(--px-raw-space-2) var(--px-raw-space-3);
+  gap: var(--px-raw-space-1);
+}
+
+#nav .brand a {
+  min-width: 0;
+  gap: var(--px-raw-space-2);
+}
+
+#nav .brand b {
+  font-size: var(--px-fs-title3);
+}
+
+/* 접기 버튼은 어느 폭에서나 사이드바 머리글 오른쪽 끝에 있습니다. 넓은 화면은 패널, 드로어는 닫기 아이콘입니다. */
+#nav .px-nav-close {
+  display: inline-flex;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--px-radius-sm);
+  transition: background-color var(--px-dur-hover) var(--px-ease), color var(--px-dur-hover) var(--px-ease);
+}
+
+#nav .px-nav-close:hover {
+  background: var(--px-bg-hover);
+  color: var(--px-text-primary);
+}
+
+#nav .px-nav-close .icon + .icon {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  /* 사이드바가 열려 있으면 상단 바의 펼치기 버튼과 로고는 중복이므로 숨깁니다. */
+  body:not(.closeNav) #bar [data-action="menu"],
+  body:not(.closeNav) #bar .crumb .smallbrand {
+    display: none;
+  }
+
+  body.closeNav #bar {
+    padding-left: var(--px-raw-space-3);
+  }
 }
 
 #nav .navlinks {
@@ -92,31 +135,25 @@ body.gate-open #work {
   border-top-color: var(--px-line-hairline);
 }
 
-#nav .navlinks h2 {
-  color: var(--px-text-muted);
-  font-size: var(--px-fs-caption);
-  font-weight: var(--px-fw-semibold);
-}
-
+/* 글자 위계: 묶음 제목(굵게·진하게) > 분야(보통) > 소분류(보조). 아이콘은 제목보다 앞서지 않게 작게 둡니다. */
 .px-nav-group-btn {
   width: 100%;
   min-height: 32px;
   padding: var(--px-raw-space-1) var(--px-raw-space-2);
   justify-content: space-between;
   border-radius: var(--px-radius-xs);
-  color: var(--px-text-muted);
-  font-size: var(--px-fs-caption);
-  font-weight: var(--px-fw-semibold);
+  color: var(--px-text-primary);
+  font-size: var(--px-fs-label);
+  font-weight: var(--px-fw-bold);
   transition: background-color var(--px-dur-hover) var(--px-ease), color var(--px-dur-hover) var(--px-ease);
 }
 
 .px-nav-group-btn:hover {
   background: var(--px-bg-hover);
-  color: var(--px-text-primary);
 }
 
 .px-nav-group-btn svg {
-  color: var(--px-text-placeholder);
+  color: var(--px-text-muted);
   transition: transform 160ms var(--px-ease);
 }
 
@@ -134,7 +171,7 @@ body.gate-open #work {
   padding: 6px var(--px-raw-space-2);
   color: var(--px-text-secondary);
   font-size: var(--px-fs-label);
-  font-weight: var(--px-fw-medium);
+  font-weight: var(--px-fw-regular);
   border-radius: var(--px-radius-sm);
   transition: background-color var(--px-dur-hover) var(--px-ease), color var(--px-dur-hover) var(--px-ease);
 }
@@ -147,6 +184,16 @@ body.gate-open #work {
 /* 사이드바 레인보우 아이콘 제거 -> 모노크롬 Quiet Chrome 통일 */
 #nav .gicon {
   color: var(--px-text-muted);
+}
+
+#nav .navlinks a .icon {
+  width: 16px;
+  height: 16px;
+}
+
+#nav .navlinks .primary a:not([aria-current]) {
+  color: var(--px-text-primary);
+  font-weight: var(--px-fw-medium);
 }
 
 #nav .navlinks a[aria-current="page"],
@@ -226,6 +273,11 @@ body.gate-open #work {
   border-bottom: 1px solid var(--px-line-hairline);
   -webkit-backdrop-filter: blur(var(--px-blur-chrome));
   backdrop-filter: blur(var(--px-blur-chrome));
+}
+
+#bar .crumb {
+  display: flex;
+  align-items: center;
 }
 
 #bar .crumb .deskcrumb {
@@ -403,6 +455,23 @@ body.gate-open #work {
 
   .hasNav #nav {
     z-index: 34;
+  }
+
+  #nav .px-nav-close {
+    width: var(--px-touch-min);
+    height: var(--px-touch-min);
+  }
+
+  #nav .px-nav-close .icon {
+    display: none;
+  }
+
+  #nav .px-nav-close .icon + .icon {
+    display: block;
+  }
+
+  .px-nav-group-btn {
+    min-height: var(--px-touch-min);
   }
 
   #work {
@@ -607,6 +676,7 @@ body.gate-open #work {
 @media (prefers-reduced-motion: reduce) {
   .px-nav-group-btn svg,
   .px-nav-group-btn,
+  #nav .px-nav-close,
   #nav .navlinks a {
     transition: none;
   }
