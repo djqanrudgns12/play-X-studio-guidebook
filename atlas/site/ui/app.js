@@ -195,7 +195,8 @@ async function render(){
   location.hash='compare/'+compareSelect.value+'/'+a+'/'+b
  }
  clean=$('.principle')?window.PX_CONCEPTS.mount($('.principle')):$('.nativeStage')?mountNative($('.nativeStage')):$('.exhibit')?mountGallery():$('.train')?mountTrain():mountMedia($('.demo'))
- if(o){const drop=clean,dropRail=mountRails(),unwatch=mountReader(o);clean=()=>{drop?.();dropRail();unwatch()}}else{const drop=clean,dropRail=mountRails();clean=()=>{drop?.();dropRail()}}
+ const dropDeck=typeof mountHeroDeck==='function'?mountHeroDeck():()=>{}
+ if(o){const drop=clean,dropRail=mountRails(),unwatch=mountReader(o);clean=()=>{drop?.();dropDeck();dropRail();unwatch()}}else{const drop=clean,dropRail=mountRails();clean=()=>{drop?.();dropDeck();dropRail()}}
 
  if(pathNow)main.focus({preventScroll:true})
  animatePanelEnter(main,!prevPath||prevPath===path)

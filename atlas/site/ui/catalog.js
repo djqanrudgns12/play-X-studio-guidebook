@@ -147,8 +147,167 @@ const refsHTML=list=>list.map(([name,url])=>{
  const kind=domain.includes('reddit.com')?'커뮤니티':domain==='github.com'?'GitHub':domain
  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="ref"><span>${esc(name)}</span><small>${esc(kind)} ${icon('arrow-up-right',15)}</small></a>`
 }).join('')
+const HERO_DECK=[
+ {id:'station',art:'station',altArt:'arrival',alt:'청록색 지붕의 역과 주황색 열차를 입체로 만든 장면',icon:'box',kind:'3D로 보는 게임 규칙',title:'열차가 멈춘 순간',desc:'열차가 역을 지나치면 왜 도착으로 기록되지 않는지 정차와 통과 조건을 비교합니다.',cta:'정차와 통과 비교',credit:'Blender · Three.js',live:''},
+ {id:'introgenre',art:'racing',alt:'레이싱 게임 트랙과 차량 이동 장면',icon:'layers',kind:'8가지 장르 규칙 비교',title:'게임 장르의 차이',desc:'플랫포머·퍼즐·레이싱·디펜스가 어떤 입력과 판정 구조로 갈리는지 살펴봅니다.',cta:'여덟 장면 살펴보기',credit:'Canvas 2D · 레이싱',live:'racing'},
+ {id:'platformer',art:'platformer',alt:'절벽 끝에서 점프하는 플랫포머 장면',icon:'sparkles',kind:'입력 보정과 점프 감각',title:'플랫포머와 코요테 타임',desc:'절벽을 막 떠난 직후에도 점프를 허용하면 조작감이 어떻게 달라지는지 확인합니다.',cta:'점프 판정 살펴보기',credit:'Canvas 2D · 플랫포머',live:'platformer'},
+ {id:'parallax',art:'parallax',alt:'앞쪽 숲과 먼 산이 다른 속도로 흐르는 배경 레이어 장면',icon:'compass',kind:'2D 화면의 깊이감',title:'배경 레이어와 시차',desc:'앞쪽 숲은 빠르게, 먼 산은 느리게 움직여 평면 그림에 입체감을 만드는 원리입니다.',cta:'배경 시차 보기',credit:'Canvas 2D · 시차',live:'parallax'},
+ {id:'easing',art:'easing',alt:'세 가지 속도 곡선을 비교하는 움직임 장면',icon:'target',kind:'가속과 감속의 차이',title:'속도 곡선과 손맛',desc:'같은 거리를 이동해도 출발과 정지 속도를 어떻게 설계하느냐에 따라 느낌이 바뀝니다.',cta:'속도 곡선 비교',credit:'Canvas 2D · 이징',live:'easing'}
+]
+let heroDeckIndex=0
+function heroCardHTML(card,idx,total){
+ const num=String(idx+1).padStart(2,'0'),all=String(total).padStart(2,'0')
+ return `<div class="px-deck-card" data-deck-card data-live="${esc(card.live||'')}">
+  <div class="px-deck-copy">
+   <div class="px-deck-kind">${icon(card.icon,17)}<span>${esc(card.kind)}</span></div>
+   <h2 id="leadtitle">${esc(card.title)}</h2>
+   <p>${esc(card.desc)}</p>
+   <div class="px-deck-cta-row">
+    ${link('read/'+card.id,esc(card.cta)+icon('arrow-right',17),'px-btn-primary px-deck-cta')}
+   </div>
+   <div class="px-deck-bar">
+    <span class="px-deck-count" aria-live="polite" aria-atomic="true"><b>${num}</b> / ${all}</span>
+    <div class="px-deck-dots" role="tablist" aria-label="핵심 카드 선택">${HERO_DECK.map((c,i)=>`<button type="button" role="tab" class="px-deck-dot" aria-selected="${i===idx}" aria-label="${i+1}번 카드: ${esc(c.title)}" data-deck-go="${i}"></button>`).join('')}</div>
+    <div class="px-deck-nav">
+     <button type="button" class="px-deck-btn" data-deck-step="-1" aria-label="이전 카드">${icon('chevron-left',18)}</button>
+     <button type="button" class="px-deck-btn is-next" data-deck-step="1" aria-label="다음 카드"><span>다음</span>${icon('chevron-right',18)}</button>
+    </div>
+   </div>
+  </div>
+  <div class="px-deck-media${card.altArt?' has-alt':''}" data-deck-media>
+   ${image(card.art,card.alt,'px-deck-still')}
+   ${card.altArt?image(card.altArt,'열차가 역 승강장에 정차한 도착 장면','px-deck-alt'):''}
+   ${card.live?'<canvas class="px-deck-canvas" width="480" height="270" aria-hidden="true"></canvas>':''}
+   <small class="px-deck-credit">${esc(card.credit)}</small>
+  </div>
+ </div>`
+}
 function feature(){
- return `<section class="cover" aria-labelledby="leadtitle"><div class="miniature">${image('station','청록색 지붕의 역과 주황색 열차를 입체로 만든 장면')}</div><div class="lead"><div class="kind">${icon('box',18)} 3D로 보는 게임 규칙</div><h2 id="leadtitle">열차가 멈춘 순간</h2><p>열차가 역을 지나치면 왜 도착으로<br>기록되지 않는지 살펴봅니다.</p>${link('read/station','정차와 통과 비교'+icon('arrow-right',17),'cta')}</div><small>Blender · Three.js</small></section>`
+ const total=HERO_DECK.length
+ const idx=((heroDeckIndex%total)+total)%total
+ const next1=HERO_DECK[(idx+1)%total],next2=HERO_DECK[(idx+2)%total]
+ return `<section class="px-hero-deck cover" aria-roledescription="카드덱" aria-labelledby="leadtitle" tabindex="0">
+  <div class="px-deck-stack" aria-hidden="true">
+   <div class="px-deck-ghost is-back"><span>${esc(next2.title)}</span></div>
+   <div class="px-deck-ghost is-mid"><span>${esc(next1.title)}</span></div>
+  </div>
+  <div class="px-deck-stage">${heroCardHTML(HERO_DECK[idx],idx,total)}</div>
+ </section>`
+}
+function mountHeroDeck(){
+ const deck=main.querySelector('.px-hero-deck')
+ if(!deck)return ()=>{}
+ const stage=deck.querySelector('.px-deck-stage')
+ const midLabel=deck.querySelector('.px-deck-ghost.is-mid span')
+ const backLabel=deck.querySelector('.px-deck-ghost.is-back span')
+ const total=HERO_DECK.length
+ let anim=null,touchX=null,touchY=null,raf=0,playing=false,playToken=0
+
+ const stopLive=()=>{
+  playing=false
+  playToken++
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  const cardEl=stage.querySelector('[data-deck-card]')
+  if(cardEl)cardEl.classList.remove('is-playing')
+ }
+ const startLive=async()=>{
+  if(playing||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const cardEl=stage.querySelector('[data-deck-card]')
+  if(!cardEl)return
+  const liveId=cardEl.dataset.live
+  playing=true
+  const token=++playToken
+  cardEl.classList.add('is-playing')
+  if(!liveId)return
+  const canvas=cardEl.querySelector('.px-deck-canvas')
+  if(!canvas)return
+  try{
+   await PX_LOAD.script('engines/drawing.js')
+   if(token!==playToken||!canvas.isConnected||!window.PX_MEDIA?.preview)return
+   const ctx=canvas.getContext('2d')
+   ctx.setTransform(0.5,0,0,0.5,0,0)
+   const draw=window.PX_MEDIA.preview(canvas,liveId)
+   let t0=performance.now(),lastPaint=0
+   const tick=now=>{
+    if(token!==playToken||!canvas.isConnected)return
+    if(now-lastPaint>=33){
+     lastPaint=now
+     draw(((now-t0)/1000)%8)
+    }
+    raf=requestAnimationFrame(tick)
+   }
+   draw(0)
+   raf=requestAnimationFrame(tick)
+  }catch{
+   if(token===playToken)stopLive()
+  }
+ }
+ const go=(nextIdx,dir=1)=>{
+  const target=((nextIdx%total)+total)%total
+  if(target===heroDeckIndex)return
+  stopLive()
+  heroDeckIndex=target
+  if(anim){anim.cancel();anim=null}
+  stage.innerHTML=heroCardHTML(HERO_DECK[target],target,total)
+  if(midLabel)midLabel.textContent=HERO_DECK[(target+1)%total].title
+  if(backLabel)backLabel.textContent=HERO_DECK[(target+2)%total].title
+  const card=stage.firstElementChild
+  if(card&&typeof card.animate==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   anim=card.animate(
+    [{opacity:0.25,transform:`translate3d(${dir*24}px, 0, 0) scale(0.985)`},{opacity:1,transform:'translate3d(0, 0, 0) scale(1)'}],
+    {duration:200,easing:'cubic-bezier(0.2, 0.8, 0.2, 1)'}
+   )
+   anim.onfinish=anim.oncancel=()=>{anim=null}
+  }
+  bindMedia()
+ }
+ let mediaNode=null
+ const bindMedia=()=>{
+  if(mediaNode){
+   mediaNode.removeEventListener('pointerenter',startLive)
+   mediaNode.removeEventListener('pointerleave',stopLive)
+   mediaNode=null
+  }
+  mediaNode=stage.querySelector('[data-deck-media]')
+  if(mediaNode){
+   mediaNode.addEventListener('pointerenter',startLive)
+   mediaNode.addEventListener('pointerleave',stopLive)
+  }
+ }
+ const onClick=e=>{
+  const stepBtn=e.target.closest('[data-deck-step]')
+  if(stepBtn){const d=Number(stepBtn.dataset.deckStep)||1;go(heroDeckIndex+d,d);return}
+  const dotBtn=e.target.closest('[data-deck-go]')
+  if(dotBtn){const to=Number(dotBtn.dataset.deckGo);go(to,to>=heroDeckIndex?1:-1)}
+ }
+ const onKey=e=>{
+  if(e.key==='ArrowRight'){e.preventDefault();go(heroDeckIndex+1,1)}
+  else if(e.key==='ArrowLeft'){e.preventDefault();go(heroDeckIndex-1,-1)}
+ }
+ const onTouchStart=e=>{if(e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}}
+ const onTouchEnd=e=>{
+  if(touchX==null||!e.changedTouches.length)return
+  const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY
+  touchX=touchY=null
+  if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.3)go(heroDeckIndex+(dx<0?1:-1),dx<0?1:-1)
+ }
+ bindMedia()
+ deck.addEventListener('click',onClick)
+ deck.addEventListener('keydown',onKey)
+ deck.addEventListener('touchstart',onTouchStart,{passive:true})
+ deck.addEventListener('touchend',onTouchEnd,{passive:true})
+ return ()=>{
+  stopLive()
+  if(mediaNode){
+   mediaNode.removeEventListener('pointerenter',startLive)
+   mediaNode.removeEventListener('pointerleave',stopLive)
+  }
+  if(anim)anim.cancel()
+  deck.removeEventListener('click',onClick)
+  deck.removeEventListener('keydown',onKey)
+  deck.removeEventListener('touchstart',onTouchStart)
+  deck.removeEventListener('touchend',onTouchEnd)
+ }
 }
 const picks=[
  [ART.unity8?'unity8':'engine','unity','Unity의 조명과 재질',ART.unity8?'URP 예제 네 장면':'렌더링과 프리팹'],
