@@ -58,6 +58,8 @@ const PX_FOOTER=(()=>{
      <a class="px-f-link px-f-desk-only" href="#scenes" data-f-route="scenes">시연</a>
      <a class="px-f-link px-f-desk-only" href="#lexicon" data-f-route="lexicon">용어 백과</a>
      <a class="px-f-link" href="#sources" data-f-route="sources">자료와 출처</a>
+     <a class="px-f-link" href="privacy.html">개인정보처리방침</a>
+     <a class="px-f-link" href="terms.html">이용약관</a>
      ${reviewLink}
      <button type="button" class="px-f-link px-f-copy" data-f-copy aria-label="현재 페이지 주소 복사">${icon('link',13)}<span>주소 복사</span></button>
     </nav>

@@ -1,6 +1,6 @@
 'use strict'
-// 우측 상단 사용자 메뉴와 마이페이지(프로필 아이콘 · 학습 환경 · 데이터)
-// 이름과 아이콘은 이 브라우저의 px-guide-account에만 둡니다. 서버 계정이 없으므로 로그인과 비밀번호는 두지 않습니다.
+// 우측 상단 사용자 메뉴 · Google OAuth 인증 상태 · 학습 데이터 동기화 코어
+// 마이페이지 화면 렌더링과 폼 로직은 scripts/mypage.js로 지연 로드합니다.
 const pxAccount=(()=>{
  const DEFAULTS={
   name:'선생님',
@@ -17,48 +17,105 @@ const pxAccount=(()=>{
   ['layers','장면 설계']
  ]
  const SECTIONS=[
-  ['profile','프로필 설정','user','프로필 아이콘과 기본 정보를 관리합니다.'],
+  ['profile','프로필 설정','user','Google 계정 연결과 프로필 정보를 관리합니다.'],
   ['preferences','학습 환경','sliders-horizontal','보기 수준과 본문 글자 크기를 조절합니다.'],
-  ['data','저장된 정보','shield-check','이 브라우저에 저장된 프로필을 관리합니다.']
+  ['data','데이터 및 계정','shield-check','동기화, 공용 기기 로그아웃, 계정 데이터를 관리합니다.']
  ]
+ const AUTH_ERRORS={
+  cancelled:'Google 로그인을 취소했습니다.',
+  expired:'로그인 요청 시간이 지났습니다. 다시 시도해 주십시오.',
+  unavailable:'현재 서버 로그인 기능이 꺼져 있습니다.',
+  verify:'Google 계정 확인에 실패했습니다. 다시 시도해 주십시오.',
+  exchange:'Google 인증 응답을 확인하지 못했습니다. 잠시 후 다시 시도해 주십시오.',
+  oauth_error:'Google 로그인 처리 중 오류가 발생했습니다.',
+  server:'서버에서 로그인 세션을 저장하지 못했습니다. 잠시 후 다시 시도해 주십시오.'
+ }
+ const GOOGLE_MARK='<svg class="px-g-mark" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.71-1.57 2.68-3.89 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.32-1.58-5.03-3.71H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.71a5.41 5.41 0 0 1 0-3.42V4.96H.96a9 9 0 0 0 0 8.08l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>'
+
  let menuOpen=false
+ let syncTimer=0
+ let syncing=false
+ let lastSyncedAt=0
+ let auth={enabled:false,ready:false,signedIn:false,user:null,error:'',pendingToast:''}
  const listeners=new Set()
 
- function load(){
+ function loadLocal(){
   const raw=readStore('account',null)
-  // 시험판이 저장했던 비밀번호와 이메일은 옮기지 않습니다.
   const old=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{}
   return Object.fromEntries(Object.entries(DEFAULTS).map(([k,v])=>[k,typeof old[k]==='string'?old[k]:v]))
  }
- let state=load()
+ let localProfile=loadLocal()
 
- function emit(){
-  for(const fn of listeners){try{fn(state)}catch{}}
+ function activeProfile(){
+  if(auth.signedIn&&auth.user){
+   return {
+    name:auth.user.name||DEFAULTS.name,
+    role:auth.user.role??DEFAULTS.role,
+    avatar:auth.user.avatar||'',
+    avatarPreset:auth.user.avatarPreset||'user',
+    email:auth.user.email||'',
+    hasGoogleAvatar:Boolean(auth.user.hasGoogleAvatar)
+   }
+  }
+  return {...localProfile,email:'',hasGoogleAvatar:false}
  }
- function save(patch){
-  state={...state,...patch}
-  const ok=saveStore('account',state)
+ function emit(){
+  const snapshot=getSnapshot()
+  for(const fn of listeners){try{fn(snapshot)}catch{}}
+ }
+ function getSnapshot(){
+  return {...activeProfile(),signedIn:auth.signedIn,enabled:auth.enabled,ready:auth.ready,syncing,lastSyncedAt,error:auth.error}
+ }
+ function saveLocal(patch){
+  localProfile={...localProfile,...patch}
+  const ok=saveStore('account',localProfile)
   syncHeaderButton()
   emit()
   return ok
  }
  function avatarHTML(size=20,cls='px-avatar-el'){
-  if(state.avatar){
-   return `<img class="${cls} is-photo" src="${esc(state.avatar)}" width="${size}" height="${size}" alt="">`
+  const p=activeProfile()
+  if(p.avatar){
+   return `<img class="${cls} is-photo" src="${esc(p.avatar)}" width="${size}" height="${size}" alt="">`
   }
-  const preset=PRESETS.some(([k])=>k===state.avatarPreset)?state.avatarPreset:'user'
+  const preset=PRESETS.some(([k])=>k===p.avatarPreset)?p.avatarPreset:'user'
   return `<span class="${cls} is-icon" aria-hidden="true">${icon(preset,Math.max(15,Math.round(size*0.62)))}</span>`
  }
+ function safeReturnHash(explicit){
+  const raw=typeof explicit==='string'?explicit:(location.hash||'#mypage')
+  return /^#[a-zA-Z0-9/_-]{0,120}$/.test(raw)?raw:'#mypage'
+ }
+ function loginUrl(returnTo){
+  return '/api/auth/google?returnTo='+encodeURIComponent(safeReturnHash(returnTo))
+ }
  function userMenuHTML(){
-  const label=`${state.name} 메뉴`
-  const popBody=`<div class="px-user-pop-head">${avatarHTML(38,'px-user-pop-avatar')}<div><b>${esc(state.name)}</b><small>${esc(state.role)}</small></div></div>
-     <div class="px-user-pop-list">
-      <a href="#mypage" role="menuitem" class="px-user-pop-item">${icon('user',16)}<span>마이페이지</span></a>
-      <a href="#mypage/preferences" role="menuitem" class="px-user-pop-item">${icon('sliders-horizontal',16)}<span>학습 환경</span></a>
-      <a href="#saved" role="menuitem" class="px-user-pop-item">${icon('bookmark',16)}<span>보관함</span><em class="px-user-pop-badge">${saved.size}</em></a>
-     </div>`
+  const p=activeProfile()
+  const label=auth.signedIn?`${p.name} 계정 메뉴`:`${p.name} 메뉴`
+  let popBody=''
+  if(auth.signedIn){
+   popBody=`<div class="px-user-pop-head">${avatarHTML(38,'px-user-pop-avatar')}<div><b>${esc(p.name)}</b><small>${esc(p.email||p.role)}</small></div></div>
+    <div class="px-user-pop-list">
+     <a href="#mypage" role="menuitem" class="px-user-pop-item">${icon('user',16)}<span>마이페이지</span></a>
+     <a href="#mypage/preferences" role="menuitem" class="px-user-pop-item">${icon('sliders-horizontal',16)}<span>학습 환경</span></a>
+     <a href="#saved" role="menuitem" class="px-user-pop-item">${icon('bookmark',16)}<span>보관함</span><em class="px-user-pop-badge">${saved.size}</em></a>
+    </div>
+    <div class="px-user-pop-foot">
+     <button type="button" role="menuitem" class="px-user-pop-item is-danger" data-account-logout>${icon('log-out',16)}<span>로그아웃</span></button>
+    </div>`
+  }else{
+   const googleRow=auth.enabled
+    ?`<div class="px-user-pop-cta"><button type="button" class="px-google-btn is-compact" data-account-google>${GOOGLE_MARK}<span>Google 계정으로 로그인</span></button></div>`
+    :''
+   popBody=`<div class="px-user-pop-head">${avatarHTML(38,'px-user-pop-avatar')}<div><b>${esc(p.name)}</b><small>${auth.enabled?'로그인하면 기기 간 동기화됩니다':esc(p.role)}</small></div></div>
+    ${googleRow}
+    <div class="px-user-pop-list">
+     <a href="#mypage" role="menuitem" class="px-user-pop-item">${icon('user',16)}<span>마이페이지</span></a>
+     <a href="#mypage/preferences" role="menuitem" class="px-user-pop-item">${icon('sliders-horizontal',16)}<span>학습 환경</span></a>
+     <a href="#saved" role="menuitem" class="px-user-pop-item">${icon('bookmark',16)}<span>보관함</span><em class="px-user-pop-badge">${saved.size}</em></a>
+    </div>`
+  }
   return `<div class="px-user-wrap">
-   <button type="button" class="px-user-btn" aria-label="${esc(label)}" aria-haspopup="menu" aria-expanded="${menuOpen}" aria-controls="userMenuPopover" data-user-toggle>${avatarHTML(32,'px-user-btn-avatar')}</button>
+   <button type="button" class="px-user-btn${auth.signedIn?' is-signed-in':''}" aria-label="${esc(label)}" aria-haspopup="menu" aria-expanded="${menuOpen}" aria-controls="userMenuPopover" data-user-toggle>${avatarHTML(32,'px-user-btn-avatar')}</button>
    <div id="userMenuPopover" class="px-user-popover" role="menu"${menuOpen?'':' hidden'}>${popBody}</div>
   </div>`
  }
@@ -92,194 +149,250 @@ const pxAccount=(()=>{
  function sectionOf(slug){
   return SECTIONS.find(([id])=>id===slug)||SECTIONS[0]
  }
- function mypageHTML(sectionSlug='profile'){
-  const sec=sectionOf(sectionSlug)
-  const sid=sec[0]
-  const sideNav=SECTIONS.map(([id,label,ic])=>`<a href="#mypage/${id}" class="px-mp-nav-link"${id===sid?' aria-current="page"':''}>${icon(ic,17)}<span>${esc(label)}</span>${icon('chevron-right',15)}</a>`).join('')
-  let body=''
-  if(sid==='profile'){
-   const presetBtns=PRESETS.map(([key,title])=>`<button type="button" class="px-mp-preset" data-avatar-preset="${key}" aria-pressed="${!state.avatar&&state.avatarPreset===key}" aria-label="${esc(title)} 아이콘 선택">${icon(key,18)}<span>${esc(title)}</span></button>`).join('')
-   body=`<section class="px-mp-card">
-    <div class="px-mp-card-head"><h2>프로필 아이콘</h2><p>상단 메뉴와 AI 채팅창의 내 프로필 아이콘에 함께 반영됩니다.</p></div>
-    <div class="px-mp-avatar-row">
-     <div class="px-mp-avatar-preview">${avatarHTML(76,'px-mp-avatar-lg')}</div>
-     <div class="px-mp-avatar-controls">
-      <div class="px-mp-actions">
-       <label class="px-btn-primary px-mp-upload-btn">${icon('upload',16)}<span>이미지 업로드</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-avatar-file hidden></label>
-       ${state.avatar?`<button type="button" class="px-btn-secondary" data-avatar-clear>${icon('trash',16)}이미지 삭제</button>`:''}
-      </div>
-      <p class="px-mp-help">PNG·JPG·WebP 이미지를 올리면 160×160 정사각형으로 자동 최적화되어 저장됩니다.</p>
-     </div>
-    </div>
-    <div class="px-mp-preset-block">
-     <span class="px-mp-label">기본 아이콘 선택</span>
-     <div class="px-mp-presets">${presetBtns}</div>
-    </div>
-   </section>
-   <section class="px-mp-card">
-    <div class="px-mp-card-head"><h2>기본 정보</h2><p>사용자 메뉴에 보이는 이름과 소개입니다.</p></div>
-    <form class="px-mp-form" data-mp-profile-form>
-     <label class="px-mp-field"><span>이름</span><input type="text" name="name" maxlength="24" required value="${esc(state.name)}" placeholder="예: 김교사"></label>
-     <label class="px-mp-field"><span>역할 · 한 줄 소개</span><input type="text" name="role" maxlength="48" value="${esc(state.role)}" placeholder="예: 초등 수업 게임 제작"></label>
-     <div class="px-mp-form-foot">
-      <p class="px-mp-status" role="status" aria-live="polite"></p>
-      <button type="submit" class="px-btn-primary">${icon('check',16)}변경 사항 저장</button>
-     </div>
-    </form>
-   </section>`
-  }else if(sid==='preferences'){
-   const large=document.body.classList.contains('large')
-   const lv=LEVEL_LABELS[getLevel()||'expert']||'전문가'
-   body=`<section class="px-mp-card">
-    <div class="px-mp-card-head"><h2>학습 환경</h2><p>가이드북 읽기 화면과 수준 설정을 관리합니다.</p></div>
-    <div class="px-mp-rows">
-     <div class="px-mp-row">
-      <div><b>현재 보기 수준</b><small>현재 ${esc(lv)} 가이드북으로 보고 있습니다.</small></div>
-      <button type="button" class="px-btn-secondary" data-level-reset>수준 다시 선택</button>
-     </div>
-     <div class="px-mp-row">
-      <div><b>본문 글자 크게 보기</b><small>${large?'현재 큰 글자 모드가 켜져 있습니다.':'기본 크기로 표시하고 있습니다.'}</small></div>
-      <button type="button" class="px-btn-secondary" data-mp-toggle-large aria-pressed="${large}">${large?'기본 크기로':'글자 키우기'}</button>
-     </div>
-     <div class="px-mp-row">
-      <div><b>보관한 글</b><small>현재 ${saved.size}편의 글을 보관함에 담아 두었습니다.</small></div>
-      <a href="#saved" class="px-btn-secondary">보관함 열기</a>
-     </div>
-    </div>
-   </section>`
-  }else{
-   body=`<section class="px-mp-card">
-    <div class="px-mp-card-head"><h2>저장된 정보</h2><p>이름, 소개, 아이콘은 이 브라우저에만 저장되며 서버로 보내지 않습니다. 함께 쓰는 컴퓨터에서는 쓴 뒤에 초기화합니다.</p></div>
-    <div class="px-mp-rows">
-     <div class="px-mp-row">
-      <div><b>프로필 초기화</b><small>이름, 소개, 아이콘을 처음 상태로 되돌립니다.</small></div>
-      <button type="button" class="px-btn-secondary" data-mp-reset>초기화</button>
-     </div>
-    </div>
-   </section>`
+ function readLocalLearning(){
+  const rawProg=readStore('progress',null)
+  const progress=rawProg&&rawProg.v===1&&rawProg.items&&typeof rawProg.items==='object'?rawProg:{v:1,items:{}}
+  return {
+   saved:[...saved].filter(id=>typeof id==='string'&&item(id)),
+   progress,
+   level:readStore('level','')==='expert'?'expert':'',
+   large:Boolean(readStore('large',false))
   }
-  return `${pageIntro('마이페이지',sec[3])}
-  <div class="px-mp-layout">
-   <aside class="px-mp-side" aria-label="마이페이지 섹션">
-    <div class="px-mp-side-profile">
-     ${avatarHTML(44,'px-mp-side-avatar')}
-     <div><b>${esc(state.name)}</b><small>${esc(state.role)}</small></div>
-    </div>
-    <nav class="px-mp-nav">${sideNav}</nav>
-   </aside>
-   <div class="px-mp-body">${body}</div>
-  </div>`
  }
- function resizeAvatar(file){
-  return new Promise((resolve,reject)=>{
-   const url=URL.createObjectURL(file)
-   const img=new Image()
-   img.onload=()=>{
-    try{
-     const size=160,c=document.createElement('canvas')
-     c.width=c.height=size
-     const ctx=c.getContext('2d')
-     const side=Math.min(img.naturalWidth,img.naturalHeight)
-     const sx=(img.naturalWidth-side)/2,sy=(img.naturalHeight-side)/2
-     ctx.drawImage(img,sx,sy,side,side,0,0,size,size)
-     let out=c.toDataURL('image/webp',0.86)
-     if(!out.startsWith('data:image/webp'))out=c.toDataURL('image/jpeg',0.86)
-     URL.revokeObjectURL(url)
-     resolve(out)
-    }catch(err){URL.revokeObjectURL(url);reject(err)}
+ function applyLearningToLocal(next){
+  const validSaved=(next.saved||[]).map(i=>Object.hasOwn(DATA.retired,i)?DATA.retired[i].slice(5):i).filter(i=>item(i))
+  saved=new Set(validSaved)
+  saveStore('save',[...saved])
+  const countEl=document.getElementById('count')
+  if(countEl)countEl.textContent=String(saved.size)
+  const prog=next.progress&&next.progress.v===1&&next.progress.items?next.progress:{v:1,items:{}}
+  saveStore('progress',prog)
+  saveStore('level',next.level==='expert'?'expert':'')
+  const large=Boolean(next.large)
+  saveStore('large',large)
+  document.body.classList.toggle('large',large)
+ }
+ function mergeProgress(localP,serverP){
+  const out={v:1,items:{...(localP?.items||{}),...(serverP?.items||{})}}
+  for(const [id,lEntry] of Object.entries(localP?.items||{})){
+   const sEntry=serverP?.items?.[id]
+   if(sEntry&&sEntry.h===lEntry.h){
+    out.items[id]={h:sEntry.h,c:[...new Set([...(sEntry.c||[]),...(lEntry.c||[])])].sort((a,b)=>a-b)}
    }
-   img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('이미지를 읽지 못했습니다.'))}
-   img.src=url
+  }
+  return out
+ }
+ async function pushSync(){
+  if(!auth.signedIn||!auth.enabled)return false
+  clearTimeout(syncTimer);syncTimer=0
+  syncing=true;emit()
+  try{
+   const payload=readLocalLearning()
+   const r=await fetch('/api/auth/sync',{
+    method:'PUT',
+    credentials:'same-origin',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(payload),
+    signal:AbortSignal.timeout(6000)
+   })
+   if(r.status===401){
+    auth={...auth,signedIn:false,user:null}
+    syncHeaderButton()
+    return false
+   }
+   if(!r.ok)return false
+   const data=await r.json()
+   lastSyncedAt=data?.state?.updatedAt||Date.now()
+   return true
+  }catch{
+   return false
+  }finally{
+   syncing=false;emit()
+  }
+ }
+ function scheduleSync(){
+  if(!auth.signedIn||!auth.enabled)return
+  clearTimeout(syncTimer)
+  syncTimer=setTimeout(()=>{void pushSync()},800)
+ }
+ async function reconcileAfterAuth(user,serverState){
+  const prevOwner=readStore('accountOwner','')
+  const local=readLocalLearning()
+  let shouldPush=false
+  let target=local
+  if(!serverState){
+   // 서버에 저장된 상태가 아직 없으면(신규 계정): 다른 계정 잔재가 아니면 로컬을 업로드합니다.
+   target=prevOwner&&prevOwner!==user.id?{saved:[],progress:{v:1,items:{}},level:'',large:false}:local
+   shouldPush=target.saved.length>0||Object.keys(target.progress.items).length>0||Boolean(target.level)||target.large
+  }else if(!prevOwner){
+   // 게스트에서 처음 로그인: 기존 브라우저 기록을 유실 없이 합집합 병합합니다.
+   const mergedSaved=[...new Set([...(serverState.saved||[]),...local.saved])]
+   const mergedProg=mergeProgress(local.progress,serverState.progress)
+   const mergedLevel=serverState.level||local.level
+   const mergedLarge=Boolean(serverState.large||local.large)
+   target={saved:mergedSaved,progress:mergedProg,level:mergedLevel,large:mergedLarge}
+   shouldPush=JSON.stringify(mergedSaved)!==JSON.stringify(serverState.saved||[])||
+    JSON.stringify(mergedProg)!==JSON.stringify(serverState.progress||{v:1,items:{}})||
+    mergedLevel!==(serverState.level||'')||mergedLarge!==Boolean(serverState.large)
+  }else{
+   // 동일 계정 재접속 또는 다른 계정 전환: 서버 상태를 기준으로 반영합니다.
+   target={
+    saved:serverState.saved||[],
+    progress:serverState.progress||{v:1,items:{}},
+    level:serverState.level||'',
+    large:Boolean(serverState.large)
+   }
+  }
+  saveStore('accountOwner',user.id)
+  applyLearningToLocal(target)
+  lastSyncedAt=serverState?.updatedAt||0
+  if(shouldPush)await pushSync()
+ }
+ async function updateProfile(patch){
+  if(auth.signedIn&&auth.enabled){
+   const r=await fetch('/api/auth/profile',{
+    method:'PATCH',
+    credentials:'same-origin',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(patch),
+    signal:AbortSignal.timeout(8000)
+   })
+   const data=await r.json().catch(()=>({}))
+   if(!r.ok)throw Error(data?.error?.message||'프로필을 저장하지 못했습니다.')
+   auth={...auth,user:data.user}
+   syncHeaderButton()
+   emit()
+   return data.user
+  }
+  saveLocal(patch)
+  return activeProfile()
+ }
+ function startLogin(returnTo){
+  closeMenu(false)
+  location.assign(loginUrl(returnTo))
+ }
+ async function logout(clearLocal=false){
+  closeMenu(false)
+  clearTimeout(syncTimer);syncTimer=0
+  try{
+   await fetch('/api/auth/logout',{
+    method:'POST',
+    credentials:'same-origin',
+    signal:AbortSignal.timeout(5000)
+   })
+  }catch{}
+  auth={...auth,signedIn:false,user:null,error:''}
+  lastSyncedAt=0
+  saveStore('accountOwner','')
+  if(clearLocal){
+   localProfile={...DEFAULTS}
+   saveStore('account',localProfile)
+   applyLearningToLocal({saved:[],progress:{v:1,items:{}},level:readStore('level',''),large:false})
+   readingMemory?.clear?.()
+  }
+  syncHeaderButton()
+  emit()
+  say(clearLocal?'로그아웃하고 이 기기의 기록을 지웠습니다.':'로그아웃했습니다.')
+  if(pathNow.startsWith('mypage')||pathNow==='saved'){pathNow='';render()}
+ }
+ async function deleteAccount(){
+  const r=await fetch('/api/auth/account',{
+   method:'DELETE',
+   credentials:'same-origin',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({confirm:true}),
+   signal:AbortSignal.timeout(8000)
   })
+  const data=await r.json().catch(()=>({}))
+  if(!r.ok)throw Error(data?.error?.message||'계정을 삭제하지 못했습니다.')
+  clearTimeout(syncTimer);syncTimer=0
+  auth={...auth,signedIn:false,user:null,error:''}
+  lastSyncedAt=0
+  localProfile={...DEFAULTS}
+  saveStore('account',localProfile)
+  saveStore('accountOwner','')
+  applyLearningToLocal({saved:[],progress:{v:1,items:{}},level:readStore('level',''),large:false})
+  readingMemory?.clear?.()
+  syncHeaderButton()
+  emit()
+  say('계정과 서버 데이터를 모두 삭제했습니다.')
+  pathNow='';render()
+ }
+ function consumeUrlAuthStatus(){
+  if(!location.search)return
+  const sp=new URLSearchParams(location.search)
+  const ok=sp.get('auth')
+  const err=sp.get('auth_error')
+  if(!ok&&!err)return
+  sp.delete('auth');sp.delete('auth_error')
+  const qs=sp.toString()
+  try{history.replaceState(history.state,'',location.pathname+(qs?'?'+qs:'')+location.hash)}catch{}
+  if(ok==='ok')auth.pendingToast='Google 계정으로 로그인했습니다.'
+  if(err)auth.error=AUTH_ERRORS[err]||AUTH_ERRORS.oauth_error
+ }
+ async function bootstrap(){
+  consumeUrlAuthStatus()
+  if(location.protocol==='file:'||window.PX_AUTH_ENDPOINT===false){
+   auth={...auth,enabled:false,ready:true}
+   emit()
+   return
+  }
+  try{
+   const r=await fetch('/api/auth/me',{credentials:'same-origin',signal:AbortSignal.timeout(5000)})
+   if(r.ok&&r.headers.get('content-type')?.includes('json')){
+    const data=await r.json()
+    auth={...auth,enabled:Boolean(data.enabled),ready:true,signedIn:Boolean(data.user),user:data.user||null}
+    if(data.user)await reconcileAfterAuth(data.user,data.state||null)
+   }else{
+    auth={...auth,enabled:false,ready:true}
+   }
+  }catch{
+   auth={...auth,enabled:false,ready:true}
+  }
+  syncHeaderButton()
+  emit()
+  if(auth.pendingToast&&auth.signedIn){
+   say(auth.pendingToast)
+   auth.pendingToast=''
+  }else if(auth.error){
+   say(auth.error)
+  }
+  if(pathNow.startsWith('mypage')||pathNow==='saved'){pathNow='';render()}
+ }
+ void bootstrap()
+
+ function mypageHTML(slug='profile'){
+  if(window.PX_MYPAGE?.html)return window.PX_MYPAGE.html(slug)
+  const sec=sectionOf(slug)
+  return `${pageIntro('마이페이지',sec[3])}<p class="px-mp-help">마이페이지를 불러오는 중입니다.</p>`
  }
  function mountMypage(){
-  const layout=main.querySelector('.px-mp-layout')
-  if(!layout)return ()=>{}
-  const onChange=async e=>{
-   const input=e.target.closest('[data-avatar-file]')
-   if(!input||!input.files?.[0])return
-   const file=input.files[0]
-   if(file.size>5*1024*1024){say('5MB 이하의 이미지를 선택해 주십시오.');input.value='';return}
-   try{
-    const dataUrl=await resizeAvatar(file)
-    save({avatar:dataUrl})
-    say('프로필 아이콘을 변경했습니다.')
-    pathNow='';render()
-   }catch{
-    say('이미지 파일을 처리하지 못했습니다.')
-   }
-  }
-  const onClick=e=>{
-   const preset=e.target.closest('[data-avatar-preset]')
-   if(preset){
-    save({avatar:'',avatarPreset:preset.dataset.avatarPreset})
-    say('프로필 아이콘을 변경했습니다.')
-    pathNow='';render()
-    return
-   }
-   if(e.target.closest('[data-avatar-clear]')){
-    save({avatar:''})
-    say('프로필 이미지를 삭제하고 기본 아이콘으로 되돌렸습니다.')
-    pathNow='';render()
-    return
-   }
-   if(e.target.closest('[data-mp-toggle-large]')){
-    const large=document.body.classList.toggle('large')
-    saveStore('large',large)
-    say(large?'본문 글자를 키웠습니다.':'기본 글자 크기입니다.')
-    pathNow='';render()
-    return
-   }
-   const resetBtn=e.target.closest('[data-mp-reset]')
-   if(resetBtn){
-    if(resetBtn.dataset.sure){
-     save({...DEFAULTS})
-     say('프로필 설정을 초기화했습니다.')
-     pathNow='';render()
-    }else{
-     resetBtn.dataset.sure='1'
-     resetBtn.textContent='한 번 더 누르면 초기화'
-    }
-   }
-  }
-  const onSubmit=e=>{
-   const pForm=e.target.closest('[data-mp-profile-form]')
-   if(pForm){
-    e.preventDefault()
-    const fd=new FormData(pForm)
-    const name=String(fd.get('name')||'').trim()
-    const role=String(fd.get('role')||'').trim()
-    const status=pForm.querySelector('.px-mp-status')
-    if(!name){if(status)status.textContent='이름을 입력해 주십시오.';return}
-    save({name,role})
-    if(status)status.textContent='프로필 정보를 저장했습니다.'
-    say('프로필 정보를 저장했습니다.')
-    const sideB=layout.querySelector('.px-mp-side-profile b')
-    const sideS=layout.querySelector('.px-mp-side-profile small')
-    if(sideB)sideB.textContent=name
-    if(sideS)sideS.textContent=role
-    return
-   }
-  }
-  layout.addEventListener('change',onChange)
-  layout.addEventListener('click',onClick)
-  layout.addEventListener('submit',onSubmit)
-  return ()=>{
-   layout.removeEventListener('change',onChange)
-   layout.removeEventListener('click',onClick)
-   layout.removeEventListener('submit',onSubmit)
-  }
+  return window.PX_MYPAGE?.mount?window.PX_MYPAGE.mount():()=>{}
  }
  return {
-  get:()=>({...state}),
+  DEFAULTS,
+  PRESETS,
+  SECTIONS,
+  GOOGLE_MARK,
+  get:getSnapshot,
   isOpen:()=>menuOpen,
   avatarHTML,
   userMenuHTML,
+  syncHeaderButton,
   closeMenu,
   toggleMenu,
+  sectionOf,
+  loginUrl,
+  startLogin,
+  logout,
+  updateProfile,
+  deleteAccount,
+  syncNow:pushSync,
+  scheduleSync,
+  clearError(){auth.error='';emit()},
+  resetLocal(){saveLocal({...DEFAULTS})},
   mypageHTML,
   mountMypage,
-  sectionOf,
   subscribe(fn){listeners.add(fn);return ()=>listeners.delete(fn)}
  }
 })()

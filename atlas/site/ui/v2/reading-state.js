@@ -4,8 +4,8 @@ const progressStore=(()=>{
  const read=()=>{const d=readStore('progress',null);return d&&d.v===1&&d.items&&typeof d.items==='object'?d:{v:1,items:{}}}
  const hash=list=>{let h=2166136261;const s=list.join('|');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
  const get=(id,list)=>{const d=read(),cur=d.items[id],h=hash(list);return cur&&cur.h===h&&Array.isArray(cur.c)?cur.c.filter(n=>Number.isInteger(n)&&n>=0&&n<list.length):[]}
- const set=(id,list,checked)=>{const d=read();d.items[id]={h:hash(list),c:[...new Set(checked)].sort((a,b)=>a-b)};return saveStore('progress',d)}
- const clear=()=>saveStore('progress',{v:1,items:{}})
+ const set=(id,list,checked)=>{const d=read();d.items[id]={h:hash(list),c:[...new Set(checked)].sort((a,b)=>a-b)};const ok=saveStore('progress',d);window.PXAccount?.scheduleSync?.();return ok}
+ const clear=()=>{const ok=saveStore('progress',{v:1,items:{}});window.PXAccount?.scheduleSync?.();return ok}
  return {get,set,clear}
 })()
 const readingMemory=(()=>{
