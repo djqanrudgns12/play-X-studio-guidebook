@@ -3787,6 +3787,39 @@ body.gate-open #siteFooter.px-footer {
   }
 }
 
+.px-ui-kept {
+  margin-top: var(--px-raw-space-8);
+  font-size: var(--px-fs-title3);
+}
+
+.px-ui-keeps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--px-raw-space-2);
+  margin-top: var(--px-raw-space-3);
+}
+
+.px-ui-keeps > span {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--px-line-hairline);
+  border-radius: var(--px-radius-sm);
+}
+
+.px-ui-keeps a,
+.px-ui-keeps button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--px-raw-space-2);
+  min-width: var(--px-touch-min);
+  min-height: var(--px-touch-min);
+}
+
+.px-ui-keeps a {
+  padding-left: var(--px-raw-space-3);
+}
+
 /* ── 12. 용어 백과 ↔ 오류 메시지 사전 전환 · #errors 목록/상세 · #scenes 관찰 포인트 ── */
 .px-lex-switch {
   display: inline-flex;
@@ -4347,7 +4380,7 @@ body.gate-open #siteFooter.px-footer {
 @media (max-width: 479px) {
   .px-lex-switch {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     width: 100%;
   }
 

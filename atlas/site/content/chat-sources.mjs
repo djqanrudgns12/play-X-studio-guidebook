@@ -16,7 +16,8 @@ const fields = {
   f: 'title problem decision test refs',
   n: 'id page title body url',
   m: 'id kind tool message variants where meaning causes ask dont done link refs',
-  t: 'term ko meaning id aka ref group sub star era short example contrast say seen code checked'
+  t: 'term ko meaning id aka ref group sub star era short example contrast say seen code checked',
+  u: 'id name terms ask rows tip'
 }
 function check(kind, record) {
   const known = fields[kind].split(' ')
@@ -31,7 +32,7 @@ function tuple(row, size) {
   return row
 }
 
-export function chatSources({assembled,terms,practice,fieldnotes,notes=[],errors=[]}) {
+export function chatSources({assembled,terms,practice,fieldnotes,notes=[],errors=[],atlas=[]}) {
   for (const path of readdirSync(new URL('.', import.meta.url),{recursive:true})) {
     const name = path.replaceAll('\\','/')
     if (name.endsWith('.json') && !files.has(name)) throw Error('미등록 원고 ' + name)
@@ -122,6 +123,11 @@ export function chatSources({assembled,terms,practice,fieldnotes,notes=[],errors
     const group = keys.map(key=>pages.get(key))
     add('v:'+i,'compare','',title,group.map(o=>o.name),group.map(o=>[o.name+' · '+o.lead,o.name+'에 맞는 경우 · '+o.fit,o.name+'의 제약 · '+o.risk]),'','#compare/'+i)
   })
+  // 화면 도감의 비교: 묻는 말마다 용어별 답을 한 줄로 잇습니다. 용어 하나하나는 백과 조각에 이미 있습니다.
+  for (const s of atlas) {
+    check('u',s)
+    add('u:'+s.id,'compare','',s.name,s.terms,[s.ask,...s.rows.map(([ask,...answers])=>ask+' '+tuple(answers,s.terms.length).map((a,i)=>s.terms[i]+' · '+a).join(', ')),s.tip],'','#ui/compare/'+s.id)
+  }
   // 분야와 단계: 할 일, 다음으로 넘어가는 기준, 그 안의 글 목록
   for (const c of cats) for (const [i,row] of c.subs.entries()) {
     const [slug,title,lead,guide] = row

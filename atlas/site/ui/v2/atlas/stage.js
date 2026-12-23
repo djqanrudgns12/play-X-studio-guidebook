@@ -30,7 +30,8 @@ const kit={esc,ic,tag,note,notes,NOTES,appBar,page,phone,desk,board,btn,closeX,s
  mini:(id,svg)=>{(UI.minis=UI.minis||Object.create(null))[id]=svg}}
 UI.kit=kit
 // 분류별 파일은 뼈대보다 먼저 도착할 수도 있어 줄을 세워 두었다가 등록합니다.
-UI.flush=()=>{const q=UI.queue||[];while(q.length)q.shift()(kit)}
+UI.queue=window.UIA=window.UIA||[]
+UI.flush=()=>{while(UI.queue.length)UI.queue.shift()(kit)}
 UI.flush()
 
 /* 조절판 */
@@ -42,7 +43,8 @@ const optsHTML=(def,s,uid)=>knobList(def).map(([k,v])=>isRange(v)
  ?`<div class="ua-opt"><label for="${uid}-${k}">${esc(v.label)}</label><div class="ua-range"><input type="range" id="${uid}-${k}" data-knob="${k}" min="${v.min}" max="${v.max}" step="${v.step||1}" value="${s[k]}"><output for="${uid}-${k}">${s[k]}${esc(v.unit||'')}</output></div></div>`
  :`<div class="ua-opt" role="group" aria-label="${esc(v[0])}"><span aria-hidden="true">${esc(v[0])}</span><div>${v[1].map((x,i)=>`<button type="button" class="ua-pill" data-knob="${k}" data-v="${i}" aria-pressed="${s[k]===i}">${esc(x)}</button>`).join('')}</div></div>`).join('')
 const plain=parts=>parts.map(String).join('')
-const lineHTML=(parts,old)=>parts.map((x,i)=>i%2?`<mark${old&&old[i]!==x?' class="is-new"':''}>${esc(x)}</mark>`:esc(x)).join('')
+const word=x=>esc(x).replace(/z-index/g,'<span class="ua-nw">z-index</span>')
+const lineHTML=(parts,old)=>parts.map((x,i)=>i%2?`<mark${old&&old[i]!==x?' class="is-new"':''}>${word(x)}</mark>`:word(x)).join('')
 UI.lineText=(id,s)=>plain(defs[id].line(s||first(defs[id])))
 
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -85,7 +87,7 @@ UI.stage=(host,id,{tags=true,opts=null,line=null,text='',signal,compact=false,st
      const el=document.createElement('span'),dot=side==='left'?Math.max(frame.left+5,p.l-p.off):Math.min(frame.right-5,p.r+p.off)
      const edge=side==='left'?frame.left-base.left:base.right-frame.right,run=side==='left'?dot-frame.left:frame.right-dot
      el.className='ua-tag is-'+side
-     el.style.cssText=`top:${y}px;${side==='left'?'right':'left'}:${side==='left'?base.right-dot:dot-base.left}px;--ua-run:${Math.round(run+12)}px;--ua-room:${Math.round(edge-20)}px`
+     el.style.cssText=`top:${y}px;${side==='left'?'right':'left'}:${side==='left'?base.right-dot:dot-base.left}px;--ua-run:${Math.round(run+12)}px;--ua-room:${Math.round(edge-26)}px`
      el.innerHTML=`<i></i><b>${esc(p.name)}</b>`
      layer.append(el)
     }
@@ -99,10 +101,12 @@ UI.stage=(host,id,{tags=true,opts=null,line=null,text='',signal,compact=false,st
    el.style.cssText=`left:${p.l-base.left-2}px;top:${p.t-base.top-2}px;width:${p.r-p.l+4}px;height:${p.b-p.t+4}px`
    layer.append(el)
    const b=el.firstChild,h=22,w=b.offsetWidth
-   // 글자를 덜 가리도록 위, 아래, 안쪽 순서로 다른 이름표와 겹치지 않는 자리를 찾습니다.
+   // 위, 아래, 안쪽 순서로 보면서 다른 이름표를 피하고, 되도록 이름이 붙은 다른 부위도 덮지 않습니다.
    const left=Math.min(p.l,frame.right-w),right=Math.max(p.r-w,frame.left)
    const spots=[[left,p.t-h],[right,p.t-h],[right,p.b],[left,p.b],[right,p.t+2],[left,p.t+2]].filter(([,y])=>y>=frame.top-h&&y+h<=frame.bottom+h)
-   const [x,y]=spots.find(([x,y])=>!used.some(u=>x<u.x+u.w+4&&x+w+4>u.x&&y<u.y+h&&y+h>u.y))??spots[0]??[left,p.t]
+   const free=spots.filter(([x,y])=>!used.some(u=>x<u.x+u.w+4&&x+w+4>u.x&&y<u.y+h&&y+h>u.y))
+   const others=at.filter(q=>q!==p&&!(q.l<=p.l&&q.r>=p.r&&q.t<=p.t&&q.b>=p.b))
+   const [x,y]=free.find(([x,y])=>!others.some(q=>x<q.r&&x+w>q.l&&y<q.b&&y+h>q.t))??free[0]??spots[0]??[left,p.t]
    used.push({x,y,w});b.style.cssText=`left:${x-p.l+2}px;top:${y-p.t+2}px`
   }
  }
@@ -111,7 +115,8 @@ UI.stage=(host,id,{tags=true,opts=null,line=null,text='',signal,compact=false,st
   el:q=>box.querySelector(q),all:q=>[...box.querySelectorAll(q)],
   after(ms,fn){const t=setTimeout(fn,ms);round.signal.addEventListener('abort',()=>clearTimeout(t),{once:true});return t},
   set(patch,msg){s={...s,...patch};draw(true);if(msg)say(msg)},
-  cap(text){cap.textContent=text;cap.hidden=!text}}
+  // 설명 줄이 늘거나 줄면 실물 자리가 움직이므로 이름표도 다시 놓습니다.
+  cap(text){const was=cap.offsetHeight;cap.textContent=text;cap.hidden=!text;if(cap.offsetHeight!==was)drawTags()}}
  const clickable=()=>[...box.querySelectorAll('[data-on]')]
  function draw(live=false){
   const act=document.activeElement,inside=box.contains(act)

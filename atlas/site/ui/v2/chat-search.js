@@ -226,7 +226,7 @@
     }
 
     const docs = meta.map(([id, title, page, aliases, archived], i) => {
-      const kind = ({a:'article',e:'essay',h:'howto',p:'case',t:'term',q:'practice',f:'field',r:'recommend',v:'compare',s:'section',g:'track',n:'note',d:'triage',x:'clinic',m:'error'})[id[0]]
+      const kind = ({a:'article',e:'essay',h:'howto',p:'case',t:'term',q:'practice',f:'field',r:'recommend',v:'compare',u:'compare',s:'section',g:'track',n:'note',d:'triage',x:'clinic',m:'error'})[id[0]]
       if (kind === 'article') {
         articleByPage.set(page, i)
         const ck = key(title)
@@ -261,7 +261,7 @@
           addMap(idx === 0 ? tier1 : tier2, idx === 0 ? pTier1 : pTier2, a, i)
         })
       }
-      const link = kind === 'error' ? '#errors/' + id.split(':')[1] : id.startsWith('v:x:') ? '#read/' + page : kind === 'term' ? '#lexicon/' + encodeURIComponent(title) :
+      const link = kind === 'error' ? '#errors/' + id.split(':')[1] : id.startsWith('v:x:') ? '#read/' + page : id.startsWith('u:') ? '#ui/compare/' + id.slice(2) : kind === 'term' ? '#lexicon/' + encodeURIComponent(title) :
         ['recommend','compare'].includes(kind) ? '#' + kind + '/' + id.split(':')[1] :
         kind === 'section' ? '#topic/' + id.slice(2) : kind === 'track' ? '#paths' : '#read/' + page
       return {id, title, page, kind, link, archived, aliases}

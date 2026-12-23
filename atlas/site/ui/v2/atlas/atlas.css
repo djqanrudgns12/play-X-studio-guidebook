@@ -91,6 +91,7 @@
 .ua-line,.ua-ask>.ua-line{margin-top:var(--px-raw-space-5)}
 .ua-line{padding:var(--px-raw-space-5);border-radius:var(--px-radius-md);background:var(--px-bg-grouped);font-size:var(--px-fs-body-l);line-height:var(--px-lh-body-l);color:var(--px-text-primary)}
 .ua-line mark{border-radius:4px;background:none;color:var(--px-accent);font-weight:var(--px-fw-semibold)}
+.ua-nw{white-space:nowrap}
 .ua-line mark.is-new{animation:ua-hit .7s var(--px-ease)}
 @keyframes ua-hit{from{background:var(--px-selection)}}
 .ua-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--px-raw-space-8);margin-top:var(--px-raw-space-10)}
@@ -111,7 +112,9 @@
 .ua-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--px-raw-space-5);margin-top:var(--px-raw-space-6)}
 .ua-cmp>div{min-width:0}
 .ua-cmp h2{margin-top:var(--px-raw-space-4);font-size:var(--px-fs-title3)}
-.ua-cmp h2 a:hover{color:var(--px-accent)}
+/* 두 실물의 키가 달라도 이름, 문장, 버튼이 같은 줄에서 시작합니다. */
+@supports (grid-template-rows:subgrid){.ua-cmp{grid-template-rows:repeat(4,auto)}.ua-cmp>div{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-items:start}.ua-cmp>div>*{min-width:0}.ua-cmp>div>:first-child,.ua-cmp .ua-line{align-self:stretch}.ua-cmp>div>:first-child>.ua-stage{height:100%;box-sizing:border-box}}
+.ua-cmp+.ua-lead,.ua-tblw+.ua-lead{margin-top:var(--px-raw-space-6)}
 .ua-cmp .ua-line{margin-top:var(--px-raw-space-3);font-size:var(--px-fs-body);line-height:var(--px-lh-body)}
 .ua-tblw{margin-top:var(--px-raw-space-8);overflow-x:auto}
 .ua-tbl{width:100%;border-collapse:collapse;font-size:var(--px-fs-label)}
@@ -155,6 +158,12 @@
 .ua-quiz .is-no{color:var(--px-text-muted)}
 
 /* ── 실물 틀 ── */
+/* 사이트의 기본 버튼 모양(가운데 정렬, 7px 간격)이 실물 안으로 새지 않게 되돌립니다. 힘이 약해 실물의 규칙이 늘 이깁니다. */
+:where(.ua-stage,.ua-scene) button{display:inline-block;align-items:normal;justify-content:normal;gap:normal}
+:where(.ua-stage,.ua-scene) button:disabled{opacity:1}
+:where(.ua-stage,.ua-scene) a{display:inline;align-items:normal;justify-content:normal;gap:normal}
+:where(.ua-stage,.ua-scene) :is(b,strong){line-height:inherit;letter-spacing:inherit;text-wrap:inherit}
+:where(.ua-stage,.ua-scene) small{font-size:smaller;line-height:inherit;color:inherit}
 .ua-stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:500px;padding:var(--px-raw-space-6) var(--px-raw-space-4) var(--px-raw-space-3);border-radius:var(--px-radius-lg);background:var(--px-bg-grouped);color:var(--px-text-primary);font-size:14px;line-height:1.5}
 .ua-stage.is-compact{min-height:0;padding:var(--px-raw-space-4) var(--px-raw-space-3) var(--px-raw-space-2)}
 .ua-box{display:flex;justify-content:center;width:100%;min-width:0}
@@ -173,7 +182,7 @@
 .ua-tag.is-right i{left:0}.ua-tag.is-right i::before{left:-3px}.ua-tag.is-right b{left:calc(var(--ua-run) + 6px)}
 .ua-tag.is-left i{right:0}.ua-tag.is-left i::before{right:-3px}.ua-tag.is-left b{right:calc(var(--ua-run) + 6px);text-align:right}
 .ua-ring{position:absolute;border:1.5px solid var(--px-accent-bright);border-radius:var(--px-radius-xs)}
-.ua-ring b{position:absolute;padding:2px 7px;border-radius:var(--px-radius-xs);background:var(--px-accent);color:var(--px-text-on-accent);font-size:12px;font-weight:var(--px-fw-semibold);line-height:18px;white-space:nowrap}
+.ua-ring b{position:absolute;padding:2px 7px;border-radius:var(--px-radius-xs);background:var(--px-accent);color:var(--px-text-on-accent);font-size:12px;font-weight:var(--px-fw-semibold);line-height:18px;white-space:nowrap;box-shadow:0 0 0 1.5px var(--px-bg-canvas)}
 .ua-dev,.ua-board{contain:layout paint;position:relative;overflow:hidden;background:var(--px-bg-canvas);flex:none}
 .ua-phone{width:264px;height:428px;border:6px solid var(--px-surface-stage);border-radius:var(--px-radius-xl)}
 .ua-desk{width:100%;max-width:520px;height:330px;border:1px solid var(--px-line-strong);border-radius:var(--px-radius-md)}
@@ -265,6 +274,18 @@
 .ua-mat{padding:var(--px-raw-space-3)}
 }
 @media (max-width:479px){
+.ua-tbl :is(th,td){min-width:88px;overflow-wrap:normal}
+.ua-tbl :is(th,td):first-child{position:sticky;left:0;min-width:84px;background:var(--px-bg-canvas)}
+/* 네 용어를 견줄 때는 묻는 말을 한 줄 위에 올려 네 답을 한 화면에 담습니다. */
+.ua-tbl.is-four,.ua-tbl.is-four :is(thead,tbody){display:block}
+.ua-tbl.is-four tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--px-raw-space-2);border-bottom:1px solid var(--px-line-hairline)}
+.ua-tbl.is-four :is(th,td){min-width:0;padding:var(--px-raw-space-1) 0 var(--px-raw-space-3);border:0;font-size:var(--px-fs-caption)}
+.ua-tbl.is-four tbody th{position:static;grid-column:1/-1;width:auto;padding:var(--px-raw-space-3) 0 0}
+.ua-tbl.is-four thead th:first-child{display:none}
+.ua-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ua-next>:nth-child(2){order:1;grid-column:1/-1}
+[data-ui-compare] .ua-next{grid-template-columns:minmax(0,1fr)}
+[data-ui-compare] .ua-next>*{order:0;grid-column:auto}
 .ua-sets,.ua-cmp{grid-template-columns:minmax(0,1fr)}
 .ua-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .ua-switch button{padding:0 var(--px-raw-space-1)}

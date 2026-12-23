@@ -144,6 +144,11 @@ function breadcrumbHTML(key,c,o,sub){
   parts.push(['lexicon','용어 백과'])
   if(errItem)parts.push(['errors','오류 메시지'],['',errItem.message])
   else parts.push(['','오류 메시지'])
+ }else if(key==='ui'){
+  // 도감 파일을 받지 못했으면 이름 없이 도감까지만 적습니다.
+  const name=window.PX_UI?.byId?PX_UI.title(location.hash.split('/').slice(1)):''
+  parts.push(['lexicon','용어 백과'],name?['ui',shell.ui]:['',shell.ui])
+  if(name)parts.push(['',name])
  }else if(key!=='home'){
   parts.push(['',shell[key]||'찾을 수 없는 페이지'])
  }
@@ -172,7 +177,7 @@ function renderTabBar(key,isGate){
  const tabs=[
   ['home','house','홈',key==='home'],
   ['contents','list-tree','목차',key==='contents'||key==='topic'||key==='read'],
-  ['lexicon','library-big','용어',key==='lexicon'||key==='errors'],
+  ['lexicon','library-big','용어',key==='lexicon'||key==='errors'||key==='ui'],
   ['saved','bookmark','보관함',key==='saved']
  ]
  barEl.innerHTML=tabs.map(([to,i,label,active])=>`<a href="#${to}"${active?' aria-current="page"':''}>${icon(i,20)}<span>${label}</span></a>`).join('')

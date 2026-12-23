@@ -20,6 +20,7 @@ export const iconNames = src => [...new Set([...src.matchAll(/\bic\(\s*(?:[^'"()
 const table = read('wiki/content/ui-atlas-terms.md')
 const HEAD = {regions: '화면 구성', moving: '이동과 찾기', input: '누르고 고르기', windows: '창과 패널', status: '상태와 알림', layout: '간격과 배치', look: '모양과 글자', motion: '움직임'}
 export const wanted = c => {
+  if (c === 'compare') return ['cmp-window', 'cmp-space', 'cmp-letter'].map(id => ({id, ko: id, core: true, only: true}))
   const part = table.split('### ' + HEAD[c] + '\n')[1].split('\n###')[0]
   return part.split(' · ').map(s => ({id: s.match(/`([a-z0-9-]+)`/)?.[1], ko: s.replace(/\*\*/g, '').trim().split(' `')[0], core: s.trim().startsWith('**')})).filter(t => t.id)
 }
@@ -33,7 +34,6 @@ export function load(cats = CATS) {
   const mini = optional(A + 'minis/kit.js')
   if (mini) vm.runInContext(mini, box, {filename: 'minis/kit.js'})
   for (const c of cats) for (const [src, name] of [[demoSource(c), 'demos/' + c], [miniSource(c), 'minis/' + c]]) if (src) vm.runInContext(src, box, {filename: name + '.js'})
-  box.PX_UI.queue = [...box.UIA]
   box.PX_UI.flush()
   return box.PX_UI
 }
@@ -54,7 +54,8 @@ export function check(c, UI = load([c])) {
   const bad = [], src = demoSource(c), css = demoCss(c), minis = miniSource(c)
   const fail = (id, why) => bad.push(id + ': ' + why)
   for (const t of wanted(c)) {
-    if (!UI.minis?.[t.id]) fail(t.id, '정지 그림이 없습니다')
+    if (t.only) { /* 비교에서만 쓰는 실물은 목록에 나오지 않습니다. */ }
+    else if (!UI.minis?.[t.id]) fail(t.id, '정지 그림이 없습니다')
     else if (balanced(UI.minis[t.id])) fail(t.id, '정지 그림의 태그가 닫히지 않았습니다')
     if (FORK.includes(t.id)) continue
     const def = UI.defs[t.id]
@@ -85,7 +86,7 @@ export function check(c, UI = load([c])) {
         if (line.length % 2 === 0) fail(t.id, '문장 조각은 홀수 개여야 합니다')
         if ([...text].length > 110) fail(t.id, '문장 ' + [...text].length + '자: ' + text)
         if (!/주세요\.$/.test(text)) fail(t.id, '문장이 주세요.로 끝나지 않습니다: ' + text)
-        if (/\s{2}|을를|이가 /.test(text)) fail(t.id, '문장 띄어쓰기나 조사: ' + text)
+        if (/\s{2}|을를|(?<![길높깊넓나아차사놀풀])이가 /.test(text)) fail(t.id, '문장 띄어쓰기나 조사: ' + text)
         seen.set(JSON.stringify(s), text)
       }
       const words = html.replace(/<[^>]*>/g, ' ')
@@ -97,7 +98,9 @@ export function check(c, UI = load([c])) {
   }
   const both = src + css + minis
   for (const [re, why] of [[/#[0-9a-fA-F]{3,8}\b(?![^`]*`\s*\/)/, '색을 직접 씁니다'], [/\brgba?\(|\bhsla?\(/, '색을 직접 씁니다'], [/showModal|showPopover|position:\s*fixed|document\.|window\.|localStorage|innerHTML\s*=\s*[^;]*value/, '금지한 기능'], [/\binfinite\b/, '끝없이 되풀이합니다'], [/!important/, '!important'], [/font-weight:\s*(?!400|500|600|700|var)/, '굵기'], [/setTimeout|setInterval|requestAnimationFrame/, 'api.after를 씁니다']]) if (re.test(both)) fail(c, why + ' · ' + both.match(re)[0])
-  for (const m of css.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(?:^|[},])\s*([.#a-z][^{},@]*)(?=[,{])/g)) if (!/^(from|to|\d+%)/.test(m[1].trim()) && !m[1].includes('.ua-' + c)) fail(c, '접두어 없는 선택자 ' + m[1].trim())
+  // 규칙의 몸통을 지우면 선택자만 남습니다. @media와 @keyframes 껍데기는 건너뜁니다.
+  const heads = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{[^{}]*\}/g, '\n').split('\n').map(x => x.replace(/@[^{]*\{/g, '').replace(/[{}]/g, '').trim())
+  for (const h of heads.filter(Boolean)) for (const one of h.replace(/\([^()]*\)/g, m => m.replaceAll(',', ' ')).split(',').map(x => x.trim()).filter(Boolean)) if (!/^(from|to|[\d.]+%)$/.test(one) && !one.includes('.ua-' + c)) fail(c, '접두어 없는 선택자 ' + one)
   for (const m of css.matchAll(/@keyframes\s+([\w-]+)/g)) if (!m[1].startsWith('ua-' + c)) fail(c, '접두어 없는 움직임 이름 ' + m[1])
   return [...new Set(bad)]
 }
@@ -114,7 +117,7 @@ async function icons(src) {
 export {icons as atlasIcons}
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const only = process.argv.slice(2), cats = only.length ? only : CATS
+  const only = process.argv.slice(2), cats = only.length ? only : [...CATS, 'compare']
   let count = 0
   for (const c of cats) {
     const UI = load([c]), bad = check(c, UI), list = wanted(c)
@@ -124,12 +127,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (!only.length) continue
     const src = read(A + 'stage.js') + demoSource(c) + 'ic(\'tag\',ic(\'play\',ic(\'rotate-ccw\''
     const js = `window.UIA=[];window.PX_UI={icons:${JSON.stringify(await icons(src))}};` + read(A + 'stage.js') + '\n' + optional(A + 'minis/kit.js') + '\n' + demoSource(c) + '\n' + miniSource(c) + `
-PX_UI.queue=UIA;PX_UI.flush()
+PX_UI.flush()
 const LIST=${JSON.stringify(list)},wrap=document.querySelector('main')
 for(const t of LIST){const el=document.createElement('section');el.id=t.id;el.innerHTML='<h2>'+t.ko+' <small>'+t.id+(t.core?' · 조절판':'')+'</small></h2><div class="ua-try"><div data-s></div><div class="ua-ask"><div class="ua-opts"></div><p class="ua-line"></p><div class="ua-pic" style="width:200px;margin-top:16px">'+(PX_UI.minis?.[t.id]?'<svg viewBox="0 0 200 136">'+PX_UI.minis[t.id]+'</svg>':'')+'</div></div></div>';wrap.append(el)
 if(PX_UI.defs[t.id])PX_UI.stage(el.querySelector('[data-s]'),t.id,{opts:el.querySelector('.ua-opts'),line:el.querySelector('.ua-line'),signal:new AbortController().signal})}`
     mkdirSync(at('out-lab'), {recursive: true})
-    writeFileSync(at('out-lab/' + c + '.html'), `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${c} 견본판</title><style>*,*::before,*::after{box-sizing:border-box}body{margin:0;padding:24px;font-family:"Pretendard","Malgun Gothic",sans-serif;word-break:keep-all;color:var(--px-text-primary)}button,input,select,textarea{font:inherit;color:inherit}button{padding:0;border:0;background:none;cursor:pointer}p,h2,ul{margin:0}ul{padding:0;list-style:none}section{padding:24px 0 40px;border-bottom:1px solid var(--px-line-hairline)}a{color:inherit;text-decoration:none}\n${read('atlas/site/ui/tokens.css')}\n${read(A + 'atlas.css')}\n${cats.map(demoCss).join('\n')}</style><main class="ua"></main><script>${js.replaceAll('</script', '<\\/script')}</script></html>`)
+    writeFileSync(at('out-lab/' + c + '.html'), `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${c} 견본판</title><link rel="stylesheet" href="../pages-v2/styles/guide.css"><style>body{padding:24px}section{padding:24px 0 40px;border-bottom:1px solid var(--px-line-hairline)}\n${read(A + 'atlas.css')}\n${cats.map(demoCss).join('\n')}</style><main id="main" class="ua"></main><script>${js.replaceAll('</script', '<\\/script')}</script></html>`)
     console.log('  견본판 out-lab/' + c + '.html')
   }
   process.exit(count ? 1 : 0)

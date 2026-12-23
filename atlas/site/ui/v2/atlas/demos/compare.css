@@ -1,0 +1,9 @@
+/* 비교 */
+.ua-compare-win.is-right{width:72%}
+.ua-compare-out{border-radius:var(--px-radius-sm)}
+.ua-compare-card{border:1.5px solid var(--px-accent-bright);border-radius:var(--px-radius-sm);overflow:hidden}
+.ua-compare-row{display:flex;background:repeating-linear-gradient(135deg,var(--px-accent-bright) 0 1px,var(--px-accent-soft) 1px 7px)}
+.ua-compare-row span{flex:1;padding:12px 2px;background:var(--px-bg-canvas);font-size:13px;text-align:center}
+.ua-compare-next{padding:12px 16px;border:1px solid var(--px-line-hairline);border-radius:var(--px-radius-sm);color:var(--px-text-muted)}
+.ua-board:has(.ua-compare-out){gap:0}
+.ua-compare-text{font-size:17px;word-break:keep-all}

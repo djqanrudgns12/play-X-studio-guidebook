@@ -9,6 +9,8 @@ import {build,transformSync} from 'esbuild'
 import {assemble} from '../content/library.mjs'
 import {buildChat} from './chat-index.mjs'
 import {keyTerms,leadTerms} from '../content/term-links.mjs'
+import {buildAtlas,chatSets} from '../content/v2/ui/index.mjs'
+import {atlasFiles} from './ui-atlas.mjs'
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..'))
 const release=process.argv.includes('--public'),root=release?'../pages-v2':'../Play-X-Guide'
 const FONT_SOURCE='variable'
@@ -23,7 +25,7 @@ const include=(p,def)=>preview&&!fs.existsSync(p)?def:read(p)
 const moduleTag=o=>o.extras?.clinic?(o.extras.clinic.mode==='myth'?'오해와 실제':'클리닉'):o.extras?.panel?.rail||''
 const data=assemble(),icons={},art={},widths={},chapters=[],entries={},refs={}
 const target='es2020',compiler={charset:'utf8',target,minify:true,legalComments:'inline'}
-const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/hybrid','v2/plates','v2/follow','v2/footer','v2/shell','app','v2/reading-state','v2/chat-store','v2/chat-search','v2/chat','v2/pet'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
+const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/hybrid','v2/plates','v2/follow','v2/footer','v2/shell','v2/atlas/open','app','v2/reading-state','v2/chat-store','v2/chat-search','v2/chat','v2/pet'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
 const extra=json('site/content/fieldnotes.json'),terms=JSON.parse(include('site/content/v2/terms.json',read('site/content/lexicon.json')))
 const practice=JSON.parse(include('site/content/v2/practice.json','{}'))
 const termGroups=JSON.parse(include('site/content/v2/lexicon-groups.json','[]'))
@@ -34,7 +36,7 @@ if(!preview&&(terms.length<110||new Set(terms.map(t=>t.term)).size!==terms.lengt
 
 // 챗봇 지식은 화면용으로 가공하기 전 원고에서 뽑습니다. 원고를 고치면 함께 다시 만들어집니다.
 const questionsFile='site/content/chat-questions.json'
-const chat=await buildChat({assembled:data,terms,practice,fieldnotes:extra,errors,notes:fs.existsSync('site/content/chat-notes.json')?json('site/content/chat-notes.json'):[],questions:fs.existsSync(questionsFile)?json(questionsFile):undefined})
+const chat=await buildChat({atlas:chatSets(),assembled:data,terms,practice,fieldnotes:extra,errors,notes:fs.existsSync('site/content/chat-notes.json')?json('site/content/chat-notes.json'):[],questions:fs.existsSync(questionsFile)?json(questionsFile):undefined})
 write('scripts/chat-index.js',chat.indexJs)
 for(const [name,text] of [...chat.shards,...chat.find])write('chat/'+name,text)
 
@@ -65,7 +67,16 @@ if(!preview){
   if(NON_HAPSYO_RE.test(koFields))throw Error('오류 사전 비합쇼체 '+e.id)
  }
 }
-const termCard=({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short})
+// 화면 도감: 원고를 검사하고, 백과 항목마다 이어질 도감 그림을 적어 둡니다.
+const atlas=buildAtlas({terms})
+// 유래 그림은 내용이 바뀌면 이름도 바뀝니다. 실물 검사까지 여기서 끝내, 틀렸을 때 먼저 만든 공개본을 지우지 않습니다.
+const atlasArt=[]
+for(const pages of Object.values(atlas.text))for(const [id,t] of Object.entries(pages))if(t.origin?.art){
+ const {art:file,...origin}=t.origin,from='site/media/ui/'+file,img='images/ui-'+id+'-'+createHash('sha256').update(fs.readFileSync(from)).digest('hex').slice(0,8)+'.webp'
+ atlasArt.push([from,img]);t.origin={...origin,img}
+}
+const atlasOut=await atlasFiles(atlas)
+const termCard=({term,ko,aka,id,group,sub,star,era,short})=>({term,ko,aka,id:id||'',group,sub,star,era,short,...(atlas.links[term]?{ui:atlas.links[term]}:{})})
 for(const [k,f] of Object.entries(extra))if(!ids.has(k)||!f.refs.every(refsOK))throw Error('원고 참조 오류 '+k)
 for(const o of data.items){
  const {id,name,cat,sub,slug,lead,signals,alias,en,demo,archived}=o
@@ -106,7 +117,7 @@ for(const c of data.cats){
 // 용어는 첫 화면에 싣지 않습니다. 글에 보일 용어는 글 파일에 넣고, 전체 요약(terms.js)은 백과·검색·질문을 열 때,
 // 뜻·예시·차이·요청 문장은 용어를 펼칠 때 분야별 파일(lexicon-0.js부터)로 받습니다.
 const termList=terms.map(termCard)
-data.terms=[]
+data.terms=[];data.termCount=terms.length;data.uiCount=atlas.index.terms.length
 data.termGroups=termGroups.length?termGroups:undefined
 data.creators=creators
 const lexicon=termGroups.map(g=>Object.fromEntries(terms.filter(t=>t.group===g.name).map(t=>[t.term,[t.meaning,t.example||'',t.contrast||'',t.say||'',t.ref[0],t.ref[1],...(t.seen||t.code||t.checked?[t.seen||'',t.code||'',t.checked||'']:[])]])))
@@ -231,6 +242,9 @@ write('scripts/concepts.js',transformSync(conceptJs,compiler).code)
 write('scripts/terms.js','DATA.terms='+JSON.stringify(termList)+';')
 lexicon.forEach((part,i)=>write('scripts/lexicon-'+i+'.js','Object.assign(window.PX_LEXICON=window.PX_LEXICON||{},'+JSON.stringify(part)+');'))
 write('scripts/errors.js','window.PX_ERRORS='+JSON.stringify(errorDict)+';')
+// 도감은 #ui를 처음 열 때만 받습니다.
+for(const [from,to] of atlasArt)copy(from,to)
+for(const [name,code] of atlasOut)write(name,name.endsWith('.css')?transformSync(code,{loader:'css',minify:true,charset:'utf8'}).code:transformSync(code,compiler).code)
 write('scripts/reader.js',transformSync(ui+';adapt();render()',{...compiler,minifyIdentifiers:false}).code)
 const tokensCss=read('site/ui/tokens.css')
 const baseCss=['style','edition','reading'].map(f=>read('site/ui/'+f+'.css')).join('\n')+'\n'+read('site/ui/v2/book.css')
@@ -241,13 +255,13 @@ const componentsCss=include('site/ui/v2/components.css','')+'\n'+read('site/ui/v
 const indexTemplate=read('site/ui/index.html')
 const notFoundTemplate=read('site/ui/not-found.html')
 const metaDesc='School-X 교사를 위한 게임 제작 가이드북. 장르와 엔진, 시각 제작, 웹과 서버 도구를 실제 장면과 비교합니다.'
-const corpus=JSON.stringify([data,termList,lexicon,errors,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
+const corpus=JSON.stringify([data,atlasOut,termList,lexicon,errors,entries,refs,ui,optics,conceptJs,shellCss,componentsCss,indexTemplate,notFoundTemplate,metaDesc])
 execFileSync('uv',['run','--with','fonttools[woff]==4.69.1','--with','brotli==1.2.1','python','site/build/fonts.py',path.resolve(root),'--source',FONT_SOURCE],{input:corpus,stdio:['pipe','inherit','inherit']})
 const hashFile=p=>createHash('sha256').update(fs.readFileSync(out(p))).digest('hex').slice(0,12)
 const fontHash=hashFile('fonts/ui.woff2')
 const assetHashes=[
  ...['images','models','engines','licenses'].flatMap(d=>fs.readdirSync(out(d)).sort().map(f=>d+'/'+f+':'+hashFile(d+'/'+f))),
- ...['scripts/optics.js','scripts/refs.js','scripts/concepts.js','scripts/terms.js',...lexicon.map((_,i)=>'scripts/lexicon-'+i+'.js'),'scripts/errors.js'].map(p=>p+':'+hashFile(p))
+ ...['scripts/optics.js','scripts/refs.js','scripts/concepts.js','scripts/terms.js',...lexicon.map((_,i)=>'scripts/lexicon-'+i+'.js'),'scripts/errors.js',...atlasOut.map(f=>f[0])].map(p=>p+':'+hashFile(p))
 ]
 const version=createHash('sha256').update(JSON.stringify([release,chat.indexJs,[...chat.shards],data,termList,lexicon,errors,entries,ui,optics,conceptJs,tokensCss,baseCss,viewsCss,demosCss,shellCss,componentsCss,art,widths,icons,BRAND_ICONS,fontHash,brandHash,assetHashes,engineHash.digest('hex')])).digest('hex').slice(0,12)
 const index={DATA:data,ART:art,SOURCES:widths,ICONS:icons,BRAND_ICONS,PX_VERSION:version,PX_RELEASE:release}
