@@ -1,5 +1,5 @@
 'use strict'
-const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목표별 읽기 순서',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',errors:'오류 메시지 사전',recommend:'상황별 추천'}
+const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목표별 읽기 순서',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',errors:'오류 메시지 사전',recommend:'상황별 추천',mypage:'마이페이지'}
 const narrow=matchMedia('(max-width: 1023px)')
 let pathNow='',clean,previousFocus,toastTimer,lastQuery='',entryKey='',navPos=0,sequence=0
 const navClosed=new Set((()=>{const v=readStore('navClosed',[]);return Array.isArray(v)?v:[]})())
@@ -19,7 +19,7 @@ function side(key,c,o,sub){
  const sc=nav.querySelector('nav');sc.scrollTop=navPos
  const current=sc.querySelector('a[aria-current]')
  if(current){const rect=current.getBoundingClientRect();if(rect.bottom>sc.getBoundingClientRect().bottom||rect.top<sc.getBoundingClientRect().top)sc.scrollTop+=rect.top-sc.getBoundingClientRect().top-85}
- bar.innerHTML=`<button class="bare" data-action="menu" aria-label="목차 열기 또는 접기" aria-controls="nav">${icon('panel-left',20)}</button><div class="crumb">${link('home',`${markSmall}<span class="px-brand-full">Play-X Studio</span><span class="px-brand-short" aria-hidden="true">Play-X</span>`,'smallbrand')}</div>${levelSwitcherHTML()}<button class="searchbtn" aria-label="가이드북 검색" aria-haspopup="dialog" data-action="search" aria-keyshortcuts="Control+K Meta+K">${icon('search',16)}<span>개념과 도구 검색</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><button class="bare mapBtn" data-map aria-label="빠른 이동과 최근 글">${icon('list-tree',20)}</button>`
+ bar.innerHTML=`<button class="bare" data-action="menu" aria-label="목차 열기 또는 접기" aria-controls="nav">${icon('panel-left',20)}</button><div class="crumb">${link('home',`${markSmall}<span class="px-brand-full">Play-X Studio</span><span class="px-brand-short" aria-hidden="true">Play-X</span>`,'smallbrand')}</div>${levelSwitcherHTML()}<button class="searchbtn" aria-label="가이드북 검색" aria-haspopup="dialog" data-action="search" aria-keyshortcuts="Control+K Meta+K">${icon('search',16)}<span>개념과 도구 검색</span><kbd>${/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</kbd></button><button class="bare mapBtn" data-map aria-label="빠른 이동과 최근 글">${icon('list-tree',20)}</button>${typeof pxAccount==='object'?pxAccount.userMenuHTML():''}`
 }
 function article(o){
  const e=o.essay,group=cat(o.cat),next=o.next.map(item)
@@ -119,6 +119,7 @@ async function render(){
  if(modal.open)modal.close()
  closeFollowDialog()
  closeLevelPopover(false)
+ if(typeof pxAccount==='object')pxAccount.closeMenu(false)
  if(narrow.matches)drawer(false)
  if(document.querySelector('.navlinks'))navPos=$('.navlinks').scrollTop
  clean?.();clean=null
@@ -165,7 +166,7 @@ async function render(){
   return
  }
  const crumb=missing?breadcrumbHTML('lost'):breadcrumbHTML(key,c,o,subgroup(c,y))
- const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},errors:()=>errorsPage(errSlug),recommend:()=>decisionPage(x),paths:()=>pageIntro('목표별 읽기 순서','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z)}
+ const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},errors:()=>errorsPage(errSlug),recommend:()=>decisionPage(x),paths:()=>pageIntro('목표별 읽기 순서','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z),mypage:()=>pxAccount.mypageHTML(x||'profile')}
  main.innerHTML=crumb+(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())
  PX_FOOTER?.sync(key)
  main.className=fault||missing?'lost':o?'reading':key
@@ -190,7 +191,8 @@ async function render(){
   location.hash='compare/'+compareSelect.value+'/'+a+'/'+b
  }
  clean=$('.principle')?window.PX_CONCEPTS.mount($('.principle')):$('.nativeStage')?mountNative($('.nativeStage')):$('.exhibit')?mountGallery():$('.train')?mountTrain():mountMedia($('.demo'))
- if(o){const drop=clean,dropRail=mountRails(),unwatch=mountReader(o);clean=()=>{drop?.();dropRail();unwatch()}}else{const drop=clean,dropRail=mountRails();clean=()=>{drop?.();dropRail()}}
+ const dropAccount=key==='mypage'&&typeof pxAccount==='object'?pxAccount.mountMypage():()=>{}
+ if(o){const drop=clean,dropRail=mountRails(),unwatch=mountReader(o);clean=()=>{drop?.();dropAccount();dropRail();unwatch()}}else{const drop=clean,dropRail=mountRails();clean=()=>{drop?.();dropAccount();dropRail()}}
 
  if(pathNow)main.focus({preventScroll:true})
  animatePanelEnter(main,!prevPath||prevPath===path)
@@ -264,13 +266,18 @@ document.addEventListener('click',async e=>{
   if(modal.open)modal.close()
   if(!a.hasAttribute('data-follow-channel'))closeFollowDialog()
  closeLevelPopover(false)
+  if(typeof pxAccount==='object')pxAccount.closeMenu(false)
   if(a.hash&&a.hash===location.hash){e.preventDefault();if(narrow.matches&&document.body.classList.contains('hasNav'))drawer(false);window.scrollTo(0,0)}
   return
  }
  if(e.target===modal)closeFinder()
  if(levelMenuOpen&&!e.target.closest('.px-level-wrap'))closeLevelPopover(false)
+ if(typeof pxAccount==='object'&&pxAccount.isOpen()&&!e.target.closest('.px-user-wrap'))pxAccount.closeMenu(false)
  if(!b)return
  const {action,rank,save}=b.dataset
+ if(b.dataset.userToggle!=null){pxAccount.toggleMenu();return}
+ if(b.dataset.accountLogout!=null){pxAccount.logout();return}
+ if(b.dataset.accountLogin!=null){pxAccount.login();return}
  if(b.dataset.chooseLevel==='expert'){setLevel('expert');pathNow='';if(location.hash&&location.hash!=='#home'&&location.hash!=='#/')location.hash='home';else render();return}
  if(b.dataset.levelReset!=null){clearLevelAndOpenGate();return}
  if(b.dataset.levelToggle!=null){levelMenuOpen=!levelMenuOpen;const pop=document.getElementById('levelPopover');if(pop)pop.hidden=!levelMenuOpen;b.setAttribute('aria-expanded',String(levelMenuOpen));return}
@@ -316,6 +323,7 @@ $('#veil').onclick=()=>drawer(false)
 document.addEventListener('keydown',e=>{
  if(e.target.closest('#utility'))return
  if(e.key==='Escape'&&levelMenuOpen){e.preventDefault();closeLevelPopover(true);return}
+ if(e.key==='Escape'&&typeof pxAccount==='object'&&pxAccount.isOpen()){e.preventDefault();pxAccount.closeMenu(true);return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'||e.key==='/'&&!modal.open&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();openFinder();return}
  if(modal.open){
   if(e.isComposing||e.keyCode===229)return
