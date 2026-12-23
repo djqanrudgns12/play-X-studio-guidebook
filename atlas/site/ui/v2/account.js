@@ -97,7 +97,7 @@ const pxAccount=(()=>{
     <div class="px-user-pop-list">
      <a href="#mypage" role="menuitem" class="px-user-pop-item">${icon('user',16)}<span>마이페이지</span></a>
      <a href="#mypage/preferences" role="menuitem" class="px-user-pop-item">${icon('sliders-horizontal',16)}<span>학습 환경</span></a>
-     <a href="#saved" role="menuitem" class="px-user-pop-item">${icon('bookmark',16)}<span>보관함</span><em class="px-user-pop-badge">${saved.size}</em></a>
+     <a href="#saved" role="menuitem" class="px-user-pop-item">${icon('bookmark',16)}<span>보관함</span><em class="px-user-pop-badge">${savedTotal()}</em></a>
     </div>
     <div class="px-user-pop-foot">
      <button type="button" role="menuitem" class="px-user-pop-item is-danger" data-account-logout>${icon('log-out',16)}<span>로그아웃</span></button>
@@ -111,7 +111,7 @@ const pxAccount=(()=>{
     <div class="px-user-pop-list">
      <a href="#mypage" role="menuitem" class="px-user-pop-item">${icon('user',16)}<span>마이페이지</span></a>
      <a href="#mypage/preferences" role="menuitem" class="px-user-pop-item">${icon('sliders-horizontal',16)}<span>학습 환경</span></a>
-     <a href="#saved" role="menuitem" class="px-user-pop-item">${icon('bookmark',16)}<span>보관함</span><em class="px-user-pop-badge">${saved.size}</em></a>
+     <a href="#saved" role="menuitem" class="px-user-pop-item">${icon('bookmark',16)}<span>보관함</span><em class="px-user-pop-badge">${savedTotal()}</em></a>
     </div>`
   }
   return `<div class="px-user-wrap">
@@ -163,8 +163,7 @@ const pxAccount=(()=>{
   const validSaved=(next.saved||[]).map(i=>Object.hasOwn(DATA.retired,i)?DATA.retired[i].slice(5):i).filter(i=>item(i))
   saved=new Set(validSaved)
   saveStore('save',[...saved])
-  const countEl=document.getElementById('count')
-  if(countEl)countEl.textContent=String(saved.size)
+  atlasCount()
   const prog=next.progress&&next.progress.v===1&&next.progress.items?next.progress:{v:1,items:{}}
   saveStore('progress',prog)
   saveStore('level',next.level==='expert'?'expert':'')
@@ -287,6 +286,7 @@ const pxAccount=(()=>{
   if(clearLocal){
    localProfile={...DEFAULTS}
    saveStore('account',localProfile)
+   saveStore('uiSaved',[])
    applyLearningToLocal({saved:[],progress:{v:1,items:{}},level:readStore('level',''),large:false})
    readingMemory?.clear?.()
   }
@@ -311,6 +311,7 @@ const pxAccount=(()=>{
   localProfile={...DEFAULTS}
   saveStore('account',localProfile)
   saveStore('accountOwner','')
+  saveStore('uiSaved',[])
   applyLearningToLocal({saved:[],progress:{v:1,items:{}},level:readStore('level',''),large:false})
   readingMemory?.clear?.()
   syncHeaderButton()

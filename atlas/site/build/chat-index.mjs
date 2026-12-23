@@ -5,6 +5,7 @@ import {gzipSync} from 'node:zlib'
 import {runInNewContext} from 'node:vm'
 import {assemble} from '../content/library.mjs'
 import {chatSources} from '../content/chat-sources.mjs'
+import {chatSets} from '../content/v2/ui/index.mjs'
 import {shardOf} from '../../server/shard.mjs'
 
 const read = path => readFileSync(new URL(path,import.meta.url),'utf8')
@@ -23,15 +24,15 @@ export function localSources() {
   let notes = []
   try { notes = json('chat-notes') }
   catch (e) { if (e.code !== 'ENOENT') throw e }
-  return {notes,assembled:assemble(),terms:json('v2/terms'),errors:json('v2/errors'),practice:json('v2/practice'),fieldnotes:json('fieldnotes'),questions}
+  return {notes,atlas:chatSets(),assembled:assemble(),terms:json('v2/terms'),errors:json('v2/errors'),practice:json('v2/practice'),fieldnotes:json('fieldnotes'),questions}
 }
 
 export function searchEngine() {
   return runInNewContext(read('../ui/v2/chat-search.js')+'\nPXChatSearch')
 }
 
-export async function buildChat({assembled,terms,practice,fieldnotes,notes=[],errors=[],questions={}}) {
-  const docs = chatSources({assembled,terms,practice,fieldnotes,notes,errors})
+export async function buildChat({assembled,terms,practice,fieldnotes,notes=[],errors=[],atlas=[],questions={}}) {
+  const docs = chatSources({assembled,terms,practice,fieldnotes,notes,errors,atlas})
   const groups = Array.from({length:64},()=>Object.create(null))
   const stats = {count:docs.length,kinds:{},stale:0,questions:0}
   const accepted = new Map()

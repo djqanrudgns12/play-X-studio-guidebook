@@ -20,6 +20,20 @@ window.PX_LOAD=(()=>{
   }))
   return scripts.get(file)
  }
+ // 처음부터 필요하지 않은 화면의 스타일입니다. 받은 뒤에 화면을 그려야 꾸밈 없는 모습이 스치지 않습니다.
+ const style=file=>{
+  if(!/^styles\/[a-z0-9-]+\.css$/.test(file))return Promise.reject(Error('잘못된 파일 경로'))
+  if(!scripts.has(file))scripts.set(file,new Promise((resolve,reject)=>{
+   const el=document.createElement('link')
+   tags.set(file,el)
+   const fail=()=>{drop(file);clearTimeout(timer);reject(Error('자료를 불러올 수 없습니다.'))}
+   const timer=setTimeout(fail,10000)
+   el.onerror=fail;el.onload=()=>{clearTimeout(timer);resolve()}
+   el.rel='stylesheet';el.href=file+'?v='+PX_VERSION
+   document.head.append(el)
+  }))
+  return scripts.get(file)
+ }
  async function model(name,signal){
   if(location.protocol==='file:'){
    await script('offline/'+name+'.js')
@@ -54,5 +68,5 @@ window.PX_LOAD=(()=>{
   if(!api){drop('engines/'+key+'.js');throw Error('시연 모듈 오류')}
   return api
  }
- return {script,article,model,file,stage,drop}
+ return {script,style,article,model,file,stage,drop}
 })()

@@ -50,7 +50,7 @@ const readingMemory=(()=>{
   const r=recent[0]
   return r?link(r.path,icon('rotate-ccw-clock',16)+'<span>이어 읽기　<b>'+esc(item(r.path.slice(5)).name)+'</b></span>'+icon('arrow-right',16),'resume'):''
  }
- const clear=()=>{ignoredKey=entryKey;clearTimeout(timer);recent=[];visits.clear();saveStore('recentV2',[]);progressStore.clear();document.querySelectorAll('.resume').forEach(n=>n.remove())}
+ const clear=()=>{ignoredKey=entryKey;clearTimeout(timer);recent=[];visits.clear();saveStore('recentV2',[]);saveStore('uiRecent',[]);progressStore.clear();document.querySelectorAll('.resume').forEach(n=>n.remove())}
  function schedule(){clearTimeout(timer);timer=setTimeout(remember,180)}
  window.addEventListener('pagehide',remember)
  window.addEventListener('scroll',schedule,{passive:true})
@@ -92,7 +92,7 @@ function openMap(){
  if(utilityKind==='map'){closeUtility();return}
  const targets=railTargets()
  const list=readingMemory.list().filter(s=>s.path!==pathNow).slice(0,8)
- showUtility('map','빠른 이동',`<div class="panelScroll"><div class="mapTop">${textAction('contents','전체 목차')}${textAction('lexicon','용어 백과')}</div>${targets.length?`<h3>현재 글</h3>${targets.map((t,i)=>`<button data-jump="${i}">${esc(t.dataset.rail||'맨 위') }${icon('chevron-right',15)}</button>`).join('')}`:''}<h3>최근 읽은 글</h3>${list.map(s=>link(s.path,esc(item(s.path.slice(5)).name)+icon('arrow-right',15))).join('')||'<p>다른 글을 읽으면 여기에 표시됩니다.</p>'}<button data-clear-history>읽기 기록 지우기</button></div>`)
+ showUtility('map','빠른 이동',`<div class="panelScroll"><div class="mapTop">${textAction('contents','전체 목차')}${textAction('lexicon','용어 백과')}</div>${targets.length?`<h3>현재 글</h3>${targets.map((t,i)=>`<button data-jump="${i}">${esc(t.dataset.rail||'맨 위') }${icon('chevron-right',15)}</button>`).join('')}`:''}<h3>최근 읽은 글</h3>${list.map(s=>link(s.path,esc(item(s.path.slice(5)).name)+icon('arrow-right',15))).join('')||'<p>다른 글을 읽으면 여기에 표시됩니다.</p>'}${atlasList('uiRecent').length?`<h3>최근 본 화면 용어</h3>${atlasList('uiRecent').map(x=>link('ui/'+x.id,esc(x.ko)+icon('arrow-right',15))).join('')}`:''}<button data-clear-history>읽기 기록 지우기</button></div>`)
  utility.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{
   const n=targets[+b.dataset.jump]
   closeUtility(false)
