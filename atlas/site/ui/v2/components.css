@@ -4314,34 +4314,16 @@ body.gate-open #siteFooter.px-footer {
 .px-deck-alt,
 .px-deck-canvas {
   opacity: 0;
-  transition: opacity var(--px-dur-panel) var(--px-ease);
+  transition: opacity var(--px-dur-panel) var(--px-ease), transform 900ms var(--px-ease);
 }
 
-.px-deck-card.is-playing .px-deck-alt,
+.px-deck-card.is-playing .px-deck-alt {
+  opacity: 1;
+  transform: scale(1.04);
+}
+
 .px-deck-card.is-playing .px-deck-canvas {
   opacity: 1;
-}
-
-.px-deck-pill {
-  position: absolute;
-  top: var(--px-raw-space-3);
-  left: var(--px-raw-space-3);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 11px;
-  border-radius: var(--px-radius-full);
-  background: var(--px-surface-dark-pill);
-  color: var(--px-bg-canvas);
-  font-size: var(--px-fs-caption);
-  font-weight: var(--px-fw-semibold);
-  pointer-events: none;
-}
-
-.px-deck-card.is-playing .px-deck-pill {
-  background: var(--px-accent);
-  color: var(--px-text-on-accent);
 }
 
 .px-deck-credit {

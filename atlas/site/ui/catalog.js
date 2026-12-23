@@ -157,7 +157,6 @@ const HERO_DECK=[
 let heroDeckIndex=0
 function heroCardHTML(card,idx,total){
  const num=String(idx+1).padStart(2,'0'),all=String(total).padStart(2,'0')
- const badgeLabel=card.live?'호버하여 시연 재생':'호버하여 도착 비교'
  return `<div class="px-deck-card" data-deck-card data-live="${esc(card.live||'')}">
   <div class="px-deck-copy">
    <div class="px-deck-kind">${icon(card.icon,17)}<span>${esc(card.kind)}</span></div>
@@ -179,7 +178,6 @@ function heroCardHTML(card,idx,total){
    ${image(card.art,card.alt,'px-deck-still')}
    ${card.altArt?image(card.altArt,'열차가 역 승강장에 정차한 도착 장면','px-deck-alt'):''}
    ${card.live?'<canvas class="px-deck-canvas" width="480" height="270" aria-hidden="true"></canvas>':''}
-   <span class="px-deck-pill" data-deck-pill>${icon('play',13)}<span>${badgeLabel}</span></span>
    <small class="px-deck-credit">${esc(card.credit)}</small>
   </div>
  </div>`
@@ -210,11 +208,7 @@ function mountHeroDeck(){
   playToken++
   if(raf){cancelAnimationFrame(raf);raf=0}
   const cardEl=stage.querySelector('[data-deck-card]')
-  if(cardEl){
-   cardEl.classList.remove('is-playing')
-   const pill=cardEl.querySelector('[data-deck-pill] span')
-   if(pill)pill.textContent=cardEl.dataset.live?'호버하여 시연 재생':'호버하여 도착 비교'
-  }
+  if(cardEl)cardEl.classList.remove('is-playing')
  }
  const startLive=async()=>{
   if(playing||matchMedia('(prefers-reduced-motion: reduce)').matches)return
@@ -224,8 +218,6 @@ function mountHeroDeck(){
   playing=true
   const token=++playToken
   cardEl.classList.add('is-playing')
-  const pill=cardEl.querySelector('[data-deck-pill] span')
-  if(pill)pill.textContent=liveId?'시연 재생 중':'도착 장면 비교 중'
   if(!liveId)return
   const canvas=cardEl.querySelector('.px-deck-canvas')
   if(!canvas)return
