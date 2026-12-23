@@ -256,6 +256,7 @@ body.chatOpen #petFx, body.chatOpen #petMew { z-index: 48; }
 #chat .codeBox pre { margin: 0; padding: var(--px-raw-space-4) 48px var(--px-raw-space-4) var(--px-raw-space-4); overflow: auto; background: none; color: var(--px-text-primary); font-family: var(--px-font-mono); font-size: var(--px-fs-caption); line-height: 1.6; }
 #chat .askBox > p { margin: 0; padding: 14px 48px 0 var(--px-raw-space-4); color: var(--px-text-muted); font-size: var(--px-fs-caption); font-weight: 600; }
 #chat .askBox pre { padding-top: var(--px-raw-space-2); white-space: pre-wrap; overflow-wrap: anywhere; word-break: keep-all; font-family: inherit; font-size: inherit; }
+#chat .askBox code { font: inherit; }
 #chat .codeBox button { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: var(--px-radius-sm); color: var(--px-text-muted); }
 #chat .cite { min-width: 20px; height: 20px; margin: 0 2px; padding: 0 5px; border-radius: var(--px-radius-full); background: var(--px-accent-soft); color: var(--px-accent); font-size: 12px; font-weight: var(--px-fw-semibold); line-height: 20px; vertical-align: 1px; }
 #chat .sourceCards { display: flex; flex-wrap: wrap; gap: var(--px-raw-space-2); margin-top: var(--px-raw-space-4); }
