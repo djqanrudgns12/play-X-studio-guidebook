@@ -4177,8 +4177,16 @@ body.gate-open #siteFooter.px-footer {
 }
 
 /* ── 홈 히어로 5장 카드덱 ── */
-.px-hero-deck {
+.px-hero-deck,
+.px-hero-deck.cover {
   position: relative;
+  display: block;
+  min-height: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
   padding-bottom: var(--px-raw-space-5);
   outline: none;
 }

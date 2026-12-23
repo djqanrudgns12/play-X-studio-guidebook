@@ -186,7 +186,7 @@ function feature(){
  const total=HERO_DECK.length
  const idx=((heroDeckIndex%total)+total)%total
  const next1=HERO_DECK[(idx+1)%total],next2=HERO_DECK[(idx+2)%total]
- return `<section class="px-hero-deck" aria-roledescription="카드덱" aria-labelledby="leadtitle" tabindex="0">
+ return `<section class="px-hero-deck cover" aria-roledescription="카드덱" aria-labelledby="leadtitle" tabindex="0">
   <div class="px-deck-stack" aria-hidden="true">
    <div class="px-deck-ghost is-back"><span>${esc(next2.title)}</span></div>
    <div class="px-deck-ghost is-mid"><span>${esc(next1.title)}</span></div>
