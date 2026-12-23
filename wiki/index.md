@@ -15,6 +15,7 @@
 - [routes-and-state.md](architecture/routes-and-state.md) — 해시 라우트·`#errors` 예정·본문 불러오기 복구·`data-rail` 선별·`px-guide-*` 저장소
 - [build-and-csp.md](architecture/build-and-csp.md) — 정적 빌드·CSP·원고 빌드 검사·`chapters` 허용 키·성능 예산·CI 게이트
 - [ui-atlas-build.md](architecture/ui-atlas-build.md) — 화면 용어 도감 구현 계획: 주소·원고와 실물 계약·5단계·위험
+- [auth-and-sync.md](architecture/auth-and-sync.md) — Google OAuth 2.0 서버 인증·세션 쿠키·학습 동기화·법무 페이지 계약
 
 ## 콘텐츠 (`wiki/content/`)
 - [style-guide.md](content/style-guide.md) — 합쇼체·Plain-Only·확장 키 14종·`kind`×`depth`·조사 대응표·상투 방지 7대 금지선
@@ -32,6 +33,7 @@
 - [ADR-0009-floating-cat-and-chat.md](decisions/ADR-0009-floating-cat-and-chat.md) — 떠 있는 고양이와 채팅창, 가이드북 검색 답변
 - [ADR-0010-content-by-level.md](decisions/ADR-0010-content-by-level.md) — (제안) 입문·전문가 등 수준별 내용 구분과 현재 UI/UX 문제
 - [ADR-0011-ui-atlas.md](decisions/ADR-0011-ui-atlas.md) — 화면 용어 도감을 용어 백과의 탭으로 두는 결정
+- [ADR-0012-google-oauth.md](decisions/ADR-0012-google-oauth.md) — Google OAuth 2.0 서버 주도 인증 및 마이페이지 지연 로드
 
 ## 운영·스키마
 - [SCHEMA.md](SCHEMA.md) · [log.md](log.md)

@@ -151,6 +151,7 @@ async function render(){
   if(key==='errors')await termsReady().catch(()=>null)
   if(key==='sources')await Promise.all([PX_LOAD.script('scripts/refs.js'),termsReady().catch(()=>null),lexiconReady().catch(()=>null)])
   if(key==='errors'&&!missing&&!window.PX_ERRORS)await PX_LOAD.script('scripts/errors.js')
+  if(key==='mypage'&&!missing&&!window.PX_MYPAGE)await PX_LOAD.script('scripts/mypage.js')
  }catch(err){fault=true}
  if(cycle!==revision)return
  main.removeAttribute('aria-busy')
@@ -282,6 +283,8 @@ document.addEventListener('click',async e=>{
  if(!b)return
  const {action,rank,save}=b.dataset
  if(b.dataset.userToggle!=null){pxAccount.toggleMenu();return}
+ if(b.dataset.accountGoogle!=null){pxAccount.startLogin();return}
+ if(b.dataset.accountLogout!=null){pxAccount.logout(false);return}
  if(b.dataset.chooseLevel==='expert'){setLevel('expert');pathNow='';if(location.hash&&location.hash!=='#home'&&location.hash!=='#/')location.hash='home';else render();return}
  if(b.dataset.levelReset!=null){clearLevelAndOpenGate();return}
  if(b.dataset.levelToggle!=null){levelMenuOpen=!levelMenuOpen;const pop=document.getElementById('levelPopover');if(pop)pop.hidden=!levelMenuOpen;b.setAttribute('aria-expanded',String(levelMenuOpen));return}
@@ -303,13 +306,14 @@ document.addEventListener('click',async e=>{
   if(main.className==='saved'){main.innerHTML=breadcrumbHTML('saved')+savedPage()}
   else {b.outerHTML=bookmark(save,b.classList.contains('soft'));$('[data-save="'+save+'"]')?.focus({preventScroll:true})}
   $('#count').textContent=saved.size
+  if(typeof pxAccount==='object'){pxAccount.syncHeaderButton();pxAccount.scheduleSync()}
   say((saved.has(save)?'보관함에 저장했습니다.':'보관함에서 제거했습니다.')+(persisted?'':' · 이 창에서만 유지됩니다'))
  }
  if(action==='menu'){b.focus({preventScroll:true});drawer(!document.body.classList.contains('hasNav'))}
  if(action==='search'){b.focus({preventScroll:true});openFinder()}
  if(action==='dismiss')closeFinder()
  if(action==='font'){
-  const large=document.body.classList.toggle('large');saveStore('large',large);b.setAttribute('aria-pressed',large);say(large?'본문 글자를 키웠습니다':'기본 글자 크기입니다')
+  const large=document.body.classList.toggle('large');saveStore('large',large);if(typeof pxAccount==='object')pxAccount.scheduleSync();b.setAttribute('aria-pressed',large);say(large?'본문 글자를 키웠습니다':'기본 글자 크기입니다')
  }
  if(action==='deepen'){
   const node=$('#deeper');node.open=true;node.querySelector('summary').focus({preventScroll:true});node.scrollIntoView({block:'start'})

@@ -19,12 +19,14 @@ function setLevel(lv){
  if(lv==='expert'){
   saveStore('level','expert')
   levelMenuOpen=false
+  window.PXAccount?.scheduleSync?.()
  }
 }
 
 function clearLevelAndOpenGate(){
  saveStore('level','')
  levelMenuOpen=false
+ window.PXAccount?.scheduleSync?.()
  pathNow=''
  if(location.hash&&location.hash!=='#home'&&location.hash!=='#/'){
   location.hash='home'
