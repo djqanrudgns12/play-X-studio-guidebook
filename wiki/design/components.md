@@ -2,7 +2,7 @@
 id: design-components
 category: design
 status: active
-updated: 2026-12-22
+updated: 2026-12-23
 code_refs:
   - atlas/site/ui/app.js
   - atlas/site/ui/tokens.css
@@ -23,6 +23,8 @@ code_refs:
 ## 2. Quiet Chrome 사이드바 & 상단 바
 - 사이드바: 평면 `#F7F7F8` + `1px` 우측 헤어라인 + **모노크롬 Lucide 16/20px 아이콘**(레인보우 색상 제거). 브랜드 하단에 `수준: 전문가 ▾` 칩 배치.
 - 사이드바 구성은 **묶음 5개 · 바로 보이는 항목 16개 이하**입니다(`만드는 순서` · `게임 만들기` · `도구 고르기` · `저장과 공개` · `자료실`). `상황별 추천`과 `도구 비교`처럼 고르는 화면은 따로 모으지 않고 그 일이 필요한 묶음 안에 둡니다. 소분류는 현재 분야만 펼치고, 순서가 있는 분야(`steps`)는 단계 번호를 붙입니다. 분류 기준은 [ADR-0005](../decisions/ADR-0005-sidebar-by-task.md)를 따릅니다.
+- 사이드바 글자 위계는 **묶음 제목 > 분야 > 소분류**입니다. 묶음 제목은 `--px-fs-label` 700 `--px-text-primary`, 분야는 같은 크기 400 `--px-text-secondary`에 16px 아이콘, 소분류는 아이콘 없이 `--px-text-muted`입니다. 아이콘이 붙은 분야가 묶음 제목보다 먼저 보이지 않게 합니다.
+- 사이드바 여닫기 버튼은 화면에 하나만 보입니다. 열려 있으면 사이드바 머리글 오른쪽 끝(`.px-nav-close`, 드로어에서는 닫기 아이콘), 접혀 있으면 상단 바 왼쪽 끝에 둡니다. 두 자리의 높이를 맞추고, 누르면 초점을 반대편 버튼으로 옮깁니다. `≥1024px`에서 사이드바가 열려 있으면 상단 바 로고도 숨깁니다.
 - 상단 바: `backdrop-filter: blur(12px)` 반투명 1겹 + `1px` 하단 헤어라인 + 브레드크럼 + `⌘K` 검색 + 글자 크기. 질문은 떠 있는 고양이와 채팅창(`#chat`)이 맡습니다.
   - `⌘K` 키캡은 `(hover: hover) and (pointer: fine)`일 때만 보입니다. 플랫폼 문자열로 판단하지 않습니다(iPadOS가 `MacIntel`로 보고되기 때문).
   - `320–479px`에서도 축약 브랜드 `Play-X`를 보이고(`#bar .smallbrand`의 `visibility: hidden` 제거), 아이콘만 있는 검색 버튼에는 `aria-label="가이드북 검색"`을 줍니다(예정 Phase 1a).
