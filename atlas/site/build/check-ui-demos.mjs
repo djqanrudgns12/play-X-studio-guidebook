@@ -7,7 +7,7 @@ import {createRequire} from 'node:module'
 import vm from 'node:vm'
 
 const at = p => fileURLToPath(new URL('../../../' + p, import.meta.url))
-const read = p => readFileSync(at(p), 'utf8')
+const read = p => readFileSync(at(p), 'utf8').replaceAll('\r\n', '\n')
 const A = 'atlas/site/ui/v2/atlas/'
 export const CATS = ['regions', 'moving', 'input', 'windows', 'status', 'layout', 'look', 'motion']
 const optional = p => existsSync(at(p)) ? read(p) : ''
