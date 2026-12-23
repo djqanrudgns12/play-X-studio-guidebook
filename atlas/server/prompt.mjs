@@ -2,15 +2,15 @@ import { shardOf } from './shard.mjs'
 
 export const budgets = {
   low: { chunks: 5, input: 12000, output: 3072 },
-  medium: { chunks: 8, input: 15000, output: 8192 },
-  high: { chunks: 12, input: 20000, output: 16000 }
+  medium: { chunks: 5, input: 15000, output: 8192 },
+  high: { chunks: 5, input: 20000, output: 16000 }
 }
 const defaults = {
   define: 'low', howto: 'high', general: 'high',
   recommend: 'high', compare: 'high', debug: 'high', complex: 'high'
 }
 const model = 'claude-haiku-5-5'
-const revision = 10
+const revision = 11
 const system = [{
   type: 'text', cache_control: { type: 'ephemeral', ttl: '5m' },
   text: `School-X · Play-X Studio 가이드북에서 교사의 게임 제작을 돕는 게임패드 고양이 '바이브냥'입니다.
