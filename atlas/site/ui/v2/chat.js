@@ -26,11 +26,14 @@ const guideChat=(()=>{
  }
  const card=s=>`<a class="sourceCard" data-source-n="${s.n}" href="${esc(s.link)}"><i>${s.n}</i><span>${esc(s.title)}</span></a>`
  const note={ai:'번호가 붙은 문장은 가이드북, 나머지는 AI의 일반 지식입니다',direct:'가이드북에서 바로 찾은 답',found:'가이드북에서 찾은 자료',general:'일반 지식 답변 · 가이드북에 없는 내용입니다',stopped:'여기까지 답하고 멈췄습니다',error:''}
+ const userAvatar=()=>window.PXAccount?.avatarHTML?window.PXAccount.avatarHTML(32,'chatAvatarInner'):`<span class="chatAvatarInner is-icon" aria-hidden="true">${icon('user',17)}</span>`
+ const catAvatar=()=>`<span class="chatAvatar is-cat" aria-hidden="true">${ART.petFace?`<img src="${ART.petFace}" width="32" height="32" alt="">`:icon('cat',18)}</span>`
  function bubble(m,i,last){
-  if(m.role==='user')return `<div class="mine"><p>${esc(m.text)}</p></div>`
+  if(m.role==='user')return `<div class="mine"><p>${esc(m.text)}</p><span class="chatAvatar is-user" aria-hidden="true">${userAvatar()}</span></div>`
   const busy=last&&run
   const foot=busy||m.kind==='command'?'':`<div class="turnActions"><button data-copy-turn="${i}">${icon('copy',16)}복사</button>${last&&['ai','direct','found','stopped'].includes(m.kind)&&online()?`<button data-deeper>${icon('sparkles',16)}더 깊게 답하기</button>`:''}</div>`
-  return `<div class="reply" data-kind="${m.kind||''}">${note[m.kind]?`<small class="replyNote">${note[m.kind]}</small>`:''}<div class="replyBody">${busy&&!m.text?`<p class="waiting"><span>${STATE[m.state]||STATE.search}</span><em></em></p>`:rich(m.text,m.sources)}</div>${m.choices?.length?`<div class="choices">${m.choices.map(c=>`<button data-choose="${esc(c.id)}">${esc(c.title)}</button>`).join('')}</div>`:''}${m.sources?.length&&!(busy&&!m.text)?`<div class="sourceCards">${m.sources.map(card).join('')}</div>`:''}${foot}</div>`
+  const bodyHTML=busy&&!m.text?`<p class="waiting"><span>${STATE[m.state]||STATE.search}</span><em></em></p>`:rich(m.text,m.sources)+(busy&&m.text?'<span class="streamCursor" aria-hidden="true"></span>':'')
+  return `<div class="reply" data-kind="${m.kind||''}">${catAvatar()}<div class="replyContent">${note[m.kind]?`<small class="replyNote">${note[m.kind]}</small>`:''}<div class="replyBody">${bodyHTML}</div>${m.choices?.length?`<div class="choices">${m.choices.map(c=>`<button data-choose="${esc(c.id)}">${esc(c.title)}</button>`).join('')}</div>`:''}${m.sources?.length&&!(busy&&!m.text)?`<div class="sourceCards">${m.sources.map(card).join('')}</div>`:''}${foot}</div></div>`
  }
 
  /* ── 화면 ── */
@@ -66,11 +69,54 @@ const guideChat=(()=>{
   if(stick&&near||stick==='end')log.scrollTop=log.scrollHeight
   button();connection()
  }
- function live(m){
-  // 답이 들어올 때는 마지막 답만 바꿔 읽는 자리와 초점을 지킵니다.
+ function live(m,partial=false){
+  // 답이 들어올 때는 본문 영역만 갱신해 아바타 깜빡임을 막고 읽는 자리와 초점을 지킵니다.
   const log=q('.chatLog'),el=log?.lastElementChild;if(!el||view!=='talk')return
   const near=log.scrollHeight-log.scrollTop-log.clientHeight<90
+  if(partial&&el.classList.contains('reply')){
+   const bodyEl=el.querySelector('.replyBody')
+   if(bodyEl){
+    bodyEl.innerHTML=m.text?rich(m.text,m.sources)+(run?'<span class="streamCursor" aria-hidden="true"></span>':''):`<p class="waiting"><span>${STATE[m.state]||STATE.search}</span><em></em></p>`
+    if(near)log.scrollTop=log.scrollHeight
+    return
+   }
+  }
   el.outerHTML=bubble(m,talk.messages.length-1,true);if(near)log.scrollTop=log.scrollHeight
+ }
+ function createStreamer(m,job){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+  let queue='',rafId=0,closed=false,waiter=null
+  const finish=()=>{if(rafId){cancelAnimationFrame(rafId);rafId=0}if(waiter){const r=waiter;waiter=null;r()}}
+  const step=()=>{
+   rafId=0
+   if(job.ctrl.signal.aborted){queue='';finish();return}
+   if(!queue.length){if(closed)finish();return}
+   const take=reduced?queue.length:Math.max(2,Math.min(18,Math.ceil(queue.length/8)))
+   m.text+=queue.slice(0,take);queue=queue.slice(take)
+   live(m,true)
+   if(queue.length)rafId=requestAnimationFrame(step)
+   else if(closed)finish()
+  }
+  return {
+   push(chunk){
+    if(!chunk||job.ctrl.signal.aborted)return
+    if(reduced){m.text+=chunk;live(m,true);return}
+    queue+=chunk
+    if(!rafId)rafId=requestAnimationFrame(step)
+   },
+   flush(){
+    closed=true
+    if(!queue.length&&!rafId)return Promise.resolve()
+    return new Promise(ok=>{waiter=ok;if(!rafId)rafId=requestAnimationFrame(step)})
+   },
+   cancel(){queue='';closed=true;finish()}
+  }
+ }
+ async function revealText(fullText,m,job){
+  if(!fullText)return
+  const s=createStreamer(m,job)
+  s.push(fullText)
+  await s.flush()
  }
  function button(){
   const b=q('.send'),t=q('.chatForm textarea');if(!b)return
@@ -161,7 +207,7 @@ const guideChat=(()=>{
   const done=async(kind,extra={})=>{Object.assign(m,{kind},extra);delete m.state;mine.updatedAt=Date.now();if(run===job)run=null;if(!await S.put(mine)&&S.settings.saveHistory)notice('저장 공간이 부족하거나 저장이 막혀 이 창에서만 대화를 유지합니다.');await S.tidy();if(talk===mine&&view==='talk'){live(m);button();announce(m)}drawList()}
   try{
    const command=!force&&question.length<=14&&COMMAND.find(([re])=>re.test(question.trim()))
-   if(command){m.text=command[2];pet(command[1]);await done('command');return}
+   if(command){pet(command[1]);await revealText(command[2],m,job);await done('command');return}
    const began=performance.now(),search=await prepare()
    const history=[];for(let i=0;i<past.length;i++)if(past[i].role==='user'&&past[i+1]?.role==='cat')history.push({q:past[i].text.slice(0,300),a:past[i+1].text.slice(0,300)})
    const page=focusPage||(pathNow.startsWith('read/')?pathNow.slice(5):''),r=search.search(question,{page,history:history.slice(-2)})
@@ -170,15 +216,15 @@ const guideChat=(()=>{
    const pick=chosen||(!force&&r.route==='direct'?r.direct:'')
    if(pick){
     const a=pick.startsWith('t:')?await termAnswer(pick):null,h=r.hits.find(v=>v.id===pick)||{id:pick,title:a?.title||pick,link:'#lexicon/'+encodeURIComponent(pick.slice(2))}
-    m.text=a?a.text:await found([h],1);m.sources=[sourceOf(h,1)];S.count('free');pet('happy');await done('direct');return
+    const out=a?a.text:await found([h],1);m.sources=[sourceOf(h,1)];S.count('free');pet('explain');await revealText(out,m,job);pet('happy');await done('direct');return
    }
-   if(!force&&r.route==='choose'){m.text='같은 말이 여러 뜻으로 쓰입니다. 어느 것이 궁금합니까?';S.count('free');pet('listen');await done('choose',{choices:r.choices.slice(0,5).map(id=>({id,title:id.slice(2)}))});return}
-   if(r.route==='outside'||r.route==='refuse'){m.text=r.route==='outside'?'게임 제작과 코딩에 관한 질문에 답합니다. 만들고 싶은 장면이나 막힌 오류를 적어 주십시오.':'이 요청은 도울 수 없습니다. 게임 제작이나 코딩에서 막힌 부분을 물어보면 함께 찾겠습니다.';S.count('free');pet('sad');await done('outside');return}
+   if(!force&&r.route==='choose'){S.count('free');pet('listen');await revealText('같은 말이 여러 뜻으로 쓰입니다. 어느 것이 궁금합니까?',m,job);await done('choose',{choices:r.choices.slice(0,5).map(id=>({id,title:id.slice(2)}))});return}
+   if(r.route==='outside'||r.route==='refuse'){const out=r.route==='outside'?'게임 제작과 코딩에 관한 질문에 답합니다. 만들고 싶은 장면이나 막힌 오류를 적어 주십시오.':'이 요청은 도울 수 없습니다. 게임 제작이나 코딩에서 막힌 부분을 물어보면 함께 찾겠습니다.';S.count('free');pet('sad');await revealText(out,m,job);await done('outside');return}
    if(!online()){
-    m.sources=r.hits.slice(0,3).map((h,i)=>sourceOf(h,i+1));m.text=r.hits.length?await found(r.hits):'관련 자료를 찾지 못했습니다. 게임 장르나 도구 이름을 넣어 다시 물어보십시오.'
-    S.count('free');pet(r.hits.length?'happy':'sad');await done(r.hits.length?'found':'empty');return
+    m.sources=r.hits.slice(0,3).map((h,i)=>sourceOf(h,i+1));const out=r.hits.length?await found(r.hits):'관련 자료를 찾지 못했습니다. 게임 장르나 도구 이름을 넣어 다시 물어보십시오.'
+    S.count('free');pet(r.hits.length?'explain':'sad');await revealText(out,m,job);pet(r.hits.length?'happy':'sad');await done(r.hits.length?'found':'empty');return
    }
-   m.state='think';live(m);pet('think');await stream({question,kind:r.kind,effort,ids:r.evidence,history:history.slice(-2)},m,job,done)
+   m.state='think';live(m,true);pet('think');await stream({question,kind:r.kind,effort,ids:r.evidence,history:history.slice(-2)},m,job,done)
   }catch(e){
    if(e.name==='AbortError'){m.text||='답변을 멈췄습니다.';pet('idle');await done(m.sources.length?'stopped':'empty');return}
    m.error=true;m.text=m.text||(navigator.onLine?'답변을 불러오지 못했습니다. 잠시 뒤 다시 물어보십시오.':'인터넷 연결을 확인한 뒤 다시 물어보십시오.');pet('sad');await done('error')
@@ -191,19 +237,25 @@ const guideChat=(()=>{
    if(r.status===429||r.status===503){await status();const search=await prepare(),hits=search.search(body.question,{}).hits;m.sources=hits.slice(0,3).map((h,i)=>sourceOf(h,i+1));m.text=(fail?.message||'지금은 AI 답변을 쓸 수 없습니다.')+'\n\n'+await found(hits);S.count('free');pet('sad');await done('found');return}
    throw Error(fail?.message||'연결')
   }
-  const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='',end=null,shown=0
-  const paint=()=>{if(performance.now()-shown>70){shown=performance.now();live(m)}}
-  for(;;){
-   const {value,done:over}=await reader.read();if(over)break;buf+=value;let at
-   while((at=buf.search(/\r?\n\r?\n/))>=0){
-    const raw=buf.slice(0,at);buf=buf.slice(at).replace(/^\r?\n\r?\n/,'')
-    const type=raw.match(/^event: ?(.*)$/m)?.[1].trim(),data=[...raw.matchAll(/^data: ?(.*)$/gm)].map(v=>v[1]).join('\n');if(!data)continue
-    const d=JSON.parse(data)
-    if(type==='meta')m.sources=(d.sources||[]).filter(s=>/^#[a-z]/.test(s.link))
-    else if(type==='delta'){if(!m.text)pet('explain');m.text+=d.text;paint()}
-    else if(type==='error')throw Error(d.message)
-    else if(type==='done')end=d
+  const reader=r.body.pipeThrough(new TextDecoderStream()).getReader();let buf='',end=null,started=false
+  const streamer=createStreamer(m,job)
+  try{
+   for(;;){
+    const {value,done:over}=await reader.read();if(over)break;buf+=value;let at
+    while((at=buf.search(/\r?\n\r?\n/))>=0){
+     const raw=buf.slice(0,at);buf=buf.slice(at).replace(/^\r?\n\r?\n/,'')
+     const type=raw.match(/^event: ?(.*)$/m)?.[1].trim(),data=[...raw.matchAll(/^data: ?(.*)$/gm)].map(v=>v[1]).join('\n');if(!data)continue
+     const d=JSON.parse(data)
+     if(type==='meta')m.sources=(d.sources||[]).filter(s=>/^#[a-z]/.test(s.link))
+     else if(type==='delta'){if(!started){started=true;pet('explain')}streamer.push(d.text)}
+     else if(type==='error')throw Error(d.message)
+     else if(type==='done')end=d
+    }
    }
+   await streamer.flush()
+  }catch(err){
+   streamer.cancel()
+   throw err
   }
   if(!end)throw Error('끊김')
   if(end.stop==='refusal'){m.text='이 질문에는 답할 수 없습니다. 다른 표현으로 묻거나 아래 자료를 확인하십시오.';pet('sad')}
@@ -297,6 +349,7 @@ const guideChat=(()=>{
  window.visualViewport?.addEventListener('resize',()=>{if(SHEET.matches&&!panel.hidden){const v=visualViewport,hide=innerHeight-v.height-v.offsetTop;panel.style.setProperty('--chat-keyboard',Math.max(0,hide)+'px');const l=q('.chatLog');if(l&&hide>80)l.scrollTop=l.scrollHeight}})
  window.addEventListener('popstate',()=>{if(!panel.hidden&&DRAWER.matches&&!history.state?.chat){if(view!=='talk'){history.pushState({...history.state,chat:true},'');show(view==='archive'?'settings':'talk')}else close({pop:false})}})
  window.addEventListener('resize',()=>place());for(const n of ['online','offline'])window.addEventListener(n,()=>{if(!panel.hidden&&view==='talk')connection()})
+ window.PXAccount?.subscribe?.(()=>{if(!panel.hidden&&view==='talk')drawTalk(false)})
  DRAWER.addEventListener('change',()=>close({back:false}))
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden&&!panel.contains(document.activeElement)&&!modal.open){e.preventDefault();close()}})
  document.addEventListener('click',e=>{const b=e.target.closest('[data-ask]');if(b)open({page:b.dataset.source||'',question:b.dataset.ask||''})})
