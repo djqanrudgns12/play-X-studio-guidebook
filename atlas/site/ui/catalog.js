@@ -148,31 +148,39 @@ const refsHTML=list=>list.map(([name,url])=>{
  return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="ref"><span>${esc(name)}</span><small>${esc(kind)} ${icon('arrow-up-right',15)}</small></a>`
 }).join('')
 const HERO_DECK=[
- {id:'station',art:'station',alt:'청록색 지붕의 역과 주황색 열차를 입체로 만든 장면',icon:'box',kind:'3D로 보는 게임 규칙',title:'열차가 멈춘 순간',desc:'열차가 역을 지나치면 왜 도착으로 기록되지 않는지 살펴봅니다.',cta:'정차와 통과 비교',credit:'Blender · Three.js'},
- {id:'vibe',art:'arrival',alt:'역 승강장에 도착한 열차와 안내 표시 장면',icon:'sparkles',kind:'AI와 함께 만드는 수업 게임',title:'바이브 코딩 첫걸음',desc:'코드 한 줄부터 시작하지 않고, 규칙과 장면을 말로 정리해 프로토타입을 만듭니다.',cta:'바이브 코딩 흐름 보기',credit:'Play-X 입문'},
- {id:'introgenre',art:'racing',alt:'레이싱 게임 트랙과 차량 이동 장면',icon:'layers',kind:'8가지 장르 규칙 비교',title:'게임 장르의 차이',desc:'플랫포머·퍼즐·레이싱·디펜스가 어떤 입력과 판정 구조로 갈리는지 비교합니다.',cta:'여덟 장면 살펴보기',credit:'Phaser · 장르 시연'},
- {id:'matter',art:'cradle',alt:'충돌하며 움직이는 뉴턴 진자 물리 시연',icon:'target',kind:'힘·중력·마찰의 계산',title:'물리 엔진과 충돌',desc:'물체가 부딪히고 튕기는 장면을 직접 조작하며 2D 물리 엔진의 원리를 익힙니다.',cta:'충돌 시연 열어보기',credit:'Matter.js 시연'},
- {id:'serverapi',art:'server',alt:'기기와 서버 사이의 데이터 흐름을 나타낸 그림',icon:'globe',kind:'로컬 저장과 서버의 경계',title:'점수 저장과 공유',desc:'내 기기에만 남길 기록과 학급 전체가 함께 볼 순위표가 어떻게 달라지는지 정리합니다.',cta:'저장 구조 비교하기',credit:'웹 · 서버 기초'}
+ {id:'station',art:'station',altArt:'arrival',alt:'청록색 지붕의 역과 주황색 열차를 입체로 만든 장면',icon:'box',kind:'3D로 보는 게임 규칙',title:'열차가 멈춘 순간',desc:'열차가 역을 지나치면 왜 도착으로 기록되지 않는지 정차와 통과 조건을 비교합니다.',cta:'정차와 통과 비교',credit:'Blender · Three.js',live:''},
+ {id:'introgenre',art:'racing',alt:'레이싱 게임 트랙과 차량 이동 장면',icon:'layers',kind:'8가지 장르 규칙 비교',title:'게임 장르의 차이',desc:'플랫포머·퍼즐·레이싱·디펜스가 어떤 입력과 판정 구조로 갈리는지 살펴봅니다.',cta:'여덟 장면 살펴보기',credit:'Canvas 2D · 레이싱',live:'racing'},
+ {id:'platformer',art:'platformer',alt:'절벽 끝에서 점프하는 플랫포머 장면',icon:'sparkles',kind:'입력 보정과 점프 감각',title:'플랫포머와 코요테 타임',desc:'절벽을 막 떠난 직후에도 점프를 허용하면 조작감이 어떻게 달라지는지 확인합니다.',cta:'점프 판정 살펴보기',credit:'Canvas 2D · 플랫포머',live:'platformer'},
+ {id:'parallax',art:'parallax',alt:'앞쪽 숲과 먼 산이 다른 속도로 흐르는 배경 레이어 장면',icon:'compass',kind:'2D 화면의 깊이감',title:'배경 레이어와 시차',desc:'앞쪽 숲은 빠르게, 먼 산은 느리게 움직여 평면 그림에 입체감을 만드는 원리입니다.',cta:'배경 시차 보기',credit:'Canvas 2D · 시차',live:'parallax'},
+ {id:'easing',art:'easing',alt:'세 가지 속도 곡선을 비교하는 움직임 장면',icon:'target',kind:'가속과 감속의 차이',title:'속도 곡선과 손맛',desc:'같은 거리를 이동해도 출발과 정지 속도를 어떻게 설계하느냐에 따라 느낌이 바뀝니다.',cta:'속도 곡선 비교',credit:'Canvas 2D · 이징',live:'easing'}
 ]
 let heroDeckIndex=0
 function heroCardHTML(card,idx,total){
  const num=String(idx+1).padStart(2,'0'),all=String(total).padStart(2,'0')
- return `<div class="cover px-deck-card" data-deck-card>
-  <div class="miniature">${image(card.art,card.alt)}</div>
-  <div class="lead">
-   <div class="kind">${icon(card.icon,18)} ${esc(card.kind)}</div>
+ const badgeLabel=card.live?'호버하여 시연 재생':'호버하여 도착 비교'
+ return `<div class="px-deck-card" data-deck-card data-live="${esc(card.live||'')}">
+  <div class="px-deck-copy">
+   <div class="px-deck-kind">${icon(card.icon,17)}<span>${esc(card.kind)}</span></div>
    <h2 id="leadtitle">${esc(card.title)}</h2>
    <p>${esc(card.desc)}</p>
-   ${link('read/'+card.id,esc(card.cta)+icon('arrow-right',17),'cta')}
-  </div>
-  <small>${esc(card.credit)}</small>
-  <div class="px-deck-bar">
-   <span class="px-deck-count" aria-live="polite" aria-atomic="true"><b>${num}</b> / ${all}</span>
-   <div class="px-deck-dots" role="tablist" aria-label="핵심 카드 선택">${HERO_DECK.map((c,i)=>`<button type="button" role="tab" class="px-deck-dot" aria-selected="${i===idx}" aria-label="${i+1}번 카드: ${esc(c.title)}" data-deck-go="${i}"></button>`).join('')}</div>
-   <div class="px-deck-nav">
-    <button type="button" class="px-deck-btn" data-deck-step="-1" aria-label="이전 카드">${icon('chevron-left',18)}</button>
-    <button type="button" class="px-deck-btn is-next" data-deck-step="1" aria-label="다음 카드"><span>다음</span>${icon('chevron-right',18)}</button>
+   <div class="px-deck-cta-row">
+    ${link('read/'+card.id,esc(card.cta)+icon('arrow-right',17),'px-btn-primary px-deck-cta')}
    </div>
+   <div class="px-deck-bar">
+    <span class="px-deck-count" aria-live="polite" aria-atomic="true"><b>${num}</b> / ${all}</span>
+    <div class="px-deck-dots" role="tablist" aria-label="핵심 카드 선택">${HERO_DECK.map((c,i)=>`<button type="button" role="tab" class="px-deck-dot" aria-selected="${i===idx}" aria-label="${i+1}번 카드: ${esc(c.title)}" data-deck-go="${i}"></button>`).join('')}</div>
+    <div class="px-deck-nav">
+     <button type="button" class="px-deck-btn" data-deck-step="-1" aria-label="이전 카드">${icon('chevron-left',18)}</button>
+     <button type="button" class="px-deck-btn is-next" data-deck-step="1" aria-label="다음 카드"><span>다음</span>${icon('chevron-right',18)}</button>
+    </div>
+   </div>
+  </div>
+  <div class="px-deck-media${card.altArt?' has-alt':''}" data-deck-media>
+   ${image(card.art,card.alt,'px-deck-still')}
+   ${card.altArt?image(card.altArt,'열차가 역 승강장에 정차한 도착 장면','px-deck-alt'):''}
+   ${card.live?'<canvas class="px-deck-canvas" width="480" height="270" aria-hidden="true"></canvas>':''}
+   <span class="px-deck-pill" data-deck-pill>${icon('play',13)}<span>${badgeLabel}</span></span>
+   <small class="px-deck-credit">${esc(card.credit)}</small>
   </div>
  </div>`
 }
@@ -195,10 +203,57 @@ function mountHeroDeck(){
  const midLabel=deck.querySelector('.px-deck-ghost.is-mid span')
  const backLabel=deck.querySelector('.px-deck-ghost.is-back span')
  const total=HERO_DECK.length
- let anim=null,touchX=null,touchY=null
+ let anim=null,touchX=null,touchY=null,raf=0,playing=false,playToken=0
+
+ const stopLive=()=>{
+  playing=false
+  playToken++
+  if(raf){cancelAnimationFrame(raf);raf=0}
+  const cardEl=stage.querySelector('[data-deck-card]')
+  if(cardEl){
+   cardEl.classList.remove('is-playing')
+   const pill=cardEl.querySelector('[data-deck-pill] span')
+   if(pill)pill.textContent=cardEl.dataset.live?'호버하여 시연 재생':'호버하여 도착 비교'
+  }
+ }
+ const startLive=async()=>{
+  if(playing||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+  const cardEl=stage.querySelector('[data-deck-card]')
+  if(!cardEl)return
+  const liveId=cardEl.dataset.live
+  playing=true
+  const token=++playToken
+  cardEl.classList.add('is-playing')
+  const pill=cardEl.querySelector('[data-deck-pill] span')
+  if(pill)pill.textContent=liveId?'시연 재생 중':'도착 장면 비교 중'
+  if(!liveId)return
+  const canvas=cardEl.querySelector('.px-deck-canvas')
+  if(!canvas)return
+  try{
+   await PX_LOAD.script('engines/drawing.js')
+   if(token!==playToken||!canvas.isConnected||!window.PX_MEDIA?.preview)return
+   const ctx=canvas.getContext('2d')
+   ctx.setTransform(0.5,0,0,0.5,0,0)
+   const draw=window.PX_MEDIA.preview(canvas,liveId)
+   let t0=performance.now(),lastPaint=0
+   const tick=now=>{
+    if(token!==playToken||!canvas.isConnected)return
+    if(now-lastPaint>=33){
+     lastPaint=now
+     draw(((now-t0)/1000)%8)
+    }
+    raf=requestAnimationFrame(tick)
+   }
+   draw(0)
+   raf=requestAnimationFrame(tick)
+  }catch{
+   if(token===playToken)stopLive()
+  }
+ }
  const go=(nextIdx,dir=1)=>{
   const target=((nextIdx%total)+total)%total
   if(target===heroDeckIndex)return
+  stopLive()
   heroDeckIndex=target
   if(anim){anim.cancel();anim=null}
   stage.innerHTML=heroCardHTML(HERO_DECK[target],target,total)
@@ -212,6 +267,7 @@ function mountHeroDeck(){
    )
    anim.onfinish=anim.oncancel=()=>{anim=null}
   }
+  if(deck.matches(':hover'))startLive()
  }
  const onClick=e=>{
   const stepBtn=e.target.closest('[data-deck-step]')
@@ -232,12 +288,17 @@ function mountHeroDeck(){
  }
  deck.addEventListener('click',onClick)
  deck.addEventListener('keydown',onKey)
+ deck.addEventListener('pointerenter',startLive)
+ deck.addEventListener('pointerleave',stopLive)
  deck.addEventListener('touchstart',onTouchStart,{passive:true})
  deck.addEventListener('touchend',onTouchEnd,{passive:true})
  return ()=>{
+  stopLive()
   if(anim)anim.cancel()
   deck.removeEventListener('click',onClick)
   deck.removeEventListener('keydown',onKey)
+  deck.removeEventListener('pointerenter',startLive)
+  deck.removeEventListener('pointerleave',stopLive)
   deck.removeEventListener('touchstart',onTouchStart)
   deck.removeEventListener('touchend',onTouchEnd)
  }

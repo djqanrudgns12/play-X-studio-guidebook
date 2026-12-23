@@ -38,3 +38,11 @@ window.PX_MEDIA.drawing=(host,id)=>{
  const ctx=canvas.getContext('2d')
  return timeline(host,n=>window.PX_GENRE_DRAW(ctx,id,n/60))
 }
+window.PX_MEDIA.preview=(canvas,id)=>{
+ if(id==='easing'||id==='parallax'){
+  const draw=motion(canvas,id)
+  return t=>draw(Math.floor(t*60))
+ }
+ const ctx=canvas.getContext('2d')
+ return t=>window.PX_GENRE_DRAW(ctx,id,t)
+}
