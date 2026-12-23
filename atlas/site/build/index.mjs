@@ -23,7 +23,7 @@ const include=(p,def)=>preview&&!fs.existsSync(p)?def:read(p)
 const moduleTag=o=>o.extras?.clinic?(o.extras.clinic.mode==='myth'?'오해와 실제':'클리닉'):o.extras?.panel?.rail||''
 const data=assemble(),icons={},art={},widths={},chapters=[],entries={},refs={}
 const target='es2020',compiler={charset:'utf8',target,minify:true,legalComments:'inline'}
-const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/hybrid','v2/plates','v2/follow','v2/footer','v2/shell','app','v2/reading-state','v2/chat-store','v2/chat-search','v2/chat','v2/pet'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
+const ui=['load','catalog','visuals','media','viewer','exhibits','reading','v2/choice','v2/preview','v2/delivery','v2/lesson','v2/hybrid','v2/plates','v2/follow','v2/footer','v2/account','v2/shell','app','v2/reading-state','v2/chat-store','v2/chat-search','v2/chat','v2/pet'].map(k=>read('site/ui/'+k+'.js')).join('\n;\n')
 const extra=json('site/content/fieldnotes.json'),terms=JSON.parse(include('site/content/v2/terms.json',read('site/content/lexicon.json')))
 const practice=JSON.parse(include('site/content/v2/practice.json','{}'))
 const termGroups=JSON.parse(include('site/content/v2/lexicon-groups.json','[]'))

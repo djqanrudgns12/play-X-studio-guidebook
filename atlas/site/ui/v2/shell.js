@@ -144,6 +144,11 @@ function breadcrumbHTML(key,c,o,sub){
   parts.push(['lexicon','용어 백과'])
   if(errItem)parts.push(['errors','오류 메시지'],['',errItem.message])
   else parts.push(['','오류 메시지'])
+ }else if(key==='mypage'){
+  const slug=location.hash.split('/')[1]||''
+  const sec=typeof pxAccount==='object'?pxAccount.sectionOf(slug):null
+  if(slug&&sec&&sec[0]!=='profile')parts.push(['mypage','마이페이지'],['',sec[1]])
+  else parts.push(['','마이페이지'])
  }else if(key!=='home'){
   parts.push(['',shell[key]||'찾을 수 없는 페이지'])
  }
