@@ -1,5 +1,5 @@
 'use strict'
-const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목표별 읽기 순서',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',errors:'오류 메시지 사전',recommend:'상황별 추천',mypage:'마이페이지'}
+const shell={scenes:'시연 모아 보기',home:'가이드 홈',contents:'전체 목차',paths:'목표별 읽기 순서',saved:'보관함',compare:'도구 비교',sources:'자료와 출처',lexicon:'용어 백과',errors:'오류 메시지 사전',recommend:'상황별 추천',mypage:'마이페이지',community:'커뮤니티'}
 const narrow=matchMedia('(max-width: 1023px)')
 let pathNow='',clean,previousFocus,toastTimer,lastQuery='',entryKey='',navPos=0,sequence=0
 const navClosed=new Set((()=>{const v=readStore('navClosed',[]);return Array.isArray(v)?v:[]})())
@@ -15,7 +15,7 @@ function side(key,c,o,sub){
  nav.innerHTML=`<div class="brand"><a href="#/" data-home>${mark}<span><b>Play-X Studio</b><small>School-X</small></span></a><button class="px-nav-close" aria-label="목차 닫기" aria-controls="nav" aria-expanded="true" data-action="menu">${icon('panel-left',20)}${icon('x',20)}</button></div><nav aria-label="분야 탐색" class="navlinks"><div class="primary">${entry('home','house','가이드 홈',key==='home')}</div>${groups.slice(0,-1).map(([name,a,b,gid])=>navSection(gid,name,(extra[gid]?.before||'')+cats.slice(a,b).map(d=>{
   const active=c?.id===d.id
   return `<a href="#topic/${d.id}" ${active?'aria-current="page"':''}>${groupIcon(d)}<span>${d.name}</span></a>${active?`<div class="subnav${d.steps?' is-steps':''}">${allSubs(d.id).map((t,i)=>link(route(d,i),(d.steps?`<i>${i+1}</i>`:'')+`<span>${t}</span>`,t===o?.sub||sub===i+1?'current':'')).join('')}</div>`:''}`
- }).join('')+(extra[gid]?.after||''))).join('')}${navSection('shelf','자료실',entry('lexicon','library-big','용어 백과',key==='lexicon'||key==='errors')+entry('scenes','circle-play','시연 모아 보기',key==='scenes')+entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>'))}</nav><div class="px-side-foot"><a href="#contents" class="px-side-creators px-side-contents">${icon('list-tree',18)}<span>전체 목차</span></a><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-pet-call${chatStore.settings.petHidden?'':' hidden'}>${icon('cat',18)}<span>바이브냥 부르기</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
+ }).join('')+(extra[gid]?.after||''))).join('')}${navSection('shelf','자료실',entry('lexicon','library-big','용어 백과',key==='lexicon'||key==='errors')+entry('scenes','circle-play','시연 모아 보기',key==='scenes')+entry('saved','bookmark','보관함',key==='saved','<em id="count">'+saved.size+'</em>'))}</nav><div class="px-side-foot"><a href="#community" class="px-side-creators"${key==='community'?' aria-current="page"':''}>${icon('message-square',18)}<span>커뮤니티</span></a><a href="#contents" class="px-side-creators px-side-contents">${icon('list-tree',18)}<span>전체 목차</span></a><button type="button" class="px-side-creators px-side-level" data-level-reset>${icon('sliders-horizontal',18)}<span>수준: 전문가</span></button><button type="button" class="px-side-creators" data-pet-call${chatStore.settings.petHidden?'':' hidden'}>${icon('cat',18)}<span>바이브냥 부르기</span></button><button type="button" class="px-side-creators" data-open-follow>${icon('users',18)}<span>만든 사람</span></button></div>`
  const sc=nav.querySelector('nav');sc.scrollTop=navPos
  const current=sc.querySelector('a[aria-current]')
  if(current){const rect=current.getBoundingClientRect();if(rect.bottom>sc.getBoundingClientRect().bottom||rect.top<sc.getBoundingClientRect().top)sc.scrollTop+=rect.top-sc.getBoundingClientRect().top-85}
@@ -152,6 +152,7 @@ async function render(){
   if(key==='sources')await Promise.all([PX_LOAD.script('scripts/refs.js'),termsReady().catch(()=>null),lexiconReady().catch(()=>null)])
   if(key==='errors'&&!missing&&!window.PX_ERRORS)await PX_LOAD.script('scripts/errors.js')
   if(key==='mypage'&&!missing&&!window.PX_MYPAGE)await PX_LOAD.script('scripts/mypage.js')
+  if(key==='community'&&!missing&&!window.PX_COMMUNITY)await PX_LOAD.script('scripts/community.js')
  }catch(err){fault=true}
  if(cycle!==revision)return
  main.removeAttribute('aria-busy')
@@ -172,7 +173,7 @@ async function render(){
   return
  }
  const crumb=missing?breadcrumbHTML('lost'):breadcrumbHTML(key,c,o,subgroup(c,y))
- const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},errors:()=>errorsPage(errSlug),recommend:()=>decisionPage(x),paths:()=>pageIntro('목표별 읽기 순서','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z),mypage:()=>pxAccount.mypageHTML(x||'profile')}
+ const views={home,scenes:showcase,contents,lexicon:()=>{try{return lexicon(decodeURIComponent(x||''))}catch{return lexicon()}},errors:()=>errorsPage(errSlug),recommend:()=>decisionPage(x),paths:()=>pageIntro('목표별 읽기 순서','만들고 싶은 장면에서 출발해 필요한 개념을 순서대로 읽습니다.')+pathways(),saved:savedPage,sources:references,compare:()=>compare(Number(x)||0,y,z),mypage:()=>pxAccount.mypageHTML(x||'profile'),community:()=>window.PX_COMMUNITY?window.PX_COMMUNITY.html(x,y):pageIntro('커뮤니티','커뮤니티를 불러오는 중입니다.')}
  main.innerHTML=crumb+(fault||missing?loadError(missing):o?article(o):c?category(c,subgroup(c,y)):views[key]())
  PX_FOOTER?.sync(key)
  main.className=fault||missing?'lost':o?'reading':key
@@ -199,7 +200,8 @@ async function render(){
  clean=$('.principle')?window.PX_CONCEPTS.mount($('.principle')):$('.nativeStage')?mountNative($('.nativeStage')):$('.exhibit')?mountGallery():$('.train')?mountTrain():mountMedia($('.demo'))
 const dropDeck=typeof mountHeroDeck==='function'?mountHeroDeck():()=>{}
  const dropAccount=key==='mypage'&&typeof pxAccount==='object'?pxAccount.mountMypage():()=>{}
- if(o){const drop=clean,dropRail=mountRails(),unwatch=mountReader(o);clean=()=>{drop?.();dropDeck();dropAccount();dropRail();unwatch()}}else{const drop=clean,dropRail=mountRails();clean=()=>{drop?.();dropDeck();dropAccount();dropRail()}}
+ const dropCommunity=key==='community'&&window.PX_COMMUNITY?.mount?window.PX_COMMUNITY.mount(x,y):()=>{}
+ if(o){const drop=clean,dropRail=mountRails(),unwatch=mountReader(o);clean=()=>{drop?.();dropDeck();dropAccount();dropCommunity();dropRail();unwatch()}}else{const drop=clean,dropRail=mountRails();clean=()=>{drop?.();dropDeck();dropAccount();dropCommunity();dropRail()}}
 
  if(pathNow)main.focus({preventScroll:true})
  animatePanelEnter(main,!prevPath||prevPath===path)

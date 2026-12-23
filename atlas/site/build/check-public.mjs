@@ -75,9 +75,10 @@ for (const ch of DATA.items) {
 
 const expected = new Set(['index.html', '404.html', 'privacy.html', 'terms.html', 'robots.txt', '_headers', 'styles/guide.css',
   'favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'og-image.png', 'site.webmanifest',
-  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/errors.js', 'scripts/mypage.js',
+  'scripts/catalog.js', 'scripts/reader.js', 'scripts/refs.js', 'scripts/optics.js', 'scripts/concepts.js', 'scripts/errors.js', 'scripts/mypage.js', 'scripts/community.js',
   'scripts/chat-index.js', 'models/station.glb', 'models/coast.glb', 'models/cat.glb'])
 assert(gzipSync(readFileSync(join(root, 'scripts/mypage.js')), { level: 9 }).length <= 15 * 1024, 'scripts/mypage.js gzip 상한(15KB) 초과')
+assert(gzipSync(readFileSync(join(root, 'scripts/community.js')), { level: 9 }).length <= 20 * 1024, 'scripts/community.js gzip 상한(20KB) 초과')
 assert(read('privacy.html').includes('Google API Services User Data Policy'), 'privacy.html 필수 조항 누락')
 assert(read('terms.html').includes('서비스 이용약관'), 'terms.html 내용 누락')
 for (const engine of ['arcade','babylon','billboard','drawing','excalibur','konva','matter','pet','phaser','pixi','planck','rapier','space'])

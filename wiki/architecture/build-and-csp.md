@@ -24,9 +24,8 @@ code_refs:
 - CSS는 `@layer reset, tokens, base, shell, components, views, demos;` 7계층으로 묶어 `styles/guide.css` 하나로 냅니다(`index.mjs`).
 
 ## 2. 보안 헤더 (CSP)
-- `default-src 'self'` · `script-src 'self' 'wasm-unsafe-eval'` · `style-src 'self' 'unsafe-inline'` · `font-src 'self'` · `connect-src 'self'` · `frame-ancestors 'none'` · `form-action 'none'`
-- 외부 LLM API 호출과 SNS 임베드 스크립트는 차단돼 있습니다. 전역 확장(ADR-0007)은 CSP를 바꾸지 않습니다.
-- 프롬프트 빌더 3단계에서 Cloudflare Turnstile을 들일 때는 `script-src`/`frame-src` 변경이 필요하며 별도 승인 대상입니다.
+- `default-src 'self'` · `script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com` · `style-src 'self' 'unsafe-inline'` · `font-src 'self'` · `connect-src 'self'` · `frame-src https://challenges.cloudflare.com` · `frame-ancestors 'none'` · `form-action 'none'`
+- 외부 LLM API 호출과 SNS 임베드 스크립트는 차단돼 있으며, 회원가입·글쓰기·댓글 스팸 방지용 Cloudflare Turnstile만 `script-src`/`frame-src`에 최소 허용합니다.
 - 로컬 HTTP 서버는 `_headers`를 적용하지 않으므로, CSP 응답 헤더는 `wrangler pages dev pages-v2`로 확인합니다.
 
 ## 3. 서체 빌드·캐시 (현행)
@@ -67,7 +66,7 @@ code_refs:
 | 글꼴(`fonts/ui.woff2`) | `300 KB` | `360,000 B` |
 
 ## 8. 지연 로드 스크립트
-- 현행: `scripts/optics.js` · `scripts/concepts.js` · `scripts/terms.js` · `scripts/lexicon-<번호>.js` · `scripts/refs.js` · `scripts/errors.js` · `scripts/reader.js`.
+- 현행: `scripts/optics.js` · `scripts/concepts.js` · `scripts/terms.js` · `scripts/lexicon-<번호>.js` · `scripts/refs.js` · `scripts/errors.js` · `scripts/mypage.js` · `scripts/community.js` · `scripts/reader.js`.
 - 오류 메시지 사전 `scripts/errors.js`(데이터 `atlas/site/content/v2/errors.json` 70건)는 `#errors` 또는 `#errors/<slug>`를 처음 열 때만 불러옵니다.
 
 ### 8.1 용어 백과 전달 방식 (현행)

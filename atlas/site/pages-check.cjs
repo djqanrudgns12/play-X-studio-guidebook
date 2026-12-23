@@ -94,10 +94,43 @@ const calm = p => p.addInitScript(()=>{try{const k='px-guide-chat',v=JSON.parse(
 const mockAuth = async (p, initialUser = null) => {
   let user = initialUser ? { ...initialUser } : null
   let state = null
+  const boards = [
+    { id: 'notice', name: '공지사항', description: '운영 안내', readMinRank: 0, writeMinRank: 50, postCount: 0, canWrite: false },
+    { id: 'free', name: '자유·질문', description: '질문과 이야기', readMinRank: 0, writeMinRank: 10, postCount: 0, canWrite: true },
+    { id: 'showcase', name: '작품 공유', description: '만든 게임 공유', readMinRank: 0, writeMinRank: 10, postCount: 0, canWrite: true },
+    { id: 'tips', name: '수업 활용 팁', description: '교실 활용 노하우', readMinRank: 0, writeMinRank: 10, postCount: 0, canWrite: true }
+  ]
+  const postsStore = []
+  const commentsStore = []
+  const attachmentsStore = new Map()
+  const PNG_TINY = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x08, 0x06, 0x00, 0x00, 0x00, 0x1f, 0x15, 0xc4, 0x89, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x44, 0x41, 0x54, 0x78, 0x9c, 0x63, 0x60, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01, 0xe2, 0x21, 0xbc, 0x33, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82])
+
   await p.route('**/api/auth/**', async route => {
     const req = route.request(), u = new URL(req.url())
     if (u.pathname === '/api/auth/me' && req.method() === 'GET') {
-      return route.fulfill({ json: { enabled: true, user, state } })
+      return route.fulfill({ json: { enabled: true, providers: { google: true, email: true }, turnstile: { enabled: false, siteKey: '' }, user, state } })
+    }
+    if (u.pathname === '/api/auth/register' && req.method() === 'POST') {
+      const body = req.postDataJSON() || {}
+      user = {
+        id: 'u-e2e-1', email: body.email, name: body.name || '테스트교사', nickname: body.nickname || body.name || '테스트교사',
+        role: '수업 게임 제작자', roleId: 'member', roleName: '일반 회원', roleRank: 10,
+        permissions: ['post:read', 'post:create', 'post:edit_own', 'post:delete_own', 'comment:create', 'comment:edit_own', 'comment:delete_own', 'community:react', 'community:report'],
+        status: 'active', schoolLevel: body.schoolLevel || null, bio: '', authProvider: 'email',
+        avatar: '', avatarPreset: 'user', hasGoogleAvatar: false, createdAt: Date.now(), updatedAt: Date.now(), lastLoginAt: Date.now()
+      }
+      return route.fulfill({ status: 201, json: { user } })
+    }
+    if (u.pathname === '/api/auth/login' && req.method() === 'POST') {
+      const body = req.postDataJSON() || {}
+      user = user || {
+        id: 'u-e2e-1', email: body.email, name: '테스트교사', nickname: '테스트교사',
+        role: '수업 게임 제작자', roleId: 'member', roleName: '일반 회원', roleRank: 10,
+        permissions: ['post:read', 'post:create', 'comment:create', 'community:react'],
+        status: 'active', schoolLevel: null, bio: '', authProvider: 'email',
+        avatar: '', avatarPreset: 'user', hasGoogleAvatar: false, createdAt: Date.now(), updatedAt: Date.now(), lastLoginAt: Date.now()
+      }
+      return route.fulfill({ json: { user } })
     }
     if (u.pathname === '/api/auth/profile' && req.method() === 'PATCH') {
       if (!user) return route.fulfill({ status: 401, json: { error: { code: 'unauthorized', message: '로그인이 필요합니다.' } } })
@@ -118,6 +151,88 @@ const mockAuth = async (p, initialUser = null) => {
     if (u.pathname === '/api/auth/account' && req.method() === 'DELETE') {
       user = null; state = null
       return route.fulfill({ json: { ok: true } })
+    }
+    return route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'not found' } } })
+  })
+
+  await p.route('**/api/media/**', async route => {
+    const req = route.request(), u = new URL(req.url())
+    if (u.pathname === '/api/media/upload' && req.method() === 'POST') {
+      if (!user) return route.fulfill({ status: 401, json: { error: { code: 'unauthorized', message: '로그인이 필요합니다.' } } })
+      const id = 'att-' + (attachmentsStore.size + 1)
+      const att = { id, url: '/api/media/' + id, originalName: 'demo.png', mimeType: 'image/png', sizeBytes: PNG_TINY.length, kind: 'image', status: 'pending', createdAt: Date.now() }
+      attachmentsStore.set(id, att)
+      return route.fulfill({ status: 201, json: { attachment: att } })
+    }
+    const id = u.pathname.split('/').pop()
+    if (req.method() === 'GET' && attachmentsStore.has(id)) {
+      return route.fulfill({ status: 200, contentType: 'image/png', body: PNG_TINY })
+    }
+    if (req.method() === 'DELETE' && attachmentsStore.has(id)) {
+      attachmentsStore.delete(id)
+      return route.fulfill({ json: { ok: true } })
+    }
+    return route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'not found' } } })
+  })
+
+  await p.route('**/api/posts**', async route => {
+    const req = route.request(), u = new URL(req.url())
+    const segs = u.pathname.replace(/^\/api\/posts\/?/, '').split('/').filter(Boolean)
+    if (segs.length === 1 && segs[0] === 'boards' && req.method() === 'GET') {
+      const rank = user?.roleRank || 0
+      return route.fulfill({ json: { boards: boards.map(b => ({ ...b, postCount: postsStore.filter(x => x.boardId === b.id).length, canWrite: Boolean(user && rank >= b.writeMinRank) })) } })
+    }
+    if (segs.length === 0 && req.method() === 'GET') {
+      const board = u.searchParams.get('board') || ''
+      const items = board ? postsStore.filter(x => x.boardId === board) : postsStore
+      return route.fulfill({ json: { items, page: 1, limit: 15, total: items.length, hasMore: false } })
+    }
+    if (segs.length === 0 && req.method() === 'POST') {
+      if (!user) return route.fulfill({ status: 401, json: { error: { code: 'unauthorized', message: '로그인이 필요합니다.' } } })
+      const body = req.postDataJSON() || {}
+      const b = boards.find(x => x.id === body.boardId) || boards[1]
+      const atts = (body.attachmentIds || []).map(id => attachmentsStore.get(id)).filter(Boolean)
+      const post = {
+        id: 'post-' + (postsStore.length + 1), boardId: b.id, boardName: b.name, title: body.title, content: body.content,
+        tags: body.tags || [], status: 'published', isPinned: false, isLocked: false, viewCount: 0, likeCount: 0, commentCount: 0,
+        attachmentCount: atts.length, attachments: atts,
+        author: { id: user.id, nickname: user.nickname, name: user.name, roleId: user.roleId, avatar: '', avatarPreset: 'user' },
+        viewer: { liked: false, bookmarked: false, canEdit: true, canDelete: true, canModerate: false, canPin: false },
+        createdAt: Date.now(), updatedAt: Date.now()
+      }
+      postsStore.unshift(post)
+      return route.fulfill({ status: 201, json: { post } })
+    }
+    if (segs.length === 1 && req.method() === 'GET') {
+      const post = postsStore.find(x => x.id === segs[0])
+      if (!post) return route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'not found' } } })
+      post.viewCount += 1
+      return route.fulfill({ json: { post } })
+    }
+    if (segs.length === 2 && segs[1] === 'react' && req.method() === 'POST') {
+      const post = postsStore.find(x => x.id === segs[0])
+      const body = req.postDataJSON() || {}
+      const active = body.kind === 'like' ? !post.viewer.liked : !post.viewer.bookmarked
+      if (body.kind === 'like') { post.viewer.liked = active; post.likeCount += active ? 1 : -1 }
+      else post.viewer.bookmarked = active
+      return route.fulfill({ json: { kind: body.kind, active, likeCount: post.likeCount } })
+    }
+    if (segs.length === 2 && segs[1] === 'comments' && req.method() === 'GET') {
+      const items = commentsStore.filter(c => c.postId === segs[0])
+      return route.fulfill({ json: { items, page: 1, limit: 100, total: items.length, hasMore: false } })
+    }
+    if (segs.length === 2 && segs[1] === 'comments' && req.method() === 'POST') {
+      const post = postsStore.find(x => x.id === segs[0])
+      const body = req.postDataJSON() || {}
+      const comment = {
+        id: 'c-' + (commentsStore.length + 1), postId: segs[0], parentId: body.parentId || null,
+        content: body.content, status: 'published', likeCount: 0,
+        author: { id: user.id, nickname: user.nickname, name: user.name, roleId: user.roleId, avatar: '', avatarPreset: 'user' },
+        createdAt: Date.now(), updatedAt: Date.now()
+      }
+      commentsStore.push(comment)
+      if (post) post.commentCount += 1
+      return route.fulfill({ status: 201, json: { comment } })
     }
     return route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'not found' } } })
   })
@@ -156,7 +271,7 @@ const run = async (type,width,height,part) => {
       return route.fulfill({json:{outside:false,picked:0,order,evidence:order}})
     })
     await mockAuth(p)
-    p.on('request',r=>{ if(r.method()!=='GET'&&!/\/api\/(ask|find|auth\/(profile|sync|logout|account))$/.test(r.url()))posts.push(r.method()+' '+r.url()) })
+    p.on('request',r=>{ if(r.method()!=='GET'&&!/\/api\/(ask|find|posts(?:\/.*)?|media(?:\/.*)?|auth\/(register|login|profile|sync|logout|account))$/.test(r.url()))posts.push(r.method()+' '+r.url()) })
     const ready = async key=>{
       await p.waitForFunction(k=>window.PX_RELEASE===true&&pathNow===k&&!document.querySelector('main.lost'),key)
       await p.evaluate(()=>document.fonts.ready)
@@ -439,19 +554,45 @@ const runFreshGate = async () => {
     await p3.waitForSelector('#results a[href="#errors/module-not-found"]')
     await p3.click('#results a[href="#errors/module-not-found"]')
     await p3.waitForFunction(()=>pathNow==='errors/module-not-found')
-    // Google OAuth 마이페이지 지연 로드 및 법무 페이지 접근 검증
+    // Google OAuth + 이메일 회원가입/로그인 마이페이지 및 커뮤니티(글쓰기·R2 첨부·좋아요·댓글) E2E 검증
     await p3.click('[data-user-toggle]')
     await p3.waitForSelector('#userMenuPopover:not([hidden]) [data-account-google]')
     await p3.click('#userMenuPopover a[href="#mypage"]')
     await p3.waitForFunction(()=>pathNow==='mypage'&&Boolean(window.PX_MYPAGE))
     assert(await p3.locator('main [data-account-google]').isVisible(),'마이페이지 Google 로그인 버튼 누락')
+    await p3.click('[data-mp-auth-tab="register"]')
+    await p3.waitForSelector('[data-mp-auth-form="register"]')
+    await p3.fill('[data-mp-auth-form="register"] input[name="email"]','e2e@school.kr')
+    await p3.fill('[data-mp-auth-form="register"] input[name="password"]','PlayX2026!pass')
+    await p3.fill('[data-mp-auth-form="register"] input[name="name"]','이교사')
+    await p3.click('[data-mp-auth-form="register"] button[type="submit"]')
+    await p3.waitForSelector('.px-mp-role-pill')
+    assert.match(await p3.locator('.px-mp-role-pill').innerText(),/일반 회원/)
+    await p3.goto(base+'#community')
+    await p3.waitForFunction(()=>pathNow==='community'&&Boolean(window.PX_COMMUNITY))
+    await p3.waitForSelector('.px-cm-tab')
+    await p3.click('.px-cm-toolbar a[href^="#community/write"]')
+    await p3.waitForSelector('[data-cm-editor="new"]')
+    await p3.setInputFiles('[data-cm-file-input]',{name:'demo.png',mimeType:'image/png',buffer:Buffer.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a])})
+    await p3.waitForSelector('.px-cm-attach-chip')
+    await p3.fill('[data-cm-editor="new"] input[name="title"]','커뮤니티 첫 글 테스트')
+    await p3.fill('[data-cm-editor="new"] textarea[name="content"]','사진 첨부와 댓글 연동 확인입니다.')
+    await p3.click('[data-cm-editor="new"] button[type="submit"]')
+    await p3.waitForSelector('.px-cm-detail-title')
+    assert.equal(await p3.locator('.px-cm-gallery-item img').count(),1,'R2 첨부 이미지 미표시')
+    await p3.click('[data-cm-react="like"]')
+    await p3.waitForFunction(()=>document.querySelector('[data-cm-react="like"]')?.innerText.includes('1'))
+    await p3.fill('[data-cm-comment-form] textarea','첫 댓글 테스트입니다.')
+    await p3.click('[data-cm-comment-form] button[type="submit"]')
+    await p3.waitForSelector('.px-cm-comment-body')
+    assert(await p3.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'커뮤니티 상세 가로 넘침')
     assert.equal(await p3.locator('footer a[href="privacy.html"]').count(),1,'푸터 개인정보처리방침 링크 누락')
     assert.equal(await p3.locator('footer a[href="terms.html"]').count(),1,'푸터 이용약관 링크 누락')
     const privRes = await p3.request.get(base+'privacy.html')
     const termsRes = await p3.request.get(base+'terms.html')
     assert.equal(privRes.status(),200,'privacy.html HTTP 200 실패')
     assert.equal(termsRes.status(),200,'terms.html HTTP 200 실패')
-    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length,hybridVerified:true,loaderRetry:scopeHits,errorsVerified:errTotal,authUiVerified:true}))
+    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length,hybridVerified:true,loaderRetry:scopeHits,errorsVerified:errTotal,authUiVerified:true,communityVerified:true}))
   } finally {await browser.close()}
 }
 // ADR-0007 브레이크포인트 ±1px 경계 검증 & WCAG 1.4.4 200% 텍스트 확대 검증
