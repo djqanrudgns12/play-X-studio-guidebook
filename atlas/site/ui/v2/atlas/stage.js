@@ -111,9 +111,12 @@ UI.stage=(host,id,{tags=true,opts=null,line=null,text='',signal,compact=false,st
   }
  }
  const hideTags=()=>{if(showTags&&root.classList.contains('has-tags')&&layer.querySelector('.ua-ring')){showTags=false;drawTags();drawFoot()}}
+ const timers=new Set(),halt=()=>{timers.forEach(clearTimeout);timers.clear();round?.abort()}
+ // 창이 열리면 초점도 창 안으로 옮깁니다. 창이 아닌 실물은 누르던 버튼에 둡니다.
+ const enter=()=>{const el=box.querySelector('[role$=dialog],.ua-panel[role=group]')?.querySelector('button,input,[tabindex="0"]');el?.focus({preventScroll:true});return !!el}
  const api={get s(){return s},box,root,uid,get signal(){return round.signal},get reduced(){return calm()},say,
   el:q=>box.querySelector(q),all:q=>[...box.querySelectorAll(q)],
-  after(ms,fn){const t=setTimeout(fn,ms);round.signal.addEventListener('abort',()=>clearTimeout(t),{once:true});return t},
+  after(ms,fn){const t=setTimeout(()=>{timers.delete(t);fn()},ms);timers.add(t);return t},
   set(patch,msg){s={...s,...patch};draw(true);if(msg)say(msg)},
   // 설명 줄이 늘거나 줄면 실물 자리가 움직이므로 이름표도 다시 놓습니다.
   cap(text){const was=cap.offsetHeight;cap.textContent=text;cap.hidden=!text;if(cap.offsetHeight!==was)drawTags()}}
@@ -121,7 +124,7 @@ UI.stage=(host,id,{tags=true,opts=null,line=null,text='',signal,compact=false,st
  function draw(live=false){
   const act=document.activeElement,inside=box.contains(act)
   const key=inside?[act.dataset.on||'',act.dataset.i||'',clickable().filter(n=>n.dataset.on===act.dataset.on).indexOf(act)]:null
-  round?.abort();round=new AbortController();signal?.addEventListener('abort',()=>round.abort(),{once:true,signal:round.signal})
+  halt();round=new AbortController();signal?.addEventListener('abort',()=>round.abort(),{once:true,signal:round.signal})
   box.innerHTML=def.html(s,uid,{reduced:calm()})
   api.cap(def.note?def.note(s):'')
   def.mount?.(box,api)
@@ -158,7 +161,7 @@ UI.stage=(host,id,{tags=true,opts=null,line=null,text='',signal,compact=false,st
    if(!box.contains(document.activeElement))b.focus?.({preventScroll:true})
    api.set({open:false},'닫았습니다.');foot.querySelector('[data-again]')?.focus({preventScroll:true})
   }
-  else if(name==='open'&&hasOpen)api.set({open:true},'열었습니다.')
+  else if(name==='open'&&hasOpen){api.set({open:true},'열었습니다.');enter()}
   else if(name==='pick'){
    const radio=b.getAttribute('role')==='radio'
    if(radio)b.parentElement.querySelectorAll('[role=radio]').forEach(x=>x.setAttribute('aria-checked',x===b))
@@ -172,13 +175,13 @@ UI.stage=(host,id,{tags=true,opts=null,line=null,text='',signal,compact=false,st
   e.preventDefault();e.stopPropagation();api.set({open:false},'닫았습니다.');foot.querySelector('[data-again]')?.focus({preventScroll:true})
  },{signal})
  foot.addEventListener('click',e=>{
-  if(e.target.closest('[data-again]')){if(hasOpen)s={...s,open:true};draw(true);say(hasOpen?'열었습니다.':'다시 보여 줍니다.');foot.querySelector('[data-again]')?.focus({preventScroll:true})}
+  if(e.target.closest('[data-again]')){if(hasOpen)s={...s,open:true};draw(true);say(hasOpen?'열었습니다.':'다시 보여 줍니다.');if(!hasOpen||!enter())foot.querySelector('[data-again]')?.focus({preventScroll:true})}
   if(e.target.closest('[data-tags]')){showTags=!showTags;drawTags();drawFoot();foot.querySelector('[data-tags]')?.focus({preventScroll:true})}
  },{signal})
  // 폭이 바뀌거나 글꼴이 늦게 오면 이름표 자리만 다시 잡습니다.
  const watch=new ResizeObserver(()=>drawTags());watch.observe(root)
  document.fonts?.ready.then(()=>{if(!signal?.aborted&&root.isConnected)drawTags()})
- signal?.addEventListener('abort',()=>{watch.disconnect();round?.abort()},{once:true})
+ signal?.addEventListener('abort',()=>{watch.disconnect();halt()},{once:true})
  draw(false)
  return {replay(){if(hasOpen)s={...s,open:true};draw(true)},set:api.set,get s(){return s},text:()=>def.line?plain(def.line(s)):text}
 }

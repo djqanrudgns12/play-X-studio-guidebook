@@ -12,26 +12,34 @@ UI.ready=()=>{
 }
 
 /* ── 찾기 ──
-   띄어쓰기와 어미가 달라도 찾도록 글자 두 개씩 겹치는 정도를 봅니다. 여러 용어에 나오는 흔한 조각은 낮게 칩니다. */
+   띄어쓰기와 어미가 달라도 찾도록 자모 세 개씩 겹치는 정도를 봅니다("붙네"와 "붙는"). 여러 용어에 나오는 흔한 조각은 낮게 칩니다. */
 const norm=s=>String(s).toLowerCase().replace(/[^0-9a-z가-힣]+/g,'')
 const stem=w=>w.replace(/(입니까|합니까|할까요|습니다|에서|으로|하는|되는|오는|나는|지는|이랑|하고|까지|부터|은|는|이|가|을|를|와|과|랑|도|에|로|의)$/,'')
-const grams=s=>{const n=norm(s).replace(/밑(?!줄)/g,'아래'),o=new Set();for(let i=0;i<n.length-1;i++)o.add(n.slice(i,i+2));return o}
+// 같은 뜻으로 섞어 쓰는 말과 붙여 넣은 기호를 한 가지로 맞춥니다.
+const SAME=[[/글씨/g,'글자'],[/단추/g,'버튼'],[/꼭대기|천장/g,'맨위'],[/밑(?!줄)/g,'아래'],[/핸드폰|휴대폰|스마트폰|모바일/g,'폰'],[/클릭하|터치하/g,'누르'],[/클릭/g,'누르'],[/사각형/g,'네모'],[/진짜/g,'정말'],[/까만|까맣|검은/g,'어두운'],[/삭제/g,'지우'],[/대면/g,'올리면'],[/동그라미/g,'동그란']]
+const SIGN=[[/[\u2261\u2630]/g,'줄 세 개'],[/[\u22ee\u22ef\u2026]|\.{3}|·{3}/g,'점 세 개'],[/\+/g,'더하기'],[/[\u00d7\u2715]/g,'엑스'],[/>/g,'꺾쇠']]
+const swap=(s,table)=>table.reduce((a,[from,to])=>a.replace(from,to),s),same=s=>swap(norm(s),SAME)
+const grams=s=>{const n=same(s).normalize('NFD'),o=new Set();for(let i=0;i<n.length-2;i++)o.add(n.slice(i,i+3));return o}
 // 어느 물음에나 붙는 말은 닮은 정도를 흐리므로 셈에서 뺍니다. 남는 말이 없으면 적은 그대로 봅니다.
 const FILL=/^(때|것|것은|거|게|이거|그거|뭐|뭐예요|뭐라고|이름|부르는|좀|안|더|잘|할|있는|있을|있음|있게|하는|하기|하게|하면|되는|나오는|나옴|보이는|해요|해|주세요|싶음|싶어요|어떻게)$/
 const plain=text=>{const all=String(text).split(/[\s,?!.]+/).filter(Boolean),kept=all.filter(w=>!FILL.test(w));return (kept.length?kept:all).join(' ')}
 let gramCache=null
 function gramTable(){
  if(gramCache)return gramCache
- const df=new Map(),rows=X().terms.map(t=>({t,ko:norm(t.ko),en:norm(t.en),aka:t.aka.map(norm),seek:t.seek.map(norm),a:grams([t.ko,...t.aka].join(' ')),s:t.seek.map(grams),b:grams(t.one)}))
+ const df=new Map(),rows=X().terms.map(t=>({t,ko:norm(t.ko),en:norm(t.en),aka:t.aka.map(norm),seek:t.seek.map(same),a:grams([t.ko,...t.aka].join(' ')),s:t.seek.map(grams),b:grams(t.one)}))
  for(const r of rows){r.all=new Set([...r.a,...r.s.flatMap(x=>[...x])]);for(const g of new Set([...r.all,...r.b]))df.set(g,(df.get(g)||0)+1)}
  return gramCache={rows,idf:g=>Math.log((rows.length+1)/((df.get(g)||rows.length)+.5))}
 }
 UI.search=text=>{
- const all=norm(text),said=plain(text),words=said.split(' ').map(w=>norm(stem(w))).filter(Boolean)
+ text=swap(String(text),SIGN)
+ const all=norm(text),said=plain(text),words=said.split(' ').map(w=>same(stem(w))).filter(Boolean)
  if(!words.length)return []
  const {rows,idf}=gramTable(),qg=[...grams(said)],total=qg.reduce((n,g)=>n+idf(g),0)||1
+ // 어느 용어와도 거의 겹치지 않는 말("태양계 행성")에는 억지로 답하지 않습니다.
+ const near=Math.max(...rows.map(r=>qg.reduce((n,g)=>n+(r.all.has(g)||r.b.has(g)?idf(g):0),0)/total))
+ if(qg.length&&near<.3)return []
  return rows.map(r=>{
-  let p=qg.reduce((n,g)=>n+(r.all.has(g)?idf(g):r.b.has(g)?idf(g)*.5:0),0)*3
+  let p=qg.reduce((n,g)=>n+(r.all.has(g)?idf(g):r.b.has(g)?idf(g)*.7:0),0)*2
   // 모습 말 하나와 통째로 닮았으면 여러 모습 말에 흩어져 닮은 것보다 높게 봅니다.
   p+=Math.max(0,...r.s.map(set=>qg.reduce((n,g)=>n+(set.has(g)?idf(g):0),0)/total))*14
   if(r.ko===all||r.en===all)p+=100
@@ -39,7 +47,7 @@ UI.search=text=>{
   if(all.length>2&&r.seek.some(s=>s.includes(all)||s.length>3&&all.includes(s)))p+=30
   for(const w of words){
    if(r.ko===w||r.en===w)p+=40
-   else if(w.length>1&&r.ko.includes(w))p+=14
+   else if(r.ko.includes(w))p+=w.length>1?14:9
    if(r.aka.includes(w))p+=22
    else if(w.length>1&&r.aka.some(a=>a.includes(w)))p+=8
    if(w.length>1&&r.seek.some(s=>s.includes(w)))p+=8
@@ -70,7 +78,7 @@ const isSaved=id=>list(saveKey).some(x=>x.id===id)
 const saveBtn=id=>{const on=isSaved(id);return `<button type="button" class="ua-btn" data-ui-save="${id}" aria-pressed="${on}">${icon(on?'bookmark-check':'bookmark',18)}<span>${on?'보관 해제':'보관'}</span></button>`}
 
 /* ── 첫 화면 ── 펼친 자리와 찾던 말은 뒤로 돌아왔을 때도 그대로 둡니다. */
-const memo={q:'',open:new Set(),sets:false,scene:0,quiz:0}
+const memo={q:'',open:new Set(),sets:false,scene:0,quiz:0,look:-1,swap:{}}
 const TRIES=['아래에서 올라오는 창','점 세 개','모달과 시트','글자가 붙어 답답함']
 const looks=()=>X().looks
 const results=()=>{
@@ -109,18 +117,21 @@ function mountHome(root,signal){
  rest.hidden=!!$('.ua-tile,.ua-set',box)
  // 후보는 누른 그림이 있는 줄 바로 아래에 폅니다. 휴대폰에서도 누른 곳에서 눈을 떼지 않습니다.
  const grid=$('[data-ui-looks]',root)
- const look=i=>{
+ const look=(i,back)=>{
   $('.ua-cand',grid)?.remove()
   const tiles=$$('[data-ui-look]',grid),was=tiles[i].getAttribute('aria-expanded')==='true'
   tiles.forEach((b,k)=>b.setAttribute('aria-expanded',k===i&&!was))
+  memo.look=was?-1:i
   if(was)return
   const cols=getComputedStyle(grid).gridTemplateColumns.split(' ').length,l=looks()[i]
   const el=document.createElement('div');el.className='ua-cand';el.dataset.at=i
   el.innerHTML=`<h3>${esc(l.name)} <small>이 가운데 있습니다</small></h3><div class="ua-tiles">${l.ids.map(id=>tile(id)).join('')}</div>`
   tiles[Math.min(tiles.length-1,(Math.floor(i/cols)+1)*cols-1)].after(el)
+  if(back)return
   el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
   UI.say(l.ids.map(name).join(', '))
  }
+ if(memo.look>=0)look(memo.look,true)
  on(root,'click',e=>{
   const b=e.target.closest('button');if(!b)return
   if(b.dataset.uiTry){input.value=b.dataset.uiTry;find();input.focus({preventScroll:true})}
@@ -226,7 +237,7 @@ ${t.fork&&t.vs.every(([i])=>t.fork.some(f=>f[0]===i))&&!sets.length?'':`<section
 ${t.aka.length||t.naming?`<section class="ua-small"><h2>다른 이름</h2><p>${t.aka.map(esc).join(', ')}${t.aka.length&&t.naming?'<br>':''}${esc(t.naming||'')}</p></section>`:''}
 ${t.origin?`<section class="ua-small"><h2>${t.origin.sure?'이름의 유래':'이렇게 기억하면 쉽습니다'}</h2><div class="ua-origin">${t.origin.img?`<img src="${esc(t.origin.img)}" width="640" height="427" loading="lazy" decoding="async" alt="${esc(t.origin.alt)}">`:''}<p>${esc(t.origin.text)}</p></div></section>`:''}
 ${refs(t)}
-<div class="ua-next">${prev?`<a class="ua-btn" href="#ui/${prev.id}">${icon('arrow-left',18)}<span>${esc(prev.ko)}</span></a>`:'<span></span>'}${t.term?`<a class="ua-btn" href="#lexicon/${encodeURIComponent(t.term)}">${icon('library-big',18)}<span>용어 백과에서 읽기</span></a>`:`<a class="ua-btn" href="#ui"><span>${esc(cat.name)}</span></a>`}${next?`<a class="ua-btn" href="#ui/${next.id}"><span>${esc(next.ko)}</span>${icon('arrow-right',18)}</a>`:'<span></span>'}</div></div>`
+<div class="ua-next">${prev?`<a class="ua-btn" href="#ui/${prev.id}">${icon('arrow-left',18)}<span>${esc(prev.ko)}</span></a>`:'<span></span>'}${next?`<a class="ua-btn" href="#ui/${next.id}"><span>${esc(next.ko)}</span>${icon('arrow-right',18)}</a>`:'<span></span>'}${t.term?`<a class="ua-btn" href="#lexicon/${encodeURIComponent(t.term)}">${icon('library-big',18)}<span>용어 백과에서 읽기</span></a>`:`<a class="ua-btn" href="#ui"><span>${esc(cat.name)}</span></a>`}</div></div>`
 }
 async function copy(text){
  try{await navigator.clipboard.writeText(text);UI.say('문장을 복사했습니다.')}
@@ -245,7 +256,7 @@ function mountPage(root,id,signal){
   if(b.dataset.uiSave){
    const on=isSaved(id),ok=env().saveStore(saveKey,on?list(saveKey).filter(x=>x.id!==id):[...list(saveKey),{id,ko:t.ko}])
    b.outerHTML=saveBtn(id);$('[data-ui-save]',root).focus({preventScroll:true});env().syncCount?.()
-   UI.say((on?'보관함에서 제거했습니다.':'보관함에 저장했습니다.')+(ok?'':' · 이 창에서만 유지됩니다'))
+   UI.say(!ok?'브라우저가 저장을 막아 보관함을 바꾸지 못했습니다.':on?'보관함에서 제거했습니다.':'보관함에 저장했습니다.')
   }
  },{signal})
  env().saveStore(recentKey,[{id,ko:t.ko},...list(recentKey).filter(x=>x.id!==id)].slice(0,8))
@@ -257,7 +268,7 @@ const compare=s=>{
  const side=s.how==='side'||s.how==='race'
  return `<div class="ua" data-ui-compare="${s.id}"><h1>${esc(s.name)}</h1><p class="ua-lead">${esc(s.ask)}</p>${side
  ?`${s.how==='race'?`<div class="ua-row"><button type="button" class="ua-btn" data-ui-race>${icon('play',18)}<span>함께 출발</span></button></div>`:''}<div class="ua-cmp">${s.ids.map((i,n)=>`<div><div data-ui-side="${n}"></div><h2>${esc(s.labels?.[n]||name(i))}</h2><p class="ua-line" data-ui-line="${n}"></p><div class="ua-row"><button type="button" class="ua-btn" data-ui-copy="${n}">${icon('copy',18)}<span>문장 복사</span></button></div></div>`).join('')}</div>`
- :`${s.how==='swap'?`<div class="ua-switch" role="group" aria-label="바꿔 볼 용어">${s.ids.map((i,n)=>`<button type="button" data-ui-swap="${n}" aria-pressed="${n===0}">${esc(name(i))}</button>`).join('')}</div>`:''}<div class="ua-try"><div data-ui-stage></div><div class="ua-ask"><h2>AI에게 이렇게 요청합니다</h2><p>고르는 대로 실물과 문장이 함께 바뀝니다.</p><div class="ua-opts"></div><p class="ua-line" data-ui-line></p><div class="ua-row"><button type="button" class="ua-btn is-main" data-ui-copy>${icon('copy',18)}<span>문장 복사</span></button></div></div></div>`}
+ :`${s.how==='swap'?`<div class="ua-switch" role="group" aria-label="바꿔 볼 용어">${s.ids.map((i,n)=>`<button type="button" data-ui-swap="${n}" aria-pressed="${n===(memo.swap[s.id]||0)}">${esc(name(i))}</button>`).join('')}</div>`:''}<div class="ua-try"><div data-ui-stage></div><div class="ua-ask"><h2>AI에게 이렇게 요청합니다</h2><p>고르는 대로 실물과 문장이 함께 바뀝니다.</p><div class="ua-opts"></div><p class="ua-line" data-ui-line></p><div class="ua-row"><button type="button" class="ua-btn is-main" data-ui-copy>${icon('copy',18)}<span>문장 복사</span></button></div></div></div>`}
 ${table(s)}${s.tip?`<p class="ua-lead">${esc(s.tip)}</p>`:''}
 <div class="ua-next">${[...new Set(s.ids)].map(i=>`<a class="ua-btn" href="#ui/${i}">${esc(name(i))} 자세히 보기</a>`).join('')}<a class="ua-btn" href="#ui">도감 첫 화면</a></div></div>`
 }
@@ -281,10 +292,10 @@ function mountCompare(root,s,signal){
  }
  root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return
-  if(b.dataset.uiSwap){$$('[data-ui-swap]',root).forEach(x=>x.setAttribute('aria-pressed',x===b));put(+b.dataset.uiSwap);UI.say(b.textContent)}
+  if(b.dataset.uiSwap){$$('[data-ui-swap]',root).forEach(x=>x.setAttribute('aria-pressed',x===b));put(+b.dataset.uiSwap);memo.swap[s.id]=+b.dataset.uiSwap;UI.say(b.textContent)}
   if(b.dataset.uiCopy!=null)copy($('[data-ui-line]',root).textContent)
  },{signal})
- put(0)
+ put(s.how==='swap'?memo.swap[s.id]||0:0)
 }
 
 /* ── 설명집 ── 뜻과 예시는 용어 백과의 원고를 그대로 씁니다. */

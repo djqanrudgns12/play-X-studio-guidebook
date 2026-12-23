@@ -91,6 +91,37 @@ const conversation = async (p,asked) => {
 // 고양이를 확인하지 않는 검사는 앱의 '가만히 있기' 설정으로 엽니다. 그래픽 카드가 없는 기계가 고양이를 CPU로 계속 그리느라 다른 화면 검사까지 느려지지 않게 합니다.
 // 움직이는 고양이와 함께 화면을 옮겨 다니는 확인은 webkit 전체 검사가 맡습니다.
 const calm = p => p.addInitScript(()=>{try{const k='px-guide-chat',v=JSON.parse(localStorage.getItem(k)||'{}');if(v.petStill===undefined)localStorage.setItem(k,JSON.stringify({...v,petStill:true}))}catch{}})
+const mockAuth = async (p, initialUser = null) => {
+  let user = initialUser ? { ...initialUser } : null
+  let state = null
+  await p.route('**/api/auth/**', async route => {
+    const req = route.request(), u = new URL(req.url())
+    if (u.pathname === '/api/auth/me' && req.method() === 'GET') {
+      return route.fulfill({ json: { enabled: true, user, state } })
+    }
+    if (u.pathname === '/api/auth/profile' && req.method() === 'PATCH') {
+      if (!user) return route.fulfill({ status: 401, json: { error: { code: 'unauthorized', message: '로그인이 필요합니다.' } } })
+      const body = req.postDataJSON() || {}
+      user = { ...user, ...body, updatedAt: Date.now() }
+      return route.fulfill({ json: { user } })
+    }
+    if (u.pathname === '/api/auth/sync' && req.method() === 'PUT') {
+      if (!user) return route.fulfill({ status: 401, json: { error: { code: 'unauthorized', message: '로그인이 필요합니다.' } } })
+      const body = req.postDataJSON() || {}
+      state = { ...body, version: (state?.version || 0) + 1, updatedAt: Date.now() }
+      return route.fulfill({ json: { state } })
+    }
+    if (u.pathname === '/api/auth/logout' && req.method() === 'POST') {
+      user = null; state = null
+      return route.fulfill({ json: { ok: true } })
+    }
+    if (u.pathname === '/api/auth/account' && req.method() === 'DELETE') {
+      user = null; state = null
+      return route.fulfill({ json: { ok: true } })
+    }
+    return route.fulfill({ status: 404, json: { error: { code: 'not_found', message: 'not found' } } })
+  })
+}
 // 그래픽 카드가 없는 기계에서는 고양이와 모형을 CPU로 그려 오래 걸립니다. 서로 독립인 마스코트(pet)·대화(talk)·글과 목록(read)을 새 브라우저에서 따로 확인합니다.
 const run = async (type,width,height,part) => {
   const name = (type===chromium&&width<600?'chromium-mobile':type.name())+(part?'-'+part:'')
@@ -124,7 +155,8 @@ const run = async (type,width,height,part) => {
       assert(body.rev&&body.question&&order.length<=12)
       return route.fulfill({json:{outside:false,picked:0,order,evidence:order}})
     })
-    p.on('request',r=>{ if(r.method()!=='GET'&&!/\/api\/(ask|find)$/.test(r.url()))posts.push(r.method()+' '+r.url()) })
+    await mockAuth(p)
+    p.on('request',r=>{ if(r.method()!=='GET'&&!/\/api\/(ask|find|auth\/(profile|sync|logout|account))$/.test(r.url()))posts.push(r.method()+' '+r.url()) })
     const ready = async key=>{
       await p.waitForFunction(k=>window.PX_RELEASE===true&&pathNow===k&&!document.querySelector('main.lost'),key)
       await p.evaluate(()=>document.fonts.ready)
@@ -238,6 +270,7 @@ const runFreshGate = async () => {
   const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']})
   try {
     const p = await browser.newPage({viewport:{width:1440,height:900},locale:'ko-KR',reducedMotion:'reduce'})
+    await mockAuth(p)
     await calm(p)
     await p.goto(base)
     await p.waitForFunction(()=>document.body.classList.contains('gate-open')&&document.querySelector('.px-gate-cta'))
@@ -247,12 +280,14 @@ const runFreshGate = async () => {
     await p.click('.px-gate-cta')
     await p.waitForFunction(()=>!document.body.classList.contains('gate-open')&&pathNow==='home')
     const p2 = await browser.newPage({viewport:{width:1440,height:900},locale:'ko-KR',reducedMotion:'reduce'})
+    await mockAuth(p2)
     await calm(p2)
     await p2.goto(base+'#read/station')
     await p2.waitForFunction(()=>!document.body.classList.contains('gate-open')&&pathNow==='read/station')
     console.log(JSON.stringify({name:'fresh-gate-and-deeplink',build,ok:true}))
     // 사이드바 구조: 항목 수를 늘리지 않고, 개편 전 분류 주소도 계속 열려야 합니다.
     const p3 = await browser.newPage({viewport:{width:1440,height:900},locale:'ko-KR',reducedMotion:'reduce'})
+    await mockAuth(p3)
     await calm(p3)
     await p3.goto(base+'#topic/basics')
     await p3.waitForFunction(()=>pathNow==='topic/basics')
@@ -404,7 +439,19 @@ const runFreshGate = async () => {
     await p3.waitForSelector('#results a[href="#errors/module-not-found"]')
     await p3.click('#results a[href="#errors/module-not-found"]')
     await p3.waitForFunction(()=>pathNow==='errors/module-not-found')
-    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length,hybridVerified:true,loaderRetry:scopeHits,errorsVerified:errTotal}))
+    // Google OAuth 마이페이지 지연 로드 및 법무 페이지 접근 검증
+    await p3.click('[data-user-toggle]')
+    await p3.waitForSelector('#userMenuPopover:not([hidden]) [data-account-google]')
+    await p3.click('#userMenuPopover a[href="#mypage"]')
+    await p3.waitForFunction(()=>pathNow==='mypage'&&Boolean(window.PX_MYPAGE))
+    assert(await p3.locator('main [data-account-google]').isVisible(),'마이페이지 Google 로그인 버튼 누락')
+    assert.equal(await p3.locator('footer a[href="privacy.html"]').count(),1,'푸터 개인정보처리방침 링크 누락')
+    assert.equal(await p3.locator('footer a[href="terms.html"]').count(),1,'푸터 이용약관 링크 누락')
+    const privRes = await p3.request.get(base+'privacy.html')
+    const termsRes = await p3.request.get(base+'terms.html')
+    assert.equal(privRes.status(),200,'privacy.html HTTP 200 실패')
+    assert.equal(termsRes.status(),200,'terms.html HTTP 200 실패')
+    console.log(JSON.stringify({name:'sidebar-and-moved-topics',build,...side,oldAddresses:old.length,hybridVerified:true,loaderRetry:scopeHits,errorsVerified:errTotal,authUiVerified:true}))
   } finally {await browser.close()}
 }
 // ADR-0007 브레이크포인트 ±1px 경계 검증 & WCAG 1.4.4 200% 텍스트 확대 검증
@@ -412,6 +459,7 @@ const runBoundaryAndZoom = async () => {
   const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']})
   try {
     const p = await browser.newPage({viewport:{width:1280,height:800},locale:'ko-KR',reducedMotion:'reduce'})
+    await mockAuth(p)
     await calm(p)
     await p.addInitScript(()=>{try{localStorage.setItem('px-guide-level',JSON.stringify('expert'))}catch{}})
     p.setDefaultTimeout(16500)
@@ -491,6 +539,7 @@ const runResponsiveMatrix = async (engine, list) => {
   try {
     for(const {width,height,mode} of list){
       const p = await browser.newPage({viewport:{width,height},locale:'ko-KR',reducedMotion:'reduce'})
+      await mockAuth(p)
       await calm(p)
       await p.addInitScript(()=>{try{localStorage.setItem('px-guide-level',JSON.stringify('expert'))}catch{}})
       p.setDefaultTimeout(16500)
@@ -570,7 +619,7 @@ const runUiAtlas = async (type,width,height,step=1) => {
   let at='처음'
   try {
     const p=await browser.newPage({viewport:{width,height},locale:'ko-KR',reducedMotion:'reduce'})
-    await calm(p)
+    await calm(p);await mockAuth(p)
     await p.addInitScript(()=>{try{localStorage.setItem('px-guide-level',JSON.stringify('expert'))}catch{}})
     p.setDefaultTimeout(12000)
     p.on('pageerror',e=>errors.push(at+' '+e.message.slice(0,160)))

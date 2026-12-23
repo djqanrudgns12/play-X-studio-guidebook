@@ -106,7 +106,9 @@
 .ua-refs summary{display:flex;align-items:center;gap:var(--px-raw-space-2);min-height:var(--px-touch-min);font-size:var(--px-fs-label);color:var(--px-text-muted);cursor:pointer}
 .ua-refs a{display:inline-flex;align-items:center;gap:6px;min-height:var(--px-touch-min);margin-right:var(--px-raw-space-5);font-size:var(--px-fs-label);color:var(--px-text-secondary)}
 .ua-refs a:hover{color:var(--px-accent)}
-.ua-next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--px-raw-space-3);margin-top:var(--px-raw-space-8)}
+.ua-next{display:flex;flex-wrap:wrap;gap:var(--px-raw-space-3);margin-top:var(--px-raw-space-8)}
+.ua-next>:last-child{margin-left:auto}
+.ua-next>span:empty{display:none}
 
 /* 비교 */
 .ua-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--px-raw-space-5);margin-top:var(--px-raw-space-6)}
@@ -283,13 +285,15 @@
 .ua-tbl.is-four tbody th{position:static;grid-column:1/-1;width:auto;padding:var(--px-raw-space-3) 0 0}
 .ua-tbl.is-four thead th:first-child{display:none}
 .ua-next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.ua-next>:nth-child(2){order:1;grid-column:1/-1}
+.ua-next>:last-child{grid-column:1/-1;margin-left:0}
+.ua-next>span:empty{display:block}
 [data-ui-compare] .ua-next{grid-template-columns:minmax(0,1fr)}
-[data-ui-compare] .ua-next>*{order:0;grid-column:auto}
+[data-ui-compare] .ua-next>*{grid-column:auto}
 .ua-sets,.ua-cmp{grid-template-columns:minmax(0,1fr)}
 .ua-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .ua-switch button{padding:0 var(--px-raw-space-1)}
 }
 @media (prefers-reduced-motion:reduce){
-.ua *,.ua *::before,.ua *::after{animation-duration:.01ms;animation-iteration-count:1;transition-duration:.01ms}
+/* 실물마다 정한 움직임보다 앞서야 하므로 !important를 씁니다. */
+.ua *,.ua *::before,.ua *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
 }

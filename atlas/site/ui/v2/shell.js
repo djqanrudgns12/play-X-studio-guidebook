@@ -19,12 +19,14 @@ function setLevel(lv){
  if(lv==='expert'){
   saveStore('level','expert')
   levelMenuOpen=false
+  window.PXAccount?.scheduleSync?.()
  }
 }
 
 function clearLevelAndOpenGate(){
  saveStore('level','')
  levelMenuOpen=false
+ window.PXAccount?.scheduleSync?.()
  pathNow=''
  if(location.hash&&location.hash!=='#home'&&location.hash!=='#/'){
   location.hash='home'
@@ -149,6 +151,11 @@ function breadcrumbHTML(key,c,o,sub){
   const name=window.PX_UI?.byId?PX_UI.title(location.hash.split('/').slice(1)):''
   parts.push(['lexicon','용어 백과'],name?['ui',shell.ui]:['',shell.ui])
   if(name)parts.push(['',name])
+ }else if(key==='mypage'){
+  const slug=location.hash.split('/')[1]||''
+  const sec=typeof pxAccount==='object'?pxAccount.sectionOf(slug):null
+  if(slug&&sec&&sec[0]!=='profile')parts.push(['mypage','마이페이지'],['',sec[1]])
+  else parts.push(['','마이페이지'])
  }else if(key!=='home'){
   parts.push(['',shell[key]||'찾을 수 없는 페이지'])
  }
