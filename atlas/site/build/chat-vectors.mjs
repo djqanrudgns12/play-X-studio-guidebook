@@ -33,6 +33,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const todo = docs.filter(d => stamps[d.id] !== stampOf(d, sources.questions[d.id]?.q))
   console.log('조각', docs.length, '· 계산할 조각', todo.length)
   if (process.argv.includes('--check') || !todo.length) process.exit(todo.length ? 1 : 0)
+  // 하루 무료 사용량이 끝나거나 연결이 끊겨도 계산한 줄은 남깁니다. 다시 실행하면 남은 조각만 계산합니다.
+  const save = () => {
+    const ids = docs.map(d => d.id).filter(id => rows.has(id)).sort()
+    writeFileSync(at('chat-vectors.json'), '{\n' + ids.map(id => JSON.stringify(id) + ':' + JSON.stringify(stamps[id])).join(',\n') + '\n}\n')
+    writeFileSync(at('chat-vectors.bin'), Buffer.concat(ids.map(id => Buffer.from(rows.get(id).slice().buffer))))
+    console.log('저장', ids.length)
+  }
   const ai = await localAI(8797, {embedOnly: true})
   try {
     const B = basis()
@@ -54,9 +61,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         }
       }
     }))
-  } finally { ai.stop() }
-  const ids = docs.map(d => d.id).sort()
-  writeFileSync(at('chat-vectors.json'), '{\n' + ids.map(id => JSON.stringify(id) + ':' + JSON.stringify(stamps[id])).join(',\n') + '\n}\n')
-  writeFileSync(at('chat-vectors.bin'), Buffer.concat(ids.map(id => Buffer.from(rows.get(id).slice().buffer))))
-  console.log('저장', ids.length)
+  } finally { ai.stop(); save() }
 }

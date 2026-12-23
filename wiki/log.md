@@ -1,5 +1,9 @@
 # Play-X Studio Wiki 변경 기록 (append-only)
 
+## [2026-12-23] update | 챗봇이 새 용어 3,149개와 9개 분야 첫 화면을 찾도록 자료 갱신
+- 바뀐 조각 3,192개의 예상 질문과 뜻 벡터를 만들었습니다. 전체 조각은 5,348개입니다.
+- `chat-questions.mjs`와 `chat-vectors.mjs`가 만든 만큼 저장해, 무료 사용량이 끝나거나 연결이 끊겨도 이어서 만듭니다(ADR-0009).
+
 ## [2026-12-23] update | 9개 분야 첫 화면을 바이브 코딩 탭과 같은 틀로 통일
 - 나머지 8개 분야에 묶음 띠, `이럴 때 봅니다` 43문장, 막힌 증상 48개, 글마다 한 줄 판단, 시연과 부품 표시를 넣었습니다. 증상과 한 줄 판단은 글에 있는 문장을 그대로 읽습니다.
 - `renderTopicCategory()` 하나로 합치고 `taskRoute` · `renderStepCategory` · `renderCategoryEntryPanel`과 쓰지 않는 스타일을 지웠습니다.
