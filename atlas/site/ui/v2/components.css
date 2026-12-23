@@ -4179,6 +4179,10 @@ body.gate-open #siteFooter.px-footer {
 }
 
 /* ── 우측 상단 사용자 메뉴 ── */
+#bar:has(.px-user-popover:not([hidden])) {
+  z-index: 40;
+}
+
 .px-user-wrap {
   position: relative;
   flex-shrink: 0;
@@ -4196,6 +4200,10 @@ body.gate-open #siteFooter.px-footer {
   color: var(--px-text-secondary);
   overflow: hidden;
   transition: border-color var(--px-dur-hover) var(--px-ease), background-color var(--px-dur-hover) var(--px-ease), color var(--px-dur-hover) var(--px-ease);
+}
+
+.px-user-btn > * {
+  pointer-events: none;
 }
 
 .px-user-btn:hover,
