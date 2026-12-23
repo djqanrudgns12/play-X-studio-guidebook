@@ -493,6 +493,15 @@ const runResponsiveMatrix = async (engine, list) => {
       if(mode==='xs320'){
         assert.equal(await p.locator('#bar .searchbtn').getAttribute('aria-label'),'가이드북 검색','320px 검색 버튼 aria-label 누락')
         assert(await p.locator('#bar .px-brand-short').isVisible(),'320px 축약 브랜드 숨김')
+        // 바이브 코딩은 6단계 스텝퍼, 다른 분야는 탭 펼치기를 씁니다.
+        assert.equal(await p.locator('.px-stepper .px-stepper-node').count(),6,'320px 6단계 스텝퍼 누락')
+        const lastStep=p.locator('.px-stepper .px-stepper-node').last()
+        await lastStep.scrollIntoViewIfNeeded()
+        const stepBox=await lastStep.boundingBox()
+        assert(stepBox.x>=0&&stepBox.x+stepBox.width<=width+1&&stepBox.height>=44,'320px 마지막 단계 접근 실패: '+JSON.stringify(stepBox))
+        await p.evaluate(()=>{location.hash='topic/engine'})
+        await p.waitForFunction(()=>pathNow==='topic/engine')
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'320px 엔진 분야 가로 넘침')
         assert(await p.locator('.px-tabs-toggle').isVisible(),'320px 탭 펼치기 버튼 누락')
         await p.click('.px-tabs-toggle')
         assert.equal(await p.locator('.px-tabs-toggle').getAttribute('aria-expanded'),'true')
