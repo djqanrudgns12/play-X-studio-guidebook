@@ -88,11 +88,25 @@ function renderTopicCategory(c,group){
  const subs=allSubs(c.id),all=members(c.id),activeGroup=+group||0,steps=c.steps
  const numbered=steps||c.id==='deploy'
  const pair=steps?-1:PAIRS.findIndex(([,ids])=>ids.some(i=>item(i).cat===c.id))
- const tabs=`<nav class="px-step-rail px-fold-tabs" aria-label="${steps?'단계별 이동':'묶음별 이동'}">${['전체',...subs].map((t,i)=>{
+ const tabs=steps
+  ?`<nav class="px-stepper" aria-label="단계별 이동">
+   <div class="px-stepper-head">
+    <span class="px-stepper-meta">순서대로 따라가기 · <b>${activeGroup?`${activeGroup} / ${subs.length}단계`:`전체 ${subs.length}단계`}</b></span>
+    ${link('topic/'+c.id,`${icon('list',15)}<span>전체 ${subs.length}단계 보기</span><small>${all.length}</small>`,'px-stepper-all'+(activeGroup===0?' chosen':''))}
+   </div>
+   <ol class="px-stepper-track">${subs.map((t,i)=>{
+    const stepNum=i+1,slug=c.subs[i][0]
+    const count=all.filter(o=>o.sub===t).length
+    const isActive=activeGroup===stepNum,isPassed=activeGroup>stepNum
+    const stateCls=isActive?' is-active':isPassed?' is-passed':''
+    return `<li class="px-stepper-item${stateCls}">${link('topic/'+c.id+'/'+slug,`<span class="px-stepper-dot" aria-hidden="true">${isPassed?icon('check',14):stepNum}</span><span class="px-stepper-label">${esc(t)}</span><small class="px-stepper-count">${count}편</small>`,'px-stepper-node'+(isActive?' chosen':''))}</li>`
+   }).join('')}</ol>
+  </nav>`
+  :`<nav class="px-step-rail px-fold-tabs" aria-label="묶음별 이동">${['전체',...subs].map((t,i)=>{
   const slug=i?c.subs[i-1][0]:''
   const count=i?all.filter(o=>o.sub===t).length:all.length
   return link('topic/'+c.id+(slug?'/'+slug:''),`${i&&numbered?`<span class="px-sr-num">${i}</span>`:''}<span>${esc(t)}</span><small>${count}</small>`,activeGroup===i?'chosen':'')
- }).join('')}<button type="button" class="px-tabs-toggle" aria-expanded="false" data-tabs-toggle>전체 ${steps?'단계':'주제'} 펼치기</button></nav>`
+ }).join('')}<button type="button" class="px-tabs-toggle" aria-expanded="false" data-tabs-toggle>전체 주제 펼치기</button></nav>`
 
  const bands=subs.map((s,i)=>{
   if(activeGroup&&i!==activeGroup-1)return ''
