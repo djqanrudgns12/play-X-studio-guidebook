@@ -1,6 +1,7 @@
 // 원고 조각마다 교사가 실제로 할 법한 질문을 만들어 검색 색인을 넓힙니다.
 // node atlas/site/build/chat-questions.mjs          새로 쓰거나 고친 조각만 만듭니다.
 // node atlas/site/build/chat-questions.mjs --check  만들 것이 남았는지만 봅니다.
+// node atlas/site/build/chat-questions.mjs --kind=term  한 종류만 만듭니다. 여러 작업 폴더가 나눠 만들 때 씁니다.
 import {readFileSync, writeFileSync} from 'node:fs'
 import {chatSources} from '../content/chat-sources.mjs'
 import {claude, jsonOf, pool} from './chat-ai.mjs'
@@ -10,7 +11,8 @@ const file = new URL('../content/chat-questions.json', import.meta.url)
 let saved = {}
 try { saved = JSON.parse(readFileSync(file)) } catch (e) { if (e.code !== 'ENOENT') throw e }
 const docs = chatSources(localSources())
-const todo = docs.filter(d => saved[d.id]?.hash !== d.hash)
+const only = process.argv.find(a => a.startsWith('--kind='))?.slice(7)
+const todo = docs.filter(d => saved[d.id]?.hash !== d.hash && (!only || d.kind === only))
 console.log('조각', docs.length, '· 새로 만들 조각', todo.length)
 if (process.argv.includes('--check')) process.exit(todo.length ? 1 : 0)
 
@@ -23,6 +25,9 @@ JSON 객체만 출력합니다. 키는 자료의 n, 값은 질문 배열입니�
 const batches = []
 for (const [list, size, want] of [[todo.filter(d => d.kind !== 'term'), 10, 8], [todo.filter(d => d.kind === 'term'), 24, 4]])
   for (let i = 0; i < list.length; i += size) batches.push([list.slice(i, i + size), want])
+const known = new Set(docs.map(d => d.id))
+// 오래 걸리므로 묶음 열 개마다 저장합니다. 중간에 끊겨도 만든 질문은 남습니다.
+const save = () => writeFileSync(file, '{\n' + Object.keys(saved).filter(id => known.has(id)).sort().map(id => JSON.stringify(id) + ':' + JSON.stringify(saved[id])).join(',\n') + '\n}\n')
 let done = 0
 async function run([list, want], attempt = 1) {
   try {
@@ -33,15 +38,14 @@ async function run([list, want], attempt = 1) {
       if (!q || q.length < 2) throw Error('질문 부족 ' + d.id)
       saved[d.id] = {hash: d.hash, q}
     })
-    done++
+    if (++done % 10 === 0) save()
   } catch (e) {
     if (attempt === 3) { console.log('실패', list[0].id, String(e).slice(0, 160)); return }
     return run([list, want], attempt + 1)
   }
 }
 await pool(batches, 12, job => run(job))
-const known = new Set(docs.map(d => d.id))
-writeFileSync(file, '{\n' + Object.keys(saved).filter(id => known.has(id)).sort().map(id => JSON.stringify(id) + ':' + JSON.stringify(saved[id])).join(',\n') + '\n}\n')
+save()
 const left = docs.filter(d => saved[d.id]?.hash !== d.hash).length
 console.log('완료 묶음', done + '/' + batches.length, '· 남은 조각', left)
 process.exitCode = left ? 1 : 0

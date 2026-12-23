@@ -46,5 +46,8 @@ node atlas/site/build/chat-vectors.mjs     # 바뀐 조각의 뜻 벡터
 node atlas/site/build/chat-find-eval.mjs --file=<평가집> --judge
 node atlas/site/build/chat-answers.mjs <평가집> 90
 ```
+
+- 두 명령은 바뀐 조각만 만들고, 만든 만큼 저장합니다. 도중에 멈추면 같은 명령을 다시 실행합니다. 여러 작업 폴더가 나눠 만들 때는 `chat-questions.mjs --kind=term`처럼 종류를 정합니다.
+- 뜻 벡터 계산은 Workers AI의 하루 무료 사용량을 운영 챗봇과 함께 씁니다. 조각이 수천 개이면 같은 모델(`BAAI/bge-m3`)을 로컬에 띄우고 `PX_EMBED_URL`에 그 주소를 줍니다. 먼저 저장된 벡터 몇십 개와 코사인 값을 대조합니다(2026-12-23 표본 60개에서 최소 0.9998).
 - 평가할 때는 원고를 보지 않고 쓴 질문을 쓰고, 가이드북에 답이 없는 질문도 빼지 않습니다. 원고와 닮은 질문만 쓰면 점수가 실제보다 높게 나옵니다.
 - 마지막 확인은 조정에 쓰지 않은 질문으로 합니다.
