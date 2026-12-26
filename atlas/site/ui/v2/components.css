@@ -933,7 +933,7 @@ body.gate-open #siteFooter.px-footer {
   z-index: 2;
   max-width: 1320px;
   margin: 0 auto;
-  padding: 28px clamp(20px, 3.6vw, 48px) 26px;
+  padding: 44px clamp(20px, 3.6vw, 48px) 42px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
@@ -943,7 +943,7 @@ body.gate-open #siteFooter.px-footer {
 .px-f-brand-col {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 14px;
   min-width: 0;
 }
 
@@ -1137,8 +1137,8 @@ body.gate-open #siteFooter.px-footer {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 11px;
-  padding: 13px 15px 12px;
+  gap: 13px;
+  padding: 15px 16px 14px;
   border-radius: var(--px-radius-md);
   background: var(--px-footer-surface);
   border: 1px solid var(--px-footer-line);
@@ -1307,6 +1307,11 @@ body.gate-open #siteFooter.px-footer {
 
 /* ── 5단 반응형 압축 (1024 / 768 / 480 / 320 Anti-Droop Bento) ── */
 @media (max-width: 1279px) {
+  .px-f-inner {
+    padding-top: 38px;
+    padding-bottom: 36px;
+  }
+
   .px-f-creators {
     grid-template-columns: repeat(2, minmax(186px, 206px));
   }
@@ -1315,12 +1320,12 @@ body.gate-open #siteFooter.px-footer {
 @media (max-width: 1023px) {
   .px-f-inner {
     grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-    padding: 20px var(--px-page-pad) 20px;
+    gap: 18px;
+    padding: 30px var(--px-page-pad) 30px;
   }
 
   .px-f-brand-col {
-    gap: 8px;
+    gap: 11px;
   }
 
   .px-f-top.is-desk-top {
@@ -1336,8 +1341,8 @@ body.gate-open #siteFooter.px-footer {
   }
 
   .px-f-card {
-    padding: 11px 14px;
-    gap: 9px;
+    padding: 14px 15px;
+    gap: 11px;
   }
 
   .px-f-wm {
@@ -1349,8 +1354,8 @@ body.gate-open #siteFooter.px-footer {
 
 @media (max-width: 767px) {
   .px-f-inner {
-    padding: 16px var(--px-page-pad) calc(var(--px-tabbar-h) + env(safe-area-inset-bottom) + 12px);
-    gap: 10px;
+    padding: 20px var(--px-page-pad) calc(var(--px-tabbar-h) + env(safe-area-inset-bottom) + 14px);
+    gap: 11px;
   }
 
   .px-f-brand-col {
@@ -1368,7 +1373,7 @@ body.gate-open #siteFooter.px-footer {
 
   .px-f-nav {
     order: 3;
-    padding-top: 8px;
+    padding-top: 9px;
     border-top: 1px solid var(--px-footer-line);
     justify-content: space-between;
     gap: 2px 10px;
@@ -1389,7 +1394,7 @@ body.gate-open #siteFooter.px-footer {
   }
 
   .px-f-card {
-    padding: 10px 11px;
+    padding: 10px 12px;
     gap: 8px;
     border-radius: var(--px-radius-sm);
   }
@@ -1467,7 +1472,7 @@ body.gate-open #siteFooter.px-footer {
 
 @media (max-height: 480px) and (orientation: landscape) {
   .px-f-inner {
-    padding-bottom: var(--px-raw-space-5);
+    padding-bottom: var(--px-raw-space-6);
   }
 
   .px-f-wm {
